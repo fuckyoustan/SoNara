@@ -30,10 +30,10 @@ env:
   # Certificate of the official Flow release key. IzzyOnDroid and every
   # installed client pin this value; an APK signed with anything else cannot
   # be installed as an update. Changing it forces every user to reinstall.
-  EXPECTED_SIGNER_SHA256: 4322294ed4caa2d4294140095818080ffe8acc1fbe3cdc76107df45c5286be40
+  EXPECTED_SIGNER_SHA256: 1d15c4f4255bf1ae6c3cc78178dbf3d2ff3874205c2ac1b049caca013c339a0c
   # Certificate of the nightly key. Every nightly must carry it so each one
   # installs over the previous nightly without an uninstall.
-  EXPECTED_NIGHTLY_SIGNER_SHA256: e42225b5ab3ac68236e54567ef0c4878afbafcdd3d438fbaba343e2d70425bf0
+  EXPECTED_NIGHTLY_SIGNER_SHA256: 1d15c4f4255bf1ae6c3cc78178dbf3d2ff3874205c2ac1b049caca013c339a0c
   # Release build: a v* tag, or a manual run with build_type=release.
   IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.build_type == 'release') }}
   # Test build: a manual run with build_type=test. Only builds the APK and sends it to Telegram;

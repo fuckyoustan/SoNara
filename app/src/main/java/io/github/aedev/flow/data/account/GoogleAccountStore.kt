@@ -1,6 +1,7 @@
 package io.github.aedev.flow.data.account
 
 import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -17,6 +18,7 @@ private val Context.googleAccountDataStore by safePreferencesDataStore(name = "g
 
 private val KEY_SESSION = stringPreferencesKey("session")
 private val KEY_PROFILE = stringPreferencesKey("profile")
+private val KEY_PROMPT_ANSWERED = booleanPreferencesKey("prompt_answered")
 
 /** What a Google sign-in leaves behind: the YouTube cookies and the account id YouTube acts on behalf of. */
 @Serializable
@@ -49,6 +51,13 @@ class GoogleAccountStore
         suspend fun session(): GoogleSession? = read(KEY_SESSION, GoogleSession.serializer())
 
         suspend fun profile(): GoogleProfile? = read(KEY_PROFILE, GoogleProfile.serializer())
+
+        /** Whether the first-launch sign-in prompt was answered. Survives [clear]: signing out must not bring the prompt back. */
+        suspend fun promptAnswered(): Boolean = store.data.first()[KEY_PROMPT_ANSWERED] == true
+
+        suspend fun markPromptAnswered() {
+            store.edit { it[KEY_PROMPT_ANSWERED] = true }
+        }
 
         suspend fun saveSession(session: GoogleSession) {
             val sealed = KeystoreSecretBox.seal(Json.encodeToString(GoogleSession.serializer(), session))

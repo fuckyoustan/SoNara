@@ -39,6 +39,10 @@ class GoogleAccountManager
             refreshProfile()
         }
 
+        suspend fun promptAnswered(): Boolean = store.promptAnswered()
+
+        suspend fun markPromptAnswered() = store.markPromptAnswered()
+
         suspend fun signIn(session: GoogleSession) {
             val clean = session.copy(dataSyncId = normaliseDataSyncId(session.dataSyncId))
             store.saveSession(clean)

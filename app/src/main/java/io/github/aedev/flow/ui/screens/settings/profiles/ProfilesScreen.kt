@@ -13,7 +13,10 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
@@ -24,6 +27,7 @@ import io.github.aedev.flow.R
 import io.github.aedev.flow.data.profile.Profile
 import io.github.aedev.flow.data.profile.ProfileRegistry
 import io.github.aedev.flow.data.profile.displayName
+import io.github.aedev.flow.ui.components.googlelogin.GoogleLoginViewModel
 import io.github.aedev.flow.ui.components.profiles.ProfileAvatar
 import io.github.aedev.flow.ui.components.settings.SettingsDestination
 import io.github.aedev.flow.ui.components.settings.SettingsPage
@@ -32,6 +36,8 @@ import io.github.aedev.flow.ui.components.settings.nav
 import io.github.aedev.flow.ui.components.settings.notice
 import io.github.aedev.flow.ui.components.settings.switch
 import io.github.aedev.flow.ui.screens.settings.index.ProfilesIndex
+import io.github.aedev.flow.ui.screens.settings.integrations.GoogleLoginDialog
+import io.github.aedev.flow.ui.screens.settings.integrations.googleAccountSection
 
 /** Every profile on this device: open one's settings, or add another, up to [ProfileRegistry.MAX_PROFILES]. */
 @Composable
@@ -40,7 +46,10 @@ internal fun ProfilesScreen(
     highlight: String?,
     onNavigate: (SettingsTarget) -> Unit,
     viewModel: ProfilesViewModel = hiltViewModel(),
+    googleViewModel: GoogleLoginViewModel = hiltViewModel(),
 ) {
+    val googleState by googleViewModel.state.collectAsStateWithLifecycle()
+    var showGoogleLogin by rememberSaveable { mutableStateOf(false) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val synced by viewModel.synced.collectAsStateWithLifecycle()
@@ -86,12 +95,26 @@ internal fun ProfilesScreen(
                 onCheckedChange = viewModel::setAskWhosWatching,
             )
         }
+        googleAccountSection(
+            state = googleState,
+            onSignIn = { showGoogleLogin = true },
+            onSignOut = googleViewModel::signOut,
+        )
         if (profiles.isNotEmpty()) {
             notice("profiles.count", text = {
                 stringResource(R.string.profiles_count, profiles.size, ProfileRegistry.MAX_PROFILES) + "\n\n" +
                     stringResource(R.string.profiles_footer)
             })
         }
+    }
+    if (showGoogleLogin) {
+        GoogleLoginDialog(
+            onSession = { session ->
+                showGoogleLogin = false
+                googleViewModel.signIn(session)
+            },
+            onDismiss = { showGoogleLogin = false },
+        )
     }
 }
 
