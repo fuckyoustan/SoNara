@@ -8,6 +8,14 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Jenis build: test = APK dikirim ke Telegram saja, GitHub tetap bersih; release = build rilis lengkap'
+        type: choice
+        options:
+          - test
+          - release
+        default: test
 
 # Collapse superseded runs on branches and PRs. Tag runs publish the release
 # artifacts and must never be cancelled by a subsequent push.
@@ -26,6 +34,11 @@ env:
   # Certificate of the nightly key. Every nightly must carry it so each one
   # installs over the previous nightly without an uninstall.
   EXPECTED_NIGHTLY_SIGNER_SHA256: e42225b5ab3ac68236e54567ef0c4878afbafcdd3d438fbaba343e2d70425bf0
+  # Release build: a v* tag, or a manual run with build_type=release.
+  IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.build_type == 'release') }}
+  # Test build: a manual run with build_type=test. Only builds the APK and sends it to Telegram;
+  # no artifacts, releases or tags are created, and checks, unit tests and lint are skipped.
+  IS_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type == 'test' }}
 
 # checks, tests, lint and build run on separate runners at the same time, and
 # both publish jobs wait for all four. The CI Gradle properties replace the
@@ -34,6 +47,7 @@ jobs:
   checks:
     name: Checks
     runs-on: ubuntu-24.04
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.build_type == 'test') }}
     timeout-minutes: 45
 
     steps:
@@ -82,6 +96,7 @@ jobs:
   tests:
     name: Unit tests
     runs-on: ubuntu-24.04
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.build_type == 'test') }}
     timeout-minutes: 45
 
     steps:
@@ -125,6 +140,7 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-24.04
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.build_type == 'test') }}
     timeout-minutes: 45
 
     steps:
@@ -153,13 +169,13 @@ jobs:
         run: chmod +x gradlew
 
       - name: Lint GitHub nightly
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        if: ${{ env.IS_RELEASE != 'true' }}
         run: >
           ./gradlew :app:lintGithubNightly
           --build-cache --stacktrace
 
       - name: Lint GitHub release
-        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        if: ${{ env.IS_RELEASE == 'true' }}
         run: >
           ./gradlew :app:lintGithubRelease
           --build-cache --stacktrace
@@ -200,7 +216,7 @@ jobs:
             echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > release.keystore
             echo "signed=true" >> "$GITHUB_OUTPUT"
             echo "Release keystore decoded."
-          elif [ "${GITHUB_REF#refs/tags/v}" != "$GITHUB_REF" ]; then
+          elif [ "$IS_RELEASE" = "true" ]; then
             # A tag build publishes to GitHub Releases and IzzyOnDroid. Without
             # the keystore, app/build.gradle.kts falls back to signingConfig =
             # null and produces UNSIGNED APKs, which cannot be installed and
@@ -214,7 +230,7 @@ jobs:
 
       - name: Decode nightly keystore
         id: nightly_keystore
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        if: ${{ env.IS_RELEASE != 'true' }}
         env:
           NIGHTLY_KEYSTORE_BASE64: ${{ secrets.NIGHTLY_KEYSTORE_BASE64 }}
         run: |
@@ -234,9 +250,10 @@ jobs:
       # GitHub release APKs are only published from tags, and nightly is
       # initWith(release), so regular runs build nightly in their place.
       - name: Build CI APKs
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        if: ${{ env.IS_RELEASE != 'true' }}
         run: >
-          ./gradlew :app:assembleGithubNightly :app:assembleFossRelease
+          ./gradlew :app:assembleGithubNightly
+          ${{ env.IS_TEST != 'true' && ':app:assembleFossRelease' || '' }}
           ${{ github.event_name == 'pull_request' && '-Pflow.prBuild=true' || '' }}
           --build-cache --stacktrace
         env:
@@ -250,7 +267,7 @@ jobs:
           LASTFM_API_SECRET: ${{ secrets.LASTFM_API_SECRET }}
 
       - name: Build release APKs
-        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        if: ${{ env.IS_RELEASE == 'true' }}
         run: >
           ./gradlew :app:assembleGithubRelease :app:assembleFossRelease
           --build-cache --stacktrace
@@ -267,7 +284,7 @@ jobs:
       # Regular runs have only the FOSS release APKs; the nightly is checked
       # against its own key in the next step.
       - name: Verify release signing certificate
-        if: ${{ steps.keystore.outputs.signed == 'true' }}
+        if: ${{ steps.keystore.outputs.signed == 'true' && env.IS_TEST != 'true' }}
         run: |
           set -uo pipefail
           apksigner=$(find "$ANDROID_SDK_ROOT/build-tools" -name apksigner -type f | sort -V | tail -1)
@@ -277,7 +294,7 @@ jobs:
           fi
 
           apks=()
-          if [ "${GITHUB_REF#refs/tags/v}" != "$GITHUB_REF" ]; then
+          if [ "$IS_RELEASE" = "true" ]; then
             apks+=(
               app/build/outputs/apk/github/release/app-github-universal-release.apk
               app/build/outputs/apk/github/release/app-github-arm64-v8a-release.apk
@@ -311,7 +328,7 @@ jobs:
       # The run number in the file name is how the in-app updater tells
       # nightlies apart (GitHubRelease.toNightlyReleaseIfNewer).
       - name: Verify and name nightly APK
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        if: ${{ env.IS_RELEASE != 'true' }}
         env:
           NIGHTLY_SIGNED: ${{ steps.nightly_keystore.outputs.signed }}
         run: |
@@ -345,13 +362,46 @@ jobs:
           test ${#apks[@]} -gt 0
           python3 .github/scripts/release_apk_guard.py "${apks[@]}"
 
+      # Test builds leave nothing on GitHub: the APK goes to Telegram and nowhere else.
+      - name: Send test APK to Telegram
+        if: ${{ env.IS_TEST == 'true' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
+            echo "::error::Secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set for a test build."
+            exit 1
+          fi
+          src=$(ls app/build/outputs/apk/github/nightly/app-github-arm64-v8a-nightly*.apk | head -n 1)
+          test -f "$src"
+          bytes=$(stat --format='%s' "$src")
+          # Telegram bots cannot upload files over 50 MB.
+          if (( bytes > 50000000 )); then
+            echo "::error::$(basename "$src") is $bytes bytes, over the 50 MB Telegram bot upload limit."
+            exit 1
+          fi
+          name="SoNara-test-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}-arm64-v8a.apk"
+          cp "$src" "$name"
+          sum=$(sha256sum "$name" | awk '{print $1}')
+          caption=$(printf 'SoNara test build #%s\nBranch: %s\nCommit: %s\nSHA-256: %s' "$GITHUB_RUN_NUMBER" "$BRANCH" "${GITHUB_SHA::7}" "$sum")
+          curl -fsS --retry 3 \
+            --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
+            --form-string "caption=${caption}" \
+            -F "document=@${name}" \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument" -o telegram-response.json
+          grep -q '"ok":true' telegram-response.json
+
       - name: Report individual APK sizes
+        if: ${{ env.IS_TEST != 'true' }}
         shell: bash
         run: |
           shopt -s nullglob
           apks=()
           expected=3
-          if [ "${GITHUB_REF#refs/tags/v}" != "$GITHUB_REF" ]; then
+          if [ "$IS_RELEASE" = "true" ]; then
             apks+=(
               app/build/outputs/apk/github/release/app-github-universal-release*.apk
               app/build/outputs/apk/github/release/app-github-arm64-v8a-release*.apk
@@ -394,7 +444,7 @@ jobs:
 
       # The universal APKs are the README's download for any device; IzzyOnDroid ships the FOSS arm64-v8a APK.
       - name: Upload GitHub universal APK
-        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        if: ${{ env.IS_RELEASE == 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: flow-github-universal-release-apk
@@ -404,7 +454,7 @@ jobs:
           compression-level: 0
 
       - name: Upload GitHub ARM64 APK
-        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        if: ${{ env.IS_RELEASE == 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: flow-github-arm64-release-apk
@@ -414,7 +464,7 @@ jobs:
           compression-level: 0
 
       - name: Upload GitHub ARMv7 APK
-        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        if: ${{ env.IS_RELEASE == 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: flow-github-armeabi-v7a-release-apk
@@ -424,7 +474,7 @@ jobs:
           compression-level: 0
 
       - name: Upload Nightly APK
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        if: ${{ env.IS_RELEASE != 'true' && env.IS_TEST != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: flow-nightly-apk
@@ -433,6 +483,7 @@ jobs:
           retention-days: 14
 
       - name: Upload FOSS universal APK
+        if: ${{ env.IS_TEST != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: flow-foss-universal-release-apk
@@ -442,6 +493,7 @@ jobs:
           compression-level: 0
 
       - name: Upload FOSS ARM64 APK
+        if: ${{ env.IS_TEST != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: flow-foss-arm64-release-apk
@@ -451,6 +503,7 @@ jobs:
           compression-level: 0
 
       - name: Upload FOSS ARMv7 APK
+        if: ${{ env.IS_TEST != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: flow-foss-armeabi-v7a-release-apk
@@ -462,6 +515,7 @@ jobs:
       # Crash reports name the R8 map id in every frame; the matching mapping turns them back into
       # source lines with retrace. Kept longer than the APKs because reports arrive weeks later.
       - name: Upload R8 mappings
+        if: ${{ env.IS_TEST != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: flow-r8-mappings

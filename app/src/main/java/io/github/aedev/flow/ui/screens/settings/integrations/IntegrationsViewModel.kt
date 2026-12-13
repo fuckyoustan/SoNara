@@ -2,6 +2,8 @@ package io.github.aedev.flow.ui.screens.settings.integrations
 
 import androidx.compose.runtime.Immutable
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.aedev.flow.data.account.GoogleAccountManager
+import io.github.aedev.flow.data.account.GoogleSession
 import io.github.aedev.flow.data.contentfilter.aislist.AiHiddenEntries
 import io.github.aedev.flow.data.contentfilter.aislist.AiHiddenEntry
 import io.github.aedev.flow.data.contentfilter.aislist.AiHideCounts
@@ -13,8 +15,6 @@ import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.data.local.SponsorBlockAction
 import io.github.aedev.flow.data.local.SponsorBlockSkipButtonStyle
 import io.github.aedev.flow.data.model.SponsorBlockCategories
-import io.github.aedev.flow.data.account.GoogleAccountManager
-import io.github.aedev.flow.data.account.GoogleSession
 import io.github.aedev.flow.discord.DiscordLinkResult
 import io.github.aedev.flow.discord.DiscordPresenceController
 import io.github.aedev.flow.ui.screens.settings.SettingsViewModel
