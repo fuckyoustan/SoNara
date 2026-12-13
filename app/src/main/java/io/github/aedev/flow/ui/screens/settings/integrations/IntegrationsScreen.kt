@@ -47,6 +47,8 @@ internal fun IntegrationsScreen(
     val deArrowRandomFrame by viewModel.deArrowRandomFrame.collectAsStateWithLifecycle()
     val deArrowThumbnailsOnly by viewModel.deArrowThumbnailsOnly.collectAsStateWithLifecycle()
     val discordState by viewModel.discordState.collectAsStateWithLifecycle()
+    val googleAccountState by viewModel.googleAccountState.collectAsStateWithLifecycle()
+    var showGoogleLogin by rememberSaveable { mutableStateOf(false) }
     val aiListBlock by viewModel.aiListBlock.collectAsStateWithLifecycle()
     val aiListWarn by viewModel.aiListWarn.collectAsStateWithLifecycle()
     val aiListStatus by viewModel.aiListStatus.collectAsStateWithLifecycle()
@@ -128,6 +130,11 @@ internal fun IntegrationsScreen(
         group(key = "integrations.dislikes.group", header = R.string.player_settings_rytd_title) {
             switch(IntegrationsIndex.dislikes, viewModel.dislikes, viewModel::setDislikes, icon = Icons.Outlined.ThumbDownOffAlt)
         }
+        googleAccountSection(
+            state = googleAccountState,
+            onSignIn = { showGoogleLogin = true },
+            onSignOut = viewModel::signOutOfGoogle,
+        )
         if (BuildConfig.UPDATER_ENABLED) {
             discordSection(
                 state = discordState,
@@ -138,6 +145,16 @@ internal fun IntegrationsScreen(
                 onCustomize = { onNavigate(SettingsTarget(SettingsDestination.DISCORD_PRESENCE)) },
             )
         }
+    }
+
+    if (showGoogleLogin) {
+        GoogleLoginDialog(
+            onSession = { session ->
+                showGoogleLogin = false
+                viewModel.signInWithGoogle(session)
+            },
+            onDismiss = { showGoogleLogin = false },
+        )
     }
 
     IntegrationsDialogs(

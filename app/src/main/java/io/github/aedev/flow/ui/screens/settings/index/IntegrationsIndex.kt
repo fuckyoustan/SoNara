@@ -214,6 +214,22 @@ internal object IntegrationsIndex {
             destination = page,
         )
 
+    val googleAccount =
+        SettingEntry(
+            key = "integrations.google.account",
+            title = R.string.google_account_sign_in,
+            summary = R.string.google_account_sign_in_summary,
+            section = R.string.google_account_title,
+            destination = page,
+        )
+    val googleSignOut =
+        SettingEntry(
+            key = "integrations.google.sign_out",
+            title = R.string.google_account_sign_out,
+            section = R.string.google_account_title,
+            destination = page,
+        )
+
     val all =
         listOf(
             sponsorBlock,
@@ -240,5 +256,7 @@ internal object IntegrationsIndex {
             dislikes,
             discord,
             discordAccount,
+            googleAccount,
+            googleSignOut,
         )
 }

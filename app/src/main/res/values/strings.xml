@@ -4101,6 +4101,15 @@
     <string name="more_videos">More videos</string>
     <string name="close_more_videos">Close more videos</string>
     <!-- Discord Rich Presence -->
+    <string name="google_account_title">Google account</string>
+    <string name="google_account_sign_in">Sign in with Google</string>
+    <string name="google_account_sign_in_summary">Use your YouTube account for subscriptions, playlists and likes</string>
+    <string name="google_account_signed_in">Signed in</string>
+    <string name="google_account_sign_out">Sign out</string>
+    <string name="google_account_privacy_title">Your password stays with Google</string>
+    <string name="google_account_privacy_body">You sign in on Google\'s own page. Flow keeps only the YouTube session, sealed on this device, and never backs it up or syncs it. Signing out removes it.</string>
+    <string name="google_login_title">Sign in with Google</string>
+    <string name="google_login_close">Close</string>
     <string name="discord_presence_title">Discord Rich Presence</string>
     <string name="discord_presence_enable">Share playback activity</string>
     <string name="discord_presence_enable_description">Stays connected during pauses and background playback</string>

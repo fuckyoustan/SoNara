@@ -13,6 +13,8 @@ import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.data.local.SponsorBlockAction
 import io.github.aedev.flow.data.local.SponsorBlockSkipButtonStyle
 import io.github.aedev.flow.data.model.SponsorBlockCategories
+import io.github.aedev.flow.data.account.GoogleAccountManager
+import io.github.aedev.flow.data.account.GoogleSession
 import io.github.aedev.flow.discord.DiscordLinkResult
 import io.github.aedev.flow.discord.DiscordPresenceController
 import io.github.aedev.flow.ui.screens.settings.SettingsViewModel
@@ -35,6 +37,7 @@ class IntegrationsViewModel
     constructor(
         private val preferences: PlayerPreferences,
         private val discord: DiscordPresenceController,
+        private val googleAccount: GoogleAccountManager,
         private val aiList: AiListRepository,
         private val aiHideTally: AiHideTally,
     ) : SettingsViewModel() {
@@ -64,6 +67,7 @@ class IntegrationsViewModel
         val aiReport = preferences.aiListReportEnabled.asState(false)
         val aiReportName = preferences.aiListReportName.asState("")
         val discordState = discord.settingsState
+        val googleAccountState = googleAccount.state
 
         /** Every category's flows are built once here, not per recomposition. */
         val segments =
@@ -140,6 +144,10 @@ class IntegrationsViewModel
         fun setDeArrowThumbnailsOnly(value: Boolean) = write { preferences.setDeArrowThumbnailsOnly(value) }
 
         fun setDislikes(value: Boolean) = write { preferences.setRytdEnabled(value) }
+
+        fun signInWithGoogle(session: GoogleSession) = write { googleAccount.signIn(session) }
+
+        fun signOutOfGoogle() = write { googleAccount.signOut() }
 
         fun setDiscordEnabled(value: Boolean) = write { discord.setEnabled(value) }
 

@@ -10,6 +10,7 @@ import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import dagger.hilt.android.HiltAndroidApp
 import io.github.aedev.flow.applock.AppLock
+import io.github.aedev.flow.data.account.GoogleAccountManager
 import io.github.aedev.flow.data.contentfilter.MembersOnlyFilter
 import io.github.aedev.flow.data.contentfilter.aislist.AiListRepository
 import io.github.aedev.flow.data.local.PlayerPreferences
@@ -94,6 +95,9 @@ class FlowApplication :
 
     @Inject
     lateinit var visitorIdentityStore: VisitorIdentityStore
+
+    @Inject
+    lateinit var googleAccountManager: GoogleAccountManager
 
     @Inject
     internal lateinit var homeFeedLanguageReset: HomeFeedLanguageReset
@@ -267,6 +271,13 @@ class FlowApplication :
                 Log.w(TAG, "visitorData restore error: ${e.message}")
             }
             warmups.onIdentityRestored()
+        }
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            try {
+                googleAccountManager.restore()
+            } catch (e: Exception) {
+                Log.w(TAG, "Google account restore error: ${e.message}")
+            }
         }
 
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
