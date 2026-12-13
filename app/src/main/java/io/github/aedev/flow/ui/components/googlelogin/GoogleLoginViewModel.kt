@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.aedev.flow.data.account.GoogleAccountManager
 import io.github.aedev.flow.data.account.GoogleAccountState
+import io.github.aedev.flow.data.account.GoogleLibrarySync
+import io.github.aedev.flow.data.account.GoogleSyncReport
 import io.github.aedev.flow.data.account.GoogleSession
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,8 +20,14 @@ class GoogleLoginViewModel
     @Inject
     constructor(
         private val manager: GoogleAccountManager,
+        private val librarySync: GoogleLibrarySync,
     ) : ViewModel() {
         val state: StateFlow<GoogleAccountState> = manager.state
+
+        val syncing: StateFlow<Boolean> = librarySync.syncing
+
+        private val _report = MutableStateFlow<GoogleSyncReport?>(null)
+        val report: StateFlow<GoogleSyncReport?> = _report.asStateFlow()
 
         private val _promptVisible = MutableStateFlow(false)
         val promptVisible: StateFlow<Boolean> = _promptVisible.asStateFlow()
@@ -45,7 +53,29 @@ class GoogleLoginViewModel
             viewModelScope.launch {
                 manager.signIn(session)
                 manager.markPromptAnswered()
+                runSync()
             }
+        }
+
+        /** Pulls the account's playlists, liked songs and Watch later into the app. */
+        fun syncNow() {
+            viewModelScope.launch { runSync() }
+        }
+
+        fun consumeReport() {
+            _report.value = null
+        }
+
+        /** Syncs once per launch for an account that was already signed in. */
+        fun ensureSynced() {
+            if (!synced) viewModelScope.launch { runSync() }
+        }
+
+        private var synced = false
+
+        private suspend fun runSync() {
+            synced = true
+            _report.value = librarySync.sync()
         }
 
         fun signOut() {

@@ -3,6 +3,7 @@ package io.github.aedev.flow.ui.screens.settings.integrations
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -17,6 +18,8 @@ internal fun SettingsListScope.googleAccountSection(
     state: GoogleAccountState,
     onSignIn: () -> Unit,
     onSignOut: () -> Unit,
+    syncing: Boolean = false,
+    onSync: (() -> Unit)? = null,
 ) {
     group(key = "integrations.google.group", header = R.string.google_account_title) {
         row(IntegrationsIndex.googleAccount.key) { shape ->
@@ -36,6 +39,18 @@ internal fun SettingsListScope.googleAccountSection(
                     supportingText = stringResource(R.string.google_account_sign_in_summary),
                     leadingIcon = Icons.Outlined.AccountCircle,
                     onClick = onSignIn,
+                    shape = shape,
+                )
+            }
+        }
+        if (state.signedIn && onSync != null) {
+            row("integrations.google.sync") { shape ->
+                FlowNavRow(
+                    title = stringResource(if (syncing) R.string.google_sync_running else R.string.google_sync_now),
+                    supportingText = stringResource(R.string.google_sync_now_summary),
+                    leadingIcon = Icons.Outlined.Sync,
+                    showChevron = false,
+                    onClick = { if (!syncing) onSync() },
                     shape = shape,
                 )
             }

@@ -331,11 +331,12 @@ class InnerTube {
     private suspend fun webBrowse(
         client: YouTubeClient,
         body: (String?) -> BrowseBody,
-    ) = mainSitePost(client, "browse", body)
+    ) = mainSitePost(client, "browse", authenticated = true, body)
 
     private suspend inline fun <reified T> mainSitePost(
         client: YouTubeClient,
         path: String,
+        authenticated: Boolean = false,
         crossinline body: (String?) -> T,
     ) = withRetry {
         withVisitorDataFallback { requestVisitorData ->
@@ -346,6 +347,17 @@ class InnerTube {
                     append("X-Origin", YouTubeClient.ORIGIN_YOUTUBE)
                     append("Referer", YouTubeClient.REFERER_YOUTUBE)
                     requestVisitorData?.let { append("X-Goog-Visitor-Id", it) }
+                    // A signed-in account's private playlists and library only answer to its own cookies.
+                    if (authenticated && useLoginForBrowse) {
+                        cookie?.let { cookie ->
+                            append("cookie", cookie)
+                            cookieMap["SAPISID"]?.let { sapisid ->
+                                val currentTime = System.currentTimeMillis() / 1000
+                                val hash = sha1("$currentTime $sapisid ${YouTubeClient.ORIGIN_YOUTUBE}")
+                                append("Authorization", "SAPISIDHASH ${currentTime}_$hash")
+                            }
+                        }
+                    }
                 }
                 contentType(ContentType.Application.Json)
                 userAgent(client.userAgent)
@@ -393,7 +405,7 @@ class InnerTube {
         continuation: String? = null,
     ) = webBrowse(client) { requestVisitorData ->
         BrowseBody(
-            context = client.toContext(locale, requestVisitorData, null),
+            context = client.toContext(locale, requestVisitorData, if (useLoginForBrowse) dataSyncId else null),
             browseId = if (continuation == null) channelId else null,
             params = if (continuation == null) params else null,
             continuation = continuation,

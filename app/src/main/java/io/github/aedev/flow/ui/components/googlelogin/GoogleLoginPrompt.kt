@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.aedev.flow.R
+import io.github.aedev.flow.ui.components.layout.LocalFlowSnackbarHostState
 import io.github.aedev.flow.ui.components.shared.FlowAlertDialog
 import io.github.aedev.flow.ui.screens.settings.integrations.GoogleLoginDialog
 
@@ -27,7 +28,21 @@ fun GoogleLoginPromptHost(enabled: Boolean) {
     val viewModel: GoogleLoginViewModel = hiltViewModel(activity)
     val visible by viewModel.promptVisible.collectAsStateWithLifecycle()
     var showLogin by rememberSaveable { mutableStateOf(false) }
+    val account by viewModel.state.collectAsStateWithLifecycle()
+    val report by viewModel.report.collectAsStateWithLifecycle()
+    val snackbarHostState = LocalFlowSnackbarHostState.current
+    val doneText = report?.takeIf { !it.failed }?.let { stringResource(R.string.google_sync_done, it.playlists, it.likedSongs, it.watchLater) }
+    val failedText = report?.takeIf { it.failed }?.let { stringResource(R.string.google_sync_failed) }
     LaunchedEffect(enabled) { if (enabled) viewModel.evaluate() }
+    LaunchedEffect(enabled, account.signedIn) { if (enabled && account.signedIn) viewModel.ensureSynced() }
+    LaunchedEffect(report) {
+        val text = doneText ?: failedText ?: return@LaunchedEffect
+        try {
+            snackbarHostState?.showSnackbar(text)
+        } finally {
+            viewModel.consumeReport()
+        }
+    }
 
     if (showLogin) {
         GoogleLoginDialog(

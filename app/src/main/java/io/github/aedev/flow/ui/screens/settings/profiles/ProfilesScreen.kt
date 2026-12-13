@@ -49,6 +49,7 @@ internal fun ProfilesScreen(
     googleViewModel: GoogleLoginViewModel = hiltViewModel(),
 ) {
     val googleState by googleViewModel.state.collectAsStateWithLifecycle()
+    val googleSyncing by googleViewModel.syncing.collectAsStateWithLifecycle()
     var showGoogleLogin by rememberSaveable { mutableStateOf(false) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
@@ -99,6 +100,8 @@ internal fun ProfilesScreen(
             state = googleState,
             onSignIn = { showGoogleLogin = true },
             onSignOut = googleViewModel::signOut,
+            syncing = googleSyncing,
+            onSync = googleViewModel::syncNow,
         )
         if (profiles.isNotEmpty()) {
             notice("profiles.count", text = {
