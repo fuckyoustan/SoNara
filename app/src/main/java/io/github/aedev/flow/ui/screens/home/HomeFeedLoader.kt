@@ -137,6 +137,7 @@ internal class HomeFeedLoader(
         feedJob =
             scope.launch(PerformanceDispatcher.networkIO) {
                 try {
+                    Log.w(HOME_LOG_TAG, "Home load start: force=$forceRefresh")
                     session.discoveryQueries.clear()
                     session.searchPages.reset()
                     // A refresh restarts the discovery tree at its roots (broad pass);
@@ -147,6 +148,7 @@ internal class HomeFeedLoader(
                     session.currentQueryIndex = 0
 
                     val userSubs = session.subscriptionScope().boosted
+                    Log.w(HOME_LOG_TAG, "Home queries=${session.discoveryQueries.size} subs=${userSubs.size}")
                     val region = playerPreferences.trendingRegion.first()
                     val fetchStart = System.currentTimeMillis()
 
