@@ -106,15 +106,11 @@ internal fun isFreshSubscribedCandidate(
     return false
 }
 
-internal fun List<Video>.filterValid(): List<Video> =
-    this.filter {
-        !it.isShort && (it.duration > 0 || it.isLive)
-    }
+// A length is not required: the rows come back without one for some responses, and dropping them emptied the whole Home.
+internal fun List<Video>.filterValid(): List<Video> = this.filter { !it.isShort }
 
 internal fun List<GraphCandidate>.filterValidGraph(): List<GraphCandidate> =
-    filter { candidate ->
-        !candidate.video.isShort && (candidate.video.duration > 0 || candidate.video.isLive)
-    }
+    filter { candidate -> !candidate.video.isShort }
 
 /**
  * Filter that extracts shorts from a video list for the shelf.

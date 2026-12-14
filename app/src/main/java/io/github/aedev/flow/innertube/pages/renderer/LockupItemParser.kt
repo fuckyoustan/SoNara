@@ -95,6 +95,9 @@ private fun JsonObject.lockupVideo(
     val hl = YouTube.locale.hl
     val (viewsText, uploadText, uploadTimestamp) = lockupDateAndViews(parts, hl)
     val duration = badges.firstNotNullOfOrNull(::parseDurationText) ?: 0
+    if (duration == 0 && badges.none { it.marksLive() }) {
+        DurationProbe.report("lockup") { "badges=$badges" }
+    }
     val isLive =
         signals.isLive(hl) {
             viewsText?.contains("watching", ignoreCase = true) == true || badges.any { it.marksLive() }
