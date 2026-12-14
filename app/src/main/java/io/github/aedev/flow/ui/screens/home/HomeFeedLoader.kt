@@ -328,6 +328,32 @@ internal class HomeFeedLoader(
                         .mapTo(session.relatedPickIds) { it.video.id }
 
                     if (finalMix.isEmpty()) {
+                        Log.w(
+                            HOME_LOG_TAG,
+                            "Home mix empty: subs=${lanes.subsPoolSize} discovery=${lanes.discoveryPoolSize} " +
+                                "memory=${lanes.memoryPoolSize} related=${rawRelated.size} subCount=${userSubs.size} " +
+                                "watched=${watched.size} quotas=${mix.quotas}",
+                        )
+                        // The lanes kept nothing, but the fetches did return videos: show those rather than a blank Home.
+                        val rescue =
+                            (accountCandidates.map { it.video } + rawRelated.map { it.video } + rawDiscovery)
+                                .filter { !it.isShort && it.id.isNotBlank() }
+                                .distinctBy { it.id }
+                                .filterWatched(watched)
+                        if (rescue.isNotEmpty()) {
+                            uiState.update {
+                                it.copy(
+                                    videos = rescue,
+                                    isFlowFeed = true,
+                                    isLoading = false,
+                                    isRefreshing = false,
+                                    error = null,
+                                    lastRefreshTime = now,
+                                )
+                            }
+                            HomeFeedCache.update(rescue, uiState.value.shorts)
+                            return@launch
+                        }
                         settleWithoutFeed(error = null)
                         return@launch
                     }
