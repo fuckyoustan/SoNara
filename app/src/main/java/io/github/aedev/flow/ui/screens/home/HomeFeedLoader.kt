@@ -319,7 +319,13 @@ internal class HomeFeedLoader(
                             totalInteractions = brain.totalInteractions,
                             laneMix = laneMix,
                         )
-                    val finalMix = mix.videos
+                    val accountVideos =
+                        accountCandidates
+                            .map { it.video }
+                            .filterValid()
+                            .filterWatched(watched)
+                            .filterNot(exclusions::hidesFromRecommendations)
+                    val finalMix = interleaveAccountVideos(mix.videos, accountVideos)
                     session.subsBacklog = mix.subsBacklog
                     session.channelMemoryQuota = mix.quotas[FeedSource.CHANNEL_MEMORY] ?: 0
                     session.relatedPickIds.clear()

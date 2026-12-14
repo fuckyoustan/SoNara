@@ -26,7 +26,8 @@ import javax.inject.Inject
 private const val RELATED_TTL_MS = 45L * 60L * 1000L
 private const val RELATED_FETCH_CONCURRENCY = 3
 private const val ACCOUNT_FEED_TTL_MS = 10 * 60 * 1000L
-private const val ACCOUNT_FEED_TIMEOUT_MS = 8_000L
+private const val ACCOUNT_FEED_TIMEOUT_MS = 12_000L
+private const val ACCOUNT_FEED_PAGES = 3
 private const val ACCOUNT_SEED_ID = "account"
 private const val RELATED_FETCH_TIMEOUT_MS = 4_000L
 
@@ -81,8 +82,20 @@ class HomeFeedSources
             val videos =
                 cached
                     ?: withTimeoutOrNull(ACCOUNT_FEED_TIMEOUT_MS) {
-                        YouTube.accountFeedPage("FEwhat_to_watch").getOrNull()?.videos
+                        // The first page is a dozen cards; a few more pages make the account's taste most of Home.
+                        val pages = ArrayList<Video>()
+                        var token: String? = null
+                        repeat(ACCOUNT_FEED_PAGES) { page ->
+                            val result =
+                                (if (page == 0) YouTube.accountFeedPage("FEwhat_to_watch") else YouTube.accountFeedPage("", token))
+                                    .getOrNull() ?: return@repeat
+                            pages += result.videos
+                            token = result.continuation
+                            if (token == null) return@withTimeoutOrNull pages.toList()
+                        }
+                        pages.toList()
                     }?.filter { !it.isShort && it.id.isNotBlank() }
+                        ?.distinctBy { it.id }
                         ?.also { accountFeed = now to it }
                     .orEmpty()
             return videos.mapIndexed { index, video ->

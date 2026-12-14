@@ -170,3 +170,31 @@ internal fun List<Video>.filterBreakdown(
     "total=$size short=${count { it.isShort }} noDuration=${count { it.duration <= 0 && !it.isLive }} " +
         "watched=${count { it.id in watched }} notRecent=${count { !isRecentHomeSuggestion(it, now) }} " +
         "excluded=${count { exclusions.hidesFromRecommendations(it) }} live=${count { it.isLive }} upcoming=${count { it.isUpcoming }}"
+
+/**
+ * Alternates the signed-in account's own recommendations with the app's mix for the first
+ * [ACCOUNT_INTERLEAVE_SPAN] cards, so what YouTube picked for this account is a steady half of the
+ * top of Home; the rest of the mix follows. With no account videos the mix is returned as it is.
+ */
+internal fun interleaveAccountVideos(
+    mix: List<Video>,
+    account: List<Video>,
+): List<Video> {
+    if (account.isEmpty()) return mix
+    val taken = HashSet<String>()
+    val result = ArrayList<Video>(mix.size + account.size)
+    val fromMix = mix.iterator()
+    val fromAccount = account.iterator()
+    var turnAccount = true
+    while (result.size < ACCOUNT_INTERLEAVE_SPAN && (fromMix.hasNext() || fromAccount.hasNext())) {
+        val source = if (turnAccount) fromAccount else fromMix
+        turnAccount = !turnAccount
+        if (!source.hasNext()) continue
+        val video = source.next()
+        if (taken.add(video.id)) result += video
+    }
+    fromMix.forEachRemaining { if (taken.add(it.id)) result += it }
+    return result
+}
+
+private const val ACCOUNT_INTERLEAVE_SPAN = 30

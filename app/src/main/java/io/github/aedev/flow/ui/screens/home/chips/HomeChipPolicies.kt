@@ -9,7 +9,7 @@ import io.github.aedev.flow.data.recommendation.NeuroScoring
 internal object HomeChipParams {
     const val MAX_VIDEOS = 40
     const val QUERIES_PER_INTEREST = 3
-    const val SEARCH_TIMEOUT_MS = 6_000L
+    const val SEARCH_TIMEOUT_MS = 10_000L
     const val RELATED_SEEDS = 2
     const val HISTORY_LOOKBACK = 400
     const val RECENT_WINDOW_MS = 7L * 24L * 60L * 60L * 1000L
