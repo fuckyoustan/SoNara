@@ -2809,7 +2809,6 @@
         <item quantity="other">%1$d iş parçacığı</item>
     </plurals>
     <string name="support_flow_open_collective">Open Collective\'de SoNara\'u destekle</string>
-    <string name="about_creator_name">A-EDev</string>
     <string name="about_website_address">flow-tube.org</string>
     <string name="about_reddit">Reddit</string>
     <string name="about_reddit_subtitle">r/Flow_Official</string>
