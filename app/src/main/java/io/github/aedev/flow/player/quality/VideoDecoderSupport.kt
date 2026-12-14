@@ -181,7 +181,21 @@ internal object VideoDecoderSupport {
      * HDR when the screen cannot show it.
      */
     fun forAuto(streams: List<VideoStream>): List<VideoStream> =
-        withoutHdrOnSdrScreen(streams.filter(::canDecode).ifEmpty { streams }, screenShowsHdr())
+        withoutHdrOnSdrScreen(preferHardware(streams.filter(::canDecode).ifEmpty { streams }), screenShowsHdr())
+
+    /**
+     * A codec only software decodes (VP9 on many GSI and budget devices) keeps the phone busy and
+     * stutters, so it leaves Auto while another offered codec has a hardware decoder. A manual pick is
+     * never filtered, and a device with no hardware decoder for any offered codec keeps them all.
+     */
+    private fun preferHardware(streams: List<VideoStream>): List<VideoStream> {
+        fun hardware(stream: VideoStream): Boolean {
+            val codecs = stream.itagItem?.codec ?: return true
+            val mime = MimeTypes.getVideoMediaMimeType(codecs)?.takeIf { it != MimeTypes.VIDEO_UNKNOWN } ?: return true
+            return hasHardwareDecoder(mime)
+        }
+        return streams.filter(::hardware).ifEmpty { streams }
+    }
 
     /** Asked once per screen: true when the screen cannot be asked, so nothing is held back on a guess. */
     private fun screenShowsHdr(): Boolean {
