@@ -334,6 +334,8 @@ internal class HomeFeedLoader(
                                 "memory=${lanes.memoryPoolSize} related=${rawRelated.size} subCount=${userSubs.size} " +
                                 "watched=${watched.size} quotas=${mix.quotas}",
                         )
+                        Log.w(HOME_LOG_TAG, "Home filters discovery: ${rawDiscovery.filterBreakdown(watched, exclusions, now)}")
+                        Log.w(HOME_LOG_TAG, "Home filters related: ${rawRelated.map { it.video }.filterBreakdown(watched, exclusions, now)}")
                         // The lanes kept nothing, but the fetches did return videos: show those rather than a blank Home.
                         val rescue =
                             (accountCandidates.map { it.video } + rawRelated.map { it.video } + rawDiscovery)

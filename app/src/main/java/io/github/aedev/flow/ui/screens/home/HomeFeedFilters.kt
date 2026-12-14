@@ -164,3 +164,13 @@ internal fun List<GraphCandidate>.filterWatchedGraph(watchedIds: Set<String>): L
     if (watchedIds.isEmpty()) return this
     return filter { !watchedIds.contains(it.video.id) }
 }
+
+/** How many of these videos each Home filter would drop; for the diagnostics log when a feed comes out empty. */
+internal fun List<Video>.filterBreakdown(
+    watched: Set<String>,
+    exclusions: io.github.aedev.flow.data.recommendation.FeedExclusions,
+    now: Long,
+): String =
+    "total=$size short=${count { it.isShort }} noDuration=${count { it.duration <= 0 && !it.isLive }} " +
+        "watched=${count { it.id in watched }} notRecent=${count { !isRecentHomeSuggestion(it, now) }} " +
+        "excluded=${count { exclusions.hidesFromRecommendations(it) }} live=${count { it.isLive }} upcoming=${count { it.isUpcoming }}"

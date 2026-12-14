@@ -22,6 +22,7 @@ import io.github.aedev.flow.data.subscriptions.SubscriptionFeedRepository
 import io.github.aedev.flow.innertube.YouTubeSearchParams
 import io.github.aedev.flow.ui.screens.home.HomeFeedSources
 import io.github.aedev.flow.ui.screens.home.enrichAvatars
+import io.github.aedev.flow.ui.screens.home.filterBreakdown
 import io.github.aedev.flow.ui.screens.home.filterValid
 import io.github.aedev.flow.ui.screens.home.filterWatched
 import io.github.aedev.flow.ui.screens.home.toResumeVideo
@@ -223,6 +224,12 @@ class HomeChipFeeds
                     .filter { !it.isShort }
                     .filterWatched(context.watched())
                     .filterNot(exclusions::hidesFromRecommendations)
+            if (pool.isEmpty() && videos.isNotEmpty()) {
+                Log.w(
+                    "HomeChips",
+                    "ranked() dropped everything: " + videos.filterBreakdown(context.watched(), exclusions, System.currentTimeMillis()),
+                )
+            }
             return if (pool.isEmpty()) pool else withSubscriptionAvatars(FlowNeuroEngine.rank(pool, userSubs()))
         }
 
