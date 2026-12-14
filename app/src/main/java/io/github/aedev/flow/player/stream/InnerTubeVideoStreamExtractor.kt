@@ -827,7 +827,7 @@ object InnerTubeVideoStreamExtractor {
             }
             val sts = withTimeoutOrNull(SIGNATURE_TIMESTAMP_WAIT_MS) { CipherDeobfuscator.ensureSignatureTimestamp() }
 
-            val playerResponse =
+            suspend fun requestPlayer(authenticated: Boolean) =
                 withTimeoutOrNull(WEB_PLAYER_TIMEOUT_MS) {
                     YouTube
                         .playerWeb(
@@ -839,7 +839,16 @@ object InnerTubeVideoStreamExtractor {
                             cpn = cpn,
                             reloadToken = reloadToken,
                             client = liveClient,
+                            authenticated = authenticated,
                         ).getOrNull()
+                }
+            val anonymousResponse = requestPlayer(authenticated = false)
+            // An age-restricted video answers LOGIN_REQUIRED to an anonymous request; the signed-in account can watch it.
+            val playerResponse =
+                if (anonymousResponse?.playabilityStatus?.status == "LOGIN_REQUIRED" && YouTube.useLoginForBrowse) {
+                    requestPlayer(authenticated = true) ?: anonymousResponse
+                } else {
+                    anonymousResponse
                 }
             if (playerResponse == null) {
                 failureReasons.add("$label: timeout or null response")

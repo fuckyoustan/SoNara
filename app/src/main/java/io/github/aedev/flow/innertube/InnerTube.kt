@@ -568,6 +568,7 @@ class InnerTube {
         cpn: String?,
         reloadToken: String? = null,
         client: YouTubeClient = YouTubeClient.WEB,
+        authenticated: Boolean = false,
     ) = withRetry {
         httpClient.post("https://www.youtube.com/youtubei/v1/player") {
             headers {
@@ -577,6 +578,17 @@ class InnerTube {
                 append("X-Origin", "https://www.youtube.com")
                 append("Referer", "https://www.youtube.com/")
                 visitorData?.let { append("X-Goog-Visitor-Id", it) }
+                // Only for a video that asked for a sign-in (age-restricted): the account's cookies answer it.
+                if (authenticated) {
+                    cookie?.let { cookie ->
+                        append("cookie", cookie)
+                        cookieMap["SAPISID"]?.let { sapisid ->
+                            val now = System.currentTimeMillis() / 1000
+                            append("Authorization", "SAPISIDHASH ${now}_${sha1("$now $sapisid https://www.youtube.com")}")
+                        }
+                        append("X-Goog-AuthUser", "0")
+                    }
+                }
             }
             contentType(ContentType.Application.Json)
             userAgent(client.userAgent)

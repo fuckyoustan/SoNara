@@ -892,6 +892,9 @@ object YouTube {
                 ).parsedJson()
                 .let { json ->
                     json.toAccountFeedPage().also { page ->
+                        // YouTube marks a request it recognised as signed in; without it the feed is the generic one.
+                        val signedIn = Regex("\"key\":\"logged_in\",\"value\":\"(\\d)\"").find(json.toString())?.groupValues?.get(1)
+                        Log.w("AccountFeed", "$browseId logged_in=$signedIn videos=${page.videos.size} channels=${page.channels.size}")
                         if (page.videos.isEmpty() && page.channels.isEmpty()) {
                             // The shape of an empty answer is what tells a changed layout from a signed-out one.
                             Log.w("AccountFeed", "$browseId came back empty: ${json.toString().take(400)}")
@@ -2292,10 +2295,11 @@ object YouTube {
         cpn: String?,
         reloadToken: String? = null,
         client: YouTubeClient = YouTubeClient.WEB,
+        authenticated: Boolean = false,
     ): Result<PlayerResponse> =
         runCatching {
             innerTube
-                .playerWeb(videoId, signatureTimestamp, poToken, visitorData, locale, cpn, reloadToken, webClients.live(client))
+                .playerWeb(videoId, signatureTimestamp, poToken, visitorData, locale, cpn, reloadToken, webClients.live(client), authenticated)
                 .parsedBody<PlayerResponse>()
         }
 

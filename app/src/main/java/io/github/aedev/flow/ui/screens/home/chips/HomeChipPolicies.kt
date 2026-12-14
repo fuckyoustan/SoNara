@@ -7,10 +7,10 @@ import io.github.aedev.flow.data.recommendation.NeuroScoring
 
 /** Tuning for the Home chips, in one place. */
 internal object HomeChipParams {
-    const val MAX_VIDEOS = 40
-    const val QUERIES_PER_INTEREST = 3
+    const val MAX_VIDEOS = 80
+    const val QUERIES_PER_INTEREST = 6
     const val SEARCH_TIMEOUT_MS = 10_000L
-    const val RELATED_SEEDS = 2
+    const val RELATED_SEEDS = 4
     const val HISTORY_LOOKBACK = 400
     const val RECENT_WINDOW_MS = 7L * 24L * 60L * 60L * 1000L
     const val WATCHED_SKIP_RECENT_MS = 24L * 60L * 60L * 1000L

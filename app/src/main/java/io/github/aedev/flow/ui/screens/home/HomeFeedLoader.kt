@@ -325,7 +325,17 @@ internal class HomeFeedLoader(
                             .filterValid()
                             .filterWatched(watched)
                             .filterNot(exclusions::hidesFromRecommendations)
-                    val finalMix = interleaveAccountVideos(mix.videos, accountVideos)
+                    // A followed channel's avatar is already stored: paint it with the card rather than after a lookup.
+                    val followedAvatars =
+                        runCatching {
+                            subscriptionRepository
+                                .getAllSubscriptions()
+                                .first()
+                                .filter {
+                                    it.channelThumbnail.isNotEmpty() && !ThumbnailUrlResolver.isUnusableChannelAvatar(it.channelThumbnail)
+                                }.associate { it.channelId to it.channelThumbnail }
+                        }.getOrDefault(emptyMap())
+                    val finalMix = interleaveAccountVideos(mix.videos, accountVideos).enrichAvatars(followedAvatars)
                     session.subsBacklog = mix.subsBacklog
                     session.channelMemoryQuota = mix.quotas[FeedSource.CHANNEL_MEMORY] ?: 0
                     session.relatedPickIds.clear()
