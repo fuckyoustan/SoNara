@@ -404,6 +404,18 @@ internal class HomeFeedLoader(
                             settled.copy(videos = visibleFeed, origins = origins)
                         }
                     }
+                    // Warning level on purpose: the diagnostics report keeps only warnings and errors, and an empty Home has no other trace.
+                    Log.w(
+                        HOME_LOG_TAG,
+                        "Home lanes: discovery=${rawDiscovery.size} related=${relatedFetch.candidates.size} " +
+                            "account=${accountCandidates.size} mix=${spacedMix.size} visible=${visibleFeed.size}",
+                    )
+                    if (visibleFeed.isEmpty() && accountCandidates.isNotEmpty()) {
+                        // The lanes gave nothing: show what YouTube recommends to the signed-in account instead of a blank Home.
+                        val fallback = accountCandidates.map { it.video }.distinctBy { it.id }
+                        uiState.update { it.copy(videos = fallback, isFlowFeed = true, isLoading = false, isRefreshing = false, error = null) }
+                        visibleFeed = fallback
+                    }
                     HomeFeedCache.update(visibleFeed, rankedShorts ?: uiState.value.shorts)
                     persistentHomeFeedCache.saveLastFeed(spacedMix, origins)
                     persistentHomeFeedCache.saveReserve(reserveCandidates)
