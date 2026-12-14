@@ -199,11 +199,17 @@ internal class HomeFeedLoader(
                             }
                         }
 
+                    Log.w(
+                        HOME_LOG_TAG,
+                        "Wave1 done in ${System.currentTimeMillis() - fetchStart}ms: " +
+                            "discovery=${results.discovery.sumOf { it.second.size }} related=${results.related.candidates.size}",
+                    )
                     val discoveryPairs = results.discovery
                     val rawDiscovery = discoveryPairs.flatMap { it.second }
                     val relatedFetch = results.related
                     val accountCandidates =
                         runCatching { feedSources.accountRecommendations() }.getOrDefault(emptyList())
+                    Log.w(HOME_LOG_TAG, "Account feed: ${accountCandidates.size} (${System.currentTimeMillis() - fetchStart}ms)")
                     val graphIds = relatedFetch.candidates.mapTo(HashSet()) { it.video.id }
                     val rawRelated = relatedFetch.candidates + accountCandidates.filter { it.video.id !in graphIds }
 
