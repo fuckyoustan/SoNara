@@ -330,8 +330,9 @@ class InnerTube {
 
     private suspend fun webBrowse(
         client: YouTubeClient,
+        authenticated: Boolean = false,
         body: (String?) -> BrowseBody,
-    ) = mainSitePost(client, "browse", authenticated = true, body)
+    ) = mainSitePost(client, "browse", authenticated, body)
 
     private suspend inline fun <reified T> mainSitePost(
         client: YouTubeClient,
@@ -346,7 +347,10 @@ class InnerTube {
                     append("X-YouTube-Client-Version", client.clientVersion)
                     append("X-Origin", YouTubeClient.ORIGIN_YOUTUBE)
                     append("Referer", YouTubeClient.REFERER_YOUTUBE)
-                    requestVisitorData?.let { append("X-Goog-Visitor-Id", it) }
+                    // Signed-in requests must not carry the anonymous visitor id, or the site answers for the visitor.
+                    if (!(authenticated && useLoginForBrowse && cookie != null)) {
+                        requestVisitorData?.let { append("X-Goog-Visitor-Id", it) }
+                    }
                     // A signed-in account's private playlists and library only answer to its own cookies.
                     if (authenticated && useLoginForBrowse) {
                         cookie?.let { cookie ->
@@ -355,6 +359,7 @@ class InnerTube {
                                 val currentTime = System.currentTimeMillis() / 1000
                                 val hash = sha1("$currentTime $sapisid ${YouTubeClient.ORIGIN_YOUTUBE}")
                                 append("Authorization", "SAPISIDHASH ${currentTime}_$hash")
+                                append("X-Goog-AuthUser", "0")
                             }
                         }
                     }
@@ -403,9 +408,10 @@ class InnerTube {
         channelId: String? = null,
         params: String? = null,
         continuation: String? = null,
-    ) = webBrowse(client) { requestVisitorData ->
+        authenticated: Boolean = false,
+    ) = webBrowse(client, authenticated) { requestVisitorData ->
         BrowseBody(
-            context = client.toContext(locale, requestVisitorData, if (useLoginForBrowse) dataSyncId else null),
+            context = client.toContext(locale, requestVisitorData, if (authenticated && useLoginForBrowse) dataSyncId else null),
             browseId = if (continuation == null) channelId else null,
             params = if (continuation == null) params else null,
             continuation = continuation,

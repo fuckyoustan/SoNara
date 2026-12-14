@@ -5850,8 +5850,8 @@
     <string name="google_prompt_message">Sign in to see your YouTube and YouTube Music subscriptions, history and recommendations. You can skip this and sign in later from Settings → Profiles.</string>
     <string name="google_prompt_skip">Not now</string>
     <string name="google_sync_now">Sync library</string>
-    <string name="google_sync_now_summary">Import your playlists, liked songs and Watch later from your Google account</string>
+    <string name="google_sync_now_summary">Import your playlists, liked songs, Watch later, history and subscriptions from your Google account</string>
     <string name="google_sync_running">Syncing…</string>
-    <string name="google_sync_done">Synced: %1$d new playlists, %2$d liked songs, %3$d Watch later videos</string>
+    <string name="google_sync_done">Synced: %1$d playlists, %2$d liked songs, %3$d Watch later, %4$d history, %5$d subscriptions</string>
     <string name="google_sync_failed">Sync did not finish. Check your connection or sign in again.</string>
 </resources>

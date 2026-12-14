@@ -48,6 +48,7 @@ import io.github.aedev.flow.innertube.models.response.PlayerResponse
 import io.github.aedev.flow.innertube.models.response.ResolveUrlResponse
 import io.github.aedev.flow.innertube.models.response.SearchResponse
 import io.github.aedev.flow.innertube.models.response.channelVideoCountText
+import io.github.aedev.flow.innertube.pages.AccountFeedPage
 import io.github.aedev.flow.innertube.pages.AlbumPage
 import io.github.aedev.flow.innertube.pages.ArtistItemsContinuationPage
 import io.github.aedev.flow.innertube.pages.ArtistItemsPage
@@ -128,6 +129,7 @@ import io.github.aedev.flow.innertube.pages.search.toSearchResultsPage
 import io.github.aedev.flow.innertube.pages.stringOrNull
 import io.github.aedev.flow.innertube.pages.throwIfRefused
 import io.github.aedev.flow.innertube.pages.timedLyricLines
+import io.github.aedev.flow.innertube.pages.toAccountFeedPage
 import io.github.aedev.flow.innertube.pages.toCommentRepliesPage
 import io.github.aedev.flow.innertube.pages.toLiveMetadataUpdate
 import io.github.aedev.flow.innertube.pages.toMixPlaylistPage
@@ -866,8 +868,29 @@ object YouTube {
                     channelId = "VL$playlistId".takeIf { continuation == null },
                     params = params.takeIf { continuation == null },
                     continuation = continuation,
+                    authenticated = true,
                 )
             response.parsedJson().toVideoPlaylistPage()
+        }
+
+    /**
+     * One of the signed-in account's own lists, by browse id: `FEwhat_to_watch` (recommendations),
+     * `FEhistory` or `FEchannels` (subscriptions). Needs [useLoginForBrowse]; signed out, the site
+     * answers with a sign-in prompt and the page comes back empty.
+     */
+    suspend fun accountFeedPage(
+        browseId: String,
+        continuation: String? = null,
+    ): Result<AccountFeedPage> =
+        runCatching {
+            innerTube
+                .channelBrowse(
+                    client = currentWebClient(),
+                    channelId = browseId.takeIf { continuation == null },
+                    continuation = continuation,
+                    authenticated = true,
+                ).parsedJson()
+                .toAccountFeedPage()
         }
 
     /** A mix's queue, which is the only list of it: the playlist browse refuses mixes. */

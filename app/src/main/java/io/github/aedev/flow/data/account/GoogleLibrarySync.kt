@@ -1,7 +1,13 @@
 package io.github.aedev.flow.data.account
 
 import android.util.Log
+import io.github.aedev.flow.data.local.ChannelSubscription
 import io.github.aedev.flow.data.local.PlaylistRepository
+import io.github.aedev.flow.data.local.SubscriptionRepository
+import io.github.aedev.flow.data.local.VideoHistoryEntry
+import io.github.aedev.flow.data.local.ViewHistory
+import io.github.aedev.flow.data.model.Channel
+import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.repository.YouTubePlaylistRepository
 import io.github.aedev.flow.innertube.YouTube
 import io.github.aedev.flow.innertube.models.PlaylistItem
@@ -22,6 +28,8 @@ data class GoogleSyncReport(
     val playlists: Int = 0,
     val likedSongs: Int = 0,
     val watchLater: Int = 0,
+    val history: Int = 0,
+    val subscriptions: Int = 0,
     val failed: Boolean = false,
 )
 
@@ -37,6 +45,8 @@ class GoogleLibrarySync
         private val playlists: PlaylistRepository,
         private val musicPlaylists: MusicPlaylistRepository,
         private val remotePlaylists: YouTubePlaylistRepository,
+        private val viewHistory: ViewHistory,
+        private val subscriptions: SubscriptionRepository,
     ) {
         private val lock = Mutex()
         private val _syncing = MutableStateFlow(false)
@@ -50,7 +60,9 @@ class GoogleLibrarySync
                     val playlistCount = step { syncPlaylists() }.also { if (it == null) failed = true } ?: 0
                     val liked = step { syncLikedSongs() }.also { if (it == null) failed = true } ?: 0
                     val later = step { syncWatchLater() }.also { if (it == null) failed = true } ?: 0
-                    GoogleSyncReport(playlistCount, liked, later, failed)
+                    val history = step { syncHistory() }.also { if (it == null) failed = true } ?: 0
+                    val subs = step { syncSubscriptions() }.also { if (it == null) failed = true } ?: 0
+                    GoogleSyncReport(playlistCount, liked, later, history, subs, failed)
                 } finally {
                     _syncing.value = false
                 }
@@ -113,7 +125,67 @@ class GoogleLibrarySync
             return playlists.importIntoFixedList(PlaylistRepository.WATCH_LATER_ID, page.videos)
         }
 
+        /** The account's watch history, newest first, filed as stubs that never overwrite real progress. */
+        private suspend fun syncHistory(): Int {
+            val videos = collectVideos("FEhistory")
+            val base = System.currentTimeMillis()
+            val entries =
+                videos.filter { !it.isShort }.mapIndexed { index, video ->
+                    VideoHistoryEntry(
+                        videoId = video.id,
+                        position = 0L,
+                        duration = video.duration.toLong() * 1000L,
+                        // Keeps the account's order: the newest watch gets the newest stamp.
+                        timestamp = base - index * 1_000L,
+                        title = video.title,
+                        thumbnailUrl = video.thumbnailUrl,
+                        channelName = video.channelName,
+                        channelId = video.channelId,
+                    )
+                }
+            val known = viewHistory.getEntries(entries.map { it.videoId }).mapTo(HashSet()) { it.videoId }
+            val fresh = entries.filter { it.videoId !in known }
+            viewHistory.bulkSaveHistoryEntries(fresh)
+            return fresh.size
+        }
+
+        private suspend fun syncSubscriptions(): Int {
+            val channels = mutableListOf<Channel>()
+            var page = YouTube.accountFeedPage("FEchannels").getOrThrow()
+            channels += page.channels
+            var token = page.continuation
+            var pages = 0
+            while (token != null && pages++ < MAX_LIBRARY_PAGES) {
+                page = YouTube.accountFeedPage("FEchannels", token).getOrThrow()
+                channels += page.channels
+                token = page.continuation
+            }
+            val present = subscriptions.getAllSubscriptions().first().mapTo(HashSet()) { it.channelId }
+            val fresh =
+                channels
+                    .distinctBy { it.id }
+                    .filter { it.id.isNotBlank() && it.id !in present }
+                    .map { ChannelSubscription(channelId = it.id, channelName = it.name, channelThumbnail = it.thumbnailUrl) }
+            subscriptions.subscribeAll(fresh)
+            return fresh.size
+        }
+
+        private suspend fun collectVideos(browseId: String): List<Video> {
+            val videos = mutableListOf<Video>()
+            var page = YouTube.accountFeedPage(browseId).getOrThrow()
+            videos += page.videos
+            var token = page.continuation
+            var pages = 0
+            while (token != null && videos.size < MAX_HISTORY_VIDEOS && pages++ < MAX_LIBRARY_PAGES) {
+                page = YouTube.accountFeedPage(browseId, token).getOrThrow()
+                videos += page.videos
+                token = page.continuation
+            }
+            return videos.distinctBy { it.id }
+        }
+
         private companion object {
+            const val MAX_HISTORY_VIDEOS = 400
             const val TAG = "GoogleLibrarySync"
             const val LIBRARY_PLAYLISTS = "FEmusic_liked_playlists"
             const val LIKED_MUSIC = "LM"

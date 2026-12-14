@@ -200,7 +200,10 @@ internal class HomeFeedLoader(
                     val discoveryPairs = results.discovery
                     val rawDiscovery = discoveryPairs.flatMap { it.second }
                     val relatedFetch = results.related
-                    val rawRelated = relatedFetch.candidates
+                    val accountCandidates =
+                        runCatching { feedSources.accountRecommendations() }.getOrDefault(emptyList())
+                    val graphIds = relatedFetch.candidates.mapTo(HashSet()) { it.video.id }
+                    val rawRelated = relatedFetch.candidates + accountCandidates.filter { it.video.id !in graphIds }
 
                     // Stale-query feedback: queries whose results are mostly
                     // already-shown get skipped by the next generation cycle.
