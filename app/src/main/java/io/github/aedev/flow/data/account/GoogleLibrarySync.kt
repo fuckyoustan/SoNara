@@ -95,8 +95,20 @@ class GoogleLibrarySync
                 if (item.id in BUILT_IN_LISTS || playlists.isExternalPlaylistSaved(item.id)) continue
                 playlists.saveExternalMusicPlaylist(item.id, item.title, "", item.thumbnail.orEmpty())
                 added++
+                // Without its videos stored the library lists the playlist as empty until it is opened once.
+                if (added <= MAX_FILLED_PLAYLISTS) fillPlaylist(item.id)
             }
             return added
+        }
+
+        private suspend fun fillPlaylist(id: String) {
+            try {
+                remotePlaylists.complete(id)?.let { playlists.syncSavedPlaylistVideos(id, it.videos) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Videos of playlist $id not stored: ${e.message}")
+            }
         }
 
         private suspend fun syncLikedSongs(): Int {
@@ -191,6 +203,7 @@ class GoogleLibrarySync
             const val LIKED_MUSIC = "LM"
             const val WATCH_LATER = "WL"
             const val MAX_LIBRARY_PAGES = 20
+            const val MAX_FILLED_PLAYLISTS = 60
             const val MAX_LIKED_SONGS = 1_000
 
             /** Lists the account has but the app builds itself from its own stores. */

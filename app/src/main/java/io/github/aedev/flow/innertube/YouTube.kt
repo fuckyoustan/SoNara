@@ -890,7 +890,14 @@ object YouTube {
                     continuation = continuation,
                     authenticated = true,
                 ).parsedJson()
-                .toAccountFeedPage()
+                .let { json ->
+                    json.toAccountFeedPage().also { page ->
+                        if (page.videos.isEmpty() && page.channels.isEmpty()) {
+                            // The shape of an empty answer is what tells a changed layout from a signed-out one.
+                            Log.w("AccountFeed", "$browseId came back empty: ${json.toString().take(400)}")
+                        }
+                    }
+                }
         }
 
     /** A mix's queue, which is the only list of it: the playlist browse refuses mixes. */
@@ -1569,14 +1576,29 @@ object YouTube {
                 ?.musicResponsiveHeaderRenderer
         }.getOrNull()
 
-    suspend fun playlist(playlistId: String): Result<PlaylistPage> =
+    /**
+     * Anonymous first, like every public page; the account's cookies are only for a playlist the
+     * anonymous request cannot read (private, or one of the account's own such as liked songs).
+     */
+    suspend fun playlist(playlistId: String): Result<PlaylistPage> {
+        if (!useLoginForBrowse || playlistId in ACCOUNT_PLAYLISTS) return playlistPage(playlistId, login = true)
+        val anonymous = playlistPage(playlistId, login = false)
+        return if (anonymous.isSuccess && anonymous.getOrThrow().songs.isNotEmpty()) anonymous else playlistPage(playlistId, login = true)
+    }
+
+    private val ACCOUNT_PLAYLISTS = setOf("LM", "SE", "WL", "LL")
+
+    private suspend fun playlistPage(
+        playlistId: String,
+        login: Boolean,
+    ): Result<PlaylistPage> =
         runCatching {
             val response =
                 innerTube
                     .browse(
                         client = currentMusicClient(),
                         browseId = "VL$playlistId",
-                        setLogin = true,
+                        setLogin = login,
                     ).parsedBody<BrowseResponse>()
             val base =
                 response.contents

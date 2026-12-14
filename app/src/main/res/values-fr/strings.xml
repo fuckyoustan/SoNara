@@ -648,7 +648,7 @@
     <string name="channel_links">Liens</string>
     <string name="artist">Artiste</string>
     <string name="playlist">Playlist</string>
-    <string name="app_name_uppercase">SONARA</string>
+    <string name="app_name_uppercase">SoNara</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="personalized_feed">Votre flux personnalisé</string>
     <plurals name="videos_curated_template">

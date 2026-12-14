@@ -636,6 +636,13 @@ class InnerTube {
         }
     }
 
+    private fun isAccountBrowseId(browseId: String): Boolean =
+        browseId.startsWith("FEmusic_liked") ||
+            browseId.startsWith("FEmusic_library") ||
+            browseId.startsWith("FEmusic_history") ||
+            browseId.startsWith("FEmusic_recently_played") ||
+            browseId in setOf("VLLM", "VLSE", "VLWL", "VLLL")
+
     suspend fun browse(
         client: YouTubeClient,
         browseId: String? = null,
@@ -644,15 +651,18 @@ class InnerTube {
         setLogin: Boolean = false,
         formData: BrowseBody.FormData? = null,
     ) = withRetry {
+        // Signed in, only account pages and their continuations carry the cookies. Albums, artists and
+        // public playlists answer a signed-in request in shapes the parsers do not read, so they stay anonymous.
+        val login = setLogin || (useLoginForBrowse && (browseId == null || isAccountBrowseId(browseId)))
         httpClient.post("browse") {
-            ytClient(client, setLogin = setLogin || useLoginForBrowse)
+            ytClient(client, setLogin = login)
             setBody(
                 BrowseBody(
                     context =
                         client.toContext(
                             locale,
                             visitorData,
-                            if (setLogin || useLoginForBrowse) dataSyncId else null,
+                            if (login) dataSyncId else null,
                         ),
                     browseId = browseId,
                     params = params,
