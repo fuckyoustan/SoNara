@@ -27,7 +27,7 @@ private const val RELATED_TTL_MS = 45L * 60L * 1000L
 private const val RELATED_FETCH_CONCURRENCY = 3
 private const val ACCOUNT_FEED_TTL_MS = 10 * 60 * 1000L
 private const val ACCOUNT_FEED_TIMEOUT_MS = 15_000L
-private const val ACCOUNT_FEED_PAGES = 5
+private const val ACCOUNT_FEED_PAGES = 8
 private const val ACCOUNT_SEED_ID = "account"
 private const val RELATED_FETCH_TIMEOUT_MS = 4_000L
 
