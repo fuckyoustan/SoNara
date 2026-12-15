@@ -13,12 +13,14 @@ import io.github.aedev.flow.innertube.YouTube
 import io.github.aedev.flow.innertube.models.PlaylistItem
 import io.github.aedev.flow.ui.screens.music.convertSongToMusicTrack
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 import io.github.aedev.flow.data.music.PlaylistRepository as MusicPlaylistRepository
@@ -52,7 +54,11 @@ class GoogleLibrarySync
         private val _syncing = MutableStateFlow(false)
         val syncing: StateFlow<Boolean> = _syncing.asStateFlow()
 
+        // Parsing a few hundred history rows on the caller's Main thread froze scrolling, so it runs off it.
         suspend fun sync(): GoogleSyncReport =
+            withContext(Dispatchers.Default) { syncLocked() }
+
+        private suspend fun syncLocked(): GoogleSyncReport =
             lock.withLock {
                 _syncing.value = true
                 try {
