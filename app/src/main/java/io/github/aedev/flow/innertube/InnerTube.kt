@@ -559,6 +559,19 @@ class InnerTube {
      * The Android/iOS clients live on the gapis host with a different header set and do not belong
      * here.
      */
+    /** The signed-in account's cookie and SAPISIDHASH, for the few requests that must be answered as the account. */
+    private fun HttpRequestBuilder.accountHeaders(origin: String) {
+        val account = cookie ?: return
+        headers {
+            append("cookie", account)
+            cookieMap["SAPISID"]?.let { sapisid ->
+                val now = System.currentTimeMillis() / 1000
+                append("Authorization", "SAPISIDHASH ${now}_${sha1("$now $sapisid $origin")}")
+            }
+            append("X-Goog-AuthUser", "0")
+        }
+    }
+
     suspend fun playerWeb(
         videoId: String,
         signatureTimestamp: Int?,
@@ -765,10 +778,12 @@ class InnerTube {
         videoId: String? = null,
         continuation: String? = null,
         playlistId: String? = null,
+        authenticated: Boolean = false,
     ) = withRetry {
         val client = webClients.live(YouTubeClient.WEB)
         httpClient.post("https://www.youtube.com/youtubei/v1/next") {
             webYouTubeHeaders(client)
+            if (authenticated) accountHeaders("https://www.youtube.com")
             setBody(
                 NextBody(
                     context = client.toContext(locale, visitorData, null),

@@ -2352,8 +2352,21 @@ object YouTube {
         playlistId: String? = null,
     ): Result<JsonElement> =
         runCatching {
-            innerTube.nextWatch(videoId = videoId, playlistId = playlistId).parsedJson()
+            val anonymous = innerTube.nextWatch(videoId = videoId, playlistId = playlistId).parsedJson()
+            // An age-restricted video's watch page comes back without its related lane and comments until it is
+            // asked for as the signed-in account.
+            if (useLoginForBrowse && !anonymous.toString().contains("secondaryResults")) {
+                val signedIn = innerTube.nextWatch(videoId = videoId, playlistId = playlistId, authenticated = true).parsedJson()
+                if (signedIn.toString().contains("secondaryResults")) {
+                    signedInWatchVideos.add(videoId)
+                    return@runCatching signedIn
+                }
+            }
+            anonymous
         }
+
+    /** Videos whose watch page only answered as the signed-in account; their comment pages are asked the same way. */
+    private val signedInWatchVideos: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     /** The playlist panel's next videos after a [WatchPlaylistWindow], from its continuation [token]. */
     suspend fun watchPlaylistContinuation(token: String): Result<Pair<List<Video>, String?>?> =
@@ -2395,7 +2408,7 @@ object YouTube {
     ): Result<VideoCommentsPage> =
         runCatching {
             innerTube
-                .nextWatch(continuation = continuation)
+                .nextWatch(continuation = continuation, authenticated = ownVideoId != null && ownVideoId in signedInWatchVideos)
                 .parsedJson()
                 .toVideoCommentsPage(ownVideoId)
         }
