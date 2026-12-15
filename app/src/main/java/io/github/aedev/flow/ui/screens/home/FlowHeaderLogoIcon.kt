@@ -29,7 +29,7 @@ internal fun Modifier.homeLogoClicks(
     longClickLabel: String,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
-): Modifier = combinedClickable(onClickLabel = clickLabel, longClickLabel = longClickLabel, onClick = onClick, onLongClick = onLongClick)
+): Modifier = combinedClickable(onClickLabel = clickLabel, onLongClickLabel = longClickLabel, onClick = onClick, onLongClick = onLongClick)
 
 @Composable
 internal fun FlowHeaderLogoIcon(
