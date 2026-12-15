@@ -3,8 +3,6 @@ package io.github.aedev.flow.ui.screens.settings.integrations
 import androidx.compose.runtime.Immutable
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.aedev.flow.data.account.GoogleAccountManager
-import io.github.aedev.flow.data.account.GoogleLibrarySync
-import io.github.aedev.flow.data.account.GoogleSession
 import io.github.aedev.flow.data.contentfilter.aislist.AiHiddenEntries
 import io.github.aedev.flow.data.contentfilter.aislist.AiHiddenEntry
 import io.github.aedev.flow.data.contentfilter.aislist.AiHideCounts
@@ -39,7 +37,6 @@ class IntegrationsViewModel
         private val preferences: PlayerPreferences,
         private val discord: DiscordPresenceController,
         private val googleAccount: GoogleAccountManager,
-        private val googleSync: GoogleLibrarySync,
         private val aiList: AiListRepository,
         private val aiHideTally: AiHideTally,
     ) : SettingsViewModel() {
@@ -47,12 +44,12 @@ class IntegrationsViewModel
         val submitButton = preferences.sbSubmitEnabled.asState(false)
         val userId = preferences.sbUserId.asState(null)
         val skipNotice = preferences.sbSkipNoticeEnabled.asState(true)
-        val startOff = preferences.sbStartOff.asState(false)
+        val startOff = preferences.sbStartOffEnabled.asState(false)
         val skipButtonStyle = preferences.sbSkipButtonStyle.asState(SponsorBlockSkipButtonStyle.FULL)
         val deArrow = preferences.deArrowEnabled.asState(false)
         val deArrowBadge = preferences.deArrowBadgeEnabled.asState(false)
-        val deArrowRandomFrame = preferences.deArrowRandomFrame.asState(true)
-        val deArrowThumbnailsOnly = preferences.deArrowThumbnailsOnly.asState(false)
+        val deArrowRandomFrame = preferences.deArrowRandomFrameEnabled.asState(true)
+        val deArrowThumbnailsOnly = preferences.deArrowThumbnailsOnlyEnabled.asState(false)
         val dislikes = preferences.rytdEnabled.asState(true)
         val aiListBlock = aiList.blockEnabled.asState(false)
         val aiListWarn = aiList.warnEnabled.asState(false)
@@ -146,12 +143,6 @@ class IntegrationsViewModel
         fun setDeArrowThumbnailsOnly(value: Boolean) = write { preferences.setDeArrowThumbnailsOnly(value) }
 
         fun setDislikes(value: Boolean) = write { preferences.setRytdEnabled(value) }
-
-        fun signInWithGoogle(session: GoogleSession) =
-            write {
-                googleAccount.signIn(session)
-                googleSync.sync()
-            }
 
         fun signOutOfGoogle() = write { googleAccount.signOut() }
 

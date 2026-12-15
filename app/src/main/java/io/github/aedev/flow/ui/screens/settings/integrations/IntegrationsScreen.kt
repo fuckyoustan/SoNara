@@ -49,6 +49,7 @@ internal fun IntegrationsScreen(
     val discordState by viewModel.discordState.collectAsStateWithLifecycle()
     val googleAccountState by viewModel.googleAccountState.collectAsStateWithLifecycle()
     var showGoogleLogin by rememberSaveable { mutableStateOf(false) }
+    var showGoogleToken by rememberSaveable { mutableStateOf(false) }
     val aiListBlock by viewModel.aiListBlock.collectAsStateWithLifecycle()
     val aiListWarn by viewModel.aiListWarn.collectAsStateWithLifecycle()
     val aiListStatus by viewModel.aiListStatus.collectAsStateWithLifecycle()
@@ -134,6 +135,7 @@ internal fun IntegrationsScreen(
             state = googleAccountState,
             onSignIn = { showGoogleLogin = true },
             onSignOut = viewModel::signOutOfGoogle,
+            onTokenSignIn = { showGoogleToken = true },
         )
         if (BuildConfig.UPDATER_ENABLED) {
             discordSection(
@@ -149,12 +151,13 @@ internal fun IntegrationsScreen(
 
     if (showGoogleLogin) {
         GoogleLoginDialog(
-            onSession = { session ->
-                showGoogleLogin = false
-                viewModel.signInWithGoogle(session)
-            },
+            onFinished = { showGoogleLogin = false },
             onDismiss = { showGoogleLogin = false },
         )
+    }
+
+    if (showGoogleToken) {
+        GoogleTokenLoginDialog(onDismiss = { showGoogleToken = false })
     }
 
     IntegrationsDialogs(

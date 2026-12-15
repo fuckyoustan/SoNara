@@ -31,7 +31,11 @@ fun GoogleLoginPromptHost(enabled: Boolean) {
     val account by viewModel.state.collectAsStateWithLifecycle()
     val report by viewModel.report.collectAsStateWithLifecycle()
     val snackbarHostState = LocalFlowSnackbarHostState.current
-    val doneText = report?.takeIf { !it.failed }?.let { stringResource(R.string.google_sync_done, it.playlists, it.likedSongs, it.watchLater, it.history, it.subscriptions) }
+    val doneText =
+        report
+            ?.takeIf {
+                !it.failed
+            }?.let { stringResource(R.string.google_sync_done, it.playlists, it.likedSongs, it.watchLater, it.history, it.subscriptions) }
     val failedText = report?.takeIf { it.failed }?.let { stringResource(R.string.google_sync_failed) }
     LaunchedEffect(enabled) { if (enabled) viewModel.evaluate() }
     LaunchedEffect(enabled, account.signedIn) { if (enabled && account.signedIn) viewModel.ensureSynced() }
@@ -46,11 +50,9 @@ fun GoogleLoginPromptHost(enabled: Boolean) {
 
     if (showLogin) {
         GoogleLoginDialog(
-            onSession = { session ->
-                showLogin = false
-                viewModel.signIn(session)
-            },
+            onFinished = { showLogin = false },
             onDismiss = { showLogin = false },
+            viewModel = viewModel,
         )
         return
     }

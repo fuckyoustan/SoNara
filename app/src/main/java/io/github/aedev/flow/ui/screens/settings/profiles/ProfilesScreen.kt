@@ -37,6 +37,7 @@ import io.github.aedev.flow.ui.components.settings.notice
 import io.github.aedev.flow.ui.components.settings.switch
 import io.github.aedev.flow.ui.screens.settings.index.ProfilesIndex
 import io.github.aedev.flow.ui.screens.settings.integrations.GoogleLoginDialog
+import io.github.aedev.flow.ui.screens.settings.integrations.GoogleTokenLoginDialog
 import io.github.aedev.flow.ui.screens.settings.integrations.googleAccountSection
 
 /** Every profile on this device: open one's settings, or add another, up to [ProfileRegistry.MAX_PROFILES]. */
@@ -51,6 +52,7 @@ internal fun ProfilesScreen(
     val googleState by googleViewModel.state.collectAsStateWithLifecycle()
     val googleSyncing by googleViewModel.syncing.collectAsStateWithLifecycle()
     var showGoogleLogin by rememberSaveable { mutableStateOf(false) }
+    var showGoogleToken by rememberSaveable { mutableStateOf(false) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val synced by viewModel.synced.collectAsStateWithLifecycle()
@@ -100,6 +102,7 @@ internal fun ProfilesScreen(
             state = googleState,
             onSignIn = { showGoogleLogin = true },
             onSignOut = googleViewModel::signOut,
+            onTokenSignIn = { showGoogleToken = true },
             syncing = googleSyncing,
             onSync = googleViewModel::syncNow,
         )
@@ -112,11 +115,15 @@ internal fun ProfilesScreen(
     }
     if (showGoogleLogin) {
         GoogleLoginDialog(
-            onSession = { session ->
-                showGoogleLogin = false
-                googleViewModel.signIn(session)
-            },
+            onFinished = { showGoogleLogin = false },
             onDismiss = { showGoogleLogin = false },
+            viewModel = googleViewModel,
+        )
+    }
+    if (showGoogleToken) {
+        GoogleTokenLoginDialog(
+            onDismiss = { showGoogleToken = false },
+            viewModel = googleViewModel,
         )
     }
 }

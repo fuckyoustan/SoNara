@@ -3,8 +3,10 @@ package io.github.aedev.flow.ui.screens.settings.integrations
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AccountCircle
-import androidx.compose.material.icons.outlined.Sync
+import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Security
+import androidx.compose.material.icons.outlined.Sync
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import io.github.aedev.flow.R
@@ -18,9 +20,19 @@ internal fun SettingsListScope.googleAccountSection(
     state: GoogleAccountState,
     onSignIn: () -> Unit,
     onSignOut: () -> Unit,
+    onTokenSignIn: (() -> Unit)? = null,
     syncing: Boolean = false,
     onSync: (() -> Unit)? = null,
 ) {
+    if (state.sessionExpired) {
+        notice(
+            key = "integrations.google.expired",
+            title = { stringResource(R.string.google_account_expired_title) },
+            text = { stringResource(R.string.google_account_expired_body) },
+            icon = Icons.Outlined.WarningAmber,
+            isWarning = true,
+        )
+    }
     group(key = "integrations.google.group", header = R.string.google_account_title) {
         row(IntegrationsIndex.googleAccount.key) { shape ->
             if (state.signedIn) {
@@ -39,6 +51,17 @@ internal fun SettingsListScope.googleAccountSection(
                     supportingText = stringResource(R.string.google_account_sign_in_summary),
                     leadingIcon = Icons.Outlined.AccountCircle,
                     onClick = onSignIn,
+                    shape = shape,
+                )
+            }
+        }
+        if (onTokenSignIn != null) {
+            row("integrations.google.token") { shape ->
+                FlowNavRow(
+                    title = stringResource(R.string.google_token_login_title),
+                    supportingText = stringResource(R.string.google_token_login_summary),
+                    leadingIcon = Icons.Outlined.Key,
+                    onClick = onTokenSignIn,
                     shape = shape,
                 )
             }
