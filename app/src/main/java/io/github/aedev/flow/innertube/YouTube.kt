@@ -1841,7 +1841,8 @@ object YouTube {
 
     private suspend fun homeContinuation(continuation: String): Result<HomePage> =
         runCatching {
-            val response = innerTube.browse(currentMusicClient(), continuation = continuation).parsedBody<BrowseResponse>()
+            val response =
+                innerTube.browse(currentMusicClient(), continuation = continuation).parsedBody<BrowseResponse>()
             val continuation =
                 response.continuationContents
                     ?.sectionListContinuation
