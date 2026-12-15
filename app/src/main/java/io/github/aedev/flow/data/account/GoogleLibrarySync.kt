@@ -91,12 +91,24 @@ class GoogleLibrarySync
                 token = next.continuation
             }
             var added = 0
+            var filled = 0
             for (item in found.distinctBy { it.id }) {
-                if (item.id in BUILT_IN_LISTS || playlists.isExternalPlaylistSaved(item.id)) continue
+                if (item.id in BUILT_IN_LISTS) continue
+                // Without its videos stored the library lists the playlist as empty until it is opened once,
+                // so a playlist saved earlier but never filled is filled now too.
+                if (playlists.isExternalPlaylistSaved(item.id)) {
+                    if (filled < MAX_FILLED_PLAYLISTS && playlists.getPlaylistVideoIds(item.id).isEmpty()) {
+                        filled++
+                        fillPlaylist(item.id)
+                    }
+                    continue
+                }
                 playlists.saveExternalMusicPlaylist(item.id, item.title, "", item.thumbnail.orEmpty())
                 added++
-                // Without its videos stored the library lists the playlist as empty until it is opened once.
-                if (added <= MAX_FILLED_PLAYLISTS) fillPlaylist(item.id)
+                if (filled < MAX_FILLED_PLAYLISTS) {
+                    filled++
+                    fillPlaylist(item.id)
+                }
             }
             return added
         }
@@ -203,7 +215,7 @@ class GoogleLibrarySync
             const val LIKED_MUSIC = "LM"
             const val WATCH_LATER = "WL"
             const val MAX_LIBRARY_PAGES = 20
-            const val MAX_FILLED_PLAYLISTS = 60
+            const val MAX_FILLED_PLAYLISTS = 150
             const val MAX_LIKED_SONGS = 1_000
 
             /** Lists the account has but the app builds itself from its own stores. */

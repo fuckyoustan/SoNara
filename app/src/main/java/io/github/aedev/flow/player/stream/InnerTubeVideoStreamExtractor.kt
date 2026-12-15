@@ -529,6 +529,28 @@ object InnerTubeVideoStreamExtractor {
             }
         }
 
+    /**
+     * Audio for a song only the signed-in account may hear (age-restricted). The web clients answer
+     * such a request with a SABR session and no direct formats, which the music player cannot play,
+     * so the login-capable TV and music clients are asked with the account's cookies instead.
+     */
+    suspend fun extractSignedInAudio(videoId: String): VideoExtractionResult? {
+        if (!YouTube.useLoginForBrowse) return null
+        val reasons = mutableListOf<String>()
+        val result =
+            tryDirectClients(
+                videoId,
+                listOf(YouTubeClient.WEB_REMIX, YouTubeClient.TVHTML5, YouTubeClient.TVHTML5_SIMPLY_EMBEDDED_PLAYER),
+                reasons,
+                allowUntransformedN = true,
+            )?.takeIf { r -> r.audioFormats.any { !it.url.isNullOrEmpty() } }
+        PlayerDiagnostics.logWarning(
+            TAG,
+            "signed-in audio $videoId: ${result?.usedClient?.clientName ?: "none"} ${reasons.joinToString(" | ")}",
+        )
+        return result
+    }
+
     @OptIn(UnstableApi::class)
     private suspend fun tryDirectClients(
         videoId: String,

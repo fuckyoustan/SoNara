@@ -187,9 +187,13 @@ object MusicPlayerUtils {
     private suspend fun fetchPlaybackData(videoId: String): Result<PlaybackData> {
         val startTime = System.currentTimeMillis()
         return runCatching {
-            val extraction = extractFollowingMove(videoId)
+            val prefs = loadAudioSelectionPreferences()
+            var extraction = extractFollowingMove(videoId)
+            if (findBestAudioFormat(extraction.audioFormats, prefs) == null) {
+                InnerTubeVideoStreamExtractor.extractSignedInAudio(videoId)?.let { extraction = it }
+            }
             val format =
-                findBestAudioFormat(extraction.audioFormats, loadAudioSelectionPreferences())
+                findBestAudioFormat(extraction.audioFormats, prefs)
                     ?: throw IOException("No playable audio format for $videoId via ${extraction.usedClient.clientName}")
             val streamUrl = format.url ?: throw IOException("Audio format ${format.itag} of $videoId has no url")
             val response = extraction.playerResponse
