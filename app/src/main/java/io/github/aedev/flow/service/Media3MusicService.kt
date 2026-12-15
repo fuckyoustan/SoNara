@@ -1064,6 +1064,19 @@ class Media3MusicService : MediaLibraryService() {
             playbackErrorLog.add(mediaId, error.errorCodeName, retryCountMap.getOrDefault(mediaId, 0))
         }
 
+        if (MusicPlayerUtils.isSabrOnly(error) && MusicPlayerUtils.hasSabrSession(mediaId)) {
+            // Signed-in only (age-restricted): rebuild the item so its source is the SABR session.
+            val index = playerIndexOf(failed)
+            if (index != MusicQueuePlanner.INDEX_UNSET) {
+                PlayerDiagnostics.logWarning(TAG, "music $mediaId plays as a SABR audio session")
+                player.replaceMediaItem(index, player.getMediaItemAt(index))
+                player.seekTo(index, failed.resumePositionMs)
+                player.prepare()
+                player.play()
+                return
+            }
+        }
+
         if (MusicLoadErrorPolicy.isUnavailable(error)) {
             Log.w(TAG, "$mediaId is unavailable on every client, skipping without retries")
             PlayerDiagnostics.logWarning(TAG, "music $mediaId unavailable on every client, skipped")

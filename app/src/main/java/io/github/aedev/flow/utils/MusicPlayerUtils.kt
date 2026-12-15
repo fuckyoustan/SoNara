@@ -47,6 +47,28 @@ object MusicPlayerUtils {
     // that never turns into an error.
     private const val RESOLVE_TIMEOUT_MS = 30_000L
 
+    /** A song that only plays as a SABR session, which the music player opens through [sabrSession]. */
+    class SabrOnlyException(
+        val videoId: String,
+    ) : IOException("$videoId plays only as a SABR session")
+
+    private class SabrAudioSession(
+        val info: io.github.aedev.flow.player.sabr.integration.SabrStreamInfo,
+        val at: Long,
+    )
+
+    private val sabrSessions = java.util.concurrent.ConcurrentHashMap<String, SabrAudioSession>()
+
+    /** The SABR session resolved for [videoId] while it is still fresh. */
+    fun sabrSession(videoId: String): io.github.aedev.flow.player.sabr.integration.SabrStreamInfo? =
+        sabrSessions[videoId]?.takeIf { System.currentTimeMillis() - it.at < SABR_SESSION_TTL_MS }?.info
+
+    fun hasSabrSession(videoId: String): Boolean = sabrSession(videoId) != null
+
+    fun isSabrOnly(error: Throwable): Boolean = generateSequence(error) { it.cause }.any { it is SabrOnlyException }
+
+    private const val SABR_SESSION_TTL_MS = 5 * 60_000L
+
     data class PlaybackData(
         val audioConfig: PlayerResponse.PlayerConfig.AudioConfig?,
         val videoDetails: PlayerResponse.VideoDetails?,
@@ -188,12 +210,14 @@ object MusicPlayerUtils {
         val startTime = System.currentTimeMillis()
         return runCatching {
             val prefs = loadAudioSelectionPreferences()
-            var extraction = extractFollowingMove(videoId)
-            if (findBestAudioFormat(extraction.audioFormats, prefs) == null) {
-                InnerTubeVideoStreamExtractor.extractSignedInAudio(videoId)?.let { extraction = it }
-            }
+            val extraction = extractFollowingMove(videoId)
             val format =
                 findBestAudioFormat(extraction.audioFormats, prefs)
+                    ?: extraction.sabrInfo?.let { info ->
+                        // Age-restricted songs are only served to the signed-in web client as a SABR session.
+                        sabrSessions[videoId] = SabrAudioSession(info, System.currentTimeMillis())
+                        throw SabrOnlyException(videoId)
+                    }
                     ?: throw IOException("No playable audio format for $videoId via ${extraction.usedClient.clientName}")
             val streamUrl = format.url ?: throw IOException("Audio format ${format.itag} of $videoId has no url")
             val response = extraction.playerResponse

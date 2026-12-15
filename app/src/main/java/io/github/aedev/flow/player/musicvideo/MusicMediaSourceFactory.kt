@@ -6,6 +6,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.MergingMediaSource
+import io.github.aedev.flow.player.sabr.integration.SabrMediaSourceFactory
 import io.github.aedev.flow.utils.MusicPlayerUtils
 
 /**
@@ -21,10 +22,33 @@ internal class MusicMediaSourceFactory(
     private val maxVideoHeight: () -> Int,
 ) : MediaSource.Factory by audio {
     override fun createMediaSource(mediaItem: MediaItem): MediaSource {
+        sabrSource(mediaItem)?.let { return it }
         val audioSource = audio.createMediaSource(mediaItem)
         if (!MusicVideoItems.showsVideo(mediaItem)) return audioSource
         val video = videoSource(mediaItem.mediaId) ?: return audioSource
         return MergingMediaSource(true, true, audioSource, video)
+    }
+
+    /** An age-restricted song: its signed-in SABR session, played as audio only. */
+    private fun sabrSource(mediaItem: MediaItem): MediaSource? {
+        val info = MusicPlayerUtils.sabrSession(mediaItem.mediaId) ?: return null
+        return try {
+            val result =
+                SabrMediaSourceFactory.create(
+                    info = info,
+                    videoId = mediaItem.mediaId,
+                    durationMs = info.durationMs,
+                    mediaId = mediaItem.mediaId,
+                    mediaMetadata = mediaItem.mediaMetadata,
+                    audioOnly = true,
+                )
+            result.orchestrator.start()
+            Log.d(TAG, "Playing ${mediaItem.mediaId} as a SABR audio session")
+            result.mediaSource
+        } catch (e: Exception) {
+            Log.w(TAG, "SABR audio source failed for ${mediaItem.mediaId}", e)
+            null
+        }
     }
 
     private fun videoSource(mediaId: String): MediaSource? {
