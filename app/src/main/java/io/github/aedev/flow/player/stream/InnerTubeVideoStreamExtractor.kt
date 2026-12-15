@@ -942,12 +942,28 @@ object InnerTubeVideoStreamExtractor {
             val decipheredFormats = rawFormats.decipherWhilePossible(videoId)
             primeRemoteNsigIfNeeded(videoId, decipheredFormats)
             val streamingPot = poToken.streamingDataPoToken.takeIf { it.isNotEmpty() }
+            val strictFormats = decipheredFormats.mapNotNull { it.withPlayableUrl(videoId, allowUntransformedN = false) }
+            // Signed-in age-gated media has no other route, so an audio ladder whose n-transform fails
+            // is still offered untransformed: throttled playback beats none for the music player.
             val playableFormats =
-                decipheredFormats
-                    .mapNotNull { it.withPlayableUrl(videoId, allowUntransformedN = false) }
-                    .let { formats ->
-                        if (streamingPot == null) formats else formats.map { it.withUrlPoToken(streamingPot) }
+                (
+                    if (strictFormats.none { it.isAudio } && signedInPlayback) {
+                        Log.w(
+                            TAG,
+                            "$label+SABR $videoId: audio n-transform failed on " +
+                                "${decipheredFormats.count { it.isAudio }}/${decipheredFormats.size} formats " +
+                                "(withUrl=${decipheredFormats.count { !it.url.isNullOrEmpty() }}); retrying audio untransformed",
+                        )
+                        strictFormats +
+                            decipheredFormats
+                                .filter { it.isAudio && !it.url.isNullOrEmpty() }
+                                .mapNotNull { it.withPlayableUrl(videoId, allowUntransformedN = true) }
+                    } else {
+                        strictFormats
                     }
+                ).let { formats ->
+                    if (streamingPot == null) formats else formats.map { it.withUrlPoToken(streamingPot) }
+                }
             val videoFormats = playableFormats.filter { !it.isAudio && it.height != null }
             val audioFormats = playableFormats.filter { it.isAudio }
 
