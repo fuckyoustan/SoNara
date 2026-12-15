@@ -32,6 +32,7 @@ internal class MusicMediaSourceFactory(
     /** An age-restricted song: its signed-in SABR session, played as audio only. */
     private fun sabrSource(mediaItem: MediaItem): MediaSource? {
         val info = MusicPlayerUtils.sabrSession(mediaItem.mediaId) ?: return null
+        Log.w(TAG, "SABR session at hand for ${mediaItem.mediaId}, building audio source")
         return try {
             val result =
                 SabrMediaSourceFactory.create(
@@ -43,7 +44,7 @@ internal class MusicMediaSourceFactory(
                     audioOnly = true,
                 )
             result.orchestrator.start()
-            Log.d(TAG, "Playing ${mediaItem.mediaId} as a SABR audio session")
+            Log.w(TAG, "Playing ${mediaItem.mediaId} as a SABR audio session")
             result.mediaSource
         } catch (e: Exception) {
             Log.w(TAG, "SABR audio source failed for ${mediaItem.mediaId}", e)

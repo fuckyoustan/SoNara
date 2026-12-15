@@ -1064,11 +1064,13 @@ class Media3MusicService : MediaLibraryService() {
             playbackErrorLog.add(mediaId, error.errorCodeName, retryCountMap.getOrDefault(mediaId, 0))
         }
 
-        if (MusicPlayerUtils.isSabrOnly(error) && MusicPlayerUtils.hasSabrSession(mediaId)) {
+        val sabrOnly = MusicPlayerUtils.isSabrOnly(error)
+        if (sabrOnly) {
             // Signed-in only (age-restricted): rebuild the item so its source is the SABR session.
-            val index = playerIndexOf(failed)
-            if (index != MusicQueuePlanner.INDEX_UNSET) {
-                PlayerDiagnostics.logWarning(TAG, "music $mediaId plays as a SABR audio session")
+            val index = playerIndexOf(failed).takeIf { it in 0 until player.mediaItemCount } ?: player.currentMediaItemIndex
+            val hasSession = MusicPlayerUtils.hasSabrSession(mediaId)
+            Log.w(TAG, "SABR-only $mediaId: session=$hasSession index=$index count=${player.mediaItemCount}")
+            if (hasSession && index in 0 until player.mediaItemCount) {
                 player.replaceMediaItem(index, player.getMediaItemAt(index))
                 player.seekTo(index, failed.resumePositionMs)
                 player.prepare()
