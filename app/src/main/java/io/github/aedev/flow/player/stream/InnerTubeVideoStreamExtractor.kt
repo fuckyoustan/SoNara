@@ -844,12 +844,14 @@ object InnerTubeVideoStreamExtractor {
                 }
             val anonymousResponse = requestPlayer(authenticated = false)
             // An age-restricted video answers LOGIN_REQUIRED to an anonymous request; the signed-in account can watch it.
-            val playerResponse =
+            val accountResponse =
                 if (anonymousResponse?.playabilityStatus?.status == "LOGIN_REQUIRED" && YouTube.useLoginForBrowse) {
-                    requestPlayer(authenticated = true) ?: anonymousResponse
+                    requestPlayer(authenticated = true)
                 } else {
-                    anonymousResponse
+                    null
                 }
+            val playerResponse = accountResponse ?: anonymousResponse
+            val signedInPlayback = accountResponse?.playabilityStatus?.status == "OK"
             if (playerResponse == null) {
                 failureReasons.add("$label: timeout or null response")
                 Log.w(TAG, "$label+SABR: player request timeout/null")
@@ -965,7 +967,9 @@ object InnerTubeVideoStreamExtractor {
             // A session plays on its own once GVS attests it, which only a page token achieves;
             // one on the jnn token is cut at a minute, so the ladder is better off trying the next
             // client than returning a result that only looks playable.
-            if ((videoFormats.isEmpty() || audioFormats.isEmpty()) && allowSessionOnly && pageToken != null) {
+            // An age-restricted video watched signed in has no other route: its direct formats fail the
+            // cipher/n step and every token-free client is refused, so the SABR session is what plays.
+            if ((videoFormats.isEmpty() || audioFormats.isEmpty()) && (signedInPlayback || (allowSessionOnly && pageToken != null))) {
                 PlayerDiagnostics.logWarning(TAG, "$label+SABR $videoId: playing the attested session alone")
                 return VideoExtractionResult(
                     videoFormats = emptyList(),
