@@ -6,6 +6,7 @@ import io.github.aedev.flow.data.model.Comment
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.model.VideoCollaborator
 import io.github.aedev.flow.innertube.models.AccountInfo
+import io.github.aedev.flow.innertube.models.Album
 import io.github.aedev.flow.innertube.models.AlbumItem
 import io.github.aedev.flow.innertube.models.Artist
 import io.github.aedev.flow.innertube.models.ArtistItem
@@ -1325,10 +1326,13 @@ object YouTube {
                     album = albumItem,
                     songs =
                         if (withSongs) {
-                            albumSongs(
-                                playlistId,
-                                albumItem,
-                            ).getOrThrow()
+                            val shelf = albumSongs(playlistId, albumItem)
+                            shelf.getOrNull().orEmpty().ifEmpty {
+                                // The album's own track shelf came back empty or unreadable: its playlist lists the same songs.
+                                Log.w("AlbumPage", "$browseId: album shelf gave no songs (${shelf.exceptionOrNull()}); reading playlist $playlistId")
+                                val inAlbum = Album(albumItem.title, albumItem.browseId)
+                                playlist(playlistId).getOrNull()?.songs.orEmpty().map { it.copy(album = inAlbum) }
+                            }
                         } else {
                             emptyList()
                         },
