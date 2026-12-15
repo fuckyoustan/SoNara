@@ -543,6 +543,7 @@ object InnerTubeVideoStreamExtractor {
                 listOf(YouTubeClient.WEB_REMIX, YouTubeClient.TVHTML5, YouTubeClient.TVHTML5_SIMPLY_EMBEDDED_PLAYER),
                 reasons,
                 allowUntransformedN = true,
+                poTokenIdentity = YouTube.dataSyncId?.takeIf { it.isNotBlank() },
             )?.takeIf { r -> r.audioFormats.any { !it.url.isNullOrEmpty() } }
         PlayerDiagnostics.logWarning(
             TAG,
@@ -559,6 +560,7 @@ object InnerTubeVideoStreamExtractor {
         allowUntransformedN: Boolean = false,
         liveDetected: BooleanArray? = null,
         retryTimeoutOnce: Boolean = false,
+        poTokenIdentity: String? = null,
     ): VideoExtractionResult? =
         coroutineScope {
             val sts: Int? =
@@ -573,7 +575,13 @@ object InnerTubeVideoStreamExtractor {
             // Skipped when no client here can carry the token: minting only to cancel it left the
             // shared BotGuard session needing a fresh attestation on the next open.
             val mintable = clients.any { it.attestation == AttestationPlatform.WEB }
-            val mint = if (mintable) async { WebPoTokenSession.mintBounded(videoId) } else null
+            val mint =
+                when {
+                    !mintable -> null
+                    // A signed-in session's token is graded against the account, not the anonymous visitor.
+                    poTokenIdentity != null -> async { WebPoTokenSession.mintForVisitorData(videoId, poTokenIdentity) }
+                    else -> async { WebPoTokenSession.mintBounded(videoId) }
+                }
             var mintLogged = false
 
             suspend fun awaitMint(): PoTokenResult? {
