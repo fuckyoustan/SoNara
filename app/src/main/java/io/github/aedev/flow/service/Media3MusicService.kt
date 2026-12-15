@@ -97,6 +97,7 @@ import io.github.aedev.flow.player.error.StreamDenialKind
 import io.github.aedev.flow.player.factory.LoadControlFactory
 import io.github.aedev.flow.player.isVideoListItem
 import io.github.aedev.flow.player.musicvideo.MusicMediaSourceFactory
+import io.github.aedev.flow.player.musicvideo.MusicSabrSessions
 import io.github.aedev.flow.player.musicvideo.MusicVideoFormats
 import io.github.aedev.flow.player.musicvideo.MusicVideoSwitch
 import io.github.aedev.flow.player.refreshSessionArtwork
@@ -133,6 +134,7 @@ import kotlin.math.min
 @AndroidEntryPoint
 class Media3MusicService : MediaLibraryService() {
     companion object {
+        private const val SABR_PLAYHEAD_TICK_MS = 1000L
         private const val TAG = "Media3MusicService"
         internal const val ACTION_TOGGLE_SHUFFLE = "ACTION_TOGGLE_SHUFFLE"
         internal const val ACTION_TOGGLE_REPEAT = "ACTION_TOGGLE_REPEAT"
@@ -864,6 +866,15 @@ class Media3MusicService : MediaLibraryService() {
         player.addAnalyticsListener(MusicPlaybackDiagnostics(player, lifecycleScope))
         pauseLog = MusicPauseLog(player)
         player.addAnalyticsListener(pauseLog)
+        // An age-restricted song streams over SABR, whose server paces itself to this position.
+        lifecycleScope.launch {
+            while (true) {
+                kotlinx.coroutines.delay(SABR_PLAYHEAD_TICK_MS)
+                if (player.isPlaying) {
+                    MusicSabrSessions.updatePlayhead(player.currentMediaItem?.mediaId, player.currentPosition)
+                }
+            }
+        }
         player.addAnalyticsListener(
             object : AnalyticsListener {
                 override fun onPlayerError(
@@ -1627,6 +1638,7 @@ class Media3MusicService : MediaLibraryService() {
     }
 
     override fun onDestroy() {
+        MusicSabrSessions.releaseAll()
         MusicServiceState.isRunning = false
         if (::mediaLibrarySession.isInitialized) {
             sessionSlot.clear(mediaLibrarySession)
