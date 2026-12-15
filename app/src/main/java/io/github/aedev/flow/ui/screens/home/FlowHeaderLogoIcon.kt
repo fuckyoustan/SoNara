@@ -15,6 +15,8 @@ import androidx.compose.ui.graphics.vector.PathParser
 // SoNara mark (sun disc and sound-wave bars) as SVG path data — a single unbreakable token, so the line-length rule cannot be satisfied by wrapping.
 @Suppress("ktlint:standard:max-line-length")
 private const val FLOW_LOGO_BG_PATH = "M12,2A10,10 0 1,1 12,22A10,10 0 1,1 12,2Z"
+
+@Suppress("ktlint:standard:max-line-length")
 private const val FLOW_LOGO_GLYPH_PATH = "M5.27,11.53a0.53,0.53 0 0 1 1.05,0V12.47a0.53,0.53 0 0 1 -1.05,0ZM6.82,10.03a0.53,0.53 0 0 1 1.05,0V13.97a0.53,0.53 0 0 1 -1.05,0ZM8.38,8.53a0.53,0.53 0 0 1 1.05,0V15.47a0.53,0.53 0 0 1 -1.05,0ZM9.92,10.03a0.53,0.53 0 0 1 1.05,0V13.97a0.53,0.53 0 0 1 -1.05,0ZM11.47,7.03a0.53,0.53 0 0 1 1.05,0V16.98a0.53,0.53 0 0 1 -1.05,0ZM13.03,9.53a0.53,0.53 0 0 1 1.05,0V14.47a0.53,0.53 0 0 1 -1.05,0ZM14.58,8.03a0.53,0.53 0 0 1 1.05,0V15.97a0.53,0.53 0 0 1 -1.05,0ZM16.12,10.53a0.53,0.53 0 0 1 1.05,0V13.47a0.53,0.53 0 0 1 -1.05,0ZM17.68,11.53a0.53,0.53 0 0 1 1.05,0V12.47a0.53,0.53 0 0 1 -1.05,0Z"
 
 @Suppress("ktlint:standard:max-line-length")
@@ -27,7 +29,7 @@ internal fun Modifier.homeLogoClicks(
     longClickLabel: String,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
-): Modifier = combinedClickable(onClickLabel = clickLabel, onLongClickLabel = longClickLabel, onClick = onClick, onLongClick = onLongClick)
+): Modifier = combinedClickable(onClickLabel = clickLabel, longClickLabel = longClickLabel, onClick = onClick, onLongClick = onLongClick)
 
 @Composable
 internal fun FlowHeaderLogoIcon(

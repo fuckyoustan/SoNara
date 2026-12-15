@@ -20,11 +20,18 @@ private val KEY_SESSION = stringPreferencesKey("session")
 private val KEY_PROFILE = stringPreferencesKey("profile")
 private val KEY_PROMPT_ANSWERED = booleanPreferencesKey("prompt_answered")
 
-/** What a Google sign-in leaves behind: the YouTube cookies and the account id YouTube acts on behalf of. */
+/**
+ * What a Google sign-in leaves behind, Metrolist method: the YouTube cookies, the visitor id, the
+ * account id YouTube acts on behalf of, the session index, and the brand channel page id when the
+ * session acts as one.
+ */
 @Serializable
 data class GoogleSession(
     val cookie: String,
     val dataSyncId: String? = null,
+    val visitorData: String? = null,
+    val authUser: String? = null,
+    val delegatedSessionId: String? = null,
 )
 
 /** The account header YouTube returns for a session; shown in settings, never used to authenticate. */

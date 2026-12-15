@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
 import io.github.aedev.flow.data.music.PlaylistRepository as MusicPlaylistRepository
@@ -51,6 +52,15 @@ class GoogleLibrarySync
         private val lock = Mutex()
         private val _syncing = MutableStateFlow(false)
         val syncing: StateFlow<Boolean> = _syncing.asStateFlow()
+
+        /** Set before the first launch-time sync runs, so a second caller reuses it instead of repeating it. */
+        private val syncedThisLaunch = AtomicBoolean(false)
+
+        /** The first sync of a launch; null for every later caller, which keeps its report. */
+        suspend fun syncOncePerLaunch(): GoogleSyncReport? {
+            if (!syncedThisLaunch.compareAndSet(false, true)) return null
+            return sync()
+        }
 
         suspend fun sync(): GoogleSyncReport =
             lock.withLock {
