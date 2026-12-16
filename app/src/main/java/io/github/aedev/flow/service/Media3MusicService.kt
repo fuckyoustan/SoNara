@@ -1082,7 +1082,11 @@ class Media3MusicService : MediaLibraryService() {
             val hasSession = MusicPlayerUtils.hasSabrSession(mediaId)
             Log.w(TAG, "SABR-only $mediaId: session=$hasSession index=$index count=${player.mediaItemCount}")
             if (hasSession && index in 0 until player.mediaItemCount) {
-                player.replaceMediaItem(index, player.getMediaItemAt(index))
+                // Removed and added again rather than replaced in place, so the item is certain to be
+                // handed to the source factory, which now finds the song's SABR session.
+                val item = player.getMediaItemAt(index)
+                player.removeMediaItem(index)
+                player.addMediaItem(index, item)
                 player.seekTo(index, failed.resumePositionMs)
                 player.prepare()
                 player.play()

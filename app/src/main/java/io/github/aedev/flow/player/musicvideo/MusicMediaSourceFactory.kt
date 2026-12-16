@@ -21,7 +21,9 @@ internal class MusicMediaSourceFactory(
     private val maxVideoHeight: () -> Int,
 ) : MediaSource.Factory by audio {
     override fun createMediaSource(mediaItem: MediaItem): MediaSource {
-        sabrSource(mediaItem)?.let { return it }
+        val sabr = sabrSource(mediaItem)
+        Log.w(TAG, "source for ${mediaItem.mediaId}: ${if (sabr != null) "SABR session" else "direct"}")
+        sabr?.let { return it }
         val audioSource = audio.createMediaSource(mediaItem)
         if (!MusicVideoItems.showsVideo(mediaItem)) return audioSource
         val video = videoSource(mediaItem.mediaId) ?: return audioSource
