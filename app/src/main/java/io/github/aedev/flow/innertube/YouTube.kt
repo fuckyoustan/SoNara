@@ -175,6 +175,7 @@ import kotlin.random.Random
 object YouTube {
     private val innerTube = InnerTube()
     private val bodyGate = InnerTubeBodyGate()
+    private const val SLOW_COMMENTS_MS = 1_500L
     private const val CHANNEL_VIDEOS_PARAMS = "EgZ2aWRlb3PyBgQKAjoA"
     private const val CHANNEL_LIVE_PARAMS = "EgdzdHJlYW1z8gYECgJ6AA%3D%3D"
     private const val CHANNEL_POSTS_PARAMS = "EgVwb3N0c_IGBAoCSgA="
@@ -2411,10 +2412,20 @@ object YouTube {
         ownVideoId: String?,
     ): Result<VideoCommentsPage> =
         runCatching {
-            innerTube
-                .nextWatch(continuation = continuation, authenticated = ownVideoId != null && ownVideoId in signedInWatchVideos)
-                .parsedJson()
-                .toVideoCommentsPage(ownVideoId)
+            val startedAt = System.currentTimeMillis()
+            val response =
+                innerTube.nextWatch(continuation = continuation, authenticated = ownVideoId != null && ownVideoId in signedInWatchVideos)
+            val fetched = System.currentTimeMillis()
+            val page = response.parsedJson().toVideoCommentsPage(ownVideoId)
+            val done = System.currentTimeMillis()
+            if (done - startedAt >= SLOW_COMMENTS_MS) {
+                Log.w(
+                    "Comments",
+                    "page of ${page.comments.size} took ${done - startedAt}ms: " +
+                        "request ${fetched - startedAt}ms, parse ${done - fetched}ms",
+                )
+            }
+            page
         }
 
     /** YouTube's Timed comments for the section [continuation] opens, in playback order. */
