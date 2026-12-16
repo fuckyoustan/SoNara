@@ -103,7 +103,12 @@ fun ProfileTopBarAction(
         )
 
     val activity = context as? ComponentActivity
-    val google = activity?.let { hiltViewModel<GoogleLoginViewModel>(it) }?.state?.collectAsStateWithLifecycle()?.value
+    val google =
+        activity
+            ?.let { hiltViewModel<GoogleLoginViewModel>(it) }
+            ?.state
+            ?.collectAsStateWithLifecycle()
+            ?.value
     val googlePhoto = google?.profile?.thumbnailUrl?.takeIf { google.signedIn && it.isNotBlank() }
 
     IconButton(onClick = { open = true }, modifier = Modifier.semantics { contentDescription = description }) {

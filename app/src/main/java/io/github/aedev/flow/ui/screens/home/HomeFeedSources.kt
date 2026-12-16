@@ -97,7 +97,7 @@ class HomeFeedSources
                     }?.filter { !it.isShort && it.id.isNotBlank() }
                         ?.distinctBy { it.id }
                         ?.also { accountFeed = now to it }
-                    .orEmpty()
+                        .orEmpty()
             return videos.mapIndexed { index, video ->
                 GraphCandidate(
                     video = video,
@@ -130,7 +130,7 @@ class HomeFeedSources
             return if (disliked.isEmpty()) this else filterNot { it.id in disliked }
         }
 
-        /** Seeds for lasting interests: likes, saved playlists and the watches older than the recent window. */
+        /** Seeds for lasting interests: likes, saved playlists and the history older than the recent window. */
         suspend fun longTermSeedInputs(): List<GraphSeedInput> {
             val olderHistory =
                 runCatching {
