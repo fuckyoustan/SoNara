@@ -12,6 +12,7 @@ import io.github.aedev.flow.data.recommendation.GraphSeedSelector
 import io.github.aedev.flow.data.recommendation.GraphSeedSource
 import io.github.aedev.flow.data.recommendation.NeighbourChannels
 import io.github.aedev.flow.data.repository.YouTubeRepository
+import io.github.aedev.flow.innertube.YouTube
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -24,6 +25,10 @@ import javax.inject.Inject
 
 private const val RELATED_TTL_MS = 45L * 60L * 1000L
 private const val RELATED_FETCH_CONCURRENCY = 3
+private const val ACCOUNT_FEED_TTL_MS = 10 * 60 * 1000L
+private const val ACCOUNT_FEED_TIMEOUT_MS = 15_000L
+private const val ACCOUNT_FEED_PAGES = 5
+private const val ACCOUNT_SEED_ID = "account"
 private const val RELATED_FETCH_TIMEOUT_MS = 4_000L
 
 // Related lists of followed uploads fetched per Home load to teach co-watch; each upload is used once.
@@ -62,6 +67,49 @@ class HomeFeedSources
         private val relatedCache = ConcurrentHashMap<String, CachedRelated>()
         private val relatedSemaphore = Semaphore(RELATED_FETCH_CONCURRENCY)
         private val savedSeedCooldown = ConcurrentHashMap<String, Long>()
+
+        @Volatile private var accountFeed: Pair<Long, List<Video>>? = null
+
+        /**
+         * What YouTube itself recommends to the signed-in account, as related-lane candidates. Empty
+         * when signed out or when the account's feed cannot be read, so Home then falls back to its own
+         * lanes unchanged.
+         */
+        internal suspend fun accountRecommendations(): List<GraphCandidate> {
+            if (!YouTube.useLoginForBrowse) return emptyList()
+            val now = System.currentTimeMillis()
+            val cached = accountFeed?.takeIf { now - it.first < ACCOUNT_FEED_TTL_MS }?.second
+            val videos =
+                cached
+                    ?: withTimeoutOrNull(ACCOUNT_FEED_TIMEOUT_MS) {
+                        // The first page is a dozen cards; a few more pages make the account's taste most of Home.
+                        val pages = ArrayList<Video>()
+                        var token: String? = null
+                        repeat(ACCOUNT_FEED_PAGES) { page ->
+                            val result =
+                                (if (page == 0) YouTube.accountFeedPage("FEwhat_to_watch") else YouTube.accountFeedPage("", token))
+                                    .getOrNull() ?: return@repeat
+                            pages += result.videos
+                            token = result.continuation
+                            if (token == null) return@withTimeoutOrNull pages.toList()
+                        }
+                        pages.toList()
+                    }?.filter { !it.isShort && it.id.isNotBlank() }
+                        ?.distinctBy { it.id }
+                        ?.also { accountFeed = now to it }
+                        .orEmpty()
+            return videos.mapIndexed { index, video ->
+                GraphCandidate(
+                    video = video,
+                    seedId = ACCOUNT_SEED_ID,
+                    seedScore = 1.0,
+                    graphRank = index,
+                    seedCluster = ACCOUNT_SEED_ID,
+                    seedResultCount = videos.size,
+                    hitCount = 2,
+                )
+            }
+        }
 
         suspend fun historySeedInputs(): List<GraphSeedInput> =
             graphSeedInputsFromHistory(viewHistory.getRecentVideoHistory(HISTORY_SEED_MAX, includeShorts = false))

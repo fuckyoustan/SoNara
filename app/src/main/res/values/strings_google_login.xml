@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="google_login_complete_sign_in">Complete sign-in</string>
+    <string name="google_login_choose_channel">Choose a channel</string>
+    <string name="google_login_choose_channel_summary">This Google account can act as more than one YouTube channel. Choose the one SoNara should use.</string>
+    <string name="google_login_continue">Continue</string>
+    <string name="google_login_failed">Sign-in failed. Go back and try again.</string>
+    <string name="google_token_login_title">Sign in with token</string>
+    <string name="google_token_login_summary">Paste a sign-in token from another device or export</string>
+    <string name="google_token_login_body">The token holds the YouTube session: its cookies, visitor id and account id. Pasting a token here signs SoNara in with it, once it is validated.</string>
+    <string name="google_token_login_hint">Paste the token here</string>
+    <string name="google_token_login_save">Save</string>
+    <string name="google_token_login_failed">The token could not be signed in with. Check it and try again.</string>
+    <string name="google_account_expired_title">Sign-in expired</string>
+    <string name="google_account_expired_body">The YouTube session ended. Sign in again to keep your playlists and likes.</string>
+</resources>

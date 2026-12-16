@@ -197,7 +197,7 @@ data class AlbumPage(
                         ?.runs
                         ?.firstOrNull()
                         ?.text
-                        ?.parseTime() ?: return null,
+                        ?.parseTime(),
                 musicVideoType = renderer.musicVideoType,
                 thumbnail = renderer.thumbnail?.musicThumbnailRenderer?.getThumbnailUrl() ?: album?.thumbnail!!,
                 explicit =

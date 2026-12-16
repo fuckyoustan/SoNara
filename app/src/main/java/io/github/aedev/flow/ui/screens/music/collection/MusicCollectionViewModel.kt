@@ -160,6 +160,13 @@ class MusicCollectionViewModel
                             state.copy(details = current.appending(tracks, next), isLoadingMore = false)
                         }
                     }
+                    // Once the last page is in, a saved playlist's stored copy follows what was just loaded.
+                    val finished = _state.value
+                    val loaded = finished.details
+                    if (finished.isSaved && loaded != null && loaded.continuation == null && loaded.tracks.isNotEmpty()) {
+                        runCatching { playlists.syncSavedPlaylistVideos(collectionId, loaded.tracks.map { it.toStoredVideo() }) }
+                            .onFailure { Log.w(TAG, "Loaded songs of $collectionId not stored", it) }
+                    }
                 }
         }
 
@@ -475,6 +482,12 @@ class MusicCollectionViewModel
             _state.update { it.copy(details = remote) }
             recordInGraph(remote)
             val savedIds = videos.map { it.id }
+            // A saved playlist with nothing stored lists as "0 lagu" in the library until a complete load; its
+            // first page costs nothing to keep, and a later complete load still replaces it.
+            if (savedIds.isEmpty() && remote.tracks.isNotEmpty()) {
+                runCatching { playlists.syncSavedPlaylistVideos(collectionId, remote.tracks.map { it.toStoredVideo() }) }
+                    .onFailure { Log.w(TAG, "First page of $collectionId not stored", it) }
+            }
             val complete =
                 when {
                     remote.continuation == null -> remote

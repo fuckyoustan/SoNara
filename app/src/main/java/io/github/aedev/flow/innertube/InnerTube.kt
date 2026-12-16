@@ -83,8 +83,29 @@ class InnerTube {
         set(value) {
             field = value
             cookieMap = if (value == null) emptyMap() else parseCookieString(value)
+            sessionExpiryNotified = false
         }
     private var cookieMap = emptyMap<String, String>()
+
+    /**
+     * The signed-in account's index in the browser session (YouTube's SESSION_INDEX), sent as
+     * X-Goog-AuthUser. Metrolist method: the sign-in page hands it over together with the cookies.
+     */
+    var authUser: String = "0"
+        set(value) {
+            field = value.filter { it.isDigit() }.ifBlank { "0" }
+        }
+
+    /** Page id of a brand channel the session acts as, sent as X-Goog-PageId; null for the personal account. */
+    var delegatedSessionId: String? = null
+
+    /**
+     * Fired once per session when an authenticated request comes back 401 while an account is
+     * signed in: the stored session has expired. Metrolist method: the session is invalidated and
+     * the user is told to sign in again, instead of every request failing silently.
+     */
+    var onSessionExpired: (() -> Unit)? = null
+    private var sessionExpiryNotified = false
 
     var proxy: Proxy? = null
         set(value) {
@@ -209,7 +230,21 @@ class InnerTube {
 
     private val retry = InnerTubeRetry(hasActiveNetwork = ::hasActiveNetwork)
 
-    private suspend fun <T : Any> withRetry(block: suspend () -> T): T = retry.run(block)
+    private suspend fun <T : Any> withRetry(block: suspend () -> T): T =
+        try {
+            retry.run(block)
+        } catch (e: ClientRequestException) {
+            notifySessionExpired(e)
+            throw e
+        }
+
+    /** Metrolist method: a 401 while signed in is an expired session, reported once until the cookie changes. */
+    private fun notifySessionExpired(e: ClientRequestException) {
+        if (e.response.status != HttpStatusCode.Unauthorized) return
+        if (cookie.isNullOrBlank() || !useLoginForBrowse || sessionExpiryNotified) return
+        sessionExpiryNotified = true
+        onSessionExpired?.invoke()
+    }
 
     private fun hasActiveNetwork(): Boolean =
         runCatching {
@@ -235,6 +270,8 @@ class InnerTube {
             if (setLogin && client.loginSupported) {
                 cookie?.let { cookie ->
                     append("cookie", cookie)
+                    append("X-Goog-AuthUser", authUser)
+                    delegatedSessionId?.let { append("X-Goog-PageId", it) }
                     if ("SAPISID" !in cookieMap) return@let
                     val currentTime = System.currentTimeMillis() / 1000
                     val sapisidHash = sha1("$currentTime ${cookieMap["SAPISID"]} $origin")
@@ -330,12 +367,14 @@ class InnerTube {
 
     private suspend fun webBrowse(
         client: YouTubeClient,
+        authenticated: Boolean = false,
         body: (String?) -> BrowseBody,
-    ) = mainSitePost(client, "browse", body)
+    ) = mainSitePost(client, "browse", authenticated, body)
 
     private suspend inline fun <reified T> mainSitePost(
         client: YouTubeClient,
         path: String,
+        authenticated: Boolean = false,
         crossinline body: (String?) -> T,
     ) = withRetry {
         withVisitorDataFallback { requestVisitorData ->
@@ -345,7 +384,23 @@ class InnerTube {
                     append("X-YouTube-Client-Version", client.clientVersion)
                     append("X-Origin", YouTubeClient.ORIGIN_YOUTUBE)
                     append("Referer", YouTubeClient.REFERER_YOUTUBE)
-                    requestVisitorData?.let { append("X-Goog-Visitor-Id", it) }
+                    // Signed-in requests must not carry the anonymous visitor id, or the site answers for the visitor.
+                    if (!(authenticated && useLoginForBrowse && cookie != null)) {
+                        requestVisitorData?.let { append("X-Goog-Visitor-Id", it) }
+                    }
+                    // A signed-in account's private playlists and library only answer to its own cookies.
+                    if (authenticated && useLoginForBrowse) {
+                        cookie?.let { cookie ->
+                            append("cookie", cookie)
+                            append("X-Goog-AuthUser", authUser)
+                            delegatedSessionId?.let { append("X-Goog-PageId", it) }
+                            cookieMap["SAPISID"]?.let { sapisid ->
+                                val currentTime = System.currentTimeMillis() / 1000
+                                val hash = sha1("$currentTime $sapisid ${YouTubeClient.ORIGIN_YOUTUBE}")
+                                append("Authorization", "SAPISIDHASH ${currentTime}_$hash")
+                            }
+                        }
+                    }
                 }
                 contentType(ContentType.Application.Json)
                 userAgent(client.userAgent)
@@ -391,9 +446,10 @@ class InnerTube {
         channelId: String? = null,
         params: String? = null,
         continuation: String? = null,
-    ) = webBrowse(client) { requestVisitorData ->
+        authenticated: Boolean = false,
+    ) = webBrowse(client, authenticated) { requestVisitorData ->
         BrowseBody(
-            context = client.toContext(locale, requestVisitorData, null),
+            context = client.toContext(locale, requestVisitorData, if (authenticated && useLoginForBrowse) dataSyncId else null),
             browseId = if (continuation == null) channelId else null,
             params = if (continuation == null) params else null,
             continuation = continuation,
@@ -534,6 +590,20 @@ class InnerTube {
         }
     }
 
+    /** The signed-in account's cookie and SAPISIDHASH, for the few requests that must be answered as the account. */
+    private fun HttpRequestBuilder.accountHeaders(origin: String) {
+        val account = cookie ?: return
+        headers {
+            append("cookie", account)
+            append("X-Goog-AuthUser", authUser)
+            delegatedSessionId?.let { append("X-Goog-PageId", it) }
+            cookieMap["SAPISID"]?.let { sapisid ->
+                val now = System.currentTimeMillis() / 1000
+                append("Authorization", "SAPISIDHASH ${now}_${sha1("$now $sapisid $origin")}")
+            }
+        }
+    }
+
     /**
      * The attested main-site player request behind the SABR path.
      *
@@ -550,6 +620,7 @@ class InnerTube {
         cpn: String?,
         reloadToken: String? = null,
         client: YouTubeClient = YouTubeClient.WEB,
+        authenticated: Boolean = false,
     ) = withRetry {
         httpClient.post("https://www.youtube.com/youtubei/v1/player") {
             headers {
@@ -559,6 +630,17 @@ class InnerTube {
                 append("X-Origin", "https://www.youtube.com")
                 append("Referer", "https://www.youtube.com/")
                 visitorData?.let { append("X-Goog-Visitor-Id", it) }
+                // Only for a video that asked for a sign-in (age-restricted): the account's cookies answer it.
+                if (authenticated) {
+                    cookie?.let { cookie ->
+                        append("cookie", cookie)
+                        cookieMap["SAPISID"]?.let { sapisid ->
+                            val now = System.currentTimeMillis() / 1000
+                            append("Authorization", "SAPISIDHASH ${now}_${sha1("$now $sapisid https://www.youtube.com")}")
+                        }
+                        append("X-Goog-AuthUser", "0")
+                    }
+                }
             }
             contentType(ContentType.Application.Json)
             userAgent(client.userAgent)
@@ -618,6 +700,13 @@ class InnerTube {
         }
     }
 
+    private fun isAccountBrowseId(browseId: String): Boolean =
+        browseId.startsWith("FEmusic_liked") ||
+            browseId.startsWith("FEmusic_library") ||
+            browseId.startsWith("FEmusic_history") ||
+            browseId.startsWith("FEmusic_recently_played") ||
+            browseId in setOf("VLLM", "VLSE", "VLWL", "VLLL")
+
     suspend fun browse(
         client: YouTubeClient,
         browseId: String? = null,
@@ -626,15 +715,18 @@ class InnerTube {
         setLogin: Boolean = false,
         formData: BrowseBody.FormData? = null,
     ) = withRetry {
+        // Signed in, only account pages and their continuations carry the cookies. Albums, artists and
+        // public playlists answer a signed-in request in shapes the parsers do not read, so they stay anonymous.
+        val login = setLogin || (useLoginForBrowse && (browseId == null || isAccountBrowseId(browseId)))
         httpClient.post("browse") {
-            ytClient(client, setLogin = setLogin || useLoginForBrowse)
+            ytClient(client, setLogin = login)
             setBody(
                 BrowseBody(
                     context =
                         client.toContext(
                             locale,
                             visitorData,
-                            if (setLogin || useLoginForBrowse) dataSyncId else null,
+                            if (login) dataSyncId else null,
                         ),
                     browseId = browseId,
                     params = params,
@@ -725,10 +817,12 @@ class InnerTube {
         videoId: String? = null,
         continuation: String? = null,
         playlistId: String? = null,
+        authenticated: Boolean = false,
     ) = withRetry {
         val client = webClients.live(YouTubeClient.WEB)
         httpClient.post("https://www.youtube.com/youtubei/v1/next") {
             webYouTubeHeaders(client)
+            if (authenticated) accountHeaders("https://www.youtube.com")
             setBody(
                 NextBody(
                     context = client.toContext(locale, visitorData, null),
@@ -933,6 +1027,19 @@ class InnerTube {
         httpClient.post("account/account_menu") {
             ytClient(client, setLogin = true)
             setBody(AccountMenuBody(client.toContext(locale, visitorData, dataSyncId)))
+        }
+
+    /** Lists the account's channels (personal and brand). Method ported from Metrolist (innertubex). */
+    suspend fun accountsList(client: YouTubeClient) =
+        httpClient.post("account/accounts_list") {
+            ytClient(client, setLogin = true)
+            setBody(
+                AccountsListBody(
+                    context = client.toContext(locale, visitorData, null),
+                    requestType = "ACCOUNTS_LIST_REQUEST_TYPE_CHANNEL_SWITCHER",
+                    callCircumstance = "SWITCHING_USERS_FULL",
+                ),
+            )
         }
 
     suspend fun likeVideo(

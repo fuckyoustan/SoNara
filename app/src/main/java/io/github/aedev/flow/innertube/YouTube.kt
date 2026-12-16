@@ -6,6 +6,7 @@ import io.github.aedev.flow.data.model.Comment
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.model.VideoCollaborator
 import io.github.aedev.flow.innertube.models.AccountInfo
+import io.github.aedev.flow.innertube.models.Album
 import io.github.aedev.flow.innertube.models.AlbumItem
 import io.github.aedev.flow.innertube.models.Artist
 import io.github.aedev.flow.innertube.models.ArtistItem
@@ -33,6 +34,7 @@ import io.github.aedev.flow.innertube.models.getContinuation
 import io.github.aedev.flow.innertube.models.getItems
 import io.github.aedev.flow.innertube.models.oddElements
 import io.github.aedev.flow.innertube.models.response.AccountMenuResponse
+import io.github.aedev.flow.innertube.models.response.AccountsListResponse
 import io.github.aedev.flow.innertube.models.response.BrowseResponse
 import io.github.aedev.flow.innertube.models.response.ChannelVideosResponse
 import io.github.aedev.flow.innertube.models.response.CreatePlaylistResponse
@@ -48,6 +50,7 @@ import io.github.aedev.flow.innertube.models.response.PlayerResponse
 import io.github.aedev.flow.innertube.models.response.ResolveUrlResponse
 import io.github.aedev.flow.innertube.models.response.SearchResponse
 import io.github.aedev.flow.innertube.models.response.channelVideoCountText
+import io.github.aedev.flow.innertube.pages.AccountFeedPage
 import io.github.aedev.flow.innertube.pages.AlbumPage
 import io.github.aedev.flow.innertube.pages.ArtistItemsContinuationPage
 import io.github.aedev.flow.innertube.pages.ArtistItemsPage
@@ -128,6 +131,7 @@ import io.github.aedev.flow.innertube.pages.search.toSearchResultsPage
 import io.github.aedev.flow.innertube.pages.stringOrNull
 import io.github.aedev.flow.innertube.pages.throwIfRefused
 import io.github.aedev.flow.innertube.pages.timedLyricLines
+import io.github.aedev.flow.innertube.pages.toAccountFeedPage
 import io.github.aedev.flow.innertube.pages.toCommentRepliesPage
 import io.github.aedev.flow.innertube.pages.toLiveMetadataUpdate
 import io.github.aedev.flow.innertube.pages.toMixPlaylistPage
@@ -205,6 +209,27 @@ object YouTube {
         get() = innerTube.cookie
         set(value) {
             innerTube.cookie = value
+        }
+
+    /** The signed-in account's index (YouTube's SESSION_INDEX). Metrolist method: sent as X-Goog-AuthUser. */
+    var authUser: String
+        get() = innerTube.authUser
+        set(value) {
+            innerTube.authUser = value
+        }
+
+    /** Brand channel page id, sent as X-Goog-PageId; null for the personal account. */
+    var delegatedSessionId: String?
+        get() = innerTube.delegatedSessionId
+        set(value) {
+            innerTube.delegatedSessionId = value
+        }
+
+    /** Fired once when an authenticated request is refused with 401: the stored session has expired. */
+    var onSessionExpired: (() -> Unit)?
+        get() = innerTube.onSessionExpired
+        set(value) {
+            innerTube.onSessionExpired = value
         }
     var proxy: Proxy?
         get() = innerTube.proxy
@@ -866,8 +891,39 @@ object YouTube {
                     channelId = "VL$playlistId".takeIf { continuation == null },
                     params = params.takeIf { continuation == null },
                     continuation = continuation,
+                    authenticated = true,
                 )
             response.parsedJson().toVideoPlaylistPage()
+        }
+
+    /**
+     * One of the signed-in account's own lists, by browse id: `FEwhat_to_watch` (recommendations),
+     * `FEhistory` or `FEchannels` (subscriptions). Needs [useLoginForBrowse]; signed out, the site
+     * answers with a sign-in prompt and the page comes back empty.
+     */
+    suspend fun accountFeedPage(
+        browseId: String,
+        continuation: String? = null,
+    ): Result<AccountFeedPage> =
+        runCatching {
+            innerTube
+                .channelBrowse(
+                    client = currentWebClient(),
+                    channelId = browseId.takeIf { continuation == null },
+                    continuation = continuation,
+                    authenticated = true,
+                ).parsedJson()
+                .let { json ->
+                    json.toAccountFeedPage().also { page ->
+                        // YouTube marks a request it recognised as signed in; without it the feed is the generic one.
+                        val signedIn = Regex("\"key\":\"logged_in\",\"value\":\"(\\d)\"").find(json.toString())?.groupValues?.get(1)
+                        Log.w("AccountFeed", "$browseId logged_in=$signedIn videos=${page.videos.size} channels=${page.channels.size}")
+                        if (page.videos.isEmpty() && page.channels.isEmpty()) {
+                            // The shape of an empty answer is what tells a changed layout from a signed-out one.
+                            Log.w("AccountFeed", "$browseId came back empty: ${json.toString().take(400)}")
+                        }
+                    }
+                }
         }
 
     /** A mix's queue, which is the only list of it: the playlist browse refuses mixes. */
@@ -1292,10 +1348,20 @@ object YouTube {
                     album = albumItem,
                     songs =
                         if (withSongs) {
-                            albumSongs(
-                                playlistId,
-                                albumItem,
-                            ).getOrThrow()
+                            val shelf = albumSongs(playlistId, albumItem)
+                            shelf.getOrNull().orEmpty().ifEmpty {
+                                // The album's own track shelf came back empty or unreadable: its playlist lists the same songs.
+                                Log.w(
+                                    "AlbumPage",
+                                    "$browseId: album shelf gave no songs (${shelf.exceptionOrNull()}); reading playlist $playlistId",
+                                )
+                                val inAlbum = Album(albumItem.title, albumItem.browseId)
+                                playlist(playlistId)
+                                    .getOrNull()
+                                    ?.songs
+                                    .orEmpty()
+                                    .map { it.copy(album = inAlbum) }
+                            }
                         } else {
                             emptyList()
                         },
@@ -1546,14 +1612,29 @@ object YouTube {
                 ?.musicResponsiveHeaderRenderer
         }.getOrNull()
 
-    suspend fun playlist(playlistId: String): Result<PlaylistPage> =
+    /**
+     * Anonymous first, like every public page; the account's cookies are only for a playlist the
+     * anonymous request cannot read (private, or one of the account's own such as liked songs).
+     */
+    suspend fun playlist(playlistId: String): Result<PlaylistPage> {
+        if (!useLoginForBrowse || playlistId in ACCOUNT_PLAYLISTS) return playlistPage(playlistId, login = true)
+        val anonymous = playlistPage(playlistId, login = false)
+        return if (anonymous.isSuccess && anonymous.getOrThrow().songs.isNotEmpty()) anonymous else playlistPage(playlistId, login = true)
+    }
+
+    private val ACCOUNT_PLAYLISTS = setOf("LM", "SE", "WL", "LL")
+
+    private suspend fun playlistPage(
+        playlistId: String,
+        login: Boolean,
+    ): Result<PlaylistPage> =
         runCatching {
             val response =
                 innerTube
                     .browse(
                         client = currentMusicClient(),
                         browseId = "VL$playlistId",
-                        setLogin = true,
+                        setLogin = login,
                     ).parsedBody<BrowseResponse>()
             val base =
                 response.contents
@@ -2247,11 +2328,21 @@ object YouTube {
         cpn: String?,
         reloadToken: String? = null,
         client: YouTubeClient = YouTubeClient.WEB,
+        authenticated: Boolean = false,
     ): Result<PlayerResponse> =
         runCatching {
             innerTube
-                .playerWeb(videoId, signatureTimestamp, poToken, visitorData, locale, cpn, reloadToken, webClients.live(client))
-                .parsedBody<PlayerResponse>()
+                .playerWeb(
+                    videoId,
+                    signatureTimestamp,
+                    poToken,
+                    visitorData,
+                    locale,
+                    cpn,
+                    reloadToken,
+                    webClients.live(client),
+                    authenticated,
+                ).parsedBody<PlayerResponse>()
         }
 
     /**
@@ -2303,8 +2394,23 @@ object YouTube {
         playlistId: String? = null,
     ): Result<JsonElement> =
         runCatching {
-            innerTube.nextWatch(videoId = videoId, playlistId = playlistId).parsedJson()
+            val anonymous = innerTube.nextWatch(videoId = videoId, playlistId = playlistId).parsedJson()
+            // An age-restricted video's watch page comes back without its related lane and comments until it is
+            // asked for as the signed-in account.
+            if (useLoginForBrowse && !anonymous.toString().contains("secondaryResults")) {
+                val signedIn = innerTube.nextWatch(videoId = videoId, playlistId = playlistId, authenticated = true).parsedJson()
+                if (signedIn.toString().contains("secondaryResults")) {
+                    signedInWatchVideos.add(videoId)
+                    return@runCatching signedIn
+                }
+            }
+            anonymous
         }
+
+    /** Videos whose watch page only answered as the signed-in account; their comment pages are asked the same way. */
+    private val signedInWatchVideos: MutableSet<String> =
+        java.util.concurrent.ConcurrentHashMap
+            .newKeySet()
 
     /** The playlist panel's next videos after a [WatchPlaylistWindow], from its continuation [token]. */
     suspend fun watchPlaylistContinuation(token: String): Result<Pair<List<Video>, String?>?> =
@@ -2346,7 +2452,7 @@ object YouTube {
     ): Result<VideoCommentsPage> =
         runCatching {
             innerTube
-                .nextWatch(continuation = continuation)
+                .nextWatch(continuation = continuation, authenticated = ownVideoId != null && ownVideoId in signedInWatchVideos)
                 .parsedJson()
                 .toVideoCommentsPage(ownVideoId)
         }
@@ -2637,6 +2743,55 @@ object YouTube {
                 .header
                 ?.activeAccountHeaderRenderer
                 ?.toAccountInfo()!!
+        }
+
+    /**
+     * The account header of a session that is not saved yet, checked on a throwaway client so the
+     * live one is untouched. Metrolist method: credentials are validated before they are stored.
+     */
+    suspend fun accountInfo(
+        cookie: String,
+        visitorData: String?,
+        dataSyncId: String?,
+        authUser: String,
+    ): Result<AccountInfo> =
+        runCatching {
+            loginTube(cookie, visitorData, dataSyncId, authUser)
+                .accountMenu(WEB_REMIX)
+                .body<AccountMenuResponse>()
+                .actions[0]
+                .openPopupAction.popup.multiPageMenuRenderer
+                .header
+                ?.activeAccountHeaderRenderer
+                ?.toAccountInfo()!!
+        }
+
+    /** The account's channels, personal and brand alike. Metrolist method: the channel switcher list. */
+    suspend fun accountsList(
+        cookie: String,
+        visitorData: String?,
+        authUser: String,
+    ): Result<List<AccountsListResponse.Account>> =
+        runCatching {
+            loginTube(cookie, visitorData, null, authUser)
+                .accountsList(WEB_REMIX)
+                .body<AccountsListResponse>()
+                .extractAccounts()
+        }
+
+    /** A one-off InnerTube carrying the candidate sign-in; the live session is never touched. */
+    private fun loginTube(
+        cookie: String,
+        visitorData: String?,
+        dataSyncId: String?,
+        authUser: String,
+    ): InnerTube =
+        InnerTube().apply {
+            this.cookie = cookie
+            this.visitorData = visitorData
+            this.dataSyncId = dataSyncId
+            this.authUser = authUser
+            useLoginForBrowse = true
         }
 
     suspend fun getMediaInfo(videoId: String): Result<MediaInfo> =

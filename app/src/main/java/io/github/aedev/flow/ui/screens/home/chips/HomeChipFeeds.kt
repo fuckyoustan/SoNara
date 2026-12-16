@@ -22,6 +22,7 @@ import io.github.aedev.flow.data.subscriptions.SubscriptionFeedRepository
 import io.github.aedev.flow.innertube.YouTubeSearchParams
 import io.github.aedev.flow.ui.screens.home.HomeFeedSources
 import io.github.aedev.flow.ui.screens.home.enrichAvatars
+import io.github.aedev.flow.ui.screens.home.filterBreakdown
 import io.github.aedev.flow.ui.screens.home.filterValid
 import io.github.aedev.flow.ui.screens.home.filterWatched
 import io.github.aedev.flow.ui.screens.home.toResumeVideo
@@ -214,7 +215,10 @@ class HomeChipFeeds
         private suspend fun userSubs(): Set<String> = subscriptions.getAllSubscriptions().first().mapTo(HashSet()) { it.channelId }
 
         /** The feed's own hygiene, then the engine's ranking: no Shorts, nothing watched or hidden. */
-        private suspend fun ranked(videos: List<Video>): List<Video> {
+        private suspend fun ranked(
+            videos: List<Video>,
+            explicitOnly: Boolean = false,
+        ): List<Video> {
             val exclusions = context.exclusions()
             val pool =
                 videos
@@ -222,8 +226,18 @@ class HomeChipFeeds
                     .filterValid()
                     .filter { !it.isShort }
                     .filterWatched(context.watched())
-                    .filterNot(exclusions::hidesFromRecommendations)
-            return if (pool.isEmpty()) pool else withSubscriptionAvatars(FlowNeuroEngine.rank(pool, userSubs()))
+                    // An interest chip is the viewer's own pick: only what they blocked outright stays out, not what was inferred.
+                    .filterNot { if (explicitOnly) exclusions.hides(it) else exclusions.hidesFromRecommendations(it) }
+            if (pool.isEmpty() && videos.isNotEmpty()) {
+                Log.w(
+                    "HomeChips",
+                    "ranked() dropped everything: " + videos.filterBreakdown(context.watched(), exclusions, System.currentTimeMillis()),
+                )
+            }
+            if (pool.isEmpty()) return pool
+            // The engine may drop what it infers is unwanted; a chip the viewer chose must not end up empty because of it.
+            val ordered = FlowNeuroEngine.rank(pool, userSubs()).ifEmpty { if (explicitOnly) pool else emptyList() }
+            return withSubscriptionAvatars(ordered)
         }
 
         /** Subscription-store rows carry no avatar; the subscription list already knows each one. */
@@ -353,7 +367,7 @@ class HomeChipFeeds
                     related(seeds) +
                     stored.filter { storedClusters[it.id] in clusters }
             val outside = interest.category?.let { FlowNeuroEngine.outsideCategory(pool, it) }.orEmpty()
-            return ranked(pool.filterNot { it.id in outside }).take(HomeChipParams.MAX_VIDEOS)
+            return ranked(pool.filterNot { it.id in outside }, explicitOnly = true).take(HomeChipParams.MAX_VIDEOS)
         }
 
         private suspend fun newToYou(): List<Video> {

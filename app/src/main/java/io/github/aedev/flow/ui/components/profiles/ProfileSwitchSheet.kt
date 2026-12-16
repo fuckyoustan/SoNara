@@ -1,5 +1,6 @@
 package io.github.aedev.flow.ui.components.profiles
 
+import androidx.activity.ComponentActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.expandVertically
@@ -11,6 +12,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -29,17 +32,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.compose.AsyncImage
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.profile.Profile
 import io.github.aedev.flow.data.profile.ProfileRegistry
 import io.github.aedev.flow.data.profile.displayName
+import io.github.aedev.flow.ui.components.googlelogin.GoogleLoginViewModel
 import io.github.aedev.flow.ui.components.layout.LocalFlowSnackbarHostState
 import io.github.aedev.flow.ui.components.settings.SettingsDestination
 import io.github.aedev.flow.ui.components.settings.SettingsTarget
@@ -94,8 +102,27 @@ fun ProfileTopBarAction(
             running.displayName(context),
         )
 
+    val activity = context as? ComponentActivity
+    val google =
+        activity
+            ?.let { hiltViewModel<GoogleLoginViewModel>(it) }
+            ?.state
+            ?.collectAsStateWithLifecycle()
+            ?.value
+    val googlePhoto = google?.profile?.thumbnailUrl?.takeIf { google.signedIn && it.isNotBlank() }
+
     IconButton(onClick = { open = true }, modifier = Modifier.semantics { contentDescription = description }) {
-        ProfileAvatar(running, size = TopBarAvatarSize)
+        if (googlePhoto != null) {
+            // The signed-in Google account takes the avatar's place, so Home shows whose library this is.
+            AsyncImage(
+                model = googlePhoto,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(TopBarAvatarSize).clip(CircleShape),
+            )
+        } else {
+            ProfileAvatar(running, size = TopBarAvatarSize)
+        }
     }
 
     if (open) {

@@ -2,6 +2,7 @@ package io.github.aedev.flow.ui.screens.settings.integrations
 
 import androidx.compose.runtime.Immutable
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.aedev.flow.data.account.GoogleAccountManager
 import io.github.aedev.flow.data.contentfilter.aislist.AiHiddenEntries
 import io.github.aedev.flow.data.contentfilter.aislist.AiHiddenEntry
 import io.github.aedev.flow.data.contentfilter.aislist.AiHideCounts
@@ -35,6 +36,7 @@ class IntegrationsViewModel
     constructor(
         private val preferences: PlayerPreferences,
         private val discord: DiscordPresenceController,
+        private val googleAccount: GoogleAccountManager,
         private val aiList: AiListRepository,
         private val aiHideTally: AiHideTally,
     ) : SettingsViewModel() {
@@ -64,6 +66,7 @@ class IntegrationsViewModel
         val aiReport = preferences.aiListReportEnabled.asState(false)
         val aiReportName = preferences.aiListReportName.asState("")
         val discordState = discord.settingsState
+        val googleAccountState = googleAccount.state
 
         /** Every category's flows are built once here, not per recomposition. */
         val segments =
@@ -140,6 +143,8 @@ class IntegrationsViewModel
         fun setDeArrowThumbnailsOnly(value: Boolean) = write { preferences.setDeArrowThumbnailsOnly(value) }
 
         fun setDislikes(value: Boolean) = write { preferences.setRytdEnabled(value) }
+
+        fun signOutOfGoogle() = write { googleAccount.signOut() }
 
         fun setDiscordEnabled(value: Boolean) = write { discord.setEnabled(value) }
 
