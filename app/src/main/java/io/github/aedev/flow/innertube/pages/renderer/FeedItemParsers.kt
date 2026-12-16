@@ -443,7 +443,9 @@ internal fun List<VideoCollaborator>.avatarUrls(): List<String> = map { it.thumb
 
 /** Logs one video row that came without a length, once per session: the report keeps warnings, and an empty Home has no other trace. */
 internal object DurationProbe {
-    private val reported = java.util.concurrent.atomic.AtomicBoolean(false)
+    private val reported =
+        java.util.concurrent.atomic
+            .AtomicBoolean(false)
 
     fun report(
         kind: String,
