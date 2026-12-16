@@ -99,7 +99,7 @@ internal class HomeFeedLoader(
                 if (state.videos.isNotEmpty()) return@update state
                 val videos = launchCards
                 shownIds = videos.map { it.id }
-                session.cachedOnScreenIds = shownIds.toSet()
+                state.cachedOnScreenIds = shownIds.toSet()
                 HomeFeedCache.update(videos, state.shorts)
                 state.copy(
                     videos = videos,
@@ -152,7 +152,7 @@ internal class HomeFeedLoader(
                     val region = playerPreferences.trendingRegion.first()
                     val fetchStart = System.currentTimeMillis()
 
-                    // ── Wave 1: first queries + related lanes (see HomeFirstRound); subscriptions come from the store ──
+                    // ── Wave 1: first searches + related lanes (see HomeFirstRound); subscriptions come from the store ──
                     val laneMix = laneYield.mix()
                     val (firstSearches, firstSeeds) = laneMix.fetches(firstRound.queryCount, firstRound.relatedSeeds)
                     val wave1QueryCount = session.discoveryQueries.size.coerceAtMost(firstSearches)
@@ -269,8 +269,7 @@ internal class HomeFeedLoader(
                         runCatching {
                             val followed =
                                 subscriptionRepository.getAllSubscriptions().first().associate {
-                                    it.channelId to
-                                        it.channelName
+                                    it.channelId to it.channelName
                                 }
                             neighbourChannels.neighbours(followed, now)
                         }.getOrDefault(emptyList())
@@ -351,7 +350,10 @@ internal class HomeFeedLoader(
                                 "watched=${watched.size} quotas=${mix.quotas}",
                         )
                         Log.w(HOME_LOG_TAG, "Home filters discovery: ${rawDiscovery.filterBreakdown(watched, exclusions, now)}")
-                        Log.w(HOME_LOG_TAG, "Home filters related: ${rawRelated.map { it.video }.filterBreakdown(watched, exclusions, now)}")
+                        Log.w(
+                            HOME_LOG_TAG,
+                            "Home filters related: ${rawRelated.map { it.video }.filterBreakdown(watched, exclusions, now)}",
+                        )
                         // The lanes kept nothing, but the fetches did return videos: show those rather than a blank Home.
                         val rescue =
                             (accountCandidates.map { it.video } + rawRelated.map { it.video } + rawDiscovery)
@@ -430,9 +432,7 @@ internal class HomeFeedLoader(
                             seedTitles,
                             searches,
                             userSubs,
-                            neighbourPointerTexts(
-                                neighbours,
-                            ) { a, b -> appContext.getString(R.string.home_origin_neighbour_pair, a, b) },
+                            neighbourPointerTexts(neighbours) { a, b -> appContext.getString(R.string.home_origin_neighbour_pair, a, b) },
                         ).entered(HomeCardOrigin.Entry.FIRST_PAGE)
                     val reserveCandidates =
                         cacheRelatedCandidates(lanes.bestRelated, lanes.relatedMetadata, renderedIds) +
@@ -465,7 +465,15 @@ internal class HomeFeedLoader(
                     if (visibleFeed.isEmpty() && accountCandidates.isNotEmpty()) {
                         // The lanes gave nothing: show what YouTube recommends to the signed-in account instead of a blank Home.
                         val fallback = accountCandidates.map { it.video }.distinctBy { it.id }
-                        uiState.update { it.copy(videos = fallback, isFlowFeed = true, isLoading = false, isRefreshing = false, error = null) }
+                        uiState.update {
+                            it.copy(
+                                videos = fallback,
+                                isFlowFeed = true,
+                                isLoading = false,
+                                isRefreshing = false,
+                                error = null,
+                            )
+                        }
                         visibleFeed = fallback
                     }
                     HomeFeedCache.update(visibleFeed, rankedShorts ?: uiState.value.shorts)
