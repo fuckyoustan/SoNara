@@ -13,6 +13,15 @@ internal fun shortsFeedQuotas(
 
     val shares =
         when {
+            // The generic chain is the lane that feels random, so an account's own seeds and subscriptions lead.
+            profile.signedIn && profile.hasSubscriptions -> {
+                Shares(related = 0.45, explore = 0.10, discovery = 0.20, subscriptions = 0.25)
+            }
+
+            profile.signedIn -> {
+                Shares(related = 0.60, explore = 0.15, discovery = 0.25, subscriptions = 0.0)
+            }
+
             profile.isColdStart && profile.hasSubscriptions -> {
                 Shares(
                     related = 0.10,
