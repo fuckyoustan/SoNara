@@ -88,6 +88,12 @@ class GoogleLoginViewModel
             viewModelScope.launch { librarySync.syncOncePerLaunch()?.let { _report.value = it } }
         }
 
+        /** Syncs the signed-in account's library right now, from the sync row in the profiles settings. */
+        fun syncNow() {
+            if (syncing.value) return
+            viewModelScope.launch { runSync() }
+        }
+
         private var synced = false
 
         private suspend fun runSync() {

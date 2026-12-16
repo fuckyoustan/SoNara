@@ -208,7 +208,7 @@ class GoogleAccountManager
             val candidateId = candidate.dataSyncId?.let(GoogleTokenCodec::sanitizeDataSyncId).orEmpty()
             if (chosen != null) {
                 val dataSyncId =
-                    chosen.selectionDataSyncId(candidateId).takeIf(String::isNotBlank)
+                    chosen.selectionDataSyncId(candidateId)?.takeIf(String::isNotBlank)
                         ?: chosen.dataSyncId?.let(GoogleTokenCodec::sanitizeDataSyncId).orEmpty()
                 return Identity(dataSyncId, delegatedSessionIdFor(dataSyncId, listOf(chosen)))
             }
