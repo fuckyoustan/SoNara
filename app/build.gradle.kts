@@ -41,6 +41,8 @@ fun translatedLocaleQualifiers(): List<String> =
         .filter { it.isDirectory && it.resolve("strings.xml").exists() && it.name.startsWith("values-") }
         .map { it.name.removePrefix("values-") }
         .filter { it.startsWith("b+") || Regex("[a-z]{2,3}(-r[A-Z]{2})?").matches(it) }
+        // SoNara ships English and Indonesian only; the other translations are left out of the APK and the picker.
+        .filter { it == "in" }
         .sorted()
 
 fun translatedLocaleTags(): List<String> =
@@ -74,9 +76,9 @@ android {
             useSupportLibrary = true
         }
 
-        // Support all architectures for maximum device compatibility
+        // Phones only: x86 builds are emulator-only and double the native libraries in the universal APK
         ndk {
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
         }
     }
 
@@ -91,7 +93,7 @@ android {
         abi {
             isEnable = true
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            include("armeabi-v7a", "arm64-v8a")
             isUniversalApk = true
         }
     }
