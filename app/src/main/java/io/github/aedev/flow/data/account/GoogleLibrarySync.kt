@@ -133,7 +133,11 @@ class GoogleLibrarySync
 
         private suspend fun fillPlaylist(id: String) {
             try {
-                remotePlaylists.complete(id)?.let { playlists.syncSavedPlaylistVideos(id, it.videos) }
+                // The whole list when every page arrives. One page that fails voids it, and the playlist then
+                // stayed at 0 songs until opened, so the first page alone is kept in that case, as PebbleTube
+                // does with whatever its account feed returns; opening the playlist later completes it.
+                val page = remotePlaylists.complete(id) ?: remotePlaylists.firstPage(id)
+                page?.let { playlists.syncSavedPlaylistVideos(id, it.videos) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
