@@ -130,7 +130,7 @@ class HomeFeedSources
             return if (disliked.isEmpty()) this else filterNot { it.id in disliked }
         }
 
-        /** Seeds for lasting interests: likes, saved playlists and the history older than the recent window. */
+        /** Seeds for lasting interests: likes, saved playlists and the watches older than the recent window. */
         suspend fun longTermSeedInputs(): List<GraphSeedInput> {
             val olderHistory =
                 runCatching {
