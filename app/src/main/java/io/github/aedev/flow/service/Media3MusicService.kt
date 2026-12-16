@@ -872,6 +872,8 @@ class Media3MusicService : MediaLibraryService() {
                 kotlinx.coroutines.delay(SABR_PLAYHEAD_TICK_MS)
                 if (player.isPlaying) {
                     MusicSabrSessions.updatePlayhead(player.currentMediaItem?.mediaId, player.currentPosition)
+                } else {
+                    rescueStuckSabrSong()
                 }
             }
         }
@@ -1050,6 +1052,44 @@ class Media3MusicService : MediaLibraryService() {
     /**
      * Main error handling logic with error-type-specific handlers.
      */
+    /**
+     * Removed and added again rather than replaced in place, so the item is certain to be handed to
+     * the source factory, which then finds the song's SABR session.
+     */
+    private fun rebuildAsSabr(
+        index: Int,
+        resumePositionMs: Long,
+    ) {
+        val item = player.getMediaItemAt(index)
+        player.removeMediaItem(index)
+        player.addMediaItem(index, item)
+        player.seekTo(index, resumePositionMs)
+        player.prepare()
+        player.play()
+    }
+
+    /**
+     * A skip into an age-restricted song can leave the player loading with no error ever raised for it
+     * (the failed resolve is only reported when playback reaches the song). A song that has a SABR
+     * session cached but none live, and that has been loading for two ticks, is rebuilt here.
+     */
+    private fun rescueStuckSabrSong() {
+        val id = player.currentMediaItem?.mediaId
+        val stuck =
+            id != null && player.playbackState == Player.STATE_BUFFERING && player.playWhenReady &&
+                MusicPlayerUtils.hasSabrSession(id) && !MusicSabrSessions.isLive(id)
+        if (!stuck) {
+            stuckSabrTicks = 0
+            return
+        }
+        if (++stuckSabrTicks < 2) return
+        stuckSabrTicks = 0
+        Log.w(TAG, "SABR-only $id: loading with no session, rebuilding")
+        rebuildAsSabr(player.currentMediaItemIndex, 0L)
+    }
+
+    private var stuckSabrTicks = 0
+
     private fun handlePlayerError(
         error: PlaybackException,
         errorWindowIndex: Int,
@@ -1082,14 +1122,7 @@ class Media3MusicService : MediaLibraryService() {
             val hasSession = MusicPlayerUtils.hasSabrSession(mediaId)
             Log.w(TAG, "SABR-only $mediaId: session=$hasSession index=$index count=${player.mediaItemCount}")
             if (hasSession && index in 0 until player.mediaItemCount) {
-                // Removed and added again rather than replaced in place, so the item is certain to be
-                // handed to the source factory, which now finds the song's SABR session.
-                val item = player.getMediaItemAt(index)
-                player.removeMediaItem(index)
-                player.addMediaItem(index, item)
-                player.seekTo(index, failed.resumePositionMs)
-                player.prepare()
-                player.play()
+                rebuildAsSabr(index, failed.resumePositionMs)
                 return
             }
         }

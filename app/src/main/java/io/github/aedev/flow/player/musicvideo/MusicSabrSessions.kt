@@ -59,6 +59,9 @@ internal object MusicSabrSessions {
         }
     }
 
+    @Synchronized
+    fun isLive(mediaId: String?): Boolean = mediaId != null && live.containsKey(mediaId)
+
     /** The server paces its delivery to the playhead, so the playing song reports where it is. */
     @Synchronized
     fun updatePlayhead(
