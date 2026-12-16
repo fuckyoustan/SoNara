@@ -662,7 +662,9 @@ class InnerTube {
     }
 
     private fun isAccountBrowseId(browseId: String): Boolean =
-        browseId.startsWith("FEmusic_liked") ||
+        // The music home is the account's own mix when signed in; its continuations already carry the cookies.
+        browseId == "FEmusic_home" ||
+            browseId.startsWith("FEmusic_liked") ||
             browseId.startsWith("FEmusic_library") ||
             browseId.startsWith("FEmusic_history") ||
             browseId.startsWith("FEmusic_recently_played") ||
