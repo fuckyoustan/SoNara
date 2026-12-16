@@ -35,7 +35,10 @@ internal fun JsonElement.toAccountFeedPage(): AccountFeedPage {
     ) {
         if (depth > MAX_DEPTH) return
         when (node) {
-            is JsonArray -> node.forEach { walk(it, depth + 1) }
+            is JsonArray -> {
+                node.forEach { walk(it, depth + 1) }
+            }
+
             is JsonObject -> {
                 node["continuationItemRenderer"].objectOrNull()?.let { renderer ->
                     renderer["continuationEndpoint"]
@@ -53,7 +56,10 @@ internal fun JsonElement.toAccountFeedPage(): AccountFeedPage {
                     node.values.forEach { walk(it, depth + 1) }
                 }
             }
-            else -> Unit
+
+            else -> {
+                Unit
+            }
         }
     }
     walk(this, 0)
