@@ -107,7 +107,9 @@ class ShortsStreamResolver internal constructor(
     private val extractions = lruCache<String, Expiring<VideoExtractionResult>>(MAX_EXTRACTIONS)
     private val streams = lruCache<String, Expiring<ShortPlaybackStreams>>(MAX_STREAMS)
     private val scope = CoroutineScope(SupervisorJob() + PerformanceDispatcher.networkIO)
-    private val extractionCoalescer = InFlightRequestCoalescer<String, VideoExtractionResult?>(scope)
+    // A reel swiped past mid-extraction used to cancel it, so a slow network never finished one and each swipe
+    // started over; left to finish (it has its own timeout), the result is cached for when the reel is reached.
+    private val extractionCoalescer = InFlightRequestCoalescer<String, VideoExtractionResult?>(scope, cancelWhenUnobserved = false)
     private val streamCoalescer = InFlightRequestCoalescer<String, ShortPlaybackStreams?>(scope)
 
     fun trimMemory() {
