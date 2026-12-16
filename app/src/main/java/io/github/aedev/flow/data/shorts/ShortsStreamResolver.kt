@@ -123,7 +123,9 @@ class ShortsStreamResolver internal constructor(
         ShortsStartupTrace.onRequested(videoId)
         val codecKey = playerPreferences.videoCodecPriority.first()
         val stableVolume = playerPreferences.videoStableVolume.first()
-        val limitFrameRate = playerPreferences.limitFrameRate30.first()
+        // Auto plays a reel at 30 fps or less: the 60 fps rung of a reel is about twice the bytes, and the
+        // reports showed exactly those streams taking 5 to 12 seconds to start. A picked quality is left alone.
+        val limitFrameRate = playerPreferences.limitFrameRate30.first() || targetHeight == 0
         val key = "$videoId|$targetHeight|$preferredAudioLanguage|$codecKey|$stableVolume|$limitFrameRate"
         cached(streams, key)?.let {
             ShortsStartupTrace.onStreamsResolved(videoId, cached = true, strategy = "cache")

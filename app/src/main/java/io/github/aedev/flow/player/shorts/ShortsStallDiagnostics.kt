@@ -1,6 +1,7 @@
 package io.github.aedev.flow.player.shorts
 
 import android.os.SystemClock
+import android.util.Log
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
@@ -46,8 +47,7 @@ internal class ShortsStallDiagnostics(
         if (state != Player.STATE_READY || since == 0L) return
         val waited = SystemClock.elapsedRealtime() - since
         if (waited >= SLOW_MS) {
-            PlayerDiagnostics.logWarning(
-                TAG,
+            warn(
                 "reel ${videoIdProvider() ?: "unknown"} buffered ${waited}ms before ready; " +
                     "estimate=${lastBitrateBps / 1000}kbps, last load ${lastBandwidthLoadMs}ms",
             )
@@ -61,8 +61,7 @@ internal class ShortsStallDiagnostics(
     ) {
         if (loadEventInfo.loadDurationMs >= SLOW_LOAD_MS && loadEventInfo.bytesLoaded > 0) {
             val kbps = loadEventInfo.bytesLoaded * 8L / loadEventInfo.loadDurationMs
-            PlayerDiagnostics.logWarning(
-                TAG,
+            warn(
                 "reel ${videoIdProvider() ?: "unknown"} slow load: ${loadEventInfo.bytesLoaded}B in " +
                     "${loadEventInfo.loadDurationMs}ms (${kbps}kbps) type=${mediaLoadData.trackType} host=${loadEventInfo.uri.host}",
             )
@@ -77,8 +76,7 @@ internal class ShortsStallDiagnostics(
         wasCanceled: Boolean,
     ) {
         if (wasCanceled) return
-        PlayerDiagnostics.logWarning(
-            TAG,
+        warn(
             "reel ${videoIdProvider() ?: "unknown"} load error type=${mediaLoadData.trackType} " +
                 "host=${loadEventInfo.uri.host}: ${error.javaClass.simpleName} ${error.message}",
         )
@@ -88,7 +86,13 @@ internal class ShortsStallDiagnostics(
         eventTime: AnalyticsListener.EventTime,
         error: PlaybackException,
     ) {
-        PlayerDiagnostics.logWarning(TAG, "reel ${videoIdProvider() ?: "unknown"} playback error ${error.errorCodeName}")
+        warn("reel ${videoIdProvider() ?: "unknown"} playback error ${error.errorCodeName}")
+    }
+
+    /** Logcat as well as the in-app buffer: the diagnostics report reads logcat warnings. */
+    private fun warn(message: String) {
+        Log.w(TAG, message)
+        PlayerDiagnostics.logWarning(TAG, message)
     }
 
     private companion object {
