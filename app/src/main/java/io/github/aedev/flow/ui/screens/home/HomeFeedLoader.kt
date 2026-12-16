@@ -99,7 +99,7 @@ internal class HomeFeedLoader(
                 if (state.videos.isNotEmpty()) return@update state
                 val videos = launchCards
                 shownIds = videos.map { it.id }
-                state.cachedOnScreenIds = shownIds.toSet()
+                session.cachedOnScreenIds = shownIds.toSet()
                 HomeFeedCache.update(videos, state.shorts)
                 state.copy(
                     videos = videos,
@@ -152,7 +152,7 @@ internal class HomeFeedLoader(
                     val region = playerPreferences.trendingRegion.first()
                     val fetchStart = System.currentTimeMillis()
 
-                    // ── Wave 1: first searches + related lanes (see HomeFirstRound); subscriptions come from the store ──
+                    // ── Wave 1: first queries + related lanes (see HomeFirstRound); subscriptions come from the store ──
                     val laneMix = laneYield.mix()
                     val (firstSearches, firstSeeds) = laneMix.fetches(firstRound.queryCount, firstRound.relatedSeeds)
                     val wave1QueryCount = session.discoveryQueries.size.coerceAtMost(firstSearches)
@@ -269,7 +269,8 @@ internal class HomeFeedLoader(
                         runCatching {
                             val followed =
                                 subscriptionRepository.getAllSubscriptions().first().associate {
-                                    it.channelId to it.channelName
+                                    it.channelId to
+                                        it.channelName
                                 }
                             neighbourChannels.neighbours(followed, now)
                         }.getOrDefault(emptyList())
@@ -432,7 +433,9 @@ internal class HomeFeedLoader(
                             seedTitles,
                             searches,
                             userSubs,
-                            neighbourPointerTexts(neighbours) { a, b -> appContext.getString(R.string.home_origin_neighbour_pair, a, b) },
+                            neighbourPointerTexts(
+                                neighbours,
+                            ) { a, b -> appContext.getString(R.string.home_origin_neighbour_pair, a, b) },
                         ).entered(HomeCardOrigin.Entry.FIRST_PAGE)
                     val reserveCandidates =
                         cacheRelatedCandidates(lanes.bestRelated, lanes.relatedMetadata, renderedIds) +
