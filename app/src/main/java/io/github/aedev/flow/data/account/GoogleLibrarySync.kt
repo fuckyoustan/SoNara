@@ -58,6 +58,18 @@ class GoogleLibrarySync
         suspend fun sync(): GoogleSyncReport =
             withContext(Dispatchers.Default) { syncLocked() }
 
+        private var filledThisProcess = false
+
+        /**
+         * Stores the songs of saved playlists that were never opened, so the library counts them
+         * without a tap on the sync button. Once per app start, and only for a signed-in account.
+         */
+        suspend fun fillEmptyPlaylists() {
+            if (filledThisProcess || !YouTube.useLoginForBrowse) return
+            filledThisProcess = true
+            withContext(Dispatchers.Default) { lock.withLock { step { syncPlaylists() } } }
+        }
+
         private suspend fun syncLocked(): GoogleSyncReport =
             lock.withLock {
                 _syncing.value = true

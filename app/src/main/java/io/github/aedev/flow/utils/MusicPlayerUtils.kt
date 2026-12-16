@@ -67,7 +67,7 @@ object MusicPlayerUtils {
 
     fun isSabrOnly(error: Throwable): Boolean = generateSequence(error) { it.cause }.any { it is SabrOnlyException }
 
-    private const val SABR_SESSION_TTL_MS = 5 * 60_000L
+    private const val SABR_SESSION_TTL_MS = 20 * 60_000L
 
     data class PlaybackData(
         val audioConfig: PlayerResponse.PlayerConfig.AudioConfig?,
