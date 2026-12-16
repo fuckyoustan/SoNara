@@ -51,6 +51,8 @@ data class Video(
     // "@Name" or "/@Name" as YouTube sends it, in memory only. Nullable because LocalDataManager still
     // reads videos through Gson, which skips Kotlin defaults and would leave a non-null field null.
     val channelHandle: String? = null,
+    // Picked by the viewer's own YouTube account, so the app's feedback buttons stay off the card.
+    val fromAccount: Boolean = false,
 )
 
 data class Channel(

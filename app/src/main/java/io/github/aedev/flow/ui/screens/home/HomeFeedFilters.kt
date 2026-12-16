@@ -183,10 +183,9 @@ internal fun interleaveAccountVideos(
 ): List<Video> {
     if (account.isEmpty()) return mix
     if (account.size >= ACCOUNT_ONLY_MIN) {
-        // A full account feed is YouTube's own pick for this viewer: it leads the whole page and the
-        // app's mix only follows it, so nothing the account was not offered sits among its videos.
-        val seen = HashSet<String>()
-        return (account + mix).filter { seen.add(it.id) }
+        // A full account feed is YouTube's own pick for this viewer and is the whole page: the app's own
+        // recommendations live under the Mix SoNara chip instead of sitting among them.
+        return account.distinctBy { it.id }
     }
     val taken = HashSet<String>()
     val result = ArrayList<Video>(mix.size + account.size)

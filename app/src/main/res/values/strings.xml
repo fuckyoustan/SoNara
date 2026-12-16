@@ -5559,6 +5559,7 @@
     <string name="home_chip_new_to_you">New to you</string>
     <string name="home_chip_recently_uploaded">Recently uploaded</string>
     <string name="home_chip_mixes">Mixes</string>
+    <string name="home_chip_app_mix">SoNara Mix</string>
     <string name="home_chip_live">Live</string>
     <string name="home_chip_watched">Watched</string>
     <string name="home_theme_science">Science &amp; tech</string>

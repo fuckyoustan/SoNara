@@ -32,6 +32,12 @@ internal sealed interface HomeChip {
         override val ttlMs = HOUR
     }
 
+    /** The app's own recommendations, kept off the account-only Home. */
+    data object AppMix : HomeChip {
+        override val key = "appmix"
+        override val ttlMs = 2 * HOUR
+    }
+
     data object Mixes : HomeChip {
         override val key = "mixes"
         override val ttlMs = 6 * HOUR

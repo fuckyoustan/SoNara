@@ -34,7 +34,7 @@ internal fun visibleChips(
     val all =
         listOf(HomeChip.All) +
             interests.map(HomeChip::Interest) +
-            listOf(HomeChip.NewToYou, HomeChip.RecentlyUploaded, HomeChip.Mixes, HomeChip.Live, HomeChip.Watched)
+            listOf(HomeChip.AppMix, HomeChip.NewToYou, HomeChip.RecentlyUploaded, HomeChip.Mixes, HomeChip.Live, HomeChip.Watched)
     return all.filter { chip ->
         when {
             chip.key == selected || chip == HomeChip.All -> true

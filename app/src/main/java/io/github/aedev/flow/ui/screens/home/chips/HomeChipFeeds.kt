@@ -203,6 +203,7 @@ class HomeChipFeeds
             when (chip) {
                 HomeChip.All -> ChipFeed.Empty
                 is HomeChip.Interest -> videos(interestVideos(chip.interest))
+                HomeChip.AppMix -> videos(appMix())
                 HomeChip.NewToYou -> videos(newToYou())
                 HomeChip.RecentlyUploaded -> videos(recentlyUploaded())
                 HomeChip.Mixes -> mixes().let { if (it.isEmpty()) ChipFeed.Empty else ChipFeed.Mixes(it) }
@@ -370,6 +371,13 @@ class HomeChipFeeds
             return ranked(pool.filterNot { it.id in outside }, explicitOnly = true).take(HomeChipParams.MAX_VIDEOS)
         }
 
+        /** What the app itself would recommend: the viewer's interests and what they watch, searched and followed up. */
+        private suspend fun appMix(): List<Video> {
+            val seeds = GraphSeedSelector.select(feedSources.historySeedInputs(), HomeChipParams.RELATED_SEEDS)
+            val queries = interests.take(APP_MIX_INTERESTS).flatMap { interestQueries(it, 2) }.distinct()
+            return ranked(search(queries) + related(seeds)).take(HomeChipParams.MAX_VIDEOS)
+        }
+
         private suspend fun newToYou(): List<Video> {
             val strongSeeds = GraphSeedSelector.select(feedSources.historySeedInputs(), HomeChipParams.RELATED_SEEDS)
             val pool = search(FlowNeuroEngine.explorationQueries(HomeChipParams.QUERIES_PER_INTEREST)) + related(strongSeeds)
@@ -504,6 +512,8 @@ class HomeChipFeeds
             if (thumbnailUrl.isNotBlank()) this else copy(thumbnailUrl = ThumbnailUrlResolver.buildHighQualityYoutubeThumbnail(id))
 
         private companion object {
+            const val APP_MIX_INTERESTS = 4
+
             const val TAG = "HomeChipFeeds"
             const val ENRICH_CONCURRENCY = 3
 
