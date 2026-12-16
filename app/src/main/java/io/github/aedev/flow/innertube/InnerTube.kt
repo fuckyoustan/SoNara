@@ -703,9 +703,10 @@ class InnerTube {
     suspend fun reel(
         client: YouTubeClient,
         sequenceParams: String,
-    ) = mainSitePost(client, "reel/reel_watch_sequence") { requestVisitorData ->
+    ) = mainSitePost(client, "reel/reel_watch_sequence", authenticated = true) { requestVisitorData ->
+        // Signed in, the reel chain answers for the account's own Shorts taste instead of an anonymous visitor's.
         ReelBody(
-            context = client.toContext(locale, requestVisitorData, null),
+            context = client.toContext(locale, requestVisitorData, if (useLoginForBrowse) dataSyncId else null),
             sequenceParams = sequenceParams,
         )
     }

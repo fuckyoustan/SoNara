@@ -373,9 +373,16 @@ class HomeChipFeeds
 
         /** What the app itself would recommend: the viewer's interests and what they watch, searched and followed up. */
         private suspend fun appMix(): List<Video> {
-            val seeds = GraphSeedSelector.select(feedSources.historySeedInputs(), HomeChipParams.RELATED_SEEDS)
-            val queries = interests.take(APP_MIX_INTERESTS).flatMap { interestQueries(it, 2) }.distinct()
-            return ranked(search(queries) + related(seeds)).take(HomeChipParams.MAX_VIDEOS)
+            val seeds = GraphSeedSelector.select(feedSources.historySeedInputs(), APP_MIX_SEEDS)
+            val queries = interests.take(APP_MIX_INTERESTS).flatMap { interestQueries(it, APP_MIX_QUERIES_PER_INTEREST) }.distinct()
+            val pool = search(queries) + related(seeds)
+            val strict = ranked(pool)
+            if (strict.size >= APP_MIX_MIN) return strict.take(HomeChipParams.MAX_VIDEOS)
+            // The engine drops what it infers is unwanted; a mix of a handful is not a mix, so the rest of the
+            // pool follows, still without anything the viewer blocked, watched or hid.
+            val known = strict.mapTo(HashSet()) { it.id }
+            val rest = ranked(pool.filterNot { it.id in known }, explicitOnly = true)
+            return (strict + rest).take(HomeChipParams.MAX_VIDEOS)
         }
 
         private suspend fun newToYou(): List<Video> {
@@ -416,9 +423,19 @@ class HomeChipFeeds
                     contentType = YouTubeSearchParams.ContentType.VIDEO,
                     features = setOf(YouTubeSearchParams.Feature.LIVE),
                 )
-            val pool =
-                storedUploads().filter { it.isLive } + search(liveQueries(interests), liveParams)
-            return ranked(pool.filter { it.isLive && !it.isUpcoming }).take(HomeChipParams.MAX_VIDEOS)
+            // The viewer asked for what is live right now: the engine's taste ranking would drop streams it
+            // has no history for, which left the chip empty, so only blocked channels and words stay out.
+            val queries = (liveQueries(interests) + HomeChipParams.LIVE_FALLBACK_QUERY).distinct()
+            val exclusions = context.exclusions()
+            val pool = storedUploads().filter { it.isLive } + search(queries, liveParams)
+            val live =
+                pool
+                    .filter { it.isLive && !it.isUpcoming && !it.isShort }
+                    .distinctBy { it.id }
+                    .filterNot(exclusions::hides)
+                    .sortedByDescending { it.viewCount }
+                    .take(HomeChipParams.MAX_VIDEOS)
+            return withSubscriptionAvatars(live)
         }
 
         private suspend fun watchAgainVideos(limit: Int): List<Video> {
@@ -512,7 +529,10 @@ class HomeChipFeeds
             if (thumbnailUrl.isNotBlank()) this else copy(thumbnailUrl = ThumbnailUrlResolver.buildHighQualityYoutubeThumbnail(id))
 
         private companion object {
-            const val APP_MIX_INTERESTS = 4
+            const val APP_MIX_INTERESTS = 8
+            const val APP_MIX_QUERIES_PER_INTEREST = 3
+            const val APP_MIX_SEEDS = 8
+            const val APP_MIX_MIN = 40
 
             const val TAG = "HomeChipFeeds"
             const val ENRICH_CONCURRENCY = 3
