@@ -20,6 +20,7 @@ class MusicHomeLibrary(
     val subscriptions: List<ArtistDetails> = emptyList(),
     val hidden: Set<MusicHomeShelf> = emptySet(),
     val onPlaylistClick: (String) -> Unit = {},
+    val onPlaylistMenu: (MusicPlaylist) -> Unit = {},
     val onAllPlaylistsClick: () -> Unit = {},
     val onAllSubscriptionsClick: () -> Unit = {},
     val discovery: List<MusicTrack> = emptyList(),
@@ -38,7 +39,7 @@ internal fun LazyListScope.yourLibrary(
                 collections = yourPlaylists(library.likedMusic?.copy(title = likedTitle), library.playlists, library.hidden),
                 keyNamespace = "your_playlists",
                 onCollectionClick = { library.onPlaylistClick(it.id) },
-                onCollectionMenu = { library.onPlaylistClick(it.id) },
+                onCollectionMenu = { library.onPlaylistMenu(it) },
                 action = MusicSectionAction.Navigate(library.onAllPlaylistsClick),
                 collectionSubtitle = { stringResource(R.string.tracks_count_template, it.trackCount) },
             )

@@ -12,6 +12,7 @@ prefs_datastore	view_history	main:data/local/ViewHistory.kt	PROFILE	library	Watc
 prefs_datastore	search_history	main:data/local/SearchHistoryRepository.kt	PROFILE	library	Searches.
 prefs_datastore	favourite_artists	main:data/recommendation/music/FavouriteArtistsStore.kt	PROFILE	library	Music taste.
 prefs_datastore	saved_playlist_sync	main:data/local/SavedPlaylistSyncStore.kt	PROFILE	library	Keyed by the profile's saved playlists.
+prefs_datastore	speed_dial_pins	main:data/local/SpeedDialPinsRepository.kt	PROFILE	library	Pinned speed dial playlists.
 prefs_datastore	watch_later_metadata_migration	main:data/local/WatchLaterMetadataMigrationStore.kt	PROFILE	library	Progress over one profile's Watch Later; seeded as done for new profiles.
 prefs_datastore	flow_recap	main:data/stats/RecapReadiness.kt	PROFILE	library	Recap is personal.
 prefs_datastore	flow_recap_images	main:data/stats/RecapImageResolver.kt	PROFILE	library	Portraits for the channels and artists in that profile's recap.

@@ -4835,4 +4835,10 @@
     <string name="app_lock_unlock">Buka kunci</string>
     <string name="music_refresh_failed">Tidak dapat memperbarui musik</string>
     <string name="lyrics_animation">Animasi lirik</string>
+    <string name="pin_to_speed_dial">Sematkan ke putar cepat</string>
+    <string name="unpin_from_speed_dial">Hapus dari putar cepat</string>
+    <string name="speed_dial_pin_toast">Disematkan ke putar cepat</string>
+    <string name="speed_dial_unpin_toast">Dihapus dari putar cepat</string>
+    <string name="speed_dial_surprise">Kejutkan aku</string>
+    <string name="speed_dial_pinned_playlist">Playlist disematkan</string>
 </resources>

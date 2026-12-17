@@ -5855,4 +5855,10 @@
     <string name="google_sync_running">Syncing…</string>
     <string name="google_sync_done">Synced: %1$d playlists, %2$d liked songs, %3$d Watch later, %4$d history, %5$d subscriptions</string>
     <string name="google_sync_failed">Sync did not finish. Check your connection or sign in again.</string>
+    <string name="pin_to_speed_dial">Pin to speed dial</string>
+    <string name="unpin_from_speed_dial">Remove from speed dial</string>
+    <string name="speed_dial_pin_toast">Pinned to speed dial</string>
+    <string name="speed_dial_unpin_toast">Removed from speed dial</string>
+    <string name="speed_dial_surprise">Surprise me</string>
+    <string name="speed_dial_pinned_playlist">Pinned playlist</string>
 </resources>

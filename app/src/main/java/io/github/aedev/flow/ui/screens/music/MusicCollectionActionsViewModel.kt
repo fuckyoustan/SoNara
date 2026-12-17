@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.local.PinnedPlaylist
 import io.github.aedev.flow.data.local.PlaylistRepository
+import io.github.aedev.flow.data.local.SpeedDialPinsRepository
 import io.github.aedev.flow.data.music.YouTubeMusicService
 import io.github.aedev.flow.data.music.model.MusicTrack
 import io.github.aedev.flow.data.music.model.PlaylistDetails
@@ -31,13 +33,43 @@ class MusicCollectionActionsViewModel
     @Inject
     constructor(
         private val playlistRepository: PlaylistRepository,
+        private val speedDialPins: SpeedDialPinsRepository,
     ) : ViewModel() {
         private val _isSaved = MutableStateFlow(false)
         val isSaved: StateFlow<Boolean> = _isSaved.asStateFlow()
+        private val _isPinned = MutableStateFlow(false)
+        val isPinned: StateFlow<Boolean> = _isPinned.asStateFlow()
 
         fun loadSaved(collectionId: String) {
             _isSaved.value = false
             viewModelScope.launch { _isSaved.value = playlistRepository.isExternalPlaylistSaved(collectionId) }
+        }
+
+        fun loadPinned(collectionId: String) {
+            _isPinned.value = false
+            viewModelScope.launch { _isPinned.value = speedDialPins.isPinned(collectionId) }
+        }
+
+        /** Pins the playlist to the speed dial, or unpins it; [announce] confirms either way. */
+        fun togglePinned(
+            item: MusicCollectionActionItem,
+            announce: (Int) -> Unit,
+        ) {
+            viewModelScope.launch {
+                runAction(announce) {
+                    val pinned =
+                        speedDialPins.toggle(
+                            PinnedPlaylist(
+                                id = item.id,
+                                title = item.title,
+                                subtitle = item.subtitle,
+                                thumbnailUrl = item.thumbnailUrl,
+                            ),
+                        )
+                    _isPinned.value = pinned
+                    announce(if (pinned) R.string.speed_dial_pin_toast else R.string.speed_dial_unpin_toast)
+                }
+            }
         }
 
         /** Saves the collection with its tracks, or takes it out of the library; [announce] confirms either way. */

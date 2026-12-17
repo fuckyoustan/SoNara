@@ -2,6 +2,8 @@ package io.github.aedev.flow.ui.screens.music.collection
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
+import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AddToQueue
 import androidx.compose.material.icons.rounded.Delete
@@ -26,6 +28,8 @@ import io.github.aedev.flow.ui.components.shared.FlowSelectionAction
 @Composable
 internal fun collectionMenu(
     state: MusicCollectionUiState,
+    isPinned: Boolean,
+    onTogglePin: () -> Unit,
     onAddSongs: () -> Unit,
     onAddAll: () -> Unit,
     onEdit: () -> Unit,
@@ -36,6 +40,15 @@ internal fun collectionMenu(
     onMoveToVideos: () -> Unit,
 ): List<CollectionMenuItem> =
     buildList {
+        if (state.kind != MusicCollectionKind.ALBUM && state.kind != MusicCollectionKind.DAILY_MIX) {
+            add(
+                CollectionMenuItem(
+                    stringResource(if (isPinned) R.string.unpin_from_speed_dial else R.string.pin_to_speed_dial),
+                    if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
+                    onClick = onTogglePin,
+                ),
+            )
+        }
         if (state.kind == MusicCollectionKind.DAILY_MIX) {
             add(CollectionMenuItem(stringResource(R.string.save_as_playlist), Icons.Rounded.LibraryAdd, onClick = onSaveAsPlaylist))
         }

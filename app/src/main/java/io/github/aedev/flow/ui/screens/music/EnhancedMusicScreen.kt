@@ -54,6 +54,7 @@ import io.github.aedev.flow.ui.components.layout.topbar.rememberFlowScrollAwaySt
 import io.github.aedev.flow.ui.components.music.section.MusicHomeLibrary
 import io.github.aedev.flow.ui.components.music.section.musicHomeFeed
 import io.github.aedev.flow.ui.components.music.sheet.LocalMusicMenus
+import io.github.aedev.flow.ui.components.music.sheet.toCollectionActionItem
 import io.github.aedev.flow.ui.components.shared.FlowErrorState
 import io.github.aedev.flow.ui.components.shared.FlowLogo
 import io.github.aedev.flow.ui.components.shared.FlowPullToRefreshBox
@@ -91,6 +92,8 @@ fun EnhancedMusicScreen(
     val musicSubscriptions by libraryViewModel.subscriptions.collectAsStateWithLifecycle()
     val hiddenShelves by libraryViewModel.hiddenShelves.collectAsStateWithLifecycle()
     val discovery by libraryViewModel.discovery.collectAsStateWithLifecycle()
+    val pinnedPlaylists by libraryViewModel.pinnedPlaylists.collectAsStateWithLifecycle()
+    val musicMenus = LocalMusicMenus.current
     val library =
         remember(
             ownPlaylists,
@@ -101,6 +104,7 @@ fun EnhancedMusicScreen(
             onAllPlaylistsClick,
             onAllSubscriptionsClick,
             discovery,
+            musicMenus,
         ) {
             MusicHomeLibrary(
                 playlists = ownPlaylists,
@@ -108,6 +112,7 @@ fun EnhancedMusicScreen(
                 subscriptions = musicSubscriptions,
                 hidden = hiddenShelves,
                 onPlaylistClick = onPlaylistClick,
+                onPlaylistMenu = { musicMenus.openCollection(it.toCollectionActionItem(isAlbum = false)) },
                 onAllPlaylistsClick = onAllPlaylistsClick,
                 onAllSubscriptionsClick = onAllSubscriptionsClick,
                 discovery = discovery,
@@ -127,8 +132,6 @@ fun EnhancedMusicScreen(
                 viewModel.refresh()
             }
     }
-    val musicMenus = LocalMusicMenus.current
-
     val shellSnackbar = LocalFlowSnackbarHostState.current
     val snackbarHostState = shellSnackbar ?: remember { SnackbarHostState() }
     val refreshFailed = stringResource(R.string.music_refresh_failed)
@@ -245,6 +248,7 @@ fun EnhancedMusicScreen(
                                 onLoadMore = { viewModel.loadMoreHomeContent() },
                                 onChipRetry = { viewModel.retryHomeChip() },
                                 onChipLoadMore = { viewModel.loadMoreHomeChip() },
+                                pinnedPlaylists = pinnedPlaylists,
                             )
                         }
                     }

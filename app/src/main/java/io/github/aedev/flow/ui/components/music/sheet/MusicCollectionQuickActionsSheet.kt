@@ -5,8 +5,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.Album
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Radio
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Shuffle
@@ -51,7 +53,11 @@ fun MusicCollectionQuickActionsSheet(
     val navigator = LocalMediaNavigator.current
     val shareLinkOnly by rememberShareLinksWithoutText()
     val isSaved by viewModel.isSaved.collectAsStateWithLifecycle()
-    LaunchedEffect(item.id) { viewModel.loadSaved(item.id) }
+    val isPinned by viewModel.isPinned.collectAsStateWithLifecycle()
+    LaunchedEffect(item.id) {
+        viewModel.loadSaved(item.id)
+        viewModel.loadPinned(item.id)
+    }
     val announce: (Int) -> Unit = { quickActions.announce(it) }
 
     QuickActionsSheet(onDismiss = onDismiss) { sheet ->
@@ -92,7 +98,7 @@ fun MusicCollectionQuickActionsSheet(
         QuickActionsGroup(
             title = null,
             rows =
-                listOf(
+                listOfNotNull(
                     QuickActionRow("library") { shape ->
                         FlowNavRow(
                             title = if (isSaved) savedLabel else stringResource(R.string.add_to_library),
@@ -102,6 +108,21 @@ fun MusicCollectionQuickActionsSheet(
                             stateDescription = if (isSaved) savedLabel else null,
                             shape = shape,
                         )
+                    },
+                    if (!item.isAlbum) {
+                        val pinLabel = stringResource(if (isPinned) R.string.unpin_from_speed_dial else R.string.pin_to_speed_dial)
+                        QuickActionRow("pin") { shape ->
+                            FlowNavRow(
+                                title = pinLabel,
+                                leadingIcon = if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
+                                onClick = { viewModel.togglePinned(item, announce) },
+                                showChevron = false,
+                                stateDescription = if (isPinned) pinLabel else null,
+                                shape = shape,
+                            )
+                        }
+                    } else {
+                        null
                     },
                     actionRow("share", Icons.Outlined.Share, stringResource(R.string.share)) {
                         shareLink(context, item.shareUrl, item.title, shareLinkOnly)

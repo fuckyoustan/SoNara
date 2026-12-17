@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.local.PinnedPlaylist
 import io.github.aedev.flow.data.music.model.MusicItemType
 import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
@@ -51,6 +52,7 @@ fun LazyListScope.musicHomeFeed(
     onLoadMore: () -> Unit,
     onChipRetry: () -> Unit,
     onChipLoadMore: () -> Unit,
+    pinnedPlaylists: List<PinnedPlaylist> = emptyList(),
 ) {
     val downloaded = uiState.downloadedTrackIds
 
@@ -165,7 +167,9 @@ fun LazyListScope.musicHomeFeed(
                     genres(uiState.genreTracks, downloaded, onSongClick, onTrackMenu)
                 }
 
-                HomeSectionType.DYNAMIC_HOME -> Unit
+                HomeSectionType.DYNAMIC_HOME -> {
+                    Unit
+                }
 
                 HomeSectionType.TOP_ALBUMS -> {
                     collectionShelf(
@@ -240,13 +244,24 @@ fun LazyListScope.musicHomeFeed(
         }
     }
 
-    if (shown(MusicHomeShelf.SPEED_DIAL) && speedDialTracks.isNotEmpty()) {
+    if (shown(MusicHomeShelf.SPEED_DIAL) && (speedDialTracks.isNotEmpty() || pinnedPlaylists.isNotEmpty())) {
         item(key = "speed_dial", contentType = MusicShelfContentType.SpeedDial) {
             SpeedDialSection(
                 speedDialTracks = speedDialTracks,
-                downloadedTrackIds = downloaded,
                 onSongClick = onSongClick,
                 onTrackMenu = onTrackMenu,
+                pinnedPlaylists = pinnedPlaylists,
+                onPlaylistClick = library.onPlaylistClick,
+                onPlaylistMenu = {
+                    onCollectionMenu(
+                        MusicCollectionActionItem(
+                            id = it.id,
+                            title = it.title,
+                            subtitle = it.subtitle,
+                            thumbnailUrl = it.thumbnailUrl,
+                        ),
+                    )
+                },
             )
         }
     }
