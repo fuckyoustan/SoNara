@@ -53,17 +53,21 @@ class MusicCollectionActionsViewModel
         fun loadPinnable(collectionId: String) {
             _canPin.value = false
             viewModelScope.launch {
-                _canPin.value =
-                    collectionId == PlaylistRepository.LIKED_MUSIC_ID || playlistRepository.getPlaylistEntity(collectionId) != null
+                _canPin.value = isPinnable(collectionId)
             }
         }
+
+        /** Only music playlists in the library resolve to a tile; a pin on anything else would only use up a slot. */
+        private suspend fun isPinnable(collectionId: String): Boolean =
+            collectionId == PlaylistRepository.LIKED_MUSIC_ID || playlistRepository.getPlaylistEntity(collectionId)?.isMusic == true
 
         fun togglePinned(
             collectionId: String,
             announce: (Int) -> Unit,
         ) {
             viewModelScope.launch {
-                when (val result = togglePin(preferences.pinnedSpeedDialPlaylists.first(), collectionId)) {
+                val current = preferences.pinnedSpeedDialPlaylists.first().filter { it == collectionId || isPinnable(it) }
+                when (val result = togglePin(current, collectionId)) {
                     is PinResult.Changed -> preferences.setPinnedSpeedDialPlaylists(result.ids)
                     PinResult.Full -> announce(R.string.speed_dial_pins_full)
                 }

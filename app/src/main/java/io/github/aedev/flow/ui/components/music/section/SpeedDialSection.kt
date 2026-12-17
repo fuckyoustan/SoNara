@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -48,6 +49,7 @@ import io.github.aedev.flow.ui.theme.Dimensions
 
 private val SpeedDialGap = 8.dp
 private val SpeedDialPageIndicatorSize = 8.dp
+private val SpeedDialMaxWidth = 520.dp
 private const val SPEED_DIAL_COLUMNS = 3
 private const val SPEED_DIAL_ROWS = 3
 
@@ -88,6 +90,7 @@ fun SpeedDialSection(
         MusicSectionHeader(title = stringResource(R.string.section_speed_dial))
         HorizontalPager(
             state = pagerState,
+            modifier = Modifier.widthIn(max = SpeedDialMaxWidth),
             contentPadding = PaddingValues(horizontal = Dimensions.ContentPaddingHorizontal),
             pageSpacing = SpeedDialGap,
             key = { it },
@@ -117,7 +120,9 @@ fun SpeedDialSection(
                                         title = if (isLiked) likedTitle else cell.playlist.title,
                                         thumbnailUrl = cell.playlist.thumbnailUrl,
                                         onClick = { activate(cell) },
-                                        onLongClick = { onPlaylistMenu(cell.playlist) },
+                                        onLongClick = {
+                                            onPlaylistMenu(if (isLiked) cell.playlist.copy(title = likedTitle) else cell.playlist)
+                                        },
                                         modifier = tile,
                                         isPinned = cell.pinned,
                                     )
@@ -247,6 +252,7 @@ private fun SpeedDialPageDots(
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
         modifier =
             Modifier
+                .widthIn(max = SpeedDialMaxWidth)
                 .fillMaxWidth()
                 .padding(top = 12.dp),
     ) {
