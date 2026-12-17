@@ -23,7 +23,6 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -168,12 +167,7 @@ fun EnhancedMusicScreen(
             hideOnScroll = topBarHideOnScroll,
             header = {
                 FlowTopBar(
-                    title = {
-                        Text(
-                            text = stringResource(R.string.screen_title_music),
-                            style = MaterialTheme.typography.titleLarge,
-                        )
-                    },
+                    title = stringResource(R.string.screen_title_music),
                     leading = { FlowLogo(Modifier.size(32.dp)) },
                     actions = {
                         IconButton(onClick = onSearchClick) {

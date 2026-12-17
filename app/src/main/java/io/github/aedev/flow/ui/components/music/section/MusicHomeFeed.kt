@@ -340,14 +340,14 @@ fun LazyListScope.musicHomeFeed(
         dynamicHome(serverShelves.tail, downloaded, onSongClick, onAlbumClick, onTrackMenu, ::trackCollectionMenu)
     }
 
-    sections(MusicHomeLayout.trailingSections)
-
     if (uiState.homeContinuation != null) {
         item(key = "home_continuation", contentType = MusicShelfContentType.Continuation) {
             LaunchedEffect(Unit) { onLoadMore() }
             if (uiState.isMoreLoading) FlowFeedProgress() else Box(modifier = Modifier.height(0.dp))
         }
     }
+
+    sections(MusicHomeLayout.trailingSections)
 }
 
 /** The time-of-day rotation's title, on the Music page and in the car. */
