@@ -24,6 +24,8 @@ class MusicHomeLibrary(
     val onAllSubscriptionsClick: () -> Unit = {},
     val discovery: List<MusicTrack> = emptyList(),
     val onDiscoveryShown: () -> Unit = {},
+    val pinnedIds: List<String> = emptyList(),
+    val pinnable: List<MusicPlaylist> = emptyList(),
 )
 
 internal fun LazyListScope.yourLibrary(

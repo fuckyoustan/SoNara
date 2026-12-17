@@ -4,15 +4,21 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.data.local.PlaylistRepository
 import io.github.aedev.flow.data.music.YouTubeMusicService
 import io.github.aedev.flow.data.music.model.MusicTrack
 import io.github.aedev.flow.data.music.model.PlaylistDetails
+import io.github.aedev.flow.ui.components.music.section.PinResult
+import io.github.aedev.flow.ui.components.music.section.togglePin
 import io.github.aedev.flow.ui.components.music.sheet.MusicCollectionActionItem
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
@@ -31,9 +37,38 @@ class MusicCollectionActionsViewModel
     @Inject
     constructor(
         private val playlistRepository: PlaylistRepository,
+        private val preferences: PlayerPreferences,
     ) : ViewModel() {
         private val _isSaved = MutableStateFlow(false)
         val isSaved: StateFlow<Boolean> = _isSaved.asStateFlow()
+
+        val pinnedIds: StateFlow<List<String>> =
+            preferences.pinnedSpeedDialPlaylists.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+        private val _canPin = MutableStateFlow(false)
+
+        /** True for the playlists the viewer's library holds, the only ones the speed dial can draw. */
+        val canPin: StateFlow<Boolean> = _canPin.asStateFlow()
+
+        fun loadPinnable(collectionId: String) {
+            _canPin.value = false
+            viewModelScope.launch {
+                _canPin.value =
+                    collectionId == PlaylistRepository.LIKED_MUSIC_ID || playlistRepository.getPlaylistEntity(collectionId) != null
+            }
+        }
+
+        fun togglePinned(
+            collectionId: String,
+            announce: (Int) -> Unit,
+        ) {
+            viewModelScope.launch {
+                when (val result = togglePin(preferences.pinnedSpeedDialPlaylists.first(), collectionId)) {
+                    is PinResult.Changed -> preferences.setPinnedSpeedDialPlaylists(result.ids)
+                    PinResult.Full -> announce(R.string.speed_dial_pins_full)
+                }
+            }
+        }
 
         fun loadSaved(collectionId: String) {
             _isSaved.value = false

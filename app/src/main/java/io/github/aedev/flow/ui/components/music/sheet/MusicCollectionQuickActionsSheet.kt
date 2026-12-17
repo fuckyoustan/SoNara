@@ -5,8 +5,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.Album
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Radio
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Shuffle
@@ -51,7 +53,13 @@ fun MusicCollectionQuickActionsSheet(
     val navigator = LocalMediaNavigator.current
     val shareLinkOnly by rememberShareLinksWithoutText()
     val isSaved by viewModel.isSaved.collectAsStateWithLifecycle()
-    LaunchedEffect(item.id) { viewModel.loadSaved(item.id) }
+    val canPin by viewModel.canPin.collectAsStateWithLifecycle()
+    val pinnedIds by viewModel.pinnedIds.collectAsStateWithLifecycle()
+    val isPinned = item.id in pinnedIds
+    LaunchedEffect(item.id) {
+        viewModel.loadSaved(item.id)
+        viewModel.loadPinnable(item.id)
+    }
     val announce: (Int) -> Unit = { quickActions.announce(it) }
 
     QuickActionsSheet(onDismiss = onDismiss) { sheet ->
@@ -92,7 +100,7 @@ fun MusicCollectionQuickActionsSheet(
         QuickActionsGroup(
             title = null,
             rows =
-                listOf(
+                listOfNotNull(
                     QuickActionRow("library") { shape ->
                         FlowNavRow(
                             title = if (isSaved) savedLabel else stringResource(R.string.add_to_library),
@@ -102,6 +110,18 @@ fun MusicCollectionQuickActionsSheet(
                             stateDescription = if (isSaved) savedLabel else null,
                             shape = shape,
                         )
+                    },
+                    if (canPin && !item.isAlbum) {
+                        actionRow(
+                            "pin",
+                            if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
+                            stringResource(if (isPinned) R.string.speed_dial_unpin else R.string.speed_dial_pin),
+                        ) {
+                            viewModel.togglePinned(item.id, announce)
+                            sheet.close()
+                        }
+                    } else {
+                        null
                     },
                     actionRow("share", Icons.Outlined.Share, stringResource(R.string.share)) {
                         shareLink(context, item.shareUrl, item.title, shareLinkOnly)

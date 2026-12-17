@@ -96,4 +96,21 @@ class MusicHomeLibraryViewModel
             preferences.hiddenMusicHomeShelves
                 .map(MusicHomeShelf::fromStored)
                 .stateIn(viewModelScope, sharing, emptySet())
+
+        val pinnedPlaylistIds: StateFlow<List<String>> =
+            preferences.pinnedSpeedDialPlaylists.stateIn(viewModelScope, sharing, emptyList())
+
+        /** Every music playlist, not just the shelf's first [SHELF_LIMIT], so a pin never falls off the end. */
+        val pinnablePlaylists: StateFlow<List<MusicPlaylist>> =
+            combine(playlistRepository.getMusicPlaylistsFlow(), likedMusic) { playlists, liked ->
+                listOfNotNull(liked) +
+                    playlists.map { playlist ->
+                        MusicPlaylist(
+                            id = playlist.id,
+                            title = playlist.name,
+                            thumbnailUrl = playlist.thumbnailUrl,
+                            trackCount = playlist.videoCount,
+                        )
+                    }
+            }.stateIn(viewModelScope, sharing, emptyList())
     }

@@ -395,6 +395,7 @@ class PlayerPreferences(
         val RECAP_SOURCE = stringPreferencesKey("recap_source")
         val HIDDEN_MUSIC_HOME_SHELVES = stringSetPreferencesKey("hidden_music_home_shelves")
         val HIDDEN_LIBRARY_SECTIONS = stringSetPreferencesKey("hidden_library_sections")
+        val SPEED_DIAL_PINNED_PLAYLISTS = stringPreferencesKey("speed_dial_pinned_playlists")
         val SPEED_PER_CHANNEL = booleanPreferencesKey("speed_per_channel")
         val CHANNEL_PLAYBACK_SPEEDS = stringSetPreferencesKey("channel_playback_speeds")
 
@@ -3528,6 +3529,18 @@ class PlayerPreferences(
         context.playerPreferencesDataStore.edit { preferences ->
             val current = preferences[Keys.HIDDEN_MUSIC_HOME_SHELVES].orEmpty()
             preferences[Keys.HIDDEN_MUSIC_HOME_SHELVES] = if (hidden) current + shelf else current - shelf
+        }
+    }
+
+    val pinnedSpeedDialPlaylists: Flow<List<String>> =
+        context.playerPreferencesDataStore.data
+            .map { preferences ->
+                preferences[Keys.SPEED_DIAL_PINNED_PLAYLISTS].orEmpty().split('\n').filter(String::isNotBlank)
+            }.distinctUntilChanged()
+
+    suspend fun setPinnedSpeedDialPlaylists(ids: List<String>) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.SPEED_DIAL_PINNED_PLAYLISTS] = ids.filter(String::isNotBlank).joinToString("\n")
         }
     }
 
