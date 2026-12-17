@@ -8,9 +8,11 @@ import io.github.aedev.flow.data.local.VideoHistoryEntry
 import io.github.aedev.flow.data.local.ViewHistory
 import io.github.aedev.flow.data.model.Channel
 import io.github.aedev.flow.data.model.Video
+import io.github.aedev.flow.data.newmusic.InnertubeMusicService
 import io.github.aedev.flow.data.repository.YouTubePlaylistRepository
 import io.github.aedev.flow.innertube.YouTube
 import io.github.aedev.flow.innertube.models.PlaylistItem
+import io.github.aedev.flow.ui.screens.music.collection.toStoredVideo
 import io.github.aedev.flow.ui.screens.music.convertSongToMusicTrack
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -133,16 +135,43 @@ class GoogleLibrarySync
 
         private suspend fun fillPlaylist(id: String) {
             try {
-                // The whole list when every page arrives. One page that fails voids it, and the playlist then
-                // stayed at 0 songs until opened, so the first page alone is kept in that case, as PebbleTube
-                // does with whatever its account feed returns; opening the playlist later completes it.
+                // Opening a saved music playlist loads it from the music endpoint, and that is the one that
+                // answers for these lists; the video endpoint used here before came back empty for them, which
+                // left them at 0 songs until opened. The video endpoint stays as the second try.
+                val songs = musicPlaylistSongs(id)
+                if (songs.isNotEmpty()) {
+                    playlists.syncSavedPlaylistVideos(id, songs)
+                    Log.w(TAG, "Playlist $id filled from the music endpoint: ${songs.size} songs")
+                    return
+                }
+                // The whole list when every page arrives. One page that fails voids it, so the first page alone
+                // is kept in that case; opening the playlist later completes it.
                 val page = remotePlaylists.complete(id) ?: remotePlaylists.firstPage(id)
-                page?.let { playlists.syncSavedPlaylistVideos(id, it.videos) }
+                if (page == null || page.videos.isEmpty()) {
+                    Log.w(TAG, "Playlist $id has no videos from either endpoint")
+                    return
+                }
+                playlists.syncSavedPlaylistVideos(id, page.videos)
+                Log.w(TAG, "Playlist $id filled from the video endpoint: ${page.videos.size} videos")
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Videos of playlist $id not stored: ${e.message}")
             }
+        }
+
+        private suspend fun musicPlaylistSongs(id: String): List<Video> {
+            val first = InnertubeMusicService.fetchPlaylistDetails(id) ?: return emptyList()
+            val tracks = first.tracks.toMutableList()
+            var token = first.continuation
+            var pages = 0
+            while (token != null && pages++ < MAX_FILL_PAGES) {
+                val (more, next) = InnertubeMusicService.fetchPlaylistContinuation(id, token)
+                if (more.isEmpty()) break
+                tracks += more
+                token = next
+            }
+            return tracks.distinctBy { it.videoId }.map { it.toStoredVideo() }
         }
 
         private suspend fun syncLikedSongs(): Int {
@@ -238,6 +267,7 @@ class GoogleLibrarySync
             const val WATCH_LATER = "WL"
             const val MAX_LIBRARY_PAGES = 20
             const val MAX_FILLED_PLAYLISTS = 150
+            const val MAX_FILL_PAGES = 30
             const val MAX_LIKED_SONGS = 1_000
 
             /** Lists the account has but the app builds itself from its own stores. */
