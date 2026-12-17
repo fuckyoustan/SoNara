@@ -240,13 +240,15 @@ fun LazyListScope.musicHomeFeed(
         }
     }
 
-    if (shown(MusicHomeShelf.SPEED_DIAL) && speedDialTracks.isNotEmpty()) {
+    if (shown(MusicHomeShelf.SPEED_DIAL) && (speedDialTracks.isNotEmpty() || library.pinnedIds.isNotEmpty())) {
         item(key = "speed_dial", contentType = MusicShelfContentType.SpeedDial) {
             SpeedDialSection(
                 speedDialTracks = speedDialTracks,
+                library = library,
                 downloadedTrackIds = downloaded,
                 onSongClick = onSongClick,
                 onTrackMenu = onTrackMenu,
+                onPlaylistMenu = { collectionMenu(it, isAlbum = false) },
             )
         }
     }

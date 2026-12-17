@@ -9,19 +9,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Shuffle
+import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.rounded.Casino
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,188 +36,230 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.local.PlaylistRepository
+import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
 import io.github.aedev.flow.ui.components.music.common.MusicNowPlayingOverlay
 import io.github.aedev.flow.ui.components.music.common.isTrackPlaying
-import io.github.aedev.flow.ui.components.music.common.rememberMusicArtworkColors
 import io.github.aedev.flow.ui.components.music.header.MusicSectionHeader
 import io.github.aedev.flow.ui.components.shared.DownloadedBadge
-import io.github.aedev.flow.ui.components.shared.flowGridCellWidth
-import io.github.aedev.flow.ui.components.shared.flowGridColumns
 import io.github.aedev.flow.ui.components.shared.onMenuKey
-import io.github.aedev.flow.ui.components.shared.titleMarquee
-import io.github.aedev.flow.ui.components.shared.titleMarqueeOverflow
 import io.github.aedev.flow.ui.theme.Dimensions
 
-private val SpeedDialRowHeight = 64.dp
 private val SpeedDialGap = 8.dp
+private val SpeedDialPageIndicatorSize = 8.dp
+private const val SPEED_DIAL_COLUMNS = 3
 private const val SPEED_DIAL_ROWS = 3
-private const val SPEED_DIAL_MAX_TRACKS = 18
-private const val SUBTITLE_ALPHA = 0.8f
 
 /**
- * Three rows of compact tiles the listener reaches for most, led by a shuffle tile. The column
- * count follows the window width, so the section is the same height on every device.
+ * Pages of three by three artwork tiles: the viewer's pinned playlists first, then the songs they reach for
+ * most. The last tile of the first page is the dice, which plays a shuffle of the songs.
  */
 @Composable
 fun SpeedDialSection(
     speedDialTracks: List<MusicTrack>,
+    library: MusicHomeLibrary,
     onSongClick: (MusicTrack, List<MusicTrack>, String?) -> Unit,
     modifier: Modifier = Modifier,
     downloadedTrackIds: Set<String> = emptySet(),
     onTrackMenu: (MusicTrack) -> Unit = {},
+    onPlaylistMenu: (MusicPlaylist) -> Unit = {},
 ) {
-    if (speedDialTracks.isEmpty()) return
+    val entries =
+        remember(library.pinnedIds, library.pinnable, speedDialTracks) {
+            speedDialEntries(library.pinnedIds, library.pinnable, speedDialTracks)
+        }
+    if (entries.isEmpty()) return
 
-    val tiles = remember(speedDialTracks) { speedDialTracks.distinctBy { it.videoId }.take(SPEED_DIAL_MAX_TRACKS) }
-    val columns = flowGridColumns(compact = 2, medium = 3, expanded = 4)
-    val cellWidth = flowGridCellWidth(columns = columns, gap = SpeedDialGap)
+    val pages = remember(entries) { speedDialPages(entries) }
+    val songs = remember(entries) { entries.filterIsInstance<SpeedDialCell.Song>().map { it.track } }
+    val likedTitle = stringResource(R.string.liked_music_playlist)
+    val pagerState = rememberPagerState(pageCount = { pages.size })
+
+    fun activate(cell: SpeedDialCell) {
+        when (cell) {
+            is SpeedDialCell.Song -> onSongClick(cell.track, songs, "speed_dial")
+            is SpeedDialCell.Playlist -> library.onPlaylistClick(cell.playlist.id)
+            SpeedDialCell.Shuffle -> Unit
+        }
+    }
 
     Column(modifier = modifier.fillMaxWidth()) {
         MusicSectionHeader(title = stringResource(R.string.section_speed_dial))
-        LazyHorizontalGrid(
-            rows = GridCells.Fixed(SPEED_DIAL_ROWS),
+        HorizontalPager(
+            state = pagerState,
             contentPadding = PaddingValues(horizontal = Dimensions.ContentPaddingHorizontal),
-            horizontalArrangement = Arrangement.spacedBy(SpeedDialGap),
-            verticalArrangement = Arrangement.spacedBy(SpeedDialGap),
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .height(SpeedDialRowHeight * SPEED_DIAL_ROWS + SpeedDialGap * (SPEED_DIAL_ROWS - 1)),
-        ) {
-            item(key = "speed_dial_shuffle") {
-                SpeedDialShuffleTile(
-                    onClick = {
-                        val shuffled = speedDialTracks.shuffled()
-                        onSongClick(shuffled.first(), shuffled, "speed_dial_shuffle")
-                    },
-                    modifier = Modifier.width(cellWidth),
-                )
+            pageSpacing = SpeedDialGap,
+            key = { it },
+        ) { pageIndex ->
+            val cells = pages[pageIndex]
+            Column(verticalArrangement = Arrangement.spacedBy(SpeedDialGap)) {
+                repeat(SPEED_DIAL_ROWS) { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(SpeedDialGap)) {
+                        repeat(SPEED_DIAL_COLUMNS) { column ->
+                            val tile = Modifier.weight(1f).aspectRatio(1f)
+                            when (val cell = cells.getOrNull(row * SPEED_DIAL_COLUMNS + column)) {
+                                is SpeedDialCell.Song -> {
+                                    SpeedDialArtworkTile(
+                                        title = cell.track.title,
+                                        thumbnailUrl = cell.track.thumbnailUrl,
+                                        onClick = { activate(cell) },
+                                        onLongClick = { onTrackMenu(cell.track) },
+                                        modifier = tile,
+                                        isPlaying = isTrackPlaying(cell.track.videoId),
+                                        isDownloaded = downloadedTrackIds.contains(cell.track.videoId),
+                                    )
+                                }
+
+                                is SpeedDialCell.Playlist -> {
+                                    val isLiked = cell.playlist.id == PlaylistRepository.LIKED_MUSIC_ID
+                                    SpeedDialArtworkTile(
+                                        title = if (isLiked) likedTitle else cell.playlist.title,
+                                        thumbnailUrl = cell.playlist.thumbnailUrl,
+                                        onClick = { activate(cell) },
+                                        onLongClick = { onPlaylistMenu(cell.playlist) },
+                                        modifier = tile,
+                                        isPinned = cell.pinned,
+                                    )
+                                }
+
+                                SpeedDialCell.Shuffle -> {
+                                    SpeedDialDiceTile(
+                                        onClick = {
+                                            if (songs.isNotEmpty()) {
+                                                val shuffled = songs.shuffled()
+                                                onSongClick(shuffled.first(), shuffled, "speed_dial_shuffle")
+                                            } else {
+                                                entries.randomOrNull()?.let(::activate)
+                                            }
+                                        },
+                                        modifier = tile,
+                                    )
+                                }
+
+                                null -> Spacer(modifier = tile)
+                            }
+                        }
+                    }
+                }
             }
-            items(items = tiles, key = { "speed_dial:${it.videoId}" }) { track ->
-                SpeedDialTile(
-                    track = track,
-                    isDownloaded = downloadedTrackIds.contains(track.videoId),
-                    onClick = { onSongClick(track, speedDialTracks, "speed_dial") },
-                    onLongClick = { onTrackMenu(track) },
-                    modifier = Modifier.width(cellWidth),
-                )
-            }
+        }
+        if (pages.size > 1) {
+            SpeedDialPageDots(count = pages.size, selected = pagerState.currentPage)
         }
     }
 }
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun SpeedDialTile(
-    track: MusicTrack,
-    isDownloaded: Boolean,
+private fun SpeedDialArtworkTile(
+    title: String,
+    thumbnailUrl: String?,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isPlaying: Boolean = false,
+    isDownloaded: Boolean = false,
+    isPinned: Boolean = false,
 ) {
-    val isPlaying = isTrackPlaying(track.videoId)
-    val highlight = if (isPlaying) rememberMusicArtworkColors(track.thumbnailUrl) else null
     val scheme = MaterialTheme.colorScheme
-    val titleColor = highlight?.onContainer ?: scheme.onSurface
-    val subtitleColor = highlight?.onContainer?.copy(alpha = SUBTITLE_ALPHA) ?: scheme.onSurfaceVariant
-
-    Row(
+    Box(
         modifier =
             modifier
-                .fillMaxHeight()
-                .clip(MaterialTheme.shapes.medium)
-                .background(highlight?.container ?: scheme.surfaceContainerHigh)
+                .clip(MaterialTheme.shapes.extraLarge)
+                .background(scheme.surfaceContainerHigh)
                 .onMenuKey(onLongClick)
-                .combinedClickable(
-                    onClick = onClick,
-                    onLongClick = onLongClick,
-                ),
-        verticalAlignment = Alignment.CenterVertically,
+                .combinedClickable(onClick = onClick, onLongClick = onLongClick),
     ) {
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxHeight()
-                    .aspectRatio(1f),
-        ) {
-            AsyncImage(
-                model = track.thumbnailUrl,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
-            if (highlight != null) {
-                MusicNowPlayingOverlay(waveformWidth = 20.dp, waveformHeight = 16.dp, color = highlight.accent)
+        AsyncImage(
+            model = thumbnailUrl,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
+        if (isPlaying) MusicNowPlayingOverlay()
+        if (isPinned) {
+            Box(
+                modifier =
+                    Modifier
+                        .align(Alignment.TopStart)
+                        .padding(8.dp)
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(scheme.secondaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.PushPin,
+                    contentDescription = null,
+                    tint = scheme.onSecondaryContainer,
+                    modifier = Modifier.size(14.dp),
+                )
             }
         }
-        Column(
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .padding(horizontal = 12.dp),
-        ) {
-            Text(
-                text = track.title,
-                style = MaterialTheme.typography.labelLargeEmphasized,
-                color = titleColor,
-                maxLines = 1,
-                overflow = titleMarqueeOverflow(),
-                modifier = Modifier.titleMarquee(),
-            )
-            Text(
-                text = track.artist,
-                style = MaterialTheme.typography.bodySmall,
-                color = subtitleColor,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
         if (isDownloaded) {
-            DownloadedBadge(modifier = Modifier.padding(end = 12.dp))
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun SpeedDialShuffleTile(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier =
-            modifier
-                .fillMaxHeight()
-                .clip(MaterialTheme.shapes.medium)
-                .background(MaterialTheme.colorScheme.tertiaryContainer)
-                .clickable(onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxHeight()
-                    .aspectRatio(1f),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.Shuffle,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onTertiaryContainer,
-                modifier = Modifier.size(28.dp),
-            )
+            DownloadedBadge(modifier = Modifier.align(Alignment.TopEnd).padding(8.dp))
         }
         Text(
-            text = stringResource(R.string.shuffle_play),
+            text = title,
             style = MaterialTheme.typography.labelLargeEmphasized,
-            color = MaterialTheme.colorScheme.onTertiaryContainer,
-            maxLines = 2,
+            color = scheme.onSurface,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier =
                 Modifier
-                    .weight(1f)
-                    .padding(end = 12.dp),
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .background(scheme.surfaceContainerHighest)
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
         )
+    }
+}
+
+@Composable
+private fun SpeedDialDiceTile(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier =
+            modifier
+                .clip(MaterialTheme.shapes.extraLarge)
+                .background(MaterialTheme.colorScheme.tertiaryContainer)
+                .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Casino,
+            contentDescription = stringResource(R.string.shuffle_play),
+            tint = MaterialTheme.colorScheme.onTertiaryContainer,
+            modifier = Modifier.size(48.dp),
+        )
+    }
+}
+
+@Composable
+private fun SpeedDialPageDots(
+    count: Int,
+    selected: Int,
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(top = 12.dp),
+    ) {
+        repeat(count) { index ->
+            Box(
+                modifier =
+                    Modifier
+                        .size(SpeedDialPageIndicatorSize)
+                        .clip(CircleShape)
+                        .background(
+                            if (index == selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                        ),
+            )
+        }
     }
 }
