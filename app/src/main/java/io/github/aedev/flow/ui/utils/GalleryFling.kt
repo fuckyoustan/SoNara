@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 private val GalleryMaxFlingVelocity = 1500.dp
 
 private class RestrainedFlingBehavior(
-    private val delegate: TargetedFlingBehavior,
+    private val delegate: FlingBehavior,
     private val maxVelocity: Float,
 ) : TargetedFlingBehavior {
     override suspend fun ScrollScope.performFling(
@@ -29,13 +29,17 @@ private class RestrainedFlingBehavior(
         onRemainingDistanceUpdated: (Float) -> Unit,
     ): Float {
         val velocity = initialVelocity.coerceIn(-maxVelocity, maxVelocity)
-        return with(delegate) { performFling(velocity, onRemainingDistanceUpdated) }
+        return if (delegate is TargetedFlingBehavior) {
+            with(delegate) { performFling(velocity, onRemainingDistanceUpdated) }
+        } else {
+            with(delegate) { performFling(velocity) }
+        }
     }
 }
 
 /** Caps fling speed so a hard swipe moves a shelf a few items instead of to its end. */
 @Composable
-fun rememberGalleryFlingBehavior(delegate: TargetedFlingBehavior): TargetedFlingBehavior {
+fun rememberGalleryFlingBehavior(delegate: FlingBehavior): TargetedFlingBehavior {
     val maxVelocity = with(LocalDensity.current) { GalleryMaxFlingVelocity.toPx() }
     return remember(delegate, maxVelocity) { RestrainedFlingBehavior(delegate, maxVelocity) }
 }
