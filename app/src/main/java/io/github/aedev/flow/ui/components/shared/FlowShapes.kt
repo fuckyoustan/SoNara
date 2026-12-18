@@ -53,7 +53,8 @@ fun flowArtistShape(seed: String): Shape {
     val hash = seed.hashCode() and Int.MAX_VALUE
     val startAngle = ((hash / seededArtistPolygons.size) % 8) * 45
     val polygon = seededArtistPolygons[hash % seededArtistPolygons.size]
-    return remember(polygon, startAngle) { FittedPolygonShape(polygon.toPath(startAngle = startAngle)) }
+    val path = polygon.toPath(startAngle = startAngle)
+    return remember(path) { FittedPolygonShape(path) }
 }
 
 /** Rotating a polygon can push its bounds past the box; fitting the rotated bounds keeps it inside the artwork. */
