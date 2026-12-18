@@ -5,21 +5,31 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.aedev.flow.data.profile.StoreScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import javax.inject.Singleton
 
 private val Context.speedDialPinsDataStore: DataStore<Preferences> by
     safePreferencesDataStore(name = "speed_dial_pins", scope = StoreScope.PROFILE_LIBRARY)
 
+internal val SpeedDialPinsJson =
+    Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+        explicitNulls = false
+    }
+
 /** A playlist pinned to the music home's speed dial, kept with what the tile needs to draw itself. */
+@Serializable
 data class PinnedPlaylist(
     val id: String,
     val title: String,
@@ -35,8 +45,6 @@ class SpeedDialPinsRepository
         @ApplicationContext context: Context,
     ) {
         private val dataStore = context.applicationContext.speedDialPinsDataStore
-        private val gson = Gson()
-        private val listType = object : TypeToken<List<PinnedPlaylist>>() {}.type
 
         val pinned: Flow<List<PinnedPlaylist>> =
             dataStore.data
@@ -59,14 +67,14 @@ class SpeedDialPinsRepository
                         current + playlist
                     }
                 pinnedAfter = next.any { it.id == playlist.id }
-                prefs[PINNED_KEY] = gson.toJson(next)
+                prefs[PINNED_KEY] = SpeedDialPinsJson.encodeToString(next)
             }
             return pinnedAfter
         }
 
         private fun parse(json: String?): List<PinnedPlaylist> {
             if (json.isNullOrBlank()) return emptyList()
-            return runCatching { gson.fromJson<List<PinnedPlaylist>>(json, listType) }.getOrDefault(emptyList()).orEmpty()
+            return runCatching { SpeedDialPinsJson.decodeFromString<List<PinnedPlaylist>>(json) }.getOrDefault(emptyList())
         }
 
         companion object {
