@@ -63,6 +63,10 @@ fun FlowCommentsBottomSheet(
     listState: LazyListState = rememberLazyListState(),
     threadState: CommentThreadState? = null,
     isDisabled: Boolean = false,
+    isPosting: Boolean = false,
+    postError: io.github.aedev.flow.data.comments.CommentPostError? = null,
+    onPostComment: ((String) -> Unit)? = null,
+    onClearCommentError: () -> Unit = {},
 ) {
     val sheetState = rememberFlowBottomSheetState()
     val tint = rememberMediaArtworkTint(artworkUrl)
@@ -93,6 +97,14 @@ fun FlowCommentsBottomSheet(
             )
         },
     ) {
+        if (onPostComment != null) {
+            CommentComposer(
+                isPosting = isPosting,
+                error = postError,
+                onPost = onPostComment,
+                onClearError = onClearCommentError,
+            )
+        }
         FlowCommentsList(
             comments = comments,
             isLoading = isLoading,

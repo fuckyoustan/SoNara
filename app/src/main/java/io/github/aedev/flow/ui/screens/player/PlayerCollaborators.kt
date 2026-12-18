@@ -1,6 +1,7 @@
 package io.github.aedev.flow.ui.screens.player
 
 import android.content.Context
+import io.github.aedev.flow.data.account.YouTubeWatchHistorySync
 import io.github.aedev.flow.data.comments.CommentsPager
 import io.github.aedev.flow.data.comments.CommentsPlaybackState
 import io.github.aedev.flow.data.comments.VideoCommentsSource
@@ -87,6 +88,8 @@ internal class PlayerCollaborators(
                 },
             isCurrentVideo = { videoId -> uiState.value.cachedVideo?.id == videoId },
         )
+
+    val youtubeWatchHistory = YouTubeWatchHistorySync(scope, networkDispatcher)
 
     val transcripts =
         VideoTranscriptLoader(
@@ -224,6 +227,7 @@ internal class PlayerCollaborators(
             scope = scope,
             networkDispatcher = networkDispatcher,
             ioDispatcher = ioDispatcher,
+            youtubeWatchHistory = youtubeWatchHistory,
             enterUpcoming = upcomingPremiere::enterCountdown,
             tryEnterUpcoming = upcomingPremiere::tryEnterCountdown,
         )

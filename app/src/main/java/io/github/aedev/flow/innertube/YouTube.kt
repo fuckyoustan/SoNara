@@ -2404,6 +2404,27 @@ object YouTube {
     /** The comment section of an already-fetched watch response: its continuation, or that comments are off. */
     fun commentsSection(watchNext: JsonElement): VideoCommentsSection? = watchNext.videoCommentsSection()
 
+    suspend fun postComment(
+        videoId: String,
+        text: String,
+    ): Result<Unit> =
+        runCatching {
+            check(useLoginForBrowse) { "A Google account is required to post a comment" }
+            require(text.isNotBlank()) { "Comment text cannot be blank" }
+            val section =
+                innerTube
+                    .nextWatch(videoId = videoId, authenticated = true)
+                    .parsedJson()
+                    .videoCommentsSection()
+            val params =
+                (section as? VideoCommentsSection.Open)
+                    ?.createCommentParams
+                    ?.takeIf(String::isNotBlank)
+                    ?: error("YouTube did not provide a comment composer for this video")
+            innerTube.createComment(currentMusicClient(), params, text.trim())
+            Unit
+        }
+
     /** The sort menu and count in [watchNext]'s comments panel, from an already-fetched watch response. */
     fun commentsPanelHeader(watchNext: JsonElement): VideoCommentsPanelHeader? = watchNext.videoCommentsPanelHeader()
 

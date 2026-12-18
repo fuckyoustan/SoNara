@@ -42,6 +42,7 @@ sealed interface VideoCommentsSection {
     /** The section loads from [token]. */
     data class Open(
         val token: String,
+        val createCommentParams: String? = null,
     ) : VideoCommentsSection
 
     /** The uploader turned comments off: the section holds YouTube's notice instead of a continuation. */
@@ -91,8 +92,25 @@ private fun JsonArray.toCommentsSection(): VideoCommentsSection? {
                 .objectOrNull()
                 ?.continuationToken()
         }
+    val createCommentParams =
+        firstNotNullOfOrNull { item ->
+            item
+                .objectOrNull()
+                ?.get("commentSimpleboxRenderer")
+                .objectOrNull()
+                ?.get("submitButton")
+                .objectOrNull()
+                ?.get("buttonRenderer")
+                .objectOrNull()
+                ?.get("serviceEndpoint")
+                .objectOrNull()
+                ?.get("createCommentEndpoint")
+                .objectOrNull()
+                ?.get("createCommentParams")
+                .stringOrNull()
+        }
     return when {
-        token != null -> VideoCommentsSection.Open(token)
+        token != null -> VideoCommentsSection.Open(token, createCommentParams)
         any { it.objectOrNull()?.containsKey("messageRenderer") == true } -> VideoCommentsSection.TurnedOff
         else -> null
     }

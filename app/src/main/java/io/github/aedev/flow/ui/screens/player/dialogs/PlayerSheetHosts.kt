@@ -342,6 +342,10 @@ internal fun PlayerCommentsPanelHost(
         listState = screenState.commentsListState,
         threadState = screenState.commentThreads,
         isDisabled = commentsUiState.isDisabled,
+        isPosting = commentsUiState.isPosting,
+        postError = commentsUiState.postError,
+        onPostComment = { viewModel.postComment(videoId, it) },
+        onClearCommentError = viewModel::clearCommentError,
     )
 }
 

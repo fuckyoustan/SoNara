@@ -538,6 +538,12 @@
     <string name="live_chat_jump_to_latest">Jump to latest chat message</string>
     <!-- Comments -->
     <string name="comments">Comments</string>
+    <string name="comments_write_hint">Write a comment</string>
+    <string name="comments_post">Post</string>
+    <string name="comments_posting">Posting</string>
+    <string name="comments_empty_error">Write something before posting</string>
+    <string name="comments_login_required">Sign in with Google to post a comment</string>
+    <string name="comments_post_failed">Couldn’t post comment</string>
     <string name="filter_top">Top</string>
     <string name="filter_newest">Newest</string>
     <string name="filter_oldest">Oldest</string>

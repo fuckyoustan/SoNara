@@ -84,6 +84,8 @@ fun ShortsScreen(
     val playerPreferences = remember(context) { PlayerPreferences(context) }
     val reelSettings = rememberShortsReelSettings(playerPreferences)
     val uiState by viewModel.uiState.collectAsState()
+    val isPostingComment by viewModel.isPostingComment.collectAsState()
+    val commentError by viewModel.commentError.collectAsState()
     val scope = rememberCoroutineScope()
     val shareVideo = rememberVideoShareAction()
 
@@ -305,6 +307,12 @@ fun ShortsScreen(
                 dismissOnOutsideTap = true,
                 onDismiss = { showCommentsSheet = false },
                 isDisabled = commentsDisabled,
+                isPosting = isPostingComment,
+                postError = commentError,
+                onPostComment = { text ->
+                    uiState.shorts.getOrNull(uiState.currentIndex)?.id?.let { viewModel.postComment(it, text) }
+                },
+                onClearCommentError = viewModel::clearCommentError,
             )
         }
 

@@ -1045,6 +1045,21 @@ class InnerTube {
         )
     }
 
+    suspend fun createComment(
+        client: YouTubeClient,
+        createCommentParams: String,
+        commentText: String,
+    ) = httpClient.post("comment/create_comment") {
+        ytClient(client, setLogin = true)
+        setBody(
+            CreateCommentBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                createCommentParams = createCommentParams,
+                commentText = commentText,
+            ),
+        )
+    }
+
     suspend fun likePlaylist(
         client: YouTubeClient,
         playlistId: String,

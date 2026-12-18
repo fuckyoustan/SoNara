@@ -663,6 +663,9 @@ class YouTubeRepository
                 CommentsPageResult(comments = page.comments, continuation = page.continuation)
             }
 
+        suspend fun postComment(videoId: String, text: String): Result<Unit> =
+            withContext(Dispatchers.IO) { YouTube.postComment(videoId, text) }
+
         /** Like and dislike counts from the Return YouTube Dislike archive. */
         data class ReturnYouTubeDislikeCounts(
             val likes: Long?,

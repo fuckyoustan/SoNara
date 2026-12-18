@@ -87,6 +87,7 @@ class PlaybackClickLearningTest {
             scope = this,
             networkDispatcher = testDispatcher,
             ioDispatcher = testDispatcher,
+            youtubeWatchHistory = io.github.aedev.flow.data.account.YouTubeWatchHistorySync(this, testDispatcher),
             enterUpcoming = { _, _, _, _, _ -> true },
             tryEnterUpcoming = { _, _, _ -> false },
         )

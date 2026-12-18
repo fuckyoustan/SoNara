@@ -5,6 +5,7 @@ import io.github.aedev.flow.data.comments.CommentsPageResult
 import io.github.aedev.flow.data.engagement.VideoEngagementSignals
 import io.github.aedev.flow.data.engagement.VideoEngagementUseCase
 import io.github.aedev.flow.data.local.ChannelSubscription
+import io.github.aedev.flow.data.account.GooglePendingEngagementStore
 import io.github.aedev.flow.data.local.HomeFeedCacheRepository
 import io.github.aedev.flow.data.local.LikedVideosRepository
 import io.github.aedev.flow.data.local.PlayerPreferences
@@ -78,6 +79,7 @@ internal class VideoPlayerViewModelHarness(
     var startVideosPaused = false
     var openVideosFullscreen = false
     val videoStats: io.github.aedev.flow.data.stats.VideoStatsRecorder = mockk(relaxed = true)
+    val pendingEngagement: GooglePendingEngagementStore = mockk(relaxed = true)
 
     /**
      * The real use case over the mocked repositories: every engagement assertion in the suite is
@@ -90,6 +92,7 @@ internal class VideoPlayerViewModelHarness(
             likedVideosRepository = likedVideosRepository,
             signals = VideoEngagementSignals(context, repository),
             videoStats = videoStats,
+            pendingEngagement = pendingEngagement,
         )
     }
 
@@ -137,6 +140,7 @@ internal class VideoPlayerViewModelHarness(
         coEvery { InnerTubeVideoStreamExtractor.extract(any(), any()) } returns null
 
         mockkObject(YouTube)
+        every { YouTube.useLoginForBrowse } returns false
         coEvery {
             YouTube.player(any(), any(), any(), any(), any(), any(), any())
         } returns Result.failure(IllegalStateException("premiere probe stubbed"))

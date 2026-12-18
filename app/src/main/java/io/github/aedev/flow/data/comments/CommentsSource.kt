@@ -25,6 +25,11 @@ internal interface CommentsSource {
         videoId: String,
         sectionToken: String,
     ): CommentsPageResult
+
+    suspend fun postComment(
+        videoId: String,
+        text: String,
+    ): Result<Unit> = Result.failure(UnsupportedOperationException("Comment posting is unavailable"))
 }
 
 /** A video's comment section, opened from the watch response the player already holds. */
@@ -50,4 +55,6 @@ internal class VideoCommentsSource(
         videoId: String,
         sectionToken: String,
     ) = repository.getTimedComments(videoId, sectionToken)
+
+    override suspend fun postComment(videoId: String, text: String) = repository.postComment(videoId, text)
 }

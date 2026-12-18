@@ -4,6 +4,7 @@ import android.util.Log
 import io.github.aedev.flow.data.model.Comment
 import io.github.aedev.flow.data.model.distinctByNonBlankKey
 import io.github.aedev.flow.data.model.mergeDistinctByNonBlankKey
+import io.github.aedev.flow.innertube.YouTube
 import io.github.aedev.flow.innertube.pages.VideoCommentSort
 import io.github.aedev.flow.player.PlaybackStartupPolicy
 import kotlinx.coroutines.CancellationException
@@ -19,6 +20,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 private const val TAG = "CommentsPager"
+
+enum class CommentPostError {
+    EMPTY,
+    AUTH_REQUIRED,
+    FAILED,
+}
 
 /** How long a comment fetch waits for playback to stop competing with it before giving up. */
 private const val STARTUP_GATE_TIMEOUT_MS = 20_000L
@@ -95,6 +102,12 @@ internal class CommentsPager(
     private val _isDisabled = MutableStateFlow(false)
     val isDisabled: StateFlow<Boolean> = _isDisabled.asStateFlow()
 
+    private val _isPostingComment = MutableStateFlow(false)
+    val isPostingComment: StateFlow<Boolean> = _isPostingComment.asStateFlow()
+
+    private val _commentError = MutableStateFlow<CommentPostError?>(null)
+    val commentError: StateFlow<CommentPostError?> = _commentError.asStateFlow()
+
     /** True when Oldest stopped at [OLDEST_PAGE_LIMIT] with older comments left unread. */
     private val _oldestCapped = MutableStateFlow(false)
     val oldestCapped: StateFlow<Boolean> = _oldestCapped.asStateFlow()
@@ -127,11 +140,45 @@ internal class CommentsPager(
         _totalText.value = null
         _totalCount.value = null
         _isDisabled.value = false
+        _isPostingComment.value = false
+        _commentError.value = null
     }
 
     fun load(videoId: String) {
         if (loadingVideoId == videoId && activeSortToken == null && loadJob?.isActive == true) return
         startLoad(videoId, sortToken = null)
+    }
+
+    fun postComment(videoId: String, text: String) {
+        if (_isPostingComment.value) return
+        if (text.isBlank()) {
+            _commentError.value = CommentPostError.EMPTY
+            return
+        }
+        if (!YouTube.useLoginForBrowse) {
+            _commentError.value = CommentPostError.AUTH_REQUIRED
+            return
+        }
+        _commentError.value = null
+        _isPostingComment.value = true
+        scope.launch {
+            try {
+                source.postComment(videoId, text.trim())
+                    .onFailure { throw it }
+                if (isCurrentVideo(videoId)) startLoad(videoId, sortToken = null)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Unable to post comment", e)
+                _commentError.value = CommentPostError.FAILED
+            } finally {
+                _isPostingComment.value = false
+            }
+        }
+    }
+
+    fun clearCommentError() {
+        _commentError.value = null
     }
 
     /** [load], unless [videoId]'s comments are already showing, loading, or turned off. */
