@@ -63,6 +63,7 @@ fun FlowCommentsBottomSheet(
     listState: LazyListState = rememberLazyListState(),
     threadState: CommentThreadState? = null,
     isDisabled: Boolean = false,
+    composer: CommentComposer? = null,
 ) {
     val sheetState = rememberFlowBottomSheetState()
     val tint = rememberMediaArtworkTint(artworkUrl)
@@ -115,6 +116,7 @@ fun FlowCommentsBottomSheet(
                     .fillMaxWidth()
                     .weight(1f),
         )
+        composer?.let { CommentComposerBar(it) }
     }
 }
 

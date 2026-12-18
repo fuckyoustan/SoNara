@@ -160,6 +160,16 @@ class VideoPlayerViewModel
         val commentSortOptions: StateFlow<List<VideoCommentSort>> = comments.sortOptions
         val commentTotalText: StateFlow<String?> = comments.totalText
         val commentsDisabled: StateFlow<Boolean> = comments.isDisabled
+        val canPostComment: StateFlow<Boolean> =
+            comments.createCommentParams
+                .map { it != null }
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+        suspend fun postComment(
+            text: String,
+            authorName: String,
+            authorThumbnail: String,
+        ): Boolean = comments.post(text, authorName, authorThumbnail)
 
         val oldestCommentsCapped: StateFlow<Boolean> = comments.oldestCapped
         val descriptionState: StateFlow<VideoDescriptionPage?> = descriptions.description

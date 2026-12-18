@@ -8,16 +8,21 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.model.Comment
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.player.EnhancedPlayerManager
 import io.github.aedev.flow.player.EnhancedPlayerState
 import io.github.aedev.flow.player.SleepTimerManager
+import io.github.aedev.flow.ui.components.googlelogin.GoogleLoginViewModel
+import io.github.aedev.flow.ui.components.shared.CommentComposer
 import io.github.aedev.flow.ui.components.shared.CommentSortFilter
 import io.github.aedev.flow.ui.components.shared.FlowAlertDialog
 import io.github.aedev.flow.ui.components.shared.FlowCommentsBottomSheet
@@ -58,6 +63,18 @@ internal fun PlayerBottomSheetsContainer(
     onMediaSheetProgressChange: (Float) -> Unit = {},
 ) {
     val visibleComments = commentsUiState.visibleComments(screenState)
+    val account: GoogleLoginViewModel = hiltViewModel()
+    val accountState by account.state.collectAsStateWithLifecycle()
+    val canPostComment by viewModel.canPostComment.collectAsStateWithLifecycle()
+    val composer =
+        if (canPostComment && accountState.signedIn) {
+            val profile = accountState.profile
+            CommentComposer(profile?.thumbnailUrl) { text ->
+                viewModel.postComment(text, profile?.name.orEmpty(), profile?.thumbnailUrl.orEmpty())
+            }
+        } else {
+            null
+        }
 
     val handleSeek: (Long) -> Unit =
         remember {
@@ -102,6 +119,7 @@ internal fun PlayerBottomSheetsContainer(
             listState = screenState.commentsListState,
             threadState = screenState.commentThreads,
             isDisabled = commentsUiState.isDisabled,
+            composer = composer,
         )
     }
 

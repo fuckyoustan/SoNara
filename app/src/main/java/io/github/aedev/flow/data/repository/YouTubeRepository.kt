@@ -628,7 +628,19 @@ class YouTubeRepository
                     sortOptions = page.sortOptions.ifEmpty { panel?.sortOptions.orEmpty() },
                     totalText = page.totalText ?: panel?.totalText,
                     totalCount = page.totalCount ?: panel?.totalCount,
+                    createCommentParams = page.createCommentParams,
                 )
+            }
+
+        suspend fun postVideoComment(
+            createCommentParams: String,
+            text: String,
+        ): Boolean =
+            withContext(Dispatchers.IO) {
+                YouTube
+                    .createComment(createCommentParams, text)
+                    .onFailure { Log.w(TAG, "Posting a comment failed: ${it.message}") }
+                    .getOrDefault(false)
             }
 
         suspend fun getMoreVideoComments(

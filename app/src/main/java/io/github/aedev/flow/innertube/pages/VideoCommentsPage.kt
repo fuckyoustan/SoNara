@@ -22,6 +22,7 @@ data class VideoCommentsPage(
     val sortOptions: List<VideoCommentSort> = emptyList(),
     val totalText: String? = null,
     val totalCount: Long? = null,
+    val createCommentParams: String? = null,
 )
 
 /** The sort menu and count a `next` response carries in its comments panel. */
@@ -189,6 +190,22 @@ internal fun JsonElement.toVideoCommentsPage(ownVideoId: String?): VideoComments
                 .objectOrNull()
                 ?.toSortOptions()
                 .orEmpty(),
+        createCommentParams =
+            header
+                ?.get("createRenderer")
+                .objectOrNull()
+                ?.get("commentSimpleboxRenderer")
+                .objectOrNull()
+                ?.get("submitButton")
+                .objectOrNull()
+                ?.get("buttonRenderer")
+                .objectOrNull()
+                ?.get("serviceEndpoint")
+                .objectOrNull()
+                ?.get("createCommentEndpoint")
+                .objectOrNull()
+                ?.get("createCommentParams")
+                .stringOrNull(),
         totalText = header?.get("commentsCount").youtubeText(),
         totalCount =
             header

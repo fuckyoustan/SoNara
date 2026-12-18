@@ -16,6 +16,8 @@ data class CommentsPageResult(
     val totalText: String? = null,
     val totalCount: Long? = null,
     val disabled: Boolean = false,
+    /** What posting a top-level comment on this video needs; null when the page has no comment box. */
+    val createCommentParams: String? = null,
 ) {
     val hasMore: Boolean get() = continuation != null
 

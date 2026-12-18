@@ -147,6 +147,7 @@ import io.github.aedev.flow.utils.relativedate.RelativeUploadDateParser
 import io.ktor.client.call.body
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
+import io.ktor.http.isSuccess
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -2438,6 +2439,18 @@ object YouTube {
                 .timedComments(continuation)
                 .parsedJson()
                 .toTimedComments(ownVideoId)
+        }
+
+    /** Posts a top-level comment with the params the section's first page carried; true when YouTube accepted it. */
+    suspend fun createComment(
+        createCommentParams: String,
+        text: String,
+    ): Result<Boolean> =
+        runCatching {
+            innerTube
+                .createComment(webClients.live(YouTubeClient.WEB), createCommentParams, text)
+                .status
+                .isSuccess()
         }
 
     suspend fun commentReplies(

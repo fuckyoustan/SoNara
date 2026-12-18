@@ -92,6 +92,11 @@ internal class CommentsPager(
     private val _totalCount = MutableStateFlow<Long?>(null)
     val totalCount: StateFlow<Long?> = _totalCount.asStateFlow()
 
+    private val _createCommentParams = MutableStateFlow<String?>(null)
+
+    /** Set while the loaded video has a comment box to post into. */
+    val createCommentParams: StateFlow<String?> = _createCommentParams.asStateFlow()
+
     private val _isDisabled = MutableStateFlow(false)
     val isDisabled: StateFlow<Boolean> = _isDisabled.asStateFlow()
 
@@ -126,7 +131,29 @@ internal class CommentsPager(
         _sortOptions.value = emptyList()
         _totalText.value = null
         _totalCount.value = null
+        _createCommentParams.value = null
         _isDisabled.value = false
+    }
+
+    /** Posts [text] as a top-level comment and, once YouTube accepts it, shows it at the top of the list. */
+    suspend fun post(
+        text: String,
+        authorName: String,
+        authorThumbnail: String,
+    ): Boolean {
+        val params = _createCommentParams.value ?: return false
+        if (text.isBlank() || !source.post(params, text)) return false
+        val own =
+            Comment(
+                id = "local-${System.nanoTime()}",
+                author = authorName,
+                authorThumbnail = authorThumbnail,
+                text = text,
+                likeCount = 0,
+                publishedTime = "",
+            )
+        _comments.value = listOf(own) + _comments.value
+        return true
     }
 
     fun load(videoId: String) {
@@ -283,6 +310,7 @@ internal class CommentsPager(
                     if (page.sortOptions.isNotEmpty()) _sortOptions.value = page.sortOptions
                     page.totalText?.let { _totalText.value = it }
                     page.totalCount?.let { _totalCount.value = it }
+                    page.createCommentParams?.let { _createCommentParams.value = it }
                     _isDisabled.value = page.disabled
                 } catch (e: CancellationException) {
                     throw e
@@ -304,6 +332,7 @@ internal class CommentsPager(
             _sortOptions.value = emptyList()
             _totalText.value = null
             _totalCount.value = null
+            _createCommentParams.value = null
             _isDisabled.value = false
         }
         loadingVideoId = videoId
