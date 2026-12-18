@@ -56,7 +56,6 @@ import io.github.aedev.flow.ui.components.music.section.musicHomeFeed
 import io.github.aedev.flow.ui.components.music.sheet.LocalMusicMenus
 import io.github.aedev.flow.ui.components.music.sheet.toCollectionActionItem
 import io.github.aedev.flow.ui.components.shared.FlowErrorState
-import io.github.aedev.flow.ui.components.shared.FlowLogo
 import io.github.aedev.flow.ui.components.shared.FlowPullToRefreshBox
 import io.github.aedev.flow.ui.components.shared.MusicScreenShimmerLoading
 import io.github.aedev.flow.ui.utils.reachUnderStatusBar
@@ -92,7 +91,7 @@ fun EnhancedMusicScreen(
     val musicSubscriptions by libraryViewModel.subscriptions.collectAsStateWithLifecycle()
     val hiddenShelves by libraryViewModel.hiddenShelves.collectAsStateWithLifecycle()
     val discovery by libraryViewModel.discovery.collectAsStateWithLifecycle()
-    val pinnedPlaylists by libraryViewModel.pinnedPlaylists.collectAsStateWithLifecycle()
+    val pinnedItems by libraryViewModel.pinnedItems.collectAsStateWithLifecycle()
     val musicMenus = LocalMusicMenus.current
     val library =
         remember(
@@ -171,7 +170,6 @@ fun EnhancedMusicScreen(
             header = {
                 FlowTopBar(
                     title = stringResource(R.string.screen_title_music),
-                    leading = { FlowLogo(Modifier.size(32.dp)) },
                     actions = {
                         IconButton(onClick = onSearchClick) {
                             Icon(Icons.Outlined.Search, stringResource(R.string.search))
@@ -248,7 +246,7 @@ fun EnhancedMusicScreen(
                                 onLoadMore = { viewModel.loadMoreHomeContent() },
                                 onChipRetry = { viewModel.retryHomeChip() },
                                 onChipLoadMore = { viewModel.loadMoreHomeChip() },
-                                pinnedPlaylists = pinnedPlaylists,
+                                pinnedItems = pinnedItems,
                             )
                         }
                     }

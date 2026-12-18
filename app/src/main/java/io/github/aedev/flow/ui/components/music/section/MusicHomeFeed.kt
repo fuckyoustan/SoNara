@@ -15,7 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.aedev.flow.R
-import io.github.aedev.flow.data.local.PinnedPlaylist
+import io.github.aedev.flow.data.local.PinnedSpeedDialItem
+import io.github.aedev.flow.data.local.SpeedDialPinKind
 import io.github.aedev.flow.data.music.model.MusicItemType
 import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
@@ -52,7 +53,7 @@ fun LazyListScope.musicHomeFeed(
     onLoadMore: () -> Unit,
     onChipRetry: () -> Unit,
     onChipLoadMore: () -> Unit,
-    pinnedPlaylists: List<PinnedPlaylist> = emptyList(),
+    pinnedItems: List<PinnedSpeedDialItem> = emptyList(),
 ) {
     val downloaded = uiState.downloadedTrackIds
 
@@ -244,21 +245,24 @@ fun LazyListScope.musicHomeFeed(
         }
     }
 
-    if (shown(MusicHomeShelf.SPEED_DIAL) && (speedDialTracks.isNotEmpty() || pinnedPlaylists.isNotEmpty())) {
+    if (shown(MusicHomeShelf.SPEED_DIAL) && (speedDialTracks.isNotEmpty() || pinnedItems.isNotEmpty())) {
         item(key = "speed_dial", contentType = MusicShelfContentType.SpeedDial) {
             SpeedDialSection(
                 speedDialTracks = speedDialTracks,
                 onSongClick = onSongClick,
                 onTrackMenu = onTrackMenu,
-                pinnedPlaylists = pinnedPlaylists,
+                pinnedItems = pinnedItems,
                 onPlaylistClick = library.onPlaylistClick,
-                onPlaylistMenu = {
+                onAlbumClick = onAlbumClick,
+                onPinnedSongMenu = onTrackMenu,
+                onPinnedCollectionMenu = {
                     onCollectionMenu(
                         MusicCollectionActionItem(
                             id = it.id,
                             title = it.title,
                             subtitle = it.subtitle,
                             thumbnailUrl = it.thumbnailUrl,
+                            isAlbum = it.kind == SpeedDialPinKind.ALBUM,
                         ),
                     )
                 },

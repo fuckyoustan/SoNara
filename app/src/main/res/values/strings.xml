@@ -5860,5 +5860,5 @@
     <string name="speed_dial_pin_toast">Pinned to speed dial</string>
     <string name="speed_dial_unpin_toast">Removed from speed dial</string>
     <string name="speed_dial_surprise">Surprise me</string>
-    <string name="speed_dial_pinned_playlist">Pinned playlist</string>
+    <string name="speed_dial_pinned_item">Pinned item</string>
 </resources>

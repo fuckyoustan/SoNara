@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.aedev.flow.data.local.LikedVideosRepository
-import io.github.aedev.flow.data.local.PinnedPlaylist
+import io.github.aedev.flow.data.local.PinnedSpeedDialItem
 import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.data.local.PlaylistRepository
 import io.github.aedev.flow.data.local.SpeedDialPinsRepository
@@ -100,6 +100,6 @@ class MusicHomeLibraryViewModel
                 .map(MusicHomeShelf::fromStored)
                 .stateIn(viewModelScope, sharing, emptySet())
 
-        val pinnedPlaylists: StateFlow<List<PinnedPlaylist>> =
+        val pinnedItems: StateFlow<List<PinnedSpeedDialItem>> =
             speedDialPins.pinned.stateIn(viewModelScope, sharing, emptyList())
     }

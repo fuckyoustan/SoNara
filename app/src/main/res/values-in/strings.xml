@@ -4840,5 +4840,5 @@
     <string name="speed_dial_pin_toast">Disematkan ke putar cepat</string>
     <string name="speed_dial_unpin_toast">Dihapus dari putar cepat</string>
     <string name="speed_dial_surprise">Kejutkan aku</string>
-    <string name="speed_dial_pinned_playlist">Playlist disematkan</string>
+    <string name="speed_dial_pinned_item">Item disematkan</string>
 </resources>

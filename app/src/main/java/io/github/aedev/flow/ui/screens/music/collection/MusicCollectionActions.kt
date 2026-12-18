@@ -40,7 +40,7 @@ internal fun collectionMenu(
     onMoveToVideos: () -> Unit,
 ): List<CollectionMenuItem> =
     buildList {
-        if (state.kind != MusicCollectionKind.ALBUM && state.kind != MusicCollectionKind.DAILY_MIX) {
+        if (state.kind != MusicCollectionKind.DAILY_MIX) {
             add(
                 CollectionMenuItem(
                     stringResource(if (isPinned) R.string.unpin_from_speed_dial else R.string.pin_to_speed_dial),
