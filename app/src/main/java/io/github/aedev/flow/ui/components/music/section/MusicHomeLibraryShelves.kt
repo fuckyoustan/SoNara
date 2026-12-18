@@ -10,6 +10,7 @@ import io.github.aedev.flow.data.local.PlaylistRepository
 import io.github.aedev.flow.data.music.model.ArtistDetails
 import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
+import io.github.aedev.flow.data.music.model.SpeedDialPin
 import io.github.aedev.flow.ui.components.music.header.MusicSectionAction
 
 /** The viewer's own playlists and music subscriptions, and the sections they chose to hide. */
@@ -24,8 +25,7 @@ class MusicHomeLibrary(
     val onAllSubscriptionsClick: () -> Unit = {},
     val discovery: List<MusicTrack> = emptyList(),
     val onDiscoveryShown: () -> Unit = {},
-    val pinnedIds: List<String> = emptyList(),
-    val pinnable: List<MusicPlaylist> = emptyList(),
+    val pins: List<SpeedDialPin> = emptyList(),
 )
 
 internal fun LazyListScope.yourLibrary(

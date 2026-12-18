@@ -31,6 +31,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -38,11 +41,13 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.local.PlaylistRepository
-import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
+import io.github.aedev.flow.data.music.model.SpeedDialPin
+import io.github.aedev.flow.data.music.model.SpeedDialPinKind
 import io.github.aedev.flow.ui.components.music.common.MusicNowPlayingOverlay
 import io.github.aedev.flow.ui.components.music.common.isTrackPlaying
 import io.github.aedev.flow.ui.components.music.header.MusicSectionHeader
+import io.github.aedev.flow.ui.components.music.sheet.MusicCollectionActionItem
 import io.github.aedev.flow.ui.components.shared.DownloadedBadge
 import io.github.aedev.flow.ui.components.shared.onMenuKey
 import io.github.aedev.flow.ui.theme.Dimensions
@@ -54,34 +59,54 @@ private const val SPEED_DIAL_COLUMNS = 3
 private const val SPEED_DIAL_ROWS = 3
 
 /**
- * Pages of three by three artwork tiles: the viewer's pinned playlists first, then the songs they reach for
- * most. The last tile of the first page is the dice, which plays a shuffle of the songs.
+ * Pages of three by three artwork tiles: what the viewer pinned first, then the songs they reach for most.
+ * The last tile of the first page is the dice, which plays a shuffle of the songs.
  */
 @Composable
 fun SpeedDialSection(
     speedDialTracks: List<MusicTrack>,
-    library: MusicHomeLibrary,
+    pins: List<SpeedDialPin>,
     onSongClick: (MusicTrack, List<MusicTrack>, String?) -> Unit,
+    onAlbumClick: (String) -> Unit,
+    onPlaylistClick: (String) -> Unit,
     modifier: Modifier = Modifier,
     downloadedTrackIds: Set<String> = emptySet(),
     onTrackMenu: (MusicTrack) -> Unit = {},
-    onPlaylistMenu: (MusicPlaylist) -> Unit = {},
+    onCollectionMenu: (MusicCollectionActionItem) -> Unit = {},
 ) {
-    val entries =
-        remember(library.pinnedIds, library.pinnable, speedDialTracks) {
-            speedDialEntries(library.pinnedIds, library.pinnable, speedDialTracks)
-        }
+    val entries = remember(pins, speedDialTracks) { speedDialEntries(pins, speedDialTracks) }
     if (entries.isEmpty()) return
 
     val pages = remember(entries) { speedDialPages(entries) }
-    val songs = remember(entries) { entries.filterIsInstance<SpeedDialCell.Song>().map { it.track } }
+    val songs = remember(entries) { speedDialSongs(entries) }
     val likedTitle = stringResource(R.string.liked_music_playlist)
     val pagerState = rememberPagerState(pageCount = { pages.size })
 
     fun activate(cell: SpeedDialCell) {
         when (cell) {
             is SpeedDialCell.Song -> onSongClick(cell.track, songs, "speed_dial")
-            is SpeedDialCell.Playlist -> library.onPlaylistClick(cell.playlist.id)
+            is SpeedDialCell.Pinned ->
+                when (cell.pin.kind) {
+                    SpeedDialPinKind.SONG -> onSongClick(cell.pin.toTrack(), songs, "speed_dial")
+                    SpeedDialPinKind.ALBUM -> onAlbumClick(cell.pin.id)
+                    SpeedDialPinKind.PLAYLIST -> onPlaylistClick(cell.pin.id)
+                }
+            SpeedDialCell.Shuffle -> Unit
+        }
+    }
+
+    fun menu(cell: SpeedDialCell) {
+        when (cell) {
+            is SpeedDialCell.Song -> onTrackMenu(cell.track)
+            is SpeedDialCell.Pinned ->
+                if (cell.pin.kind == SpeedDialPinKind.SONG) {
+                    onTrackMenu(cell.pin.toTrack())
+                } else {
+                    val pin = cell.pin
+                    val title = if (pin.id == PlaylistRepository.LIKED_MUSIC_ID) likedTitle else pin.title
+                    val isAlbum = pin.kind == SpeedDialPinKind.ALBUM
+                    onCollectionMenu(MusicCollectionActionItem(pin.id, title, pin.subtitle, pin.thumbnailUrl, isAlbum))
+                }
             SpeedDialCell.Shuffle -> Unit
         }
     }
@@ -107,24 +132,25 @@ fun SpeedDialSection(
                                         title = cell.track.title,
                                         thumbnailUrl = cell.track.thumbnailUrl,
                                         onClick = { activate(cell) },
-                                        onLongClick = { onTrackMenu(cell.track) },
+                                        onLongClick = { menu(cell) },
                                         modifier = tile,
                                         isPlaying = isTrackPlaying(cell.track.videoId),
                                         isDownloaded = downloadedTrackIds.contains(cell.track.videoId),
                                     )
                                 }
 
-                                is SpeedDialCell.Playlist -> {
-                                    val isLiked = cell.playlist.id == PlaylistRepository.LIKED_MUSIC_ID
+                                is SpeedDialCell.Pinned -> {
+                                    val pin = cell.pin
+                                    val isSong = pin.kind == SpeedDialPinKind.SONG
                                     SpeedDialArtworkTile(
-                                        title = if (isLiked) likedTitle else cell.playlist.title,
-                                        thumbnailUrl = cell.playlist.thumbnailUrl,
+                                        title = if (pin.id == PlaylistRepository.LIKED_MUSIC_ID) likedTitle else pin.title,
+                                        thumbnailUrl = pin.thumbnailUrl,
                                         onClick = { activate(cell) },
-                                        onLongClick = {
-                                            onPlaylistMenu(if (isLiked) cell.playlist.copy(title = likedTitle) else cell.playlist)
-                                        },
+                                        onLongClick = { menu(cell) },
                                         modifier = tile,
-                                        isPinned = cell.pinned,
+                                        isPlaying = isSong && isTrackPlaying(pin.id),
+                                        isDownloaded = isSong && downloadedTrackIds.contains(pin.id),
+                                        isPinned = true,
                                     )
                                 }
 
@@ -205,18 +231,32 @@ private fun SpeedDialArtworkTile(
         if (isDownloaded) {
             DownloadedBadge(modifier = Modifier.align(Alignment.TopEnd).padding(8.dp))
         }
+        // The one place the app draws a gradient: the dark fade under the artwork that Metrolist's speed dial uses to carry the title.
+        Box(
+            modifier =
+                Modifier
+                    .matchParentSize()
+                    .drawWithCache {
+                        val scrim =
+                            Brush.verticalGradient(
+                                colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f)),
+                                startY = size.height / 2f,
+                                endY = size.height,
+                            )
+                        onDrawBehind { drawRect(scrim) }
+                    },
+        )
         Text(
             text = title,
             style = MaterialTheme.typography.labelLargeEmphasized,
-            color = scheme.onSurface,
+            color = Color.White,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier =
                 Modifier
                     .align(Alignment.BottomStart)
                     .fillMaxWidth()
-                    .background(scheme.surfaceContainerHighest)
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
         )
     }
 }

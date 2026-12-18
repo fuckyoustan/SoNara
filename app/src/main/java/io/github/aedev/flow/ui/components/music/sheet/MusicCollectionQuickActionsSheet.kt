@@ -15,12 +15,14 @@ import androidx.compose.material.icons.outlined.Shuffle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.aedev.flow.R
 import io.github.aedev.flow.ui.components.layout.navigation.LocalMediaNavigator
+import io.github.aedev.flow.ui.components.music.section.isSame
 import io.github.aedev.flow.ui.components.shared.ArtworkThumbnail
 import io.github.aedev.flow.ui.components.shared.FlowNavRow
 import io.github.aedev.flow.ui.components.shared.quickactions.QuickActionRow
@@ -37,6 +39,7 @@ import io.github.aedev.flow.ui.components.shared.rememberShareLinksWithoutText
 import io.github.aedev.flow.ui.screens.music.CollectionPlayMode
 import io.github.aedev.flow.ui.screens.music.MusicCollectionActionsViewModel
 import io.github.aedev.flow.ui.screens.music.MusicPlayerViewModel
+import io.github.aedev.flow.ui.screens.music.SpeedDialPinsViewModel
 import io.github.aedev.flow.ui.screens.music.sharedMusicPlayerViewModel
 import io.github.aedev.flow.utils.shareLink
 
@@ -46,6 +49,7 @@ fun MusicCollectionQuickActionsSheet(
     item: MusicCollectionActionItem,
     onDismiss: () -> Unit,
     viewModel: MusicCollectionActionsViewModel = hiltViewModel(),
+    speedDialPins: SpeedDialPinsViewModel = hiltViewModel(),
     player: MusicPlayerViewModel = sharedMusicPlayerViewModel(),
     quickActions: QuickActionsViewModel = sharedQuickActionsViewModel(),
 ) {
@@ -53,13 +57,10 @@ fun MusicCollectionQuickActionsSheet(
     val navigator = LocalMediaNavigator.current
     val shareLinkOnly by rememberShareLinksWithoutText()
     val isSaved by viewModel.isSaved.collectAsStateWithLifecycle()
-    val canPin by viewModel.canPin.collectAsStateWithLifecycle()
-    val pinnedIds by viewModel.pinnedIds.collectAsStateWithLifecycle()
-    val isPinned = item.id in pinnedIds
-    LaunchedEffect(item.id) {
-        viewModel.loadSaved(item.id)
-        viewModel.loadPinnable(item.id)
-    }
+    val pin = remember(item) { item.toSpeedDialPin() }
+    val pins by speedDialPins.pins.collectAsStateWithLifecycle()
+    val isPinned = pins.any { it.isSame(pin) }
+    LaunchedEffect(item.id) { viewModel.loadSaved(item.id) }
     val announce: (Int) -> Unit = { quickActions.announce(it) }
 
     QuickActionsSheet(onDismiss = onDismiss) { sheet ->
@@ -111,17 +112,13 @@ fun MusicCollectionQuickActionsSheet(
                             shape = shape,
                         )
                     },
-                    if (canPin && !item.isAlbum) {
-                        actionRow(
-                            "pin",
-                            if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
-                            stringResource(if (isPinned) R.string.speed_dial_unpin else R.string.speed_dial_pin),
-                        ) {
-                            viewModel.togglePinned(item.id, announce)
-                            sheet.close()
-                        }
-                    } else {
-                        null
+                    actionRow(
+                        "pin",
+                        if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
+                        stringResource(if (isPinned) R.string.speed_dial_unpin else R.string.speed_dial_pin),
+                    ) {
+                        speedDialPins.toggle(pin, announce)
+                        sheet.close()
                     },
                     actionRow("share", Icons.Outlined.Share, stringResource(R.string.share)) {
                         shareLink(context, item.shareUrl, item.title, shareLinkOnly)

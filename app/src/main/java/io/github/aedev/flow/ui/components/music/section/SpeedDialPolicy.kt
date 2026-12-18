@@ -6,8 +6,9 @@
 
 package io.github.aedev.flow.ui.components.music.section
 
-import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
+import io.github.aedev.flow.data.music.model.SpeedDialPin
+import io.github.aedev.flow.data.music.model.SpeedDialPinKind
 
 internal const val SPEED_DIAL_MAX_PINS = 8
 internal const val SPEED_DIAL_PAGE_SIZE = 9
@@ -19,9 +20,8 @@ internal sealed interface SpeedDialCell {
         val track: MusicTrack,
     ) : SpeedDialCell
 
-    data class Playlist(
-        val playlist: MusicPlaylist,
-        val pinned: Boolean,
+    data class Pinned(
+        val pin: SpeedDialPin,
     ) : SpeedDialCell
 
     data object Shuffle : SpeedDialCell
@@ -29,23 +29,38 @@ internal sealed interface SpeedDialCell {
 
 internal sealed interface PinResult {
     data class Changed(
-        val ids: List<String>,
+        val pins: List<SpeedDialPin>,
     ) : PinResult
 
     data object Full : PinResult
 }
 
-/** Pinned playlists first in pin order (pins whose playlist left the library are skipped), then the ranked songs. */
+/** Pins first in pin order, then the ranked songs that are not already pinned. */
 internal fun speedDialEntries(
-    pinnedIds: List<String>,
-    library: List<MusicPlaylist>,
+    pins: List<SpeedDialPin>,
     songs: List<MusicTrack>,
 ): List<SpeedDialCell> {
-    val byId = library.associateBy { it.id }
-    val pins = pinnedIds.distinct().mapNotNull { byId[it] }.map { SpeedDialCell.Playlist(it, pinned = true) }
-    val ranked = songs.distinctBy { it.videoId }.map { SpeedDialCell.Song(it) }
-    return (pins + ranked).take(SPEED_DIAL_MAX_ENTRIES)
+    val pinned = pins.distinctBy { it.kind to it.id }
+    val pinnedSongIds = pinned.filter { it.kind == SpeedDialPinKind.SONG }.map { it.id }.toSet()
+    val ranked = songs.distinctBy { it.videoId }.filter { it.videoId !in pinnedSongIds }
+    return (pinned.map { SpeedDialCell.Pinned(it) } + ranked.map { SpeedDialCell.Song(it) }).take(SPEED_DIAL_MAX_ENTRIES)
 }
+
+/** The tracks a tap on a song tile queues and the dice shuffles: pinned songs, then the ranked ones. */
+internal fun speedDialSongs(entries: List<SpeedDialCell>): List<MusicTrack> =
+    entries.mapNotNull {
+        when (it) {
+            is SpeedDialCell.Song -> it.track
+            is SpeedDialCell.Pinned -> it.pin.takeIf { pin -> pin.kind == SpeedDialPinKind.SONG }?.toTrack()
+            SpeedDialCell.Shuffle -> null
+        }
+    }
+
+internal fun MusicTrack.toSpeedDialPin(): SpeedDialPin =
+    SpeedDialPin(kind = SpeedDialPinKind.SONG, id = videoId, title = title, subtitle = artist, thumbnailUrl = thumbnailUrl)
+
+internal fun SpeedDialPin.toTrack(): MusicTrack =
+    MusicTrack(videoId = id, title = title, artist = subtitle, thumbnailUrl = thumbnailUrl.orEmpty(), duration = 0)
 
 /** Page one ends with the shuffle tile; page two takes what is left. */
 internal fun speedDialPages(entries: List<SpeedDialCell>): List<List<SpeedDialCell>> {
@@ -58,11 +73,13 @@ internal fun speedDialPages(entries: List<SpeedDialCell>): List<List<SpeedDialCe
 }
 
 internal fun togglePin(
-    pinned: List<String>,
-    id: String,
+    pinned: List<SpeedDialPin>,
+    pin: SpeedDialPin,
 ): PinResult =
     when {
-        id in pinned -> PinResult.Changed(pinned - id)
+        pinned.any { it.isSame(pin) } -> PinResult.Changed(pinned.filterNot { it.isSame(pin) })
         pinned.size >= SPEED_DIAL_MAX_PINS -> PinResult.Full
-        else -> PinResult.Changed(pinned + id)
+        else -> PinResult.Changed(pinned + pin)
     }
+
+internal fun SpeedDialPin.isSame(other: SpeedDialPin): Boolean = kind == other.kind && id == other.id

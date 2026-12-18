@@ -10,6 +10,7 @@ import io.github.aedev.flow.data.local.SubscriptionRepository
 import io.github.aedev.flow.data.music.model.ArtistDetails
 import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
+import io.github.aedev.flow.data.music.model.SpeedDialPin
 import io.github.aedev.flow.data.music.similarity.SimilarDiscovery
 import io.github.aedev.flow.data.playlist.sortedFor
 import io.github.aedev.flow.ui.components.music.section.MusicHomeShelf
@@ -97,20 +98,5 @@ class MusicHomeLibraryViewModel
                 .map(MusicHomeShelf::fromStored)
                 .stateIn(viewModelScope, sharing, emptySet())
 
-        val pinnedPlaylistIds: StateFlow<List<String>> =
-            preferences.pinnedSpeedDialPlaylists.stateIn(viewModelScope, sharing, emptyList())
-
-        /** Every music playlist, not just the shelf's first [SHELF_LIMIT], so a pin never falls off the end. */
-        val pinnablePlaylists: StateFlow<List<MusicPlaylist>> =
-            combine(playlistRepository.getMusicPlaylistsFlow(), likedMusic) { playlists, liked ->
-                listOfNotNull(liked) +
-                    playlists.map { playlist ->
-                        MusicPlaylist(
-                            id = playlist.id,
-                            title = playlist.name,
-                            thumbnailUrl = playlist.thumbnailUrl,
-                            trackCount = playlist.videoCount,
-                        )
-                    }
-            }.stateIn(viewModelScope, sharing, emptyList())
+        val speedDialPins: StateFlow<List<SpeedDialPin>> = preferences.speedDialPins.stateIn(viewModelScope, sharing, emptyList())
     }
