@@ -63,8 +63,6 @@ import io.github.aedev.flow.ui.components.shared.MediaMiniBarBounds
 import io.github.aedev.flow.ui.components.shared.MediaMiniBarDefaults
 import io.github.aedev.flow.ui.components.shared.mediaMiniBarSwipe
 import io.github.aedev.flow.ui.components.shared.rememberMediaMiniBarSwipeHandler
-import io.github.aedev.flow.ui.utils.LocalWindowSizeClass
-import io.github.aedev.flow.ui.utils.isMediumWidth
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
@@ -110,7 +108,6 @@ internal fun UnifiedMusicPlayerSheet(
     val miniHeightPx = with(density) { MediaMiniBarDefaults.Height.toPx() }
     val miniSpacerPx = with(density) { MediaMiniBarDefaults.BottomSpacer.toPx() }
     val containerWidthPx = with(density) { containerWidth.toPx() }
-    val isCompactWidth = !LocalWindowSizeClass.current.isMediumWidth
     val collapsedTargetY = (containerHeightPx - miniHeightPx - miniSpacerPx).coerceAtLeast(0f)
     val hiddenY = containerHeightPx + miniSpacerPx
 
@@ -433,7 +430,7 @@ internal fun UnifiedMusicPlayerSheet(
                         MiniPlayerContent(
                             track = displayTrack,
                             animationsEnabled = miniAnimationsEnabled,
-                            showPrevious = !isCompactWidth,
+                            showPrevious = true,
                             lyrics = if (lyricsInMiniPlayer) rememberMiniPlayerLyrics(displayTrack.videoId) else null,
                             look = miniLook,
                             actions = miniActions,
