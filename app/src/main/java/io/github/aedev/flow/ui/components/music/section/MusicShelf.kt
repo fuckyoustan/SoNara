@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.carousel.CarouselItemScope
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
@@ -36,6 +37,7 @@ import io.github.aedev.flow.ui.components.shared.FlowSegmentedGap
 import io.github.aedev.flow.ui.components.shared.flowLaneItemWidth
 import io.github.aedev.flow.ui.components.shared.flowSegmentShape
 import io.github.aedev.flow.ui.theme.Dimensions
+import io.github.aedev.flow.ui.utils.rememberShelfFlingBehavior
 
 private val HeroLaneMaxWidth = 400.dp
 private val HeroLanePeek = 40.dp
@@ -71,7 +73,10 @@ fun <T> MusicShelf(
                 action = action,
             )
         }
+        val listState = rememberLazyListState()
         LazyRow(
+            state = listState,
+            flingBehavior = rememberShelfFlingBehavior(listState),
             contentPadding = PaddingValues(horizontal = Dimensions.ContentPaddingHorizontal),
             horizontalArrangement = Arrangement.spacedBy(Dimensions.ItemSpacing),
         ) {

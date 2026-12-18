@@ -145,7 +145,6 @@ fun YouTubeBrowseScreen(
                                 }
                             } else {
                                 item(key = "items_$sectionKey") {
-                                    val artistShape = flowArtistShape()
                                     val thumbnailHeight = currentGridThumbnailHeight()
                                     MusicShelf(
                                         title = section.title,
@@ -178,7 +177,7 @@ fun YouTubeBrowseScreen(
                                                     title = item.title,
                                                     thumbnailUrl = item.thumbnail,
                                                     thumbnailHeight = thumbnailHeight,
-                                                    shape = artistShape,
+                                                    shape = flowArtistShape(item.id),
                                                     horizontalAlignment = Alignment.CenterHorizontally,
                                                     onClick = { onArtistClick(item.id) },
                                                 )

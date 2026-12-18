@@ -108,7 +108,6 @@ fun MusicTrackCardShelf(
     when (lane) {
         MusicLane.Cards -> {
             val thumbnailHeight = currentGridThumbnailHeight()
-            val artistShape = flowArtistShape()
             MusicShelf(
                 title = title,
                 items = tracks,
@@ -124,7 +123,7 @@ fun MusicTrackCardShelf(
                     subtitle = trackSubtitle(track),
                     thumbnailUrl = track.thumbnailUrl,
                     thumbnailHeight = thumbnailHeight,
-                    shape = if (isArtist) artistShape else MaterialTheme.shapes.large,
+                    shape = if (isArtist) flowArtistShape(track.videoId) else MaterialTheme.shapes.large,
                     horizontalAlignment = if (isArtist) Alignment.CenterHorizontally else Alignment.Start,
                     mediaId = track.videoId,
                     isDownloaded = downloadedTrackIds.contains(track.videoId),
@@ -218,8 +217,6 @@ fun <T> MusicArtistShelf(
     action: MusicSectionAction? = null,
     subtitle: @Composable (T) -> String? = { null },
 ) {
-    val artistShape = flowArtistShape()
-
     MusicShelf(
         title = title,
         items = artists,
@@ -232,7 +229,7 @@ fun <T> MusicArtistShelf(
             subtitle = subtitle(artist),
             thumbnailUrl = thumbnailUrl(artist),
             thumbnailHeight = ArtistPortraitSize,
-            shape = artistShape,
+            shape = flowArtistShape(key(artist).toString()),
             horizontalAlignment = Alignment.CenterHorizontally,
             onClick = { onArtistClick(artist) },
         )
