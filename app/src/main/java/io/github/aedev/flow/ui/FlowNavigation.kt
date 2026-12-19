@@ -2,7 +2,6 @@ package io.github.aedev.flow.ui
 
 import androidx.compose.animation.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
@@ -62,14 +61,13 @@ import kotlinx.coroutines.flow.first
 @Composable
 private fun ShortsRouteContent(
     source: ShortsQueueSource,
-    bottomNavOverlayPadding: Dp,
     onBack: () -> Unit,
     onChannelClick: (String) -> Unit,
     onSearch: (() -> Unit)?,
 ) {
     ShortsScreen(
         source = source,
-        bottomNavOverlayPadding = bottomNavOverlayPadding,
+        bottomNavOverlayPadding = LocalFlowBottomInsets.current.barBottom,
         onBack = onBack,
         onChannelClick = onChannelClick,
         onSearch = onSearch,
@@ -176,7 +174,6 @@ fun NavGraphBuilder.flowAppGraph(
         val isRootTab = source == ShortsQueueSource.Feed
         ShortsRouteContent(
             source = source,
-            bottomNavOverlayPadding = if (isRootTab) LocalFlowBottomInsets.current.barBottom else 0.dp,
             onBack = {
                 navController.popBackStack()
             },
@@ -197,7 +194,6 @@ fun NavGraphBuilder.flowAppGraph(
     page(route = SHORTS_OVER_TAB_ROUTE) {
         ShortsRouteContent(
             source = ShortsQueueSource.Feed,
-            bottomNavOverlayPadding = LocalFlowBottomInsets.current.barBottom,
             onBack = {
                 navController.popBackStack()
             },

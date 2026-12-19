@@ -538,6 +538,12 @@
     <string name="live_chat_jump_to_latest">Jump to latest chat message</string>
     <!-- Comments -->
     <string name="comments">Comments</string>
+    <string name="comments_write_hint">Write a comment</string>
+    <string name="comments_post">Post</string>
+    <string name="comments_posting">Posting</string>
+    <string name="comments_empty_error">Write something before posting</string>
+    <string name="comments_login_required">Sign in with Google to post a comment</string>
+    <string name="comments_post_failed">Couldn’t post comment</string>
     <string name="filter_top">Top</string>
     <string name="filter_newest">Newest</string>
     <string name="filter_oldest">Oldest</string>
@@ -558,8 +564,6 @@
     <string name="no_comments_yet">No comments yet</string>
     <string name="comments_turned_off">Comments are turned off</string>
     <string name="add_comment_placeholder">Add a comment...</string>
-    <string name="comment_post">Post comment</string>
-    <string name="comment_post_failed">Could not post the comment. Try again.</string>
     <string name="comment_edited">edited</string>
     <string name="comment_time_edited_template">%1$s (%2$s)</string>
     <string name="read_more">Read more</string>
@@ -2847,11 +2851,6 @@
     <string name="section_quick_picks">Quick picks</string>
     <string name="section_speed_dial">Speed dial</string>
     <string name="shuffle_play">Shuffle play</string>
-    <string name="speed_dial_surprise">Surprise me</string>
-    <string name="speed_dial_pinned_item">Pinned item</string>
-    <string name="speed_dial_pin">Pin to speed dial</string>
-    <string name="speed_dial_unpin">Unpin from speed dial</string>
-    <string name="speed_dial_pins_full">You can pin up to 8 playlists</string>
     <string name="feeling_lucky">Feeling lucky?</string>
     <string name="daily_discover_sounds_like">Sounds like %1$s</string>
     <string name="daily_discover_because_you_listen_to">Because you listen to %1$s</string>
@@ -5862,4 +5861,10 @@
     <string name="google_sync_running">Syncing…</string>
     <string name="google_sync_done">Synced: %1$d playlists, %2$d liked songs, %3$d Watch later, %4$d history, %5$d subscriptions</string>
     <string name="google_sync_failed">Sync did not finish. Check your connection or sign in again.</string>
+    <string name="pin_to_speed_dial">Pin to speed dial</string>
+    <string name="unpin_from_speed_dial">Remove from speed dial</string>
+    <string name="speed_dial_pin_toast">Pinned to speed dial</string>
+    <string name="speed_dial_unpin_toast">Removed from speed dial</string>
+    <string name="speed_dial_surprise">Surprise me</string>
+    <string name="speed_dial_pinned_item">Pinned item</string>
 </resources>

@@ -1,10 +1,18 @@
 package io.github.aedev.flow.ui.screens.music
 
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.local.PinnedSpeedDialItem
 import io.github.aedev.flow.data.local.PlaylistRepository
+import io.github.aedev.flow.data.local.SpeedDialPinIdentity
+import io.github.aedev.flow.data.local.SpeedDialPinKind
+import io.github.aedev.flow.data.local.SpeedDialPinsRepository
 import io.github.aedev.flow.data.music.YouTubeMusicService
 import io.github.aedev.flow.data.music.model.MusicTrack
 import io.github.aedev.flow.data.music.model.PlaylistDetails
@@ -31,13 +39,51 @@ class MusicCollectionActionsViewModel
     @Inject
     constructor(
         private val playlistRepository: PlaylistRepository,
+        private val speedDialPins: SpeedDialPinsRepository,
     ) : ViewModel() {
         private val _isSaved = MutableStateFlow(false)
         val isSaved: StateFlow<Boolean> = _isSaved.asStateFlow()
+        private val _isPinned = MutableStateFlow(false)
+        val isPinned: StateFlow<Boolean> = _isPinned.asStateFlow()
 
         fun loadSaved(collectionId: String) {
             _isSaved.value = false
             viewModelScope.launch { _isSaved.value = playlistRepository.isExternalPlaylistSaved(collectionId) }
+        }
+
+        fun loadPinned(identity: SpeedDialPinIdentity) {
+            _isPinned.value = false
+            viewModelScope.launch { _isPinned.value = speedDialPins.isPinned(identity) }
+        }
+
+        /** Pins a song, album or playlist to the speed dial, or unpins it; [announce] confirms either way. */
+        fun togglePinned(
+            item: PinnedSpeedDialItem,
+            announce: (Int) -> Unit,
+        ) {
+            viewModelScope.launch {
+                runAction(announce) {
+                    val pinned = speedDialPins.toggle(item)
+                    _isPinned.value = pinned
+                    announce(if (pinned) R.string.speed_dial_pin_toast else R.string.speed_dial_unpin_toast)
+                }
+            }
+        }
+
+        fun togglePinned(
+            item: MusicCollectionActionItem,
+            announce: (Int) -> Unit,
+        ) {
+            togglePinned(
+                PinnedSpeedDialItem(
+                    id = item.id,
+                    title = item.title,
+                    subtitle = item.subtitle,
+                    thumbnailUrl = item.thumbnailUrl,
+                    kind = if (item.isAlbum) SpeedDialPinKind.ALBUM else SpeedDialPinKind.PLAYLIST,
+                ),
+                announce,
+            )
         }
 
         /** Saves the collection with its tracks, or takes it out of the library; [announce] confirms either way. */
@@ -92,3 +138,9 @@ class MusicCollectionActionsViewModel
             }
         }
     }
+
+@Composable
+fun sharedMusicCollectionActionsViewModel(): MusicCollectionActionsViewModel {
+    val activity = LocalContext.current as? ComponentActivity
+    return if (activity != null) hiltViewModel(activity) else hiltViewModel()
+}

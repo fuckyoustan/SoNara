@@ -1,6 +1,8 @@
 package io.github.aedev.flow.data.engagement
 
 import android.util.Log
+import io.github.aedev.flow.data.account.GooglePendingEngagementStore
+import io.github.aedev.flow.data.account.PendingSubscriptionOperation
 import io.github.aedev.flow.data.local.ChannelSubscription
 import io.github.aedev.flow.data.local.LikedVideoInfo
 import io.github.aedev.flow.data.local.LikedVideosRepository
@@ -10,6 +12,7 @@ import io.github.aedev.flow.data.recommendation.InteractionType
 import io.github.aedev.flow.data.stats.DislikedVideo
 import io.github.aedev.flow.data.stats.LedgerAction
 import io.github.aedev.flow.data.stats.VideoStatsRecorder
+import io.github.aedev.flow.innertube.YouTube
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
@@ -46,6 +49,7 @@ class VideoEngagementUseCase
         private val likedVideosRepository: LikedVideosRepository,
         private val signals: VideoEngagementSignals,
         private val videoStats: VideoStatsRecorder,
+        private val pendingEngagement: GooglePendingEngagementStore,
     ) {
         fun subscriptionState(channelId: String): Flow<Boolean> = subscriptionRepository.isSubscribed(channelId)
 
@@ -114,6 +118,25 @@ class VideoEngagementUseCase
                 subscriptionRepository.unsubscribe(channelId)
             }
             onApplied(subscribed)
+            runCatching {
+                if (YouTube.useLoginForBrowse) {
+                    YouTube.subscribeChannel(channelId, subscribed).getOrThrow()
+                    pendingEngagement.remove(channelId)
+                }
+            }.onFailure {
+                if (YouTube.useLoginForBrowse) {
+                    pendingEngagement.put(
+                        PendingSubscriptionOperation(
+                            channelId = channelId,
+                            channelName = channelName,
+                            channelThumbnail = channelThumbnail,
+                            subscribed = subscribed,
+                            lastAttemptAt = System.currentTimeMillis(),
+                        ),
+                    )
+                }
+                Log.w(TAG, "Failed to mirror subscription", it)
+            }
             runCatching {
                 signals.channelSubscriptionChanged(channelId, channelName, subscribed)
             }.onFailure { Log.w(TAG, "Failed to record subscription signal", it) }

@@ -26,11 +26,10 @@ internal interface CommentsSource {
         sectionToken: String,
     ): CommentsPageResult
 
-    /** Posts a top-level comment; false when this source cannot or YouTube refused. */
-    suspend fun post(
-        createCommentParams: String,
+    suspend fun postComment(
+        videoId: String,
         text: String,
-    ): Boolean = false
+    ): Result<Unit> = Result.failure(UnsupportedOperationException("Comment posting is unavailable"))
 }
 
 /** A video's comment section, opened from the watch response the player already holds. */
@@ -57,8 +56,5 @@ internal class VideoCommentsSource(
         sectionToken: String,
     ) = repository.getTimedComments(videoId, sectionToken)
 
-    override suspend fun post(
-        createCommentParams: String,
-        text: String,
-    ) = repository.postVideoComment(createCommentParams, text)
+    override suspend fun postComment(videoId: String, text: String) = repository.postComment(videoId, text)
 }

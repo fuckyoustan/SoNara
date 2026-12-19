@@ -23,6 +23,7 @@ import androidx.compose.material.icons.outlined.ThumbDown
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -30,15 +31,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.local.PinnedSpeedDialItem
+import io.github.aedev.flow.data.local.SpeedDialPinIdentity
+import io.github.aedev.flow.data.local.SpeedDialPinKind
 import io.github.aedev.flow.data.localmedia.LocalMediaIds
 import io.github.aedev.flow.data.music.model.MusicArtist
 import io.github.aedev.flow.data.music.model.MusicTrack
 import io.github.aedev.flow.ui.components.layout.navigation.LocalMediaNavigator
-import io.github.aedev.flow.ui.components.music.section.isSame
-import io.github.aedev.flow.ui.components.music.section.toSpeedDialPin
 import io.github.aedev.flow.ui.components.shared.ArtworkThumbnail
 import io.github.aedev.flow.ui.components.shared.ChannelAvatarStack
 import io.github.aedev.flow.ui.components.shared.FlowNavRow
@@ -55,8 +56,9 @@ import io.github.aedev.flow.ui.components.shared.quickactions.QuickActionsViewMo
 import io.github.aedev.flow.ui.components.shared.quickactions.QuickPrimaryAction
 import io.github.aedev.flow.ui.components.shared.quickactions.actionRow
 import io.github.aedev.flow.ui.components.shared.quickactions.sharedQuickActionsViewModel
+import io.github.aedev.flow.ui.screens.music.MusicCollectionActionsViewModel
 import io.github.aedev.flow.ui.screens.music.MusicPlayerViewModel
-import io.github.aedev.flow.ui.screens.music.SpeedDialPinsViewModel
+import io.github.aedev.flow.ui.screens.music.sharedMusicCollectionActionsViewModel
 import io.github.aedev.flow.ui.screens.music.sharedMusicPlayerViewModel
 import io.github.aedev.flow.utils.YouTubeLink
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -85,16 +87,17 @@ fun MusicQuickActionsSheet(
     onCastClick: (() -> Unit)? = null,
     viewModel: MusicPlayerViewModel = sharedMusicPlayerViewModel(),
     quickActions: QuickActionsViewModel = sharedQuickActionsViewModel(),
-    speedDialPins: SpeedDialPinsViewModel = hiltViewModel(),
+    pinViewModel: MusicCollectionActionsViewModel = sharedMusicCollectionActionsViewModel(),
 ) {
-    val pin = remember(track) { track.toSpeedDialPin() }
-    val pins by speedDialPins.pins.collectAsStateWithLifecycle()
-    val isPinned = pins.any { it.isSame(pin) }
     var page by rememberSaveable(track.videoId) { mutableStateOf(SongMenuPage.Actions) }
     val toActions = { page = SongMenuPage.Actions }
     val artists by produceState(track.menuArtists(), track) { value = viewModel.resolveArtists(track) }
     val avatars by produceState(emptyMap<String, String>(), artists) {
         value = quickActions.channelAvatars(artists.mapNotNull { it.id })
+    }
+    val isPinned by pinViewModel.isPinned.collectAsStateWithLifecycle()
+    LaunchedEffect(track.videoId) {
+        pinViewModel.loadPinned(SpeedDialPinIdentity(SpeedDialPinKind.SONG, track.videoId))
     }
 
     if (page == SongMenuPage.Save) {
@@ -138,6 +141,30 @@ fun MusicQuickActionsSheet(
                     )
                 }
                 val isDeviceFile = LocalMediaIds.isLocal(track.videoId)
+                val pinRow =
+                    QuickActionRow("pin") { shape ->
+                        val pinLabel = stringResource(if (isPinned) R.string.unpin_from_speed_dial else R.string.pin_to_speed_dial)
+                        FlowNavRow(
+                            title = pinLabel,
+                            leadingIcon = if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
+                            onClick = {
+                                pinViewModel.togglePinned(
+                                    PinnedSpeedDialItem(
+                                        id = track.videoId,
+                                        title = track.title,
+                                        subtitle = track.artist,
+                                        thumbnailUrl = track.thumbnailUrl,
+                                        kind = SpeedDialPinKind.SONG,
+                                        track = track,
+                                    ),
+                                    quickActions::announce,
+                                )
+                            },
+                            showChevron = false,
+                            stateDescription = if (isPinned) pinLabel else null,
+                            shape = shape,
+                        )
+                    }
                 if (!isDeviceFile) {
                     SongPrimaryActions(track, viewModel, onSave = { sheet.hideThen { page = SongMenuPage.Save } }, onDismiss = close)
                 }
@@ -153,7 +180,10 @@ fun MusicQuickActionsSheet(
                         ),
                 )
                 // A file on the device has no artist page, feed or online details to offer.
-                if (isDeviceFile) return@QuickActionsSheet
+                if (isDeviceFile) {
+                    QuickActionsGroup(title = stringResource(R.string.more_header), rows = listOf(pinRow))
+                    return@QuickActionsSheet
+                }
                 QuickActionsGroup(
                     title = stringResource(R.string.quick_action_go_to),
                     rows =
@@ -173,14 +203,7 @@ fun MusicQuickActionsSheet(
                     title = stringResource(R.string.more_header),
                     rows =
                         listOf(
-                            actionRow(
-                                "pin",
-                                if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
-                                stringResource(if (isPinned) R.string.speed_dial_unpin else R.string.speed_dial_pin),
-                            ) {
-                                speedDialPins.toggle(pin) { quickActions.announce(it) }
-                                close()
-                            },
+                            pinRow,
                             QuickActionRow("details") { shape ->
                                 FlowNavRow(
                                     title = stringResource(R.string.details_metadata),

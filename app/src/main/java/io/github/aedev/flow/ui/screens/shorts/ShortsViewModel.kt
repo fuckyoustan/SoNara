@@ -47,13 +47,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -101,16 +98,8 @@ class ShortsViewModel
         val hasMoreComments: StateFlow<Boolean> = comments.hasMore
         val commentTotalText: StateFlow<String?> = comments.totalText
         val commentsDisabled: StateFlow<Boolean> = comments.isDisabled
-        val canPostComment: StateFlow<Boolean> =
-            comments.createCommentParams
-                .map { it != null }
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
-
-        suspend fun postComment(
-            text: String,
-            authorName: String,
-            authorThumbnail: String,
-        ): Boolean = comments.post(text, authorName, authorThumbnail)
+        val isPostingComment: StateFlow<Boolean> = comments.isPostingComment
+        val commentError = comments.commentError
 
         val oldestCommentsCapped: StateFlow<Boolean> = comments.oldestCapped
 
@@ -366,6 +355,10 @@ class ShortsViewModel
         ) = comments.selectTimed(videoId, orders)
 
         fun loadMoreComments(videoId: String) = comments.loadMore(videoId)
+
+        fun postComment(videoId: String, text: String) = comments.postComment(videoId, text)
+
+        fun clearCommentError() = comments.clearCommentError()
 
         fun loadCommentReplies(comment: Comment) {
             val currentShort = _uiState.value.shorts.getOrNull(_uiState.value.currentIndex) ?: return

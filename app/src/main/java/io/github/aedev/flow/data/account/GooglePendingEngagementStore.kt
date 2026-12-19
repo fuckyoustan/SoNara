@@ -9,6 +9,8 @@ import io.github.aedev.flow.data.profile.StoreScope
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -18,43 +20,49 @@ private val Context.googlePendingEngagementDataStore by safePreferencesDataStore
     scope = StoreScope.PROFILE_LIBRARY,
 )
 
-private val PendingJson = Json { ignoreUnknownKeys = true }
-
-/** A subscribe or unsubscribe that reached the app's own list but not the signed-in YouTube account. */
 @Serializable
 data class PendingSubscriptionOperation(
     val channelId: String,
+    val channelName: String,
+    val channelThumbnail: String,
     val subscribed: Boolean,
     val lastAttemptAt: Long = 0L,
 )
 
-/** The newest wish for a channel replaces any older one, so an unsubscribe never replays after a later subscribe. */
-internal fun List<PendingSubscriptionOperation>.withOperation(operation: PendingSubscriptionOperation): List<PendingSubscriptionOperation> =
-    (filterNot { it.channelId == operation.channelId } + operation).sortedBy { it.lastAttemptAt }
-
-/** Pending subscription changes waiting for the next sync to replay them. */
 @Singleton
-class GooglePendingEngagementStore
-    @Inject
-    constructor(
-        @ApplicationContext context: Context,
-    ) {
-        private val store = context.googlePendingEngagementDataStore
-        private val key = stringPreferencesKey("pending_subscriptions")
-        private val serializer = ListSerializer(PendingSubscriptionOperation.serializer())
+class GooglePendingEngagementStore @Inject constructor(
+    @ApplicationContext context: Context,
+) {
+    private val store = context.googlePendingEngagementDataStore
+    private val key = stringPreferencesKey("pending_subscriptions")
 
-        suspend fun operations(): List<PendingSubscriptionOperation> = decode(store.data.first()[key])
+    suspend fun operations(): List<PendingSubscriptionOperation> =
+        store.data.first()[key]?.let { raw ->
+            runCatching { Json.decodeFromString(ListSerializer(PendingSubscriptionOperation.serializer()), raw) }
+                .getOrDefault(emptyList())
+        }.orEmpty()
 
-        suspend fun put(operation: PendingSubscriptionOperation) = update { it.withOperation(operation) }
-
-        suspend fun remove(channelId: String) = update { current -> current.filterNot { it.channelId == channelId } }
-
-        private fun decode(raw: String?): List<PendingSubscriptionOperation> =
-            raw?.let { runCatching { PendingJson.decodeFromString(serializer, it) }.getOrNull() }.orEmpty()
-
-        private suspend fun update(transform: (List<PendingSubscriptionOperation>) -> List<PendingSubscriptionOperation>) {
-            store.edit { preferences ->
-                preferences[key] = PendingJson.encodeToString(serializer, transform(decode(preferences[key])))
-            }
+    suspend fun put(operation: PendingSubscriptionOperation) {
+        update { current ->
+            (current.filterNot { it.channelId == operation.channelId } + operation)
+                .sortedBy { it.lastAttemptAt }
         }
     }
+
+    suspend fun remove(channelId: String) {
+        update { current -> current.filterNot { it.channelId == channelId } }
+    }
+
+    private suspend fun update(transform: (List<PendingSubscriptionOperation>) -> List<PendingSubscriptionOperation>) {
+        store.edit { preferences ->
+            val current = preferences[key]?.let { raw ->
+                runCatching { Json.decodeFromString(ListSerializer(PendingSubscriptionOperation.serializer()), raw) }
+                    .getOrDefault(emptyList())
+            }.orEmpty()
+            preferences[key] = Json.encodeToString(
+                ListSerializer(PendingSubscriptionOperation.serializer()),
+                transform(current),
+            )
+        }
+    }
+}

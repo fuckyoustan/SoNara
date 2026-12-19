@@ -20,13 +20,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -47,15 +47,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import io.github.aedev.flow.R
-import io.github.aedev.flow.data.local.PlaylistRepository
+import io.github.aedev.flow.data.local.PinnedSpeedDialItem
+import io.github.aedev.flow.data.local.SpeedDialPinKind
 import io.github.aedev.flow.data.music.model.MusicTrack
-import io.github.aedev.flow.data.music.model.SpeedDialPin
-import io.github.aedev.flow.data.music.model.SpeedDialPinKind
 import io.github.aedev.flow.ui.components.music.common.MusicNowPlayingOverlay
 import io.github.aedev.flow.ui.components.music.common.isTrackPlaying
 import io.github.aedev.flow.ui.components.music.common.rememberMusicArtworkColors
-import io.github.aedev.flow.ui.components.music.sheet.MusicCollectionActionItem
-import io.github.aedev.flow.ui.components.shared.DownloadedBadge
 import io.github.aedev.flow.ui.components.shared.ExplicitBadge
 import io.github.aedev.flow.ui.components.shared.onMenuKey
 import io.github.aedev.flow.ui.theme.Dimensions
@@ -66,60 +63,66 @@ private val SpeedDialTileShape = RoundedCornerShape(12.dp)
 private val SpeedDialTargetTile = 112.dp
 private val SpeedDialIndicatorHeight = 22.dp
 private val SpeedDialIndicatorSpacer = 8.dp
+private const val SPEED_DIAL_MAX_ENTRIES = 26
 private const val SPEED_DIAL_MIN_COLUMNS = 3
 
+private sealed interface SpeedDialEntry {
+    data class Pin(
+        val item: PinnedSpeedDialItem,
+    ) : SpeedDialEntry
+
+    data class Track(
+        val track: MusicTrack,
+    ) : SpeedDialEntry
+}
+
 /**
- * Metrolist's speed dial: a paged grid of square cover tiles led by what the listener pinned, then the songs
- * they reach for most, with a dice tile after the last entry or at the end of the first page.
+ * Metrolist-style speed dial: a paged grid of square cover tiles led by the listener's pinned
+ * songs, albums and playlists, then the tracks they reach for most, with a surprise dice tile at
+ * the end of the first page.
  */
 @Composable
 fun SpeedDialSection(
     speedDialTracks: List<MusicTrack>,
-    pins: List<SpeedDialPin>,
     onSongClick: (MusicTrack, List<MusicTrack>, String?) -> Unit,
-    onAlbumClick: (String) -> Unit,
-    onPlaylistClick: (String) -> Unit,
     modifier: Modifier = Modifier,
-    downloadedTrackIds: Set<String> = emptySet(),
     onTrackMenu: (MusicTrack) -> Unit = {},
-    onCollectionMenu: (MusicCollectionActionItem) -> Unit = {},
+    pinnedItems: List<PinnedSpeedDialItem> = emptyList(),
+    onPlaylistClick: (String) -> Unit = {},
+    onAlbumClick: (String) -> Unit = {},
+    onPinnedSongMenu: (MusicTrack) -> Unit = {},
+    onPinnedCollectionMenu: (PinnedSpeedDialItem) -> Unit = {},
 ) {
-    val entries = remember(pins, speedDialTracks) { speedDialEntries(pins, speedDialTracks) }
+    if (speedDialTracks.isEmpty() && pinnedItems.isEmpty()) return
+
+    val playableTracks =
+        remember(speedDialTracks, pinnedItems) {
+            val pinnedSongIds = pinnedItems.filter { it.kind == SpeedDialPinKind.SONG }.mapTo(HashSet()) { it.id }
+            speedDialTracks.filterNot { it.videoId in pinnedSongIds }
+        }
+    val entries =
+        remember(playableTracks, pinnedItems) {
+            val out = ArrayList<SpeedDialEntry>(SPEED_DIAL_MAX_ENTRIES)
+            val seenPins = HashSet<Any>()
+            for (pin in pinnedItems) {
+                if (out.size >= SPEED_DIAL_MAX_ENTRIES) break
+                if (seenPins.add(pin.identity)) out += SpeedDialEntry.Pin(pin)
+            }
+            val seenTracks = HashSet<String>()
+            for (track in playableTracks) {
+                if (out.size >= SPEED_DIAL_MAX_ENTRIES) break
+                if (seenTracks.add(track.videoId)) out += SpeedDialEntry.Track(track)
+            }
+            out
+        }
     if (entries.isEmpty()) return
-
-    val songs = remember(entries) { speedDialSongs(entries) }
-    val likedTitle = stringResource(R.string.liked_music_playlist)
-
-    fun activate(cell: SpeedDialCell) {
-        when (cell) {
-            is SpeedDialCell.Song -> onSongClick(cell.track, songs, "speed_dial")
-            is SpeedDialCell.Pinned ->
-                when (cell.pin.kind) {
-                    SpeedDialPinKind.SONG -> onSongClick(cell.pin.toTrack(), songs, "speed_dial")
-                    SpeedDialPinKind.ALBUM -> onAlbumClick(cell.pin.id)
-                    SpeedDialPinKind.PLAYLIST -> onPlaylistClick(cell.pin.id)
-                }
-        }
-    }
-
-    fun menu(cell: SpeedDialCell) {
-        when (cell) {
-            is SpeedDialCell.Song -> onTrackMenu(cell.track)
-            is SpeedDialCell.Pinned ->
-                if (cell.pin.kind == SpeedDialPinKind.SONG) {
-                    onTrackMenu(cell.pin.toTrack())
-                } else {
-                    val pin = cell.pin
-                    val title = if (pin.id == PlaylistRepository.LIKED_MUSIC_ID) likedTitle else pin.title
-                    val isAlbum = pin.kind == SpeedDialPinKind.ALBUM
-                    onCollectionMenu(MusicCollectionActionItem(pin.id, title, pin.subtitle, pin.thumbnailUrl, isAlbum))
-                }
-        }
-    }
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val usable = (maxWidth - Dimensions.ContentPaddingHorizontal * 2f).coerceAtLeast(1.dp)
-        val columns = ((usable + SpeedDialGap) / (SpeedDialTargetTile + SpeedDialGap)).toInt().coerceAtLeast(SPEED_DIAL_MIN_COLUMNS)
+        val columns =
+            ((usable + SpeedDialGap) / (SpeedDialTargetTile + SpeedDialGap))
+                .toInt()
+                .coerceAtLeast(SPEED_DIAL_MIN_COLUMNS)
         val rows =
             when {
                 columns >= 6 -> 1
@@ -128,72 +131,120 @@ fun SpeedDialSection(
             }
         val tileWidth = (usable - SpeedDialGap * (columns - 1).toFloat()) / columns.toFloat()
         val pageSize = columns * rows
-        val slots = speedDialSlots(entries.size, pageSize)
-        val pagerState = rememberPagerState(pageCount = { slots.pageCount })
+        val surpriseIndex = entries.size.coerceAtMost(pageSize - 1)
+        val totalSlots = entries.size + 1
+        val pageCount = (totalSlots + pageSize - 1) / pageSize
+        val pagerState = rememberPagerState(pageCount = { pageCount })
 
         Column {
             HorizontalPager(
                 state = pagerState,
                 contentPadding = PaddingValues(horizontal = Dimensions.ContentPaddingHorizontal),
                 pageSpacing = SpeedDialPageSpacing,
-                flingBehavior = PagerDefaults.flingBehavior(state = pagerState),
                 modifier = Modifier.fillMaxWidth(),
             ) { page ->
                 Column(verticalArrangement = Arrangement.spacedBy(SpeedDialGap)) {
-                    repeat(rows) { row ->
+                    for (row in 0 until rows) {
                         Row(horizontalArrangement = Arrangement.spacedBy(SpeedDialGap)) {
-                            repeat(columns) { column ->
+                            for (column in 0 until columns) {
                                 val slot = page * pageSize + row * columns + column
-                                val tile = Modifier.width(tileWidth).aspectRatio(1f)
+                                val tileModifier = Modifier.width(tileWidth)
                                 when {
-                                    slot >= slots.totalSlots -> Spacer(tile)
+                                    slot >= totalSlots -> {
+                                        Spacer(tileModifier.aspectRatio(1f))
+                                    }
 
-                                    slot == slots.surpriseIndex ->
+                                    slot == surpriseIndex -> {
                                         SpeedDialSurpriseTile(
                                             onClick = {
-                                                if (songs.isNotEmpty()) {
-                                                    val shuffled = songs.shuffled()
+                                                if (playableTracks.isNotEmpty()) {
+                                                    val shuffled = playableTracks.shuffled()
                                                     onSongClick(shuffled.first(), shuffled, "speed_dial_shuffle")
                                                 } else {
-                                                    entries.randomOrNull()?.let(::activate)
+                                                    pinnedItems.randomOrNull()?.let { pin ->
+                                                        when (pin.kind) {
+                                                            SpeedDialPinKind.SONG -> {
+                                                                pin.track?.let { onSongClick(it, listOf(it), "speed_dial_shuffle") }
+                                                            }
+
+                                                            SpeedDialPinKind.ALBUM -> {
+                                                                onAlbumClick(pin.id)
+                                                            }
+
+                                                            SpeedDialPinKind.PLAYLIST -> {
+                                                                onPlaylistClick(pin.id)
+                                                            }
+                                                        }
+                                                    }
                                                 }
                                             },
-                                            modifier = tile,
+                                            modifier = tileModifier,
                                         )
+                                    }
 
-                                    else ->
-                                        when (val cell = entries.getOrNull(speedDialEntryIndex(slot, slots.surpriseIndex))) {
-                                            is SpeedDialCell.Song ->
+                                    else -> {
+                                        val index = if (slot < surpriseIndex) slot else slot - 1
+                                        when (val entry = entries.getOrNull(index)) {
+                                            is SpeedDialEntry.Pin -> {
+                                                val pin = entry.item
+                                                val track = pin.track
                                                 SpeedDialArtworkTile(
-                                                    title = cell.track.title,
-                                                    thumbnailUrl = cell.track.thumbnailUrl,
-                                                    isExplicit = cell.track.isExplicit == true,
-                                                    isPlaying = isTrackPlaying(cell.track.videoId),
-                                                    isDownloaded = downloadedTrackIds.contains(cell.track.videoId),
-                                                    isPinned = false,
-                                                    onClick = { activate(cell) },
-                                                    onLongClick = { menu(cell) },
-                                                    modifier = tile,
-                                                )
-
-                                            is SpeedDialCell.Pinned -> {
-                                                val pin = cell.pin
-                                                val isSong = pin.kind == SpeedDialPinKind.SONG
-                                                SpeedDialArtworkTile(
-                                                    title = if (pin.id == PlaylistRepository.LIKED_MUSIC_ID) likedTitle else pin.title,
+                                                    title = pin.title,
                                                     thumbnailUrl = pin.thumbnailUrl,
-                                                    isExplicit = false,
-                                                    isPlaying = isSong && isTrackPlaying(pin.id),
-                                                    isDownloaded = isSong && downloadedTrackIds.contains(pin.id),
+                                                    isExplicit = track?.isExplicit == true,
+                                                    isPlaying = track?.let { isTrackPlaying(it.videoId) } == true,
                                                     isPinned = true,
-                                                    onClick = { activate(cell) },
-                                                    onLongClick = { menu(cell) },
-                                                    modifier = tile,
+                                                    onClick = {
+                                                        when (pin.kind) {
+                                                            SpeedDialPinKind.SONG -> {
+                                                                track?.let {
+                                                                    onSongClick(
+                                                                        it,
+                                                                        listOf(it) + playableTracks,
+                                                                        "speed_dial",
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            SpeedDialPinKind.ALBUM -> {
+                                                                onAlbumClick(pin.id)
+                                                            }
+
+                                                            SpeedDialPinKind.PLAYLIST -> {
+                                                                onPlaylistClick(pin.id)
+                                                            }
+                                                        }
+                                                    },
+                                                    onLongClick = {
+                                                        if (pin.kind == SpeedDialPinKind.SONG) {
+                                                            track?.let(onPinnedSongMenu)
+                                                        } else {
+                                                            onPinnedCollectionMenu(pin)
+                                                        }
+                                                    },
+                                                    modifier = tileModifier,
                                                 )
                                             }
 
-                                            null -> Spacer(tile)
+                                            is SpeedDialEntry.Track -> {
+                                                val track = entry.track
+                                                SpeedDialArtworkTile(
+                                                    title = track.title,
+                                                    thumbnailUrl = track.thumbnailUrl,
+                                                    isExplicit = track.isExplicit == true,
+                                                    isPlaying = isTrackPlaying(track.videoId),
+                                                    isPinned = false,
+                                                    onClick = { onSongClick(track, playableTracks, "speed_dial") },
+                                                    onLongClick = { onTrackMenu(track) },
+                                                    modifier = tileModifier,
+                                                )
+                                            }
+
+                                            null -> {
+                                                Spacer(tileModifier.aspectRatio(1f))
+                                            }
                                         }
+                                    }
                                 }
                             }
                         }
@@ -201,22 +252,21 @@ fun SpeedDialSection(
                 }
             }
 
-            if (slots.pageCount > 1) {
+            if (pageCount > 1) {
                 Spacer(Modifier.height(SpeedDialIndicatorSpacer))
-                SpeedDialPageIndicator(pagerState = pagerState, pageCount = slots.pageCount)
+                SpeedDialPageIndicator(pagerState = pagerState, pageCount = pageCount)
             }
         }
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun SpeedDialArtworkTile(
     title: String,
     thumbnailUrl: String?,
     isExplicit: Boolean,
     isPlaying: Boolean,
-    isDownloaded: Boolean,
     isPinned: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
@@ -227,10 +277,14 @@ private fun SpeedDialArtworkTile(
     Box(
         modifier =
             modifier
+                .aspectRatio(1f)
                 .clip(SpeedDialTileShape)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 .onMenuKey(onLongClick)
-                .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = onLongClick,
+                ),
     ) {
         AsyncImage(
             model = thumbnailUrl,
@@ -238,15 +292,23 @@ private fun SpeedDialArtworkTile(
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
         )
-        // The one place the app draws a gradient: the dark fade under the artwork that Metrolist's speed dial uses to carry the title.
         Box(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.82f))),
+                    .background(
+                        Brush.verticalGradient(
+                            0.45f to Color.Transparent,
+                            1f to Color.Black.copy(alpha = 0.82f),
+                        ),
+                    ),
         )
         if (isPlaying) {
-            MusicNowPlayingOverlay(waveformWidth = 20.dp, waveformHeight = 16.dp, color = highlight?.accent ?: Color.White)
+            MusicNowPlayingOverlay(
+                waveformWidth = 20.dp,
+                waveformHeight = 16.dp,
+                color = highlight?.accent ?: Color.White,
+            )
         }
         if (isPinned) {
             Box(
@@ -259,18 +321,26 @@ private fun SpeedDialArtworkTile(
                         .background(Color.Black.copy(alpha = 0.45f)),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.PushPin, contentDescription = pinnedLabel, tint = Color.White, modifier = Modifier.size(14.dp))
+                Icon(
+                    imageVector = Icons.Filled.PushPin,
+                    contentDescription = pinnedLabel,
+                    tint = Color.White,
+                    modifier = Modifier.size(14.dp),
+                )
             }
         }
-        if (isDownloaded) {
-            DownloadedBadge(modifier = Modifier.align(Alignment.TopStart).padding(6.dp))
-        }
         Row(
-            modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(horizontal = 8.dp, vertical = 7.dp),
+            modifier =
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            if (isExplicit) ExplicitBadge(tint = Color.White)
+            if (isExplicit) {
+                ExplicitBadge(tint = Color.White)
+            }
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall,
@@ -293,6 +363,7 @@ private fun SpeedDialSurpriseTile(
     Box(
         modifier =
             modifier
+                .aspectRatio(1f)
                 .clip(SpeedDialTileShape)
                 .background(MaterialTheme.colorScheme.primary)
                 .clickable(onClick = onClick)
@@ -301,9 +372,20 @@ private fun SpeedDialSurpriseTile(
     ) {
         Canvas(modifier = Modifier.fillMaxSize(0.55f)) {
             val radius = size.minDimension * 0.11f
-            val pips = listOf(0.25f to 0.25f, 0.75f to 0.25f, 0.5f to 0.5f, 0.25f to 0.75f, 0.75f to 0.75f)
+            val pips =
+                listOf(
+                    0.25f to 0.25f,
+                    0.75f to 0.25f,
+                    0.5f to 0.5f,
+                    0.25f to 0.75f,
+                    0.75f to 0.75f,
+                )
             for ((x, y) in pips) {
-                drawCircle(color = Color.White, radius = radius, center = Offset(x * size.width, y * size.height))
+                drawCircle(
+                    color = Color.White,
+                    radius = radius,
+                    center = Offset(x * size.width, y * size.height),
+                )
             }
         }
     }
@@ -316,15 +398,28 @@ private fun SpeedDialPageIndicator(
 ) {
     val active = MaterialTheme.colorScheme.primary
     val inactive = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-    Canvas(modifier = Modifier.fillMaxWidth().height(SpeedDialIndicatorHeight)) {
+    Canvas(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(SpeedDialIndicatorHeight),
+    ) {
         val dotRadius = 3.dp.toPx()
         val pitch = 12.dp.toPx()
         val centerY = size.height / 2f
         val firstX = size.width / 2f - pitch * (pageCount - 1) / 2f
         for (index in 0 until pageCount) {
-            drawCircle(color = inactive, radius = dotRadius, center = Offset(firstX + index * pitch, centerY))
+            drawCircle(
+                color = inactive,
+                radius = dotRadius,
+                center = Offset(firstX + index * pitch, centerY),
+            )
         }
         val position = (pagerState.currentPage + pagerState.currentPageOffsetFraction).coerceIn(0f, (pageCount - 1).toFloat())
-        drawCircle(color = active, radius = dotRadius, center = Offset(firstX + position * pitch, centerY))
+        drawCircle(
+            color = active,
+            radius = dotRadius,
+            center = Offset(firstX + position * pitch, centerY),
+        )
     }
 }

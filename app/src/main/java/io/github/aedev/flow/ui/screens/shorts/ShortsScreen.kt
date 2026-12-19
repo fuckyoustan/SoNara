@@ -40,8 +40,6 @@ import io.github.aedev.flow.data.model.toVideo
 import io.github.aedev.flow.data.shorts.queue.ShortsQueueSource
 import io.github.aedev.flow.player.GlobalPlayerState
 import io.github.aedev.flow.player.shorts.ShortsPlayerPool
-import io.github.aedev.flow.ui.components.googlelogin.GoogleLoginViewModel
-import io.github.aedev.flow.ui.components.shared.CommentComposer
 import io.github.aedev.flow.ui.components.shared.CommentSortFilter
 import io.github.aedev.flow.ui.components.shared.FlowCommentsBottomSheet
 import io.github.aedev.flow.ui.components.shared.FlowDescriptionBottomSheet
@@ -86,6 +84,8 @@ fun ShortsScreen(
     val playerPreferences = remember(context) { PlayerPreferences(context) }
     val reelSettings = rememberShortsReelSettings(playerPreferences)
     val uiState by viewModel.uiState.collectAsState()
+    val isPostingComment by viewModel.isPostingComment.collectAsState()
+    val commentError by viewModel.commentError.collectAsState()
     val scope = rememberCoroutineScope()
     val shareVideo = rememberVideoShareAction()
 
@@ -265,20 +265,7 @@ fun ShortsScreen(
 
         if (showCommentsSheet) {
             DisposableEffect(Unit) { onDispose { sheetInsets.release() } }
-            val account: GoogleLoginViewModel = hiltViewModel()
-            val accountState by account.state.collectAsState()
-            val canPostComment by viewModel.canPostComment.collectAsState()
-            val composer =
-                if (canPostComment && accountState.signedIn) {
-                    val profile = accountState.profile
-                    CommentComposer(profile?.thumbnailUrl) { text ->
-                        viewModel.postComment(text, profile?.name.orEmpty(), profile?.thumbnailUrl.orEmpty())
-                    }
-                } else {
-                    null
-                }
             FlowCommentsBottomSheet(
-                composer = composer,
                 comments = visibleComments,
                 isLoading = isLoadingComments,
                 selectedFilter = commentSortFilter,
@@ -320,6 +307,12 @@ fun ShortsScreen(
                 dismissOnOutsideTap = true,
                 onDismiss = { showCommentsSheet = false },
                 isDisabled = commentsDisabled,
+                isPosting = isPostingComment,
+                postError = commentError,
+                onPostComment = { text ->
+                    uiState.shorts.getOrNull(uiState.currentIndex)?.id?.let { viewModel.postComment(it, text) }
+                },
+                onClearCommentError = viewModel::clearCommentError,
             )
         }
 

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -53,6 +54,7 @@ import io.github.aedev.flow.ui.components.layout.topbar.rememberFlowScrollAwaySt
 import io.github.aedev.flow.ui.components.music.section.MusicHomeLibrary
 import io.github.aedev.flow.ui.components.music.section.musicHomeFeed
 import io.github.aedev.flow.ui.components.music.sheet.LocalMusicMenus
+import io.github.aedev.flow.ui.components.music.sheet.toCollectionActionItem
 import io.github.aedev.flow.ui.components.shared.FlowErrorState
 import io.github.aedev.flow.ui.components.shared.FlowPullToRefreshBox
 import io.github.aedev.flow.ui.components.shared.MusicScreenShimmerLoading
@@ -90,7 +92,8 @@ fun EnhancedMusicScreen(
     val musicSubscriptions by libraryViewModel.subscriptions.collectAsStateWithLifecycle()
     val hiddenShelves by libraryViewModel.hiddenShelves.collectAsStateWithLifecycle()
     val discovery by libraryViewModel.discovery.collectAsStateWithLifecycle()
-    val speedDialPins by libraryViewModel.speedDialPins.collectAsStateWithLifecycle()
+    val pinnedItems by libraryViewModel.pinnedItems.collectAsStateWithLifecycle()
+    val musicMenus = LocalMusicMenus.current
     val library =
         remember(
             ownPlaylists,
@@ -101,7 +104,7 @@ fun EnhancedMusicScreen(
             onAllPlaylistsClick,
             onAllSubscriptionsClick,
             discovery,
-            speedDialPins,
+            musicMenus,
         ) {
             MusicHomeLibrary(
                 playlists = ownPlaylists,
@@ -109,11 +112,11 @@ fun EnhancedMusicScreen(
                 subscriptions = musicSubscriptions,
                 hidden = hiddenShelves,
                 onPlaylistClick = onPlaylistClick,
+                onPlaylistMenu = { musicMenus.openCollection(it.toCollectionActionItem(isAlbum = false)) },
                 onAllPlaylistsClick = onAllPlaylistsClick,
                 onAllSubscriptionsClick = onAllSubscriptionsClick,
                 discovery = discovery,
                 onDiscoveryShown = libraryViewModel::loadDiscovery,
-                pins = speedDialPins,
             )
         }
     val musicListState = rememberLazyListState()
@@ -129,8 +132,6 @@ fun EnhancedMusicScreen(
                 viewModel.refresh()
             }
     }
-    val musicMenus = LocalMusicMenus.current
-
     val shellSnackbar = LocalFlowSnackbarHostState.current
     val snackbarHostState = shellSnackbar ?: remember { SnackbarHostState() }
     val refreshFailed = stringResource(R.string.music_refresh_failed)
@@ -246,6 +247,7 @@ fun EnhancedMusicScreen(
                                 onLoadMore = { viewModel.loadMoreHomeContent() },
                                 onChipRetry = { viewModel.retryHomeChip() },
                                 onChipLoadMore = { viewModel.loadMoreHomeChip() },
+                                pinnedItems = pinnedItems,
                             )
                         }
                     }

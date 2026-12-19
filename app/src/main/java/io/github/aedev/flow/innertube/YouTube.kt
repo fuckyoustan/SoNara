@@ -147,7 +147,6 @@ import io.github.aedev.flow.utils.relativedate.RelativeUploadDateParser
 import io.ktor.client.call.body
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
-import io.ktor.http.isSuccess
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -2405,6 +2404,34 @@ object YouTube {
     /** The comment section of an already-fetched watch response: its continuation, or that comments are off. */
     fun commentsSection(watchNext: JsonElement): VideoCommentsSection? = watchNext.videoCommentsSection()
 
+    suspend fun postComment(
+        videoId: String,
+        text: String,
+    ): Result<Unit> =
+        runCatching {
+            check(useLoginForBrowse) { "A Google account is required to post a comment" }
+            require(text.isNotBlank()) { "Comment text cannot be blank" }
+            val section =
+                innerTube
+                    .nextWatch(videoId = videoId, authenticated = true)
+                    .parsedJson()
+                    .videoCommentsSection()
+            val firstPage =
+                (section as? VideoCommentsSection.Open)?.let { open ->
+                    innerTube
+                        .nextWatch(continuation = open.token, authenticated = true)
+                        .parsedJson()
+                        .toVideoCommentsPage(videoId)
+                }
+            val params =
+                firstPage
+                    ?.createCommentParams
+                    ?.takeIf(String::isNotBlank)
+                    ?: error("YouTube did not provide a comment composer for this video")
+            innerTube.createComment(currentMusicClient(), params, text.trim())
+            Unit
+        }
+
     /** The sort menu and count in [watchNext]'s comments panel, from an already-fetched watch response. */
     fun commentsPanelHeader(watchNext: JsonElement): VideoCommentsPanelHeader? = watchNext.videoCommentsPanelHeader()
 
@@ -2441,18 +2468,6 @@ object YouTube {
                 .toTimedComments(ownVideoId)
         }
 
-    /** Posts a top-level comment with the params the section's first page carried; true when YouTube accepted it. */
-    suspend fun createComment(
-        createCommentParams: String,
-        text: String,
-    ): Result<Boolean> =
-        runCatching {
-            innerTube
-                .createComment(webClients.live(YouTubeClient.WEB), createCommentParams, text)
-                .status
-                .isSuccess()
-        }
-
     suspend fun commentReplies(
         continuation: String,
         ownVideoId: String?,
@@ -2475,39 +2490,21 @@ object YouTube {
                 .body<io.github.aedev.flow.innertube.models.response.GetLiveChatResponse>()
         }
 
-    /** The 16-character client playback nonce that ties a playback ping to its watch-time pings. */
-    fun newClientPlaybackNonce(): String =
-        (1..16)
-            .map {
-                "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"[
-                    Random.Default.nextInt(
-                        0,
-                        64,
-                    ),
-                ]
-            }.joinToString("")
-
-    /** Reports how far a played video got, so the account's history keeps its resume point. */
-    suspend fun registerWatchtime(
-        watchtimeTracking: String,
-        cpn: String,
-        positionSeconds: Double,
-        durationSeconds: Double,
-    ) = runCatching {
-        innerTube.registerWatchtime(
-            url = watchtimeTracking.replace("https://s.youtube.com", "https://music.youtube.com"),
-            cpn = cpn,
-            positionSeconds = positionSeconds,
-            durationSeconds = durationSeconds,
-            client = currentMusicClient(),
-        )
-    }
-
     suspend fun registerPlayback(
         playlistId: String? = null,
         playbackTracking: String,
-        cpn: String = newClientPlaybackNonce(),
     ) = runCatching {
+        val cpn =
+            (1..16)
+                .map {
+                    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"[
+                        Random.Default.nextInt(
+                            0,
+                            64,
+                        ),
+                    ]
+                }.joinToString("")
+
         val playbackUrl =
             playbackTracking.replace(
                 "https://s.youtube.com",

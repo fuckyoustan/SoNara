@@ -38,6 +38,7 @@ class BackupRulesTest {
             "file:datastore/playlists.preferences_pb",
             "file:datastore/favourite_artists.preferences_pb",
             "file:datastore/saved_playlist_sync.preferences_pb",
+            "file:datastore/speed_dial_pins.preferences_pb",
             "file:datastore/watch_later_metadata_migration.preferences_pb",
             "file:datastore/flow_recap.preferences_pb",
             "file:datastore/flow_recap_images.preferences_pb",

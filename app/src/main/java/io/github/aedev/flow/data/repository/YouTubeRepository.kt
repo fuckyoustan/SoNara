@@ -628,19 +628,7 @@ class YouTubeRepository
                     sortOptions = page.sortOptions.ifEmpty { panel?.sortOptions.orEmpty() },
                     totalText = page.totalText ?: panel?.totalText,
                     totalCount = page.totalCount ?: panel?.totalCount,
-                    createCommentParams = page.createCommentParams,
                 )
-            }
-
-        suspend fun postVideoComment(
-            createCommentParams: String,
-            text: String,
-        ): Boolean =
-            withContext(Dispatchers.IO) {
-                YouTube
-                    .createComment(createCommentParams, text)
-                    .onFailure { Log.w(TAG, "Posting a comment failed: ${it.message}") }
-                    .getOrDefault(false)
             }
 
         suspend fun getMoreVideoComments(
@@ -674,6 +662,9 @@ class YouTubeRepository
                 val page = YouTube.commentReplies(continuation, videoId).getOrNull() ?: return@withContext CommentsPageResult.EMPTY
                 CommentsPageResult(comments = page.comments, continuation = page.continuation)
             }
+
+        suspend fun postComment(videoId: String, text: String): Result<Unit> =
+            withContext(Dispatchers.IO) { YouTube.postComment(videoId, text) }
 
         /** Like and dislike counts from the Return YouTube Dislike archive. */
         data class ReturnYouTubeDislikeCounts(

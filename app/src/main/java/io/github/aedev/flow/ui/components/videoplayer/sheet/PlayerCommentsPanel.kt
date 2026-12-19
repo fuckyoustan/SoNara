@@ -15,6 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.model.Comment
+import io.github.aedev.flow.data.comments.CommentPostError
 import io.github.aedev.flow.innertube.pages.VideoCommentSort
 import io.github.aedev.flow.ui.components.shared.CommentSortChips
 import io.github.aedev.flow.ui.components.shared.CommentSortFilter
@@ -55,6 +56,10 @@ fun PlayerCommentsPanel(
     listState: LazyListState = rememberLazyListState(),
     threadState: CommentThreadState? = null,
     isDisabled: Boolean = false,
+    isPosting: Boolean = false,
+    postError: CommentPostError? = null,
+    onPostComment: ((String) -> Unit)? = null,
+    onClearCommentError: () -> Unit = {},
 ) {
     val tint = rememberMediaArtworkTint(artworkUrl)
 
@@ -79,7 +84,9 @@ fun PlayerCommentsPanel(
         if (selectedFilter == CommentSortFilter.TIMED && timedFollow != null) {
             CommentsTimedFollowRow(timedFollow)
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
+        if (onPostComment == null) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
+        }
         FlowCommentsList(
             comments = comments,
             isLoading = isLoading,
@@ -99,5 +106,14 @@ fun PlayerCommentsPanel(
             isDisabled = isDisabled,
             modifier = Modifier.fillMaxWidth().weight(1f),
         )
+        if (onPostComment != null) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
+            io.github.aedev.flow.ui.components.shared.CommentComposer(
+                isPosting = isPosting,
+                error = postError,
+                onPost = onPostComment,
+                onClearError = onClearCommentError,
+            )
+        }
     }
 }

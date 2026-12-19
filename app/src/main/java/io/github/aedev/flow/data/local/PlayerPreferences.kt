@@ -12,7 +12,6 @@ import io.github.aedev.flow.data.music.artwork.ArtworkLoopQuality
 import io.github.aedev.flow.data.music.artwork.ArtworkSource
 import io.github.aedev.flow.data.music.artwork.resolveArtworkLoopQuality
 import io.github.aedev.flow.data.music.artwork.resolveArtworkSource
-import io.github.aedev.flow.data.music.model.SpeedDialPin
 import io.github.aedev.flow.data.playlist.PlaylistListOrder
 import io.github.aedev.flow.data.profile.StoreScope
 import io.github.aedev.flow.data.translation.TranslationServerType
@@ -396,7 +395,6 @@ class PlayerPreferences(
         val RECAP_SOURCE = stringPreferencesKey("recap_source")
         val HIDDEN_MUSIC_HOME_SHELVES = stringSetPreferencesKey("hidden_music_home_shelves")
         val HIDDEN_LIBRARY_SECTIONS = stringSetPreferencesKey("hidden_library_sections")
-        val SPEED_DIAL_PINS = stringPreferencesKey("speed_dial_pins")
         val SPEED_PER_CHANNEL = booleanPreferencesKey("speed_per_channel")
         val CHANNEL_PLAYBACK_SPEEDS = stringSetPreferencesKey("channel_playback_speeds")
 
@@ -3530,20 +3528,6 @@ class PlayerPreferences(
         context.playerPreferencesDataStore.edit { preferences ->
             val current = preferences[Keys.HIDDEN_MUSIC_HOME_SHELVES].orEmpty()
             preferences[Keys.HIDDEN_MUSIC_HOME_SHELVES] = if (hidden) current + shelf else current - shelf
-        }
-    }
-
-    val speedDialPins: Flow<List<SpeedDialPin>> =
-        context.playerPreferencesDataStore.data
-            .map { preferences ->
-                preferences[Keys.SPEED_DIAL_PINS]
-                    ?.let { runCatching { ReminderJson.decodeFromString<List<SpeedDialPin>>(it) }.getOrNull() }
-                    .orEmpty()
-            }.distinctUntilChanged()
-
-    suspend fun setSpeedDialPins(pins: List<SpeedDialPin>) {
-        context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.SPEED_DIAL_PINS] = ReminderJson.encodeToString(pins)
         }
     }
 

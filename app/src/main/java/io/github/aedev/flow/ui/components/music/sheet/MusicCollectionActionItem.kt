@@ -1,20 +1,9 @@
 package io.github.aedev.flow.ui.components.music.sheet
 
 import io.github.aedev.flow.data.music.model.MusicPlaylist
-import io.github.aedev.flow.data.music.model.SpeedDialPin
-import io.github.aedev.flow.data.music.model.SpeedDialPinKind
 import io.github.aedev.flow.innertube.models.AlbumItem
 import io.github.aedev.flow.innertube.models.PlaylistItem
 import io.github.aedev.flow.innertube.models.YTItem
-
-internal fun MusicCollectionActionItem.toSpeedDialPin(): SpeedDialPin =
-    SpeedDialPin(
-        kind = if (isAlbum) SpeedDialPinKind.ALBUM else SpeedDialPinKind.PLAYLIST,
-        id = id,
-        title = title,
-        subtitle = subtitle,
-        thumbnailUrl = thumbnailUrl,
-    )
 
 data class MusicCollectionActionItem(
     val id: String,

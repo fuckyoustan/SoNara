@@ -7,8 +7,6 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import io.github.aedev.flow.data.account.AccountWatchHistoryPush
-import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.data.local.safePreferencesDataStore
 import io.github.aedev.flow.data.music.model.MusicTrack
 import io.github.aedev.flow.data.music.model.withTypedArtists
@@ -166,9 +164,6 @@ class PlaylistRepository(
     // Add to history
     suspend fun addToHistory(track: MusicTrack) {
         android.util.Log.d("PlaylistRepository", "Adding to history: ${track.title}")
-        if (!runCatching { PlayerPreferences(context).isWatchHistorySavingBlocked() }.getOrDefault(true)) {
-            AccountWatchHistoryPush.started(track.videoId)
-        }
         val currentHistory = history.first().toMutableList()
         // Remove if exists (to move to top)
         currentHistory.removeIf { it.videoId == track.videoId }

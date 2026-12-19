@@ -644,25 +644,6 @@ class InnerTube {
         }
     }
 
-    suspend fun registerWatchtime(
-        url: String,
-        cpn: String,
-        positionSeconds: Double,
-        durationSeconds: Double,
-        client: YouTubeClient = YouTubeClient.WEB_REMIX,
-    ) = httpClient.get(url) {
-        ytClient(client, true)
-        parameter("ver", "2")
-        parameter("c", client.clientName)
-        parameter("cpn", cpn)
-        parameter("cmt", positionSeconds)
-        parameter("st", 0)
-        parameter("et", positionSeconds)
-        parameter("len", durationSeconds)
-        parameter("state", "paused")
-        parameter("final", 1)
-    }
-
     suspend fun registerPlayback(
         url: String,
         cpn: String,
@@ -1051,6 +1032,19 @@ class InnerTube {
         )
     }
 
+    suspend fun unsubscribeChannel(
+        client: YouTubeClient,
+        channelId: String,
+    ) = httpClient.post("subscription/unsubscribe") {
+        ytClient(client, setLogin = true)
+        setBody(
+            SubscribeBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                channelIds = listOf(channelId),
+            ),
+        )
+    }
+
     suspend fun createComment(
         client: YouTubeClient,
         createCommentParams: String,
@@ -1062,19 +1056,6 @@ class InnerTube {
                 context = client.toContext(locale, visitorData, dataSyncId),
                 createCommentParams = createCommentParams,
                 commentText = commentText,
-            ),
-        )
-    }
-
-    suspend fun unsubscribeChannel(
-        client: YouTubeClient,
-        channelId: String,
-    ) = httpClient.post("subscription/unsubscribe") {
-        ytClient(client, setLogin = true)
-        setBody(
-            SubscribeBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                channelIds = listOf(channelId),
             ),
         )
     }

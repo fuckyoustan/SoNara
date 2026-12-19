@@ -6,7 +6,6 @@ import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import io.github.aedev.flow.data.account.AccountSubscriptionPush
 import io.github.aedev.flow.data.engagement.FeedInvalidationBus
 import io.github.aedev.flow.data.local.AppDatabase
 import io.github.aedev.flow.data.profile.StoreScope
@@ -59,7 +58,6 @@ class SubscriptionRepository private constructor(
      * Subscribe to a channel
      */
     suspend fun subscribe(channel: ChannelSubscription) {
-        AccountSubscriptionPush.push(context, channel.channelId, subscribe = true)
         context.subscriptionsDataStore.edit { preferences ->
             val safeChannel = channel.withPreservedThumbnail(preferences)
 
@@ -115,7 +113,6 @@ class SubscriptionRepository private constructor(
      * Unsubscribe from a channel
      */
     suspend fun unsubscribe(channelId: String) {
-        AccountSubscriptionPush.push(context, channelId, subscribe = false)
         val now = System.currentTimeMillis()
         context.subscriptionsDataStore.edit { preferences ->
             preferences.remove(channelKey(channelId))

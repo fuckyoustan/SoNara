@@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.local.PinnedSpeedDialItem
+import io.github.aedev.flow.data.local.SpeedDialPinKind
 import io.github.aedev.flow.data.music.model.MusicItemType
 import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
@@ -51,6 +53,7 @@ fun LazyListScope.musicHomeFeed(
     onLoadMore: () -> Unit,
     onChipRetry: () -> Unit,
     onChipLoadMore: () -> Unit,
+    pinnedItems: List<PinnedSpeedDialItem> = emptyList(),
 ) {
     val downloaded = uiState.downloadedTrackIds
 
@@ -165,7 +168,9 @@ fun LazyListScope.musicHomeFeed(
                     genres(uiState.genreTracks, downloaded, onSongClick, onTrackMenu)
                 }
 
-                HomeSectionType.DYNAMIC_HOME -> Unit
+                HomeSectionType.DYNAMIC_HOME -> {
+                    Unit
+                }
 
                 HomeSectionType.TOP_ALBUMS -> {
                     collectionShelf(
@@ -241,17 +246,27 @@ fun LazyListScope.musicHomeFeed(
         }
     }
 
-    if (shown(MusicHomeShelf.SPEED_DIAL) && (speedDialTracks.isNotEmpty() || library.pins.isNotEmpty())) {
+    if (shown(MusicHomeShelf.SPEED_DIAL) && (speedDialTracks.isNotEmpty() || pinnedItems.isNotEmpty())) {
         item(key = "speed_dial", contentType = MusicShelfContentType.SpeedDial) {
             SpeedDialSection(
                 speedDialTracks = speedDialTracks,
-                pins = library.pins,
-                downloadedTrackIds = downloaded,
                 onSongClick = onSongClick,
-                onAlbumClick = onAlbumClick,
-                onPlaylistClick = library.onPlaylistClick,
                 onTrackMenu = onTrackMenu,
-                onCollectionMenu = onCollectionMenu,
+                pinnedItems = pinnedItems,
+                onPlaylistClick = library.onPlaylistClick,
+                onAlbumClick = onAlbumClick,
+                onPinnedSongMenu = onTrackMenu,
+                onPinnedCollectionMenu = {
+                    onCollectionMenu(
+                        MusicCollectionActionItem(
+                            id = it.id,
+                            title = it.title,
+                            subtitle = it.subtitle,
+                            thumbnailUrl = it.thumbnailUrl,
+                            isAlbum = it.kind == SpeedDialPinKind.ALBUM,
+                        ),
+                    )
+                },
             )
         }
     }

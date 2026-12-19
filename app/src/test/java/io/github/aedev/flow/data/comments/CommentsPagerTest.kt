@@ -678,40 +678,4 @@ class CommentsPagerTest {
             assertThat(pager.comments.value).isEmpty()
             scope.cancel()
         }
-
-    @Test
-    fun `a posted comment shows at the top once YouTube accepts it`() =
-        runTest(testDispatcher) {
-            val scope = CoroutineScope(testDispatcher)
-            coEvery { repository.getVideoComments("vid_a", null) } returns
-                CommentsPageResult(comments = listOf(comment("c1")), createCommentParams = "params")
-            coEvery { repository.postVideoComment("params", "hello") } returns true
-            val pager = pager(scope)
-
-            pager.load("vid_a")
-            advanceUntilIdle()
-            val posted = pager.post("hello", "me", "")
-
-            assertThat(posted).isTrue()
-            assertThat(pager.comments.value.map { it.text }).containsExactly("hello", "text c1").inOrder()
-            scope.cancel()
-        }
-
-    @Test
-    fun `a refused comment is not shown and a video without a comment box cannot post`() =
-        runTest(testDispatcher) {
-            val scope = CoroutineScope(testDispatcher)
-            coEvery { repository.getVideoComments("vid_a", null) } returns
-                CommentsPageResult(comments = listOf(comment("c1")), createCommentParams = "params")
-            coEvery { repository.postVideoComment(any(), any()) } returns false
-            val pager = pager(scope)
-
-            assertThat(pager.post("early", "me", "")).isFalse()
-            pager.load("vid_a")
-            advanceUntilIdle()
-
-            assertThat(pager.post("hello", "me", "")).isFalse()
-            assertThat(pager.comments.value.map { it.id }).containsExactly("c1")
-            scope.cancel()
-        }
 }

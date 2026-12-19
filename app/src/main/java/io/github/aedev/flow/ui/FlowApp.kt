@@ -413,7 +413,12 @@ fun FlowApp(
             )
         FlowNavigationChrome(
             tabs = navigationTabs,
-            selectedTab = highlightedTab(currentTab, navigationTabs),
+            selectedTab =
+                if (showingShortsOverTab) {
+                    ownerTab
+                } else {
+                    highlightedTab(currentTab, navigationTabs)
+                },
             ownerTab = ownerTab,
             onTabSelected = navController.tabTapHandler(currentTab, ownerTab, navigationTabs, defaultTab, currentRoute, navTransitions),
             barVisible = barComposed,

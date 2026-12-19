@@ -65,6 +65,58 @@ class VideoCommentsPageTest {
     }
 
     @Test
+    fun `reads the authenticated comment creation params from the comment simplebox`() {
+        val response =
+            Json.parseToJsonElement(
+                """
+                {
+                  "contents": {"twoColumnWatchNextResults": {"results": {"results": {"contents": [
+                    {"itemSectionRenderer": {
+                      "sectionIdentifier": "comment-item-section",
+                      "contents": [
+                        {"commentSimpleboxRenderer": {
+                          "submitButton": {"buttonRenderer": {"serviceEndpoint": {
+                            "createCommentEndpoint": {"createCommentParams": "create-params"}
+                          }}}
+                        }},
+                        {"continuationItemRenderer": {"continuationEndpoint": {
+                          "continuationCommand": {"token": "comments-token"}
+                        }}}
+                      ]
+                    }}
+                  ]}}}}
+                }
+                """.trimIndent(),
+            )
+
+        assertEquals(
+            VideoCommentsSection.Open("comments-token", "create-params"),
+            response.videoCommentsSection(),
+        )
+    }
+
+    @Test
+    fun `reads comment creation params from the first comment page`() {
+        val response =
+            Json.parseToJsonElement(
+                """
+                {
+                  "onResponseReceivedEndpoints": [{"reloadContinuationItemsCommand": {"continuationItems": [
+                    {"commentSimpleboxRenderer": {"submitButton": {"buttonRenderer": {"serviceEndpoint": {
+                      "createCommentEndpoint": {"createCommentParams": "first-page-params"}
+                    }}}}},
+                    {"continuationItemRenderer": {"continuationEndpoint": {
+                      "continuationCommand": {"token": "next-page-token"}
+                    }}}
+                  ]}}]
+                }
+                """.trimIndent(),
+            )
+
+        assertEquals("first-page-params", response.toVideoCommentsPage(ownVideoId = "fJ9rUzIMcZQ").createCommentParams)
+    }
+
+    @Test
     fun `ignores item sections that are not the comment section`() {
         val response =
             Json.parseToJsonElement(

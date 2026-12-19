@@ -92,6 +92,7 @@ class PlaybackSessionApplierTest {
             scope = this,
             networkDispatcher = testDispatcher,
             ioDispatcher = testDispatcher,
+            youtubeWatchHistory = io.github.aedev.flow.data.account.YouTubeWatchHistorySync(this, testDispatcher),
             enterUpcoming = { videoId, releaseMs, relatedVideos, _, _ ->
                 enteredUpcoming += Triple(videoId, releaseMs, relatedVideos)
                 true

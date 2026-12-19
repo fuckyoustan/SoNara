@@ -3,10 +3,8 @@ package io.github.aedev.flow.ui.screens.player
 import android.content.Context
 import android.os.SystemClock
 import android.util.Log
-import io.github.aedev.flow.data.account.AccountWatchHistoryPush
 import io.github.aedev.flow.data.local.CachedHomeVideo
 import io.github.aedev.flow.data.local.HomeFeedCacheRepository
-import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.data.local.ViewHistory
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.recommendation.FlowNeuroEngine
@@ -333,7 +331,6 @@ internal class WatchSessionTracker(
             return
         }
         current?.let(::finalize)
-        if (!isShort) reportPlaybackToAccount(videoId)
         session =
             Session(
                 video =
@@ -356,13 +353,6 @@ internal class WatchSessionTracker(
             )
     }
 
-    private fun reportPlaybackToAccount(videoId: String) {
-        scope.launch {
-            val blocked = runCatching { PlayerPreferences(context).isWatchHistorySavingBlocked() }.getOrDefault(true)
-            if (!blocked) AccountWatchHistoryPush.started(videoId)
-        }
-    }
-
     private fun richVideoOf(videoId: String): Video? = richVideoFor(videoId)?.takeIf { it.id == videoId }
 
     private fun finalize(session: Session) {
@@ -371,9 +361,6 @@ internal class WatchSessionTracker(
         val video = richVideoOf(session.video.id) ?: session.richVideo ?: session.video
         val signal = engineSignalFor(watchSignalFor(session.maxPositionMs, session.durationMs), interrupted = session.stoppedAtMs != null)
         recordView(session, final = true)
-        if (session.format == ViewFormat.LONG) {
-            AccountWatchHistoryPush.finished(session.video.id, session.maxPositionMs, session.durationMs)
-        }
 
         // Shorts played here teach the engine through the Shorts classifier's rules, not these.
         if (session.format != ViewFormat.LONG || signal == null || video.id == lastReportedVideoId) return

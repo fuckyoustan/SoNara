@@ -227,7 +227,10 @@ class GoogleLibrarySync
 
         private suspend fun syncSubscriptions(): Int {
             retryPendingSubscriptions()
-            val pendingUnsubscribes = pendingEngagement.operations().filterNot { it.subscribed }.mapTo(HashSet()) { it.channelId }
+            val pendingUnsubscribes =
+                pendingEngagement.operations()
+                    .filterNot { it.subscribed }
+                    .mapTo(HashSet()) { it.channelId }
             val channels = mutableListOf<Channel>()
             var page = YouTube.accountFeedPage("FEchannels").getOrThrow()
             channels += page.channels
@@ -249,8 +252,10 @@ class GoogleLibrarySync
         }
 
         private suspend fun retryPendingSubscriptions() {
+            if (!YouTube.useLoginForBrowse) return
             for (operation in pendingEngagement.operations()) {
-                if (YouTube.subscribeChannel(operation.channelId, operation.subscribed).reachedAccount()) {
+                val result = YouTube.subscribeChannel(operation.channelId, operation.subscribed)
+                if (result.isSuccess) {
                     pendingEngagement.remove(operation.channelId)
                 } else {
                     pendingEngagement.put(operation.copy(lastAttemptAt = System.currentTimeMillis()))

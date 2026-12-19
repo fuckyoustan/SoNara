@@ -43,6 +43,7 @@ sealed interface VideoCommentsSection {
     /** The section loads from [token]. */
     data class Open(
         val token: String,
+        val createCommentParams: String? = null,
     ) : VideoCommentsSection
 
     /** The uploader turned comments off: the section holds YouTube's notice instead of a continuation. */
@@ -92,8 +93,25 @@ private fun JsonArray.toCommentsSection(): VideoCommentsSection? {
                 .objectOrNull()
                 ?.continuationToken()
         }
+    val createCommentParams =
+        firstNotNullOfOrNull { item ->
+            item
+                .objectOrNull()
+                ?.get("commentSimpleboxRenderer")
+                .objectOrNull()
+                ?.get("submitButton")
+                .objectOrNull()
+                ?.get("buttonRenderer")
+                .objectOrNull()
+                ?.get("serviceEndpoint")
+                .objectOrNull()
+                ?.get("createCommentEndpoint")
+                .objectOrNull()
+                ?.get("createCommentParams")
+                .stringOrNull()
+        }
     return when {
-        token != null -> VideoCommentsSection.Open(token)
+        token != null -> VideoCommentsSection.Open(token, createCommentParams)
         any { it.objectOrNull()?.containsKey("messageRenderer") == true } -> VideoCommentsSection.TurnedOff
         else -> null
     }
@@ -168,6 +186,23 @@ internal fun JsonElement.toVideoCommentsPage(ownVideoId: String?): VideoComments
         }
     val comments = mutableListOf<Comment>()
     var continuation: String? = null
+    val createCommentParams =
+        items.firstNotNullOfOrNull { item ->
+            item
+                .objectOrNull()
+                ?.get("commentSimpleboxRenderer")
+                .objectOrNull()
+                ?.get("submitButton")
+                .objectOrNull()
+                ?.get("buttonRenderer")
+                .objectOrNull()
+                ?.get("serviceEndpoint")
+                .objectOrNull()
+                ?.get("createCommentEndpoint")
+                .objectOrNull()
+                ?.get("createCommentParams")
+                .stringOrNull()
+        }
 
     items.forEach { item ->
         val entry = item.objectOrNull() ?: return@forEach
@@ -190,22 +225,6 @@ internal fun JsonElement.toVideoCommentsPage(ownVideoId: String?): VideoComments
                 .objectOrNull()
                 ?.toSortOptions()
                 .orEmpty(),
-        createCommentParams =
-            header
-                ?.get("createRenderer")
-                .objectOrNull()
-                ?.get("commentSimpleboxRenderer")
-                .objectOrNull()
-                ?.get("submitButton")
-                .objectOrNull()
-                ?.get("buttonRenderer")
-                .objectOrNull()
-                ?.get("serviceEndpoint")
-                .objectOrNull()
-                ?.get("createCommentEndpoint")
-                .objectOrNull()
-                ?.get("createCommentParams")
-                .stringOrNull(),
         totalText = header?.get("commentsCount").youtubeText(),
         totalCount =
             header
@@ -213,6 +232,7 @@ internal fun JsonElement.toVideoCommentsPage(ownVideoId: String?): VideoComments
                 .youtubeText()
                 ?.let(::parseYouTubeViewCount)
                 ?.takeIf { it > 0L },
+        createCommentParams = createCommentParams,
     )
 }
 

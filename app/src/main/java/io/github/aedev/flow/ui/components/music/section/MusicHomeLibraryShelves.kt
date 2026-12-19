@@ -10,7 +10,6 @@ import io.github.aedev.flow.data.local.PlaylistRepository
 import io.github.aedev.flow.data.music.model.ArtistDetails
 import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
-import io.github.aedev.flow.data.music.model.SpeedDialPin
 import io.github.aedev.flow.ui.components.music.header.MusicSectionAction
 
 /** The viewer's own playlists and music subscriptions, and the sections they chose to hide. */
@@ -21,11 +20,11 @@ class MusicHomeLibrary(
     val subscriptions: List<ArtistDetails> = emptyList(),
     val hidden: Set<MusicHomeShelf> = emptySet(),
     val onPlaylistClick: (String) -> Unit = {},
+    val onPlaylistMenu: (MusicPlaylist) -> Unit = {},
     val onAllPlaylistsClick: () -> Unit = {},
     val onAllSubscriptionsClick: () -> Unit = {},
     val discovery: List<MusicTrack> = emptyList(),
     val onDiscoveryShown: () -> Unit = {},
-    val pins: List<SpeedDialPin> = emptyList(),
 )
 
 internal fun LazyListScope.yourLibrary(
@@ -40,7 +39,7 @@ internal fun LazyListScope.yourLibrary(
                 collections = yourPlaylists(library.likedMusic?.copy(title = likedTitle), library.playlists, library.hidden),
                 keyNamespace = "your_playlists",
                 onCollectionClick = { library.onPlaylistClick(it.id) },
-                onCollectionMenu = { library.onPlaylistClick(it.id) },
+                onCollectionMenu = { library.onPlaylistMenu(it) },
                 action = MusicSectionAction.Navigate(library.onAllPlaylistsClick),
                 collectionSubtitle = { stringResource(R.string.tracks_count_template, it.trackCount) },
             )

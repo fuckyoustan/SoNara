@@ -11,9 +11,13 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.engagement.LikedMediaUseCase
 import io.github.aedev.flow.data.local.LikedVideosRepository
+import io.github.aedev.flow.data.local.PinnedSpeedDialItem
 import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.data.local.PlaylistRepository
 import io.github.aedev.flow.data.local.SavedPlaylistSyncStore
+import io.github.aedev.flow.data.local.SpeedDialPinIdentity
+import io.github.aedev.flow.data.local.SpeedDialPinKind
+import io.github.aedev.flow.data.local.SpeedDialPinsRepository
 import io.github.aedev.flow.data.model.PlaylistInfo
 import io.github.aedev.flow.data.music.YouTubeMusicService
 import io.github.aedev.flow.data.music.model.MusicTrack
@@ -74,11 +78,39 @@ class MusicCollectionViewModel
         private val queuer: BackgroundDownloadQueuer,
         private val collections: DownloadedCollections,
         private val syncState: SavedPlaylistSyncStore,
+        private val speedDialPins: SpeedDialPinsRepository,
     ) : ViewModel() {
         val collectionId: String = checkNotNull(savedStateHandle[MUSIC_COLLECTION_ARG])
 
         private val _state = MutableStateFlow(MusicCollectionUiState())
         val state: StateFlow<MusicCollectionUiState> = _state.asStateFlow()
+
+        val isPinned: StateFlow<Boolean> =
+            combine(speedDialPins.pinned, _state) { pins, state ->
+                val kind = if (state.kind == MusicCollectionKind.ALBUM) SpeedDialPinKind.ALBUM else SpeedDialPinKind.PLAYLIST
+                pins.any { it.identity == SpeedDialPinIdentity(kind, collectionId) }
+            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+        /** Pins this album or playlist to the speed dial, or unpins it when already pinned. */
+        fun togglePinned() {
+            val current = _state.value
+            val details = current.details ?: return
+            if (current.kind == MusicCollectionKind.DAILY_MIX) return
+            val kind = if (current.kind == MusicCollectionKind.ALBUM) SpeedDialPinKind.ALBUM else SpeedDialPinKind.PLAYLIST
+            viewModelScope.launch(PerformanceDispatcher.diskIO) {
+                runCatching {
+                    speedDialPins.toggle(
+                        PinnedSpeedDialItem(
+                            id = collectionId,
+                            title = details.title,
+                            subtitle = details.author,
+                            thumbnailUrl = details.thumbnailUrl.ifBlank { null },
+                            kind = kind,
+                        ),
+                    )
+                }
+            }
+        }
 
         private val _messages = Channel<CollectionMessage>(Channel.BUFFERED)
 

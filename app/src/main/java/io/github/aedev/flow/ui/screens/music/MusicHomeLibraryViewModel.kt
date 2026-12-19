@@ -4,13 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.aedev.flow.data.local.LikedVideosRepository
+import io.github.aedev.flow.data.local.PinnedSpeedDialItem
 import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.data.local.PlaylistRepository
+import io.github.aedev.flow.data.local.SpeedDialPinsRepository
 import io.github.aedev.flow.data.local.SubscriptionRepository
 import io.github.aedev.flow.data.music.model.ArtistDetails
 import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
-import io.github.aedev.flow.data.music.model.SpeedDialPin
 import io.github.aedev.flow.data.music.similarity.SimilarDiscovery
 import io.github.aedev.flow.data.playlist.sortedFor
 import io.github.aedev.flow.ui.components.music.section.MusicHomeShelf
@@ -43,6 +44,7 @@ class MusicHomeLibraryViewModel
         subscriptionRepository: SubscriptionRepository,
         preferences: PlayerPreferences,
         private val similarDiscovery: SimilarDiscovery,
+        speedDialPins: SpeedDialPinsRepository,
     ) : ViewModel() {
         private val sharing = SharingStarted.WhileSubscribed(5_000)
 
@@ -98,5 +100,6 @@ class MusicHomeLibraryViewModel
                 .map(MusicHomeShelf::fromStored)
                 .stateIn(viewModelScope, sharing, emptySet())
 
-        val speedDialPins: StateFlow<List<SpeedDialPin>> = preferences.speedDialPins.stateIn(viewModelScope, sharing, emptyList())
+        val pinnedItems: StateFlow<List<PinnedSpeedDialItem>> =
+            speedDialPins.pinned.stateIn(viewModelScope, sharing, emptyList())
     }
