@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.toPath
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Outline
@@ -93,9 +94,9 @@ private class FittedPolygonShape(private val sourcePath: Path) : Shape {
             size.height > 0f
         ) {
             val scale = minOf(size.width / sourceBounds.width, size.height / sourceBounds.height)
-            path.translate(-sourceBounds.center.x, -sourceBounds.center.y)
+            path.translate(Offset(-sourceBounds.center.x, -sourceBounds.center.y))
             path.transform(Matrix().apply { scale(scale, scale) })
-            path.translate(size.width / 2f, size.height / 2f)
+            path.translate(Offset(size.width / 2f, size.height / 2f))
         }
         return Outline.Generic(path.settled())
     }
