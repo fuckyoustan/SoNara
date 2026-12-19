@@ -119,5 +119,5 @@
 
 - [x] **Step 1: Inspect the complete diff and repository status.** Confirm only the five requested fixes, required resources, tests, and the nightly note are changed; preserve unrelated user work.
 - [x] **Step 2: Run repository-prescribed non-build checks only if available without Gradle.** `git diff --check`, nightly-notes `--check`, and any static checks that do not require Gradle; otherwise record GitHub CI as the verification source.
-- [ ] **Step 3: Commit the implementation.** Use a focused message such as `fix(player): restore user navigation on seeded shorts, wire comment posting, dock comment composer, restore mini player, add previous button`.
-- [ ] **Step 4: Push `feat/google-login-v3` and inspect GitHub Actions.** Report the commit plus CI result; do not claim success until GitHub reports it.
+- [x] **Step 3: Commit the implementation.** Use a focused message such as `fix(player): restore user navigation on seeded shorts, wire comment posting, dock comment composer, restore mini player, add previous button`.
+- [x] **Step 4: Push `feat/google-login-v3` and inspect GitHub Actions.** Report the commit plus CI result; do not claim success until GitHub reports it. The feature branch push did not trigger a workflow for the new SHA.
