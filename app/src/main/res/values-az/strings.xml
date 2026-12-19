@@ -2708,7 +2708,6 @@
         <item quantity="other">%1$d axın</item>
     </plurals>
     <string name="support_flow_open_collective">Open Collective-də SoNara-u dəstəkləyin</string>
-    <string name="about_website_address">flow-tube.org</string>
     <string name="about_reddit">Reddit</string>
     <string name="about_reddit_subtitle">r/Flow_Official</string>
     <string name="about_notices">Açıq mənbə bildirişləri</string>

@@ -2662,7 +2662,6 @@
         <item quantity="other">%1$d 스레드</item>
     </plurals>
     <string name="support_flow_open_collective">Open Collective에서 SoNara 지원</string>
-    <string name="about_website_address">flow-tube.org</string>
     <string name="about_reddit">레딧</string>
     <string name="about_reddit_subtitle">r/Flow_Official</string>
     <string name="about_notices">오픈소스 공지</string>

@@ -2400,7 +2400,6 @@
     <!-- About Screen -->
     <string name="about_creator">Créateur</string>
     <string name="about_website">Site web</string>
-    <string name="about_website_address">flow-tube.org</string>
     <string name="about_reddit">Reddit</string>
     <string name="about_reddit_subtitle">r/Flow_Official</string>
     <string name="github_subtitle">Code source et signalements</string>

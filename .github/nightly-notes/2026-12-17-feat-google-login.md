@@ -1,3 +1,4 @@
 ## Improved
 - The music tab now keeps a fixed order like YouTube Music: speed dial, quick picks, listen again, then your shelves.
 - Flow frees its hidden web engines two minutes after you leave the app with nothing playing, which lowers background memory use. The next video rebuilds them on demand.
+- The About screen describes Telegram as "Channel SoNara" and Website as "Kode sumber SoNara".

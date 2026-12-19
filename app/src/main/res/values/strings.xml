@@ -2437,9 +2437,9 @@
     <string name="about_original_creator_role">Creator of Flow</string>
     <string name="section_other">Other</string>
     <string name="about_website">Website</string>
-    <string name="about_website_address">https://github.com/fuckyoustan/SoNara</string>
+    <string name="about_website_address">Kode sumber SoNara</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_telegram_subtitle">t.me/EverythingAboutArchive</string>
+    <string name="about_telegram_subtitle">Channel SoNara</string>
     <string name="github_subtitle">Source code &amp; Issues</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_credit">Where Flow\'s YouTube extraction began</string>
