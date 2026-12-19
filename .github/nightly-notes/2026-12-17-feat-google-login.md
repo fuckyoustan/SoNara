@@ -1,6 +1,11 @@
 ## Improved
 - The music tab now keeps a fixed order like YouTube Music: speed dial, quick picks, listen again, then your shelves.
 - Speed dial is now a paged grid of square artwork tiles that fits the screen width, with a dice tile that plays something random.
+- Opening the Shorts feed from Home keeps the navigation tabs available and leaves Home as the owning tab.
+- The About screen places the A-EDev creator card below fuckyoustan and describes A-EDev as Creator of Flow.
+- The About screen links Telegram to EverythingAboutArchive and points Website to the SoNara GitHub repository for now.
+- Floating navigation uses PingPimp-style selected pills with animated labels, and keeps its scrub feedback above the pills.
+- The Telegram contact row uses the Telegram brand mark.
 - You can pin songs, albums and playlists to the speed dial from their menus, including ones that are not in your library. Playlists pinned before this update need pinning again.
 - Speed dial tiles show the title over a dark fade, and artist photos use a mix of shapes, like Metrolist.
 - Music shelves snap to the first item you reach and a hard swipe moves a few items instead of the whole row.
