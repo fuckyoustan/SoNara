@@ -374,7 +374,10 @@ fun FlowApp(
                 (isMusicSheetShown && musicPlayerSheetState.isExpanded)
         // A Short opened over a tab (e.g. from Home) is not the Shorts tab: currentTab is null, which by
         // itself would hide the navigation bar and leave the system back gesture as the only way home.
-        val showingShortsOverTab = currentTab == null && currentEntry?.destination?.route == SHORTS_ROUTE_PATTERN
+        val showingShortsOverTab =
+            currentTab == null &&
+                (currentEntry?.destination?.route == SHORTS_ROUTE_PATTERN ||
+                    currentEntry?.destination?.route == SHORTS_OVER_TAB_ROUTE)
         val barOnScreen =
             showingShortsOverTab ||
                 navigationBarShown(currentTab, currentEntry?.destination?.route, searchShowsNavBar, innerPagesShowNavBar)

@@ -58,6 +58,22 @@ import io.github.aedev.flow.ui.screens.update.UPDATE_ROUTE
 import io.github.aedev.flow.ui.screens.update.UpdateScreen
 import kotlinx.coroutines.flow.first
 
+@Composable
+private fun ShortsRouteContent(
+    source: ShortsQueueSource,
+    onBack: () -> Unit,
+    onChannelClick: (String) -> Unit,
+    onSearch: (() -> Unit)?,
+) {
+    ShortsScreen(
+        source = source,
+        bottomNavOverlayPadding = LocalFlowBottomInsets.current.barBottom,
+        onBack = onBack,
+        onChannelClick = onChannelClick,
+        onSearch = onSearch,
+    )
+}
+
 @UnstableApi
 fun NavGraphBuilder.flowAppGraph(
     navController: NavHostController,
@@ -114,7 +130,7 @@ fun NavGraphBuilder.flowAppGraph(
                 navController.navigate("history")
             },
             onOpenShortsFeed = {
-                navController.openShorts(ShortsQueueSource.Feed)
+                navController.openShortsOverTab()
             },
             onPlayMix = { videos, title -> playerViewModel.playPlaylist(videos, 0, title, false) },
             onOpenDownloads = openDownloads,
@@ -156,9 +172,8 @@ fun NavGraphBuilder.flowAppGraph(
     ) { backStackEntry ->
         val source = ShortsQueueSource.decode(backStackEntry.arguments?.getString(SHORTS_ROUTE_ARG))
         val isRootTab = source == ShortsQueueSource.Feed
-        ShortsScreen(
+        ShortsRouteContent(
             source = source,
-            bottomNavOverlayPadding = LocalFlowBottomInsets.current.barBottom,
             onBack = {
                 navController.popBackStack()
             },
@@ -167,6 +182,26 @@ fun NavGraphBuilder.flowAppGraph(
             },
             onSearch =
                 if (isRootTab && showTopBarSearch()) {
+                    { navController.navigate(searchRoute("", SearchFilter(contentType = ContentType.SHORTS), depth = 1)) }
+                } else {
+                    null
+                },
+        )
+    }
+
+    // The Home Shorts shelf's "See all" opens the Shorts feed over Home as an inner page rather than
+    // as the Shorts tab, so Home stays the owning tab and tapping Home returns to its root.
+    page(route = SHORTS_OVER_TAB_ROUTE) {
+        ShortsRouteContent(
+            source = ShortsQueueSource.Feed,
+            onBack = {
+                navController.popBackStack()
+            },
+            onChannelClick = { channelId ->
+                mediaNavigator.openChannel(channelId)
+            },
+            onSearch =
+                if (showTopBarSearch()) {
                     { navController.navigate(searchRoute("", SearchFilter(contentType = ContentType.SHORTS), depth = 1)) }
                 } else {
                     null
