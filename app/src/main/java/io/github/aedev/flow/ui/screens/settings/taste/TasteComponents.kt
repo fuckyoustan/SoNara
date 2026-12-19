@@ -61,7 +61,7 @@ internal fun PersonaEmblem(
 ) {
     Surface(
         modifier = modifier,
-        shape = flowArtistShape(),
+        shape = flowArtistShape(persona.name),
         color = MaterialTheme.colorScheme.primaryContainer,
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
     ) {

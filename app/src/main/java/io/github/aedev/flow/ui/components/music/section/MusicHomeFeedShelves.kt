@@ -185,6 +185,7 @@ internal fun LazyListScope.chartArtists(
             key = { "chart_artists:${it.channelId}" },
             name = { it.name },
             thumbnailUrl = { it.thumbnailUrl },
+            seed = { it.channelId },
             onArtistClick = { onArtistClick(it.channelId) },
         )
     }
@@ -293,7 +294,7 @@ internal fun LazyListScope.similarTo(
                 subtitle = section.label ?: section.subtitle,
                 leading =
                     section.thumbnailUrl?.let { url ->
-                        { MusicSeedThumbnail(url = url, isArtist = section.isArtistSeed) }
+                        { MusicSeedThumbnail(url = url, isArtist = section.isArtistSeed, seed = section.seedId) }
                     },
                 action =
                     section.seedId?.takeIf { it.isNotBlank() }?.let { seedId ->

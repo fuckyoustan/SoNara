@@ -4,3 +4,7 @@
 - Comment input stays docked at the bottom of comment panels
 - Video and music mini players stay out of Shorts and return after leaving
 - Video mini players show Previous and Next controls by default
+
+## Improved
+- Album, playlist, artist, video and community shelves now swipe with Material 3 multi-browse carousel motion, sliding masks and captions
+- Artist portraits and avatars use a stable variety of Material 3 Expressive polygon shapes with sliding masks instead of one fixed shape

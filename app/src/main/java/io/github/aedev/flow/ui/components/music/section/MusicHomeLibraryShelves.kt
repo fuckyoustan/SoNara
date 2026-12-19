@@ -53,6 +53,7 @@ internal fun LazyListScope.yourLibrary(
                 key = { "your_subscriptions:${it.channelId}" },
                 name = { it.name },
                 thumbnailUrl = { it.thumbnailUrl },
+                seed = { it.channelId },
                 onArtistClick = { onArtistClick(it.channelId) },
                 action = MusicSectionAction.Navigate(library.onAllSubscriptionsClick),
             )

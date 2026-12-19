@@ -164,7 +164,6 @@ fun ArtistItemsScreen(
                         }
                     }
                 } else {
-                    val artistShape = flowArtistShape()
                     LazyVerticalGrid(
                         columns = GridCells.Adaptive(GridCellMinWidth),
                         state = lazyGridState,
@@ -183,7 +182,7 @@ fun ArtistItemsScreen(
                                 subtitle = item.cardSubtitle(),
                                 thumbnailUrl = item.thumbnail,
                                 fillMaxWidth = true,
-                                shape = if (item is ArtistItem) artistShape else MaterialTheme.shapes.large,
+                                shape = if (item is ArtistItem) flowArtistShape(item.id) else MaterialTheme.shapes.large,
                                 horizontalAlignment = if (item is ArtistItem) Alignment.CenterHorizontally else Alignment.Start,
                                 onLongClick = onAction,
                                 trailingContent = onAction?.let { action -> { MusicCardOverflowButton(onClick = action) } },

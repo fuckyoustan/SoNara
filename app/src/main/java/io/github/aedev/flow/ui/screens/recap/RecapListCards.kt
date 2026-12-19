@@ -73,7 +73,7 @@ private fun RankedRows(
                 detail = item.detail,
                 shape = flowRowGroupShape(index, items.size),
                 imageUrl = item.imageUrl,
-                imageShape = if (portraits) flowArtistShape() else MaterialTheme.shapes.medium,
+                imageShape = if (portraits) flowArtistShape(item.name) else MaterialTheme.shapes.medium,
                 onClick = link?.let { { navigator.openLink(it) } },
             )
         }
