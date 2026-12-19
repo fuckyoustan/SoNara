@@ -130,12 +130,16 @@ internal fun FloatingNavItem(
                     layout(w, h) {
                         placeable.placeWithLayer(0, 0) {
                             alpha = (width.value / iconItem.toPx()).coerceIn(0f, 1f)
-                            scaleX = pressScale * selectionScale
-                            scaleY = pressScale * selectionScale
+                            scaleX = pressScale
+                            scaleY = pressScale
                         }
                     }
                 }.clip(CircleShape)
                 .background(containerColor)
+                .graphicsLayer {
+                    scaleX = selectionScale
+                    scaleY = selectionScale
+                }
                 .then(if (hidden) Modifier.clearAndSetSemantics {} else Modifier)
                 .selectable(
                     selected = selected,
