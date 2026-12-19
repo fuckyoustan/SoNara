@@ -52,4 +52,15 @@ class AccountSubscriptionPushTest {
             assertThat(sent).isTrue()
             assertThat(calls).isEqualTo(1)
         }
+
+    @Test
+    fun theNewestWishForAChannelReplacesTheOlderOne() {
+        val queue =
+            emptyList<PendingSubscriptionOperation>()
+                .withOperation(PendingSubscriptionOperation("UCa", subscribed = true, lastAttemptAt = 1))
+                .withOperation(PendingSubscriptionOperation("UCb", subscribed = true, lastAttemptAt = 2))
+                .withOperation(PendingSubscriptionOperation("UCa", subscribed = false, lastAttemptAt = 3))
+        assertThat(queue.map { it.channelId }).containsExactly("UCb", "UCa").inOrder()
+        assertThat(queue.last().subscribed).isFalse()
+    }
 }

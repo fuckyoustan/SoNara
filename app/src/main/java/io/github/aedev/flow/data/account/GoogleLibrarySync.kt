@@ -51,6 +51,7 @@ class GoogleLibrarySync
         private val remotePlaylists: YouTubePlaylistRepository,
         private val viewHistory: ViewHistory,
         private val subscriptions: SubscriptionRepository,
+        private val pendingEngagement: GooglePendingEngagementStore,
     ) {
         private val lock = Mutex()
         private val _syncing = MutableStateFlow(false)
@@ -225,6 +226,8 @@ class GoogleLibrarySync
         }
 
         private suspend fun syncSubscriptions(): Int {
+            retryPendingSubscriptions()
+            val pendingUnsubscribes = pendingEngagement.operations().filterNot { it.subscribed }.mapTo(HashSet()) { it.channelId }
             val channels = mutableListOf<Channel>()
             var page = YouTube.accountFeedPage("FEchannels").getOrThrow()
             channels += page.channels
@@ -239,10 +242,20 @@ class GoogleLibrarySync
             val fresh =
                 channels
                     .distinctBy { it.id }
-                    .filter { it.id.isNotBlank() && it.id !in present }
+                    .filter { it.id.isNotBlank() && it.id !in present && it.id !in pendingUnsubscribes }
                     .map { ChannelSubscription(channelId = it.id, channelName = it.name, channelThumbnail = it.thumbnailUrl) }
             subscriptions.subscribeAll(fresh)
             return fresh.size
+        }
+
+        private suspend fun retryPendingSubscriptions() {
+            for (operation in pendingEngagement.operations()) {
+                if (YouTube.subscribeChannel(operation.channelId, operation.subscribed).reachedAccount()) {
+                    pendingEngagement.remove(operation.channelId)
+                } else {
+                    pendingEngagement.put(operation.copy(lastAttemptAt = System.currentTimeMillis()))
+                }
+            }
         }
 
         private suspend fun collectVideos(browseId: String): List<Video> {

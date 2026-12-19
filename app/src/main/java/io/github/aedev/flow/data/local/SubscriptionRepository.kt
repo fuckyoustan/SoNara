@@ -59,7 +59,7 @@ class SubscriptionRepository private constructor(
      * Subscribe to a channel
      */
     suspend fun subscribe(channel: ChannelSubscription) {
-        AccountSubscriptionPush.push(channel.channelId, subscribe = true)
+        AccountSubscriptionPush.push(context, channel.channelId, subscribe = true)
         context.subscriptionsDataStore.edit { preferences ->
             val safeChannel = channel.withPreservedThumbnail(preferences)
 
@@ -115,7 +115,7 @@ class SubscriptionRepository private constructor(
      * Unsubscribe from a channel
      */
     suspend fun unsubscribe(channelId: String) {
-        AccountSubscriptionPush.push(channelId, subscribe = false)
+        AccountSubscriptionPush.push(context, channelId, subscribe = false)
         val now = System.currentTimeMillis()
         context.subscriptionsDataStore.edit { preferences ->
             preferences.remove(channelKey(channelId))

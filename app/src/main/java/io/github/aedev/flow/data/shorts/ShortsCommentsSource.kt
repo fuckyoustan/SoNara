@@ -53,6 +53,7 @@ internal class ShortsCommentsSource(
             sortOptions = first.sortOptions.ifEmpty { header?.sortOptions.orEmpty() },
             totalText = first.totalText ?: header?.totalText,
             totalCount = first.totalCount ?: header?.totalCount,
+            createCommentParams = first.createCommentParams,
         ).also { if (it.comments.isNotEmpty()) firstPages.put(token, it) }
     }
 
@@ -84,6 +85,11 @@ internal class ShortsCommentsSource(
         videoId: String,
         sectionToken: String,
     ): CommentsPageResult = if (readsPanel(videoId)) CommentsPageResult.EMPTY else fallback.timed(videoId, sectionToken)
+
+    override suspend fun post(
+        createCommentParams: String,
+        text: String,
+    ): Boolean = fallback.post(createCommentParams, text)
 
     private suspend fun readsPanel(videoId: String): Boolean =
         routes[videoId] ?: (panelFor(videoId) != null).also { routes.put(videoId, it) }
