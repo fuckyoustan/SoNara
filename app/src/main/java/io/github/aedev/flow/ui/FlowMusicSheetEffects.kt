@@ -32,6 +32,8 @@ internal fun FlowMusicSheetEffects(
     LaunchedEffect(activeVideoId) {
         if (activeVideoId != null) {
             suppressMusicMiniAfterVideo(true)
+        } else {
+            suppressMusicMiniAfterVideo(false)
         }
     }
 

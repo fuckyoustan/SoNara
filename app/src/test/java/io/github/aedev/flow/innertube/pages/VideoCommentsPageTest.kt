@@ -96,6 +96,27 @@ class VideoCommentsPageTest {
     }
 
     @Test
+    fun `reads comment creation params from the first comment page`() {
+        val response =
+            Json.parseToJsonElement(
+                """
+                {
+                  "onResponseReceivedEndpoints": [{"reloadContinuationItemsCommand": {"continuationItems": [
+                    {"commentSimpleboxRenderer": {"submitButton": {"buttonRenderer": {"serviceEndpoint": {
+                      "createCommentEndpoint": {"createCommentParams": "first-page-params"}
+                    }}}}},
+                    {"continuationItemRenderer": {"continuationEndpoint": {
+                      "continuationCommand": {"token": "next-page-token"}
+                    }}}
+                  ]}}]
+                }
+                """.trimIndent(),
+            )
+
+        assertEquals("first-page-params", response.toVideoCommentsPage(ownVideoId = "fJ9rUzIMcZQ").createCommentParams)
+    }
+
+    @Test
     fun `ignores item sections that are not the comment section`() {
         val response =
             Json.parseToJsonElement(

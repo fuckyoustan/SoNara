@@ -97,14 +97,7 @@ fun FlowCommentsBottomSheet(
             )
         },
     ) {
-        if (onPostComment != null) {
-            CommentComposer(
-                isPosting = isPosting,
-                error = postError,
-                onPost = onPostComment,
-                onClearError = onClearCommentError,
-            )
-        }
+        if (onPostComment == null) HorizontalDivider()
         FlowCommentsList(
             comments = comments,
             isLoading = isLoading,
@@ -127,6 +120,15 @@ fun FlowCommentsBottomSheet(
                     .fillMaxWidth()
                     .weight(1f),
         )
+        if (onPostComment != null) {
+            HorizontalDivider()
+            CommentComposer(
+                isPosting = isPosting,
+                error = postError,
+                onPost = onPostComment,
+                onClearError = onClearCommentError,
+            )
+        }
     }
 }
 

@@ -84,15 +84,9 @@ fun PlayerCommentsPanel(
         if (selectedFilter == CommentSortFilter.TIMED && timedFollow != null) {
             CommentsTimedFollowRow(timedFollow)
         }
-        if (onPostComment != null) {
-            io.github.aedev.flow.ui.components.shared.CommentComposer(
-                isPosting = isPosting,
-                error = postError,
-                onPost = onPostComment,
-                onClearError = onClearCommentError,
-            )
+        if (onPostComment == null) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
         FlowCommentsList(
             comments = comments,
             isLoading = isLoading,
@@ -112,5 +106,14 @@ fun PlayerCommentsPanel(
             isDisabled = isDisabled,
             modifier = Modifier.fillMaxWidth().weight(1f),
         )
+        if (onPostComment != null) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
+            io.github.aedev.flow.ui.components.shared.CommentComposer(
+                isPosting = isPosting,
+                error = postError,
+                onPost = onPostComment,
+                onClearError = onClearCommentError,
+            )
+        }
     }
 }

@@ -150,7 +150,7 @@ fun FlowApp(
     // Mini Player Customizations
     val miniPlayerScale by preferences.miniPlayerScale.collectAsState(initial = 0.45f)
     val miniPlayerShowSkipControls by preferences.miniPlayerShowSkipControls.collectAsState(initial = false)
-    val miniPlayerShowNextPrevControls by preferences.miniPlayerShowNextPrevControls.collectAsState(initial = false)
+    val miniPlayerShowNextPrevControls by preferences.miniPlayerShowNextPrevControls.collectAsState(initial = true)
     val showRestoredMusicMiniPlayer by produceState<Boolean?>(initialValue = null, preferences) {
         preferences.showRestoredMusicMiniPlayer.collect { value = it }
     }
@@ -237,7 +237,6 @@ fun FlowApp(
     LaunchedEffect(isShortsPlayerRoute) {
         if (isShortsPlayerRoute) {
             EnhancedPlayerManager.getInstance().pause()
-            GlobalPlayerState.hideMiniPlayer()
         }
     }
 
@@ -373,7 +372,12 @@ fun FlowApp(
         val isPlayerCoveringContent =
             (playerVisible && playerSheetState.currentValue == PlayerSheetValue.Expanded) ||
                 (isMusicSheetShown && musicPlayerSheetState.isExpanded)
-        val barOnScreen = navigationBarShown(currentTab, currentEntry?.destination?.route, searchShowsNavBar, innerPagesShowNavBar)
+        // A Short opened over a tab (e.g. from Home) is not the Shorts tab: currentTab is null, which by
+        // itself would hide the navigation bar and leave the system back gesture as the only way home.
+        val showingShortsOverTab = currentTab == null && currentEntry?.destination?.route == SHORTS_ROUTE_PATTERN
+        val barOnScreen =
+            showingShortsOverTab ||
+                navigationBarShown(currentTab, currentEntry?.destination?.route, searchShowsNavBar, innerPagesShowNavBar)
         val showBottomNav = !isInPipMode && barOnScreen && !isPlayerCoveringContent
         // The video player covers the bar rather than removing it, so the bar can ride the collapse.
         val barComposed = !isInPipMode && barOnScreen && !(isMusicSheetShown && musicPlayerSheetState.isExpanded)
@@ -385,8 +389,7 @@ fun FlowApp(
         val isNavigationRailVisible =
             !isInPipMode &&
                 needsOnboarding != null &&
-                currentDestinationRoute != "onboarding" &&
-                !(currentDestinationRoute == SHORTS_ROUTE_PATTERN && currentTab == null)
+                currentDestinationRoute != "onboarding"
         val showVideoBar = activeMiniPlayer == ActiveMiniPlayer.VideoBar && !isInPipMode
         val showRemoteBar =
             !isInPipMode && remote.shows(activeMiniPlayer, activeVideo != null, musicPlayerSheetState.isDismissed, isShortsPlayerRoute)
@@ -407,7 +410,12 @@ fun FlowApp(
             )
         FlowNavigationChrome(
             tabs = navigationTabs,
-            selectedTab = highlightedTab(currentTab, navigationTabs),
+            selectedTab =
+                if (showingShortsOverTab) {
+                    ownerTab
+                } else {
+                    highlightedTab(currentTab, navigationTabs)
+                },
             ownerTab = ownerTab,
             onTabSelected = navController.tabTapHandler(currentTab, ownerTab, navigationTabs, defaultTab, currentRoute, navTransitions),
             barVisible = barComposed,

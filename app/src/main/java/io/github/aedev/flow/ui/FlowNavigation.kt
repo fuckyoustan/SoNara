@@ -158,7 +158,7 @@ fun NavGraphBuilder.flowAppGraph(
         val isRootTab = source == ShortsQueueSource.Feed
         ShortsScreen(
             source = source,
-            bottomNavOverlayPadding = if (isRootTab) LocalFlowBottomInsets.current.barBottom else 0.dp,
+            bottomNavOverlayPadding = LocalFlowBottomInsets.current.barBottom,
             onBack = {
                 navController.popBackStack()
             },

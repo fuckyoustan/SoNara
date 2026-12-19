@@ -31,6 +31,7 @@ internal fun resolveActiveMiniPlayer(
         hasVideo && onShortsPlayer -> ActiveMiniPlayer.None
         hasVideo && videoInBackground -> ActiveMiniPlayer.VideoBar
         hasVideo -> if (videoVisible) ActiveMiniPlayer.Video else ActiveMiniPlayer.None
+        hasMusic && onShortsPlayer -> ActiveMiniPlayer.None
         remoteSession -> ActiveMiniPlayer.Remote
         hasMusic && !musicSuppressed -> ActiveMiniPlayer.Music
         else -> ActiveMiniPlayer.None

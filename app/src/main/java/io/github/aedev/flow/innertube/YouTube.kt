@@ -2416,8 +2416,15 @@ object YouTube {
                     .nextWatch(videoId = videoId, authenticated = true)
                     .parsedJson()
                     .videoCommentsSection()
+            val firstPage =
+                (section as? VideoCommentsSection.Open)?.let { open ->
+                    innerTube
+                        .nextWatch(continuation = open.token, authenticated = true)
+                        .parsedJson()
+                        .toVideoCommentsPage(videoId)
+                }
             val params =
-                (section as? VideoCommentsSection.Open)
+                firstPage
                     ?.createCommentParams
                     ?.takeIf(String::isNotBlank)
                     ?: error("YouTube did not provide a comment composer for this video")
