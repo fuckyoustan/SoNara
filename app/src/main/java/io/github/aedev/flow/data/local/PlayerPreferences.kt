@@ -6005,7 +6005,7 @@ class PlayerPreferences(
     val miniPlayerShowNextPrevControls: Flow<Boolean> =
         context.playerPreferencesDataStore.data
             .map { preferences ->
-                preferences[Keys.MINI_PLAYER_SHOW_NEXT_PREV_CONTROLS] ?: false
+                preferences[Keys.MINI_PLAYER_SHOW_NEXT_PREV_CONTROLS] ?: true
             }
 
     suspend fun setMiniPlayerShowNextPrevControls(show: Boolean) {

@@ -150,7 +150,7 @@ fun FlowApp(
     // Mini Player Customizations
     val miniPlayerScale by preferences.miniPlayerScale.collectAsState(initial = 0.45f)
     val miniPlayerShowSkipControls by preferences.miniPlayerShowSkipControls.collectAsState(initial = false)
-    val miniPlayerShowNextPrevControls by preferences.miniPlayerShowNextPrevControls.collectAsState(initial = false)
+    val miniPlayerShowNextPrevControls by preferences.miniPlayerShowNextPrevControls.collectAsState(initial = true)
     val showRestoredMusicMiniPlayer by produceState<Boolean?>(initialValue = null, preferences) {
         preferences.showRestoredMusicMiniPlayer.collect { value = it }
     }
@@ -237,7 +237,6 @@ fun FlowApp(
     LaunchedEffect(isShortsPlayerRoute) {
         if (isShortsPlayerRoute) {
             EnhancedPlayerManager.getInstance().pause()
-            GlobalPlayerState.hideMiniPlayer()
         }
     }
 
@@ -393,8 +392,7 @@ fun FlowApp(
         val isNavigationRailVisible =
             !isInPipMode &&
                 needsOnboarding != null &&
-                currentDestinationRoute != "onboarding" &&
-                !(currentDestinationRoute == SHORTS_ROUTE_PATTERN && currentTab == null)
+                currentDestinationRoute != "onboarding"
         val showVideoBar = activeMiniPlayer == ActiveMiniPlayer.VideoBar && !isInPipMode
         val showRemoteBar =
             !isInPipMode && remote.shows(activeMiniPlayer, activeVideo != null, musicPlayerSheetState.isDismissed, isShortsPlayerRoute)

@@ -64,7 +64,7 @@ fun VideoPlayerHost(
     miniDock: MiniPlayerDock? = null,
     miniPlayerScale: Float = 0.45f,
     miniPlayerShowSkipControls: Boolean = false,
-    miniPlayerShowNextPrevControls: Boolean = false,
+    miniPlayerShowNextPrevControls: Boolean = true,
     onClose: () -> Unit,
     onMinimize: () -> Unit,
     onNavigateToChannel: (String) -> Unit,
