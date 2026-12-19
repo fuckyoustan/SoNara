@@ -54,9 +54,9 @@ import io.github.aedev.flow.ui.screens.settings.index.DestinationIndex
 
 private enum class AboutDialog { CHANGELOG, DEVICE, NOTICES }
 
-private const val WEBSITE_URL = "https://flow-tube.org"
+private const val WEBSITE_URL = "https://github.com/fuckyoustan/SoNara"
 private const val GITHUB_URL = "https://github.com/fuckyoustan/SoNara"
-private const val REDDIT_URL = "https://www.reddit.com/r/Flow_Official/"
+private const val TELEGRAM_URL = "https://t.me/EverythingAboutArchive"
 private const val CREATOR_URL = "https://github.com/fuckyoustan"
 private const val ORIGINAL_CREATOR_URL = "https://github.com/A-EDev"
 private const val NEWPIPE_URL = "https://github.com/TeamNewPipe/NewPipeExtractor"
@@ -97,6 +97,16 @@ internal fun AboutScreen(
                     onClick = { open(CREATOR_URL) },
                 )
             }
+            row(AboutIndex.originalCreator.key) { shape ->
+                CreatorRow(
+                    shape = shape,
+                    overline = R.string.about_original_creator,
+                    name = R.string.about_original_creator_name,
+                    role = R.string.about_original_creator_role,
+                    avatarUrl = ORIGINAL_CREATOR_AVATAR_URL,
+                    onClick = { open(ORIGINAL_CREATOR_URL) },
+                )
+            }
         }
         group(key = "about.app", header = R.string.section_app) {
             nav(AboutIndex.changelog, icon = Icons.Outlined.History, showChevron = false, onClick = { dialog = AboutDialog.CHANGELOG })
@@ -109,24 +119,12 @@ internal fun AboutScreen(
         group(key = "about.contact", header = R.string.section_contact) {
             nav(AboutIndex.website, icon = Icons.Outlined.Public, showChevron = false, onClick = { open(WEBSITE_URL) })
             nav(AboutIndex.github, iconRes = R.drawable.ic_github, showChevron = false, onClick = { open(GITHUB_URL) })
-            nav(AboutIndex.reddit, icon = IconReddit, showChevron = false, onClick = { open(REDDIT_URL) })
+            nav(AboutIndex.telegram, icon = IconTelegram, showChevron = false, onClick = { open(TELEGRAM_URL) })
         }
         group(key = "about.legal", header = R.string.section_legal) {
             nav(AboutIndex.license, icon = Icons.Outlined.Description, showChevron = false, onClick = { open(LICENSE_URL) })
             nav(AboutIndex.newPipe, icon = Icons.Outlined.Extension, showChevron = false, onClick = { open(NEWPIPE_URL) })
             nav(AboutIndex.notices, icon = Icons.Outlined.Gavel, showChevron = false, onClick = { dialog = AboutDialog.NOTICES })
-        }
-        group(key = "about.other", header = R.string.section_other) {
-            row(AboutIndex.originalCreator.key) { shape ->
-                CreatorRow(
-                    shape = shape,
-                    overline = R.string.about_original_creator,
-                    name = R.string.about_original_creator_name,
-                    role = R.string.about_original_creator_role,
-                    avatarUrl = ORIGINAL_CREATOR_AVATAR_URL,
-                    onClick = { open(ORIGINAL_CREATOR_URL) },
-                )
-            }
         }
         group(key = "about.device", header = R.string.section_device) {
             nav(

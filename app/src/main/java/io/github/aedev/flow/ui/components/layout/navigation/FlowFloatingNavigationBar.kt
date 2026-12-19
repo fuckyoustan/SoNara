@@ -20,7 +20,6 @@ import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ShortNavigationBarDefaults
-import androidx.compose.material3.ShortNavigationBarItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -188,6 +187,7 @@ internal fun FlowFloatingNavigationBar(
                 geometry = geometry,
                 metrics = metrics,
                 scrub = look.scrub && !folded,
+                scrubbing = scrubbing,
                 folded = folded,
                 pop = look.iconPop,
                 onScrubbing = { scrubbing = it },
@@ -224,13 +224,13 @@ private fun FloatingNavRow(
     geometry: FloatingNavGeometry,
     metrics: FloatingNavMetrics,
     scrub: Boolean,
+    scrubbing: Boolean,
     folded: Boolean,
     pop: Boolean,
     onScrubbing: (Boolean) -> Unit,
     onSelect: (Int) -> Unit,
 ) {
     val motion = MaterialTheme.motionScheme
-    val colors = ShortNavigationBarItemDefaults.colors()
     val haptics = LocalHapticFeedback.current
     var hover by remember { mutableIntStateOf(-1) }
     val target = if (hover >= 0) geometry.indicatorSpan(hover, metrics) else geometry.indicatorStart..geometry.indicatorEnd
@@ -244,7 +244,7 @@ private fun FloatingNavRow(
     val currentGeometry by rememberUpdatedState(geometry)
     val ltr by rememberUpdatedState(LocalLayoutDirection.current == LayoutDirection.Ltr)
     val currentSelect by rememberUpdatedState(onSelect)
-    val indicatorColor = colors.selectedIndicatorColor
+    val indicatorColor = MaterialTheme.colorScheme.primary
     val belowNames = geometry.names == FloatingNavNames.BELOW
 
     Layout(
@@ -261,12 +261,6 @@ private fun FloatingNavRow(
                         names = geometry.names,
                         width = width,
                         namedWidth = target,
-                        contentColor =
-                            when {
-                                !selected -> colors.unselectedIconColor
-                                belowNames -> colors.selectedIconColor
-                                else -> colors.selectedTextColorStartIconPosition
-                            },
                         pop = pop,
                         hidden = folded && index != anchor,
                         onClick = { currentSelect(index) },
@@ -277,7 +271,7 @@ private fun FloatingNavRow(
         modifier =
             Modifier
                 .drawBehind {
-                    if (open < 0) return@drawBehind
+                    if (!scrubbing || open < 0) return@drawBehind
                     val height = if (belowNames) FloatingNavBelowIndicatorHeight.toPx() else size.height
                     val top = if (belowNames) BelowIndicatorTop.toPx() else 0f
                     var start = indicatorStart.value

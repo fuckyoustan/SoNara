@@ -2430,12 +2430,12 @@
     <string name="about_original_creator">Original creator</string>
     <string name="about_creator_name" translatable="false">fuckyoustan</string>
     <string name="about_original_creator_name" translatable="false">A-EDev</string>
-    <string name="about_original_creator_role">Creator of SoNara, the app SoNara is forked from</string>
+    <string name="about_original_creator_role">Creator of Flow</string>
     <string name="section_other">Other</string>
     <string name="about_website">Website</string>
-    <string name="about_website_address">flow-tube.org</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_website_address">https://github.com/fuckyoustan/SoNara</string>
+    <string name="about_telegram">Telegram</string>
+    <string name="about_telegram_subtitle">t.me/EverythingAboutArchive</string>
     <string name="github_subtitle">Source code &amp; Issues</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_credit">Where Flow\'s YouTube extraction began</string>
@@ -5150,7 +5150,7 @@
     <string name="donation_currency_solana" translatable="false">Solana</string>
     <string name="donation_currency_usdt" translatable="false">USDT (TRC-20)</string>
     <string name="donation_currency_monero" translatable="false">Monero</string>
-    <string name="settings_keywords_about">version, license, open source, github, reddit, contact, changelog</string>
+    <string name="settings_keywords_about">version, license, open source, github, telegram, contact, changelog</string>
     <string name="settings_changelog_version">Version %1$s</string>
     <string name="settings_changelog_installed">Installed</string>
     <string name="settings_changelog_prerelease">Pre-release</string>
