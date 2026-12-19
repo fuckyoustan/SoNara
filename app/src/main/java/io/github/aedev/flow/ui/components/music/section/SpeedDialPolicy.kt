@@ -11,8 +11,7 @@ import io.github.aedev.flow.data.music.model.SpeedDialPin
 import io.github.aedev.flow.data.music.model.SpeedDialPinKind
 
 internal const val SPEED_DIAL_MAX_PINS = 8
-internal const val SPEED_DIAL_PAGE_SIZE = 9
-internal const val SPEED_DIAL_MAX_ENTRIES = 17
+internal const val SPEED_DIAL_MAX_ENTRIES = 26
 
 /** One tile of the speed dial. */
 internal sealed interface SpeedDialCell {
@@ -23,8 +22,6 @@ internal sealed interface SpeedDialCell {
     data class Pinned(
         val pin: SpeedDialPin,
     ) : SpeedDialCell
-
-    data object Shuffle : SpeedDialCell
 }
 
 internal sealed interface PinResult {
@@ -52,7 +49,6 @@ internal fun speedDialSongs(entries: List<SpeedDialCell>): List<MusicTrack> =
         when (it) {
             is SpeedDialCell.Song -> it.track
             is SpeedDialCell.Pinned -> it.pin.takeIf { pin -> pin.kind == SpeedDialPinKind.SONG }?.toTrack()
-            SpeedDialCell.Shuffle -> null
         }
     }
 
@@ -62,15 +58,30 @@ internal fun MusicTrack.toSpeedDialPin(): SpeedDialPin =
 internal fun SpeedDialPin.toTrack(): MusicTrack =
     MusicTrack(videoId = id, title = title, artist = subtitle, thumbnailUrl = thumbnailUrl.orEmpty(), duration = 0)
 
-/** Page one ends with the shuffle tile; page two takes what is left. */
-internal fun speedDialPages(entries: List<SpeedDialCell>): List<List<SpeedDialCell>> {
-    if (entries.isEmpty()) return emptyList()
-    val firstSize = SPEED_DIAL_PAGE_SIZE - 1
-    val pages = mutableListOf(entries.take(firstSize) + SpeedDialCell.Shuffle)
-    val rest = entries.drop(firstSize)
-    if (rest.isNotEmpty()) pages += rest.take(SPEED_DIAL_PAGE_SIZE)
-    return pages
+/** Where the dice sits among the slots: after the last entry, or at the end of the first page when entries overflow it. */
+internal data class SpeedDialSlots(
+    val surpriseIndex: Int,
+    val totalSlots: Int,
+    val pageCount: Int,
+)
+
+internal fun speedDialSlots(
+    entryCount: Int,
+    pageSize: Int,
+): SpeedDialSlots {
+    val totalSlots = entryCount + 1
+    return SpeedDialSlots(
+        surpriseIndex = entryCount.coerceAtMost(pageSize - 1),
+        totalSlots = totalSlots,
+        pageCount = (totalSlots + pageSize - 1) / pageSize,
+    )
 }
+
+/** The entry a slot shows: slots after the dice are shifted back by one. */
+internal fun speedDialEntryIndex(
+    slot: Int,
+    surpriseIndex: Int,
+): Int = if (slot < surpriseIndex) slot else slot - 1
 
 internal fun togglePin(
     pinned: List<SpeedDialPin>,

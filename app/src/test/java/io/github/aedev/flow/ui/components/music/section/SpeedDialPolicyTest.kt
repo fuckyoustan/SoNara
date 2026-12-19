@@ -21,7 +21,6 @@ class SpeedDialPolicyTest {
             when (it) {
                 is SpeedDialCell.Song -> it.track.videoId
                 is SpeedDialCell.Pinned -> it.pin.id
-                SpeedDialCell.Shuffle -> "shuffle"
             }
         }
 
@@ -43,7 +42,7 @@ class SpeedDialPolicyTest {
     }
 
     @Test
-    fun entriesAreCappedAtSeventeen() {
+    fun entriesAreCappedAtTwentySix() {
         assertThat(speedDialEntries(emptyList(), songs(40))).hasSize(SPEED_DIAL_MAX_ENTRIES)
     }
 
@@ -54,30 +53,31 @@ class SpeedDialPolicyTest {
     }
 
     @Test
-    fun noEntriesNoPages() {
-        assertThat(speedDialPages(emptyList())).isEmpty()
+    fun diceFollowsTheLastEntryWhenTheyFitOnePage() {
+        val slots = speedDialSlots(entryCount = 3, pageSize = 9)
+        assertThat(slots.surpriseIndex).isEqualTo(3)
+        assertThat(slots.totalSlots).isEqualTo(4)
+        assertThat(slots.pageCount).isEqualTo(1)
     }
 
     @Test
-    fun firstPageHoldsEightEntriesThenShuffle() {
-        val pages = speedDialPages(speedDialEntries(emptyList(), songs(12)))
-        assertThat(pages[0]).hasSize(SPEED_DIAL_PAGE_SIZE)
-        assertThat(pages[0].last()).isEqualTo(SpeedDialCell.Shuffle)
-        assertThat(ids(pages[0]).dropLast(1)).containsExactlyElementsIn((1..8).map { "s$it" }).inOrder()
+    fun diceSitsAtTheEndOfTheFirstPageWhenEntriesOverflow() {
+        val slots = speedDialSlots(entryCount = 12, pageSize = 9)
+        assertThat(slots.surpriseIndex).isEqualTo(8)
+        assertThat(slots.totalSlots).isEqualTo(13)
+        assertThat(slots.pageCount).isEqualTo(2)
     }
 
     @Test
-    fun fewEntriesPutShuffleAfterTheLastEntry() {
-        val pages = speedDialPages(speedDialEntries(emptyList(), songs(3)))
-        assertThat(pages).hasSize(1)
-        assertThat(ids(pages[0])).containsExactly("s1", "s2", "s3", "shuffle").inOrder()
+    fun aFullPageOfEntriesPushesTheDiceToTheNextPageCount() {
+        assertThat(speedDialSlots(entryCount = 8, pageSize = 9).pageCount).isEqualTo(1)
+        assertThat(speedDialSlots(entryCount = 9, pageSize = 9).pageCount).isEqualTo(2)
     }
 
     @Test
-    fun secondPageHoldsTheNextNine() {
-        val pages = speedDialPages(speedDialEntries(emptyList(), songs(17)))
-        assertThat(pages).hasSize(2)
-        assertThat(ids(pages[1])).containsExactlyElementsIn((9..17).map { "s$it" }).inOrder()
+    fun entryIndexSkipsTheDiceSlot() {
+        assertThat(speedDialEntryIndex(slot = 7, surpriseIndex = 8)).isEqualTo(7)
+        assertThat(speedDialEntryIndex(slot = 9, surpriseIndex = 8)).isEqualTo(8)
     }
 
     @Test
