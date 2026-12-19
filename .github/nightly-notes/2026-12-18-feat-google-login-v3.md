@@ -12,3 +12,5 @@
 - The About screen places the A-EDev creator card below fuckyoustan and describes A-EDev as Creator of Flow
 - The About screen links Telegram to EverythingAboutArchive and temporarily points Website to the SoNara GitHub repository
 - Floating navigation uses PingPimp-style selected pills with animated selected labels while retaining the existing label settings
+- Floating navigation keeps its scrub feedback visible above the item pills
+- The Telegram contact row uses the Telegram brand mark

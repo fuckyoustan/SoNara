@@ -31,10 +31,11 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Stroke
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -270,8 +271,9 @@ private fun FloatingNavRow(
         },
         modifier =
             Modifier
-                .drawBehind {
-                    if (!scrubbing || open < 0) return@drawBehind
+                .drawWithContent {
+                    drawContent()
+                    if (!scrubbing || open < 0) return@drawWithContent
                     val height = if (belowNames) FloatingNavBelowIndicatorHeight.toPx() else size.height
                     val top = if (belowNames) BelowIndicatorTop.toPx() else 0f
                     var start = indicatorStart.value
@@ -286,6 +288,7 @@ private fun FloatingNavRow(
                         topLeft = Offset(start, top),
                         size = Size(end - start, height),
                         cornerRadius = CornerRadius(height / 2f),
+                        style = Stroke(width = 2.dp.toPx()),
                     )
                 }.pointerInput(scrub) {
                     if (!scrub) return@pointerInput
