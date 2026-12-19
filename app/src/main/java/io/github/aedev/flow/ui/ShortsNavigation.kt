@@ -14,11 +14,23 @@ const val SHORTS_ROUTE_ARG = "src"
 
 const val SHORTS_ROUTE_KEY = "shorts"
 
+/**
+ * The Shorts feed opened over the current tab (Home's Shorts shelf "See all"). It is an inner page,
+ * not the Shorts tab, so the tab underneath keeps ownership and returns to its root when tapped. A
+ * separate destination also keeps tab save/restore from reviving it as the Shorts tab.
+ */
+const val SHORTS_OVER_TAB_ROUTE = "shortsOverTab"
+
 fun NavController.openShorts(
     source: ShortsQueueSource,
     builder: NavOptionsBuilder.() -> Unit = {},
 ) {
     navigate("shorts?$SHORTS_ROUTE_ARG=${Uri.encode(source.encode())}", builder)
+}
+
+/** Opens the Shorts feed as an inner page over the current tab rather than as the Shorts tab. */
+fun NavController.openShortsOverTab() {
+    navigate(SHORTS_OVER_TAB_ROUTE)
 }
 
 /**
@@ -37,7 +49,10 @@ fun NavController.leaveShortsForPlayer(exitRoute: String) {
     }
 }
 
-private fun NavController.isShortsOnTop() = currentBackStackEntry?.destination?.route == SHORTS_ROUTE_PATTERN
+private fun NavController.isShortsOnTop(): Boolean {
+    val route = currentBackStackEntry?.destination?.route
+    return route == SHORTS_ROUTE_PATTERN || route == SHORTS_OVER_TAB_ROUTE
+}
 
 /**
  * Opens [source] in the Shorts player, or the tapped reel in the video player when the user has
