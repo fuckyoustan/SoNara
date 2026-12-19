@@ -58,6 +58,7 @@ import io.github.aedev.flow.ui.components.music.sheet.toCollectionActionItem
 import io.github.aedev.flow.ui.components.shared.FlowErrorState
 import io.github.aedev.flow.ui.components.shared.FlowPullToRefreshBox
 import io.github.aedev.flow.ui.components.shared.MusicScreenShimmerLoading
+import io.github.aedev.flow.ui.components.shared.firstUppercaseOnly
 import io.github.aedev.flow.ui.utils.reachUnderStatusBar
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
@@ -169,7 +170,7 @@ fun EnhancedMusicScreen(
             hideOnScroll = topBarHideOnScroll,
             header = {
                 FlowTopBar(
-                    title = stringResource(R.string.screen_title_music),
+                    title = stringResource(R.string.screen_title_music).firstUppercaseOnly(),
                     actions = {
                         IconButton(onClick = onSearchClick) {
                             Icon(Icons.Outlined.Search, stringResource(R.string.search))
