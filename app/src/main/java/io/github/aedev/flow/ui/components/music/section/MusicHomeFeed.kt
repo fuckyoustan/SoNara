@@ -246,13 +246,22 @@ fun LazyListScope.musicHomeFeed(
         }
     }
 
-    if (shown(MusicHomeShelf.SPEED_DIAL) && (speedDialTracks.isNotEmpty() || pinnedItems.isNotEmpty())) {
+    val speedDialHasOwnContent = speedDialTracks.isNotEmpty() || pinnedItems.isNotEmpty()
+    val speedDialHasLibrary = yourPlaylists(library.likedMusic, library.playlists, library.hidden).isNotEmpty()
+    if (shown(MusicHomeShelf.SPEED_DIAL) && (speedDialHasOwnContent || speedDialHasLibrary)) {
         item(key = "speed_dial", contentType = MusicShelfContentType.SpeedDial) {
+            val likedTitle = stringResource(R.string.liked_music_playlist)
+            val tiles =
+                if (speedDialHasOwnContent) {
+                    pinnedItems
+                } else {
+                    speedDialLibraryFallback(library.likedMusic, library.playlists, library.hidden, likedTitle)
+                }
             SpeedDialSection(
                 speedDialTracks = speedDialTracks,
                 onSongClick = onSongClick,
                 onTrackMenu = onTrackMenu,
-                pinnedItems = pinnedItems,
+                pinnedItems = tiles,
                 onPlaylistClick = library.onPlaylistClick,
                 onAlbumClick = onAlbumClick,
                 onPinnedSongMenu = onTrackMenu,
