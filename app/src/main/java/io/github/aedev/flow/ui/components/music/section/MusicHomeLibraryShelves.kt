@@ -91,7 +91,12 @@ internal fun speedDialLibraryFallback(
     yourPlaylists(likedMusic?.copy(title = likedTitle), playlists, hidden)
         .take(limit)
         .map {
-            PinnedSpeedDialItem(id = it.id, title = it.title, thumbnailUrl = it.thumbnailUrl.ifBlank { null }, kind = SpeedDialPinKind.PLAYLIST)
+            PinnedSpeedDialItem(
+                id = it.id,
+                title = it.title,
+                thumbnailUrl = it.thumbnailUrl.ifBlank { null },
+                kind = SpeedDialPinKind.PLAYLIST,
+            )
         }
 
 internal const val SPEED_DIAL_FALLBACK_LIMIT = 8
