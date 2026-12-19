@@ -1,11 +1,15 @@
 package io.github.aedev.flow.ui.components.layout.navigation
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.background
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,7 +21,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
@@ -51,7 +54,6 @@ internal fun FloatingNavItem(
     names: FloatingNavNames,
     width: State<Float>,
     namedWidth: Float,
-    contentColor: Color,
     pop: Boolean,
     hidden: Boolean,
     onClick: () -> Unit,
@@ -64,6 +66,19 @@ internal fun FloatingNavItem(
         targetValue = if (pressed) PRESSED_SCALE else 1f,
         animationSpec = if (pressed) motion.fastEffectsSpec() else motion.fastSpatialSpec(),
         label = "navItemPress",
+    )
+    val selectionScale by animateFloatAsState(
+        targetValue = if (selected) 1.1f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow),
+        label = "navItemSelection",
+    )
+    val containerColor by animateColorAsState(
+        targetValue = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerLow,
+        label = "navItemContainer",
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+        label = "navItemContent",
     )
     val popScale = remember { Animatable(1f) }
     val firstSelection = remember { booleanArrayOf(true) }
@@ -115,11 +130,12 @@ internal fun FloatingNavItem(
                     layout(w, h) {
                         placeable.placeWithLayer(0, 0) {
                             alpha = (width.value / iconItem.toPx()).coerceIn(0f, 1f)
-                            scaleX = pressScale
-                            scaleY = pressScale
+                            scaleX = pressScale * selectionScale
+                            scaleY = pressScale * selectionScale
                         }
                     }
                 }.clip(CircleShape)
+                .background(containerColor)
                 .then(if (hidden) Modifier.clearAndSetSemantics {} else Modifier)
                 .selectable(
                     selected = selected,

@@ -1,5 +1,7 @@
 package io.github.aedev.flow.ui.screens.settings.about
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Send
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
@@ -70,6 +72,13 @@ internal val IconReddit: ImageVector by lazy {
                 close()
             }
         }.build()
+}
+
+// Telegram has no Material brand symbol. Send (paper plane) is its recognizable
+// mark and avails of the platform icon set; swap for a full Telegram glyph when
+// one ships in a future material-icons release.
+internal val IconTelegram: ImageVector by lazy {
+    Icons.Filled.Send
 }
 
 // Ported from Mihon.
