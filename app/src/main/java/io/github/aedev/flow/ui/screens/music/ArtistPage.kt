@@ -337,6 +337,7 @@ internal fun ArtistPage(
                             key = { "related:${it.channelId}" },
                             name = { it.name },
                             thumbnailUrl = { it.thumbnailUrl },
+                            seed = { it.channelId },
                             subtitle = { artist ->
                                 stringResource(R.string.artist_known_related_badge)
                                     .takeIf { artist.channelId in knownRelatedArtistIds }

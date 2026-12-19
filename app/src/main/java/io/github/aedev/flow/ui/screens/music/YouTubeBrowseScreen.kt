@@ -150,6 +150,7 @@ fun YouTubeBrowseScreen(
                                         title = section.title,
                                         items = section.items,
                                         key = { it.stableLazyKey("browse_row_$sectionKey") },
+                                        preferredItemWidth = thumbnailHeight,
                                     ) { item ->
                                         when (item) {
                                             is SongItem -> {
@@ -159,6 +160,7 @@ fun YouTubeBrowseScreen(
                                                     thumbnailUrl = item.thumbnail,
                                                     thumbnailHeight = thumbnailHeight,
                                                     onClick = { onSongClick(item) },
+                                                    carouselItemScope = this,
                                                 )
                                             }
 
@@ -169,6 +171,7 @@ fun YouTubeBrowseScreen(
                                                     thumbnailUrl = item.thumbnail,
                                                     thumbnailHeight = thumbnailHeight,
                                                     onClick = { onAlbumClick(item.id) },
+                                                    carouselItemScope = this,
                                                 )
                                             }
 
@@ -180,6 +183,7 @@ fun YouTubeBrowseScreen(
                                                     shape = flowArtistShape(item.id),
                                                     horizontalAlignment = Alignment.CenterHorizontally,
                                                     onClick = { onArtistClick(item.id) },
+                                                    carouselItemScope = this,
                                                 )
                                             }
 
@@ -190,6 +194,7 @@ fun YouTubeBrowseScreen(
                                                     thumbnailUrl = item.thumbnail,
                                                     thumbnailHeight = thumbnailHeight,
                                                     onClick = { onPlaylistClick(item.id) },
+                                                    carouselItemScope = this,
                                                 )
                                             }
                                         }

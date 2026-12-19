@@ -208,6 +208,7 @@ fun LazyListScope.musicHomeFeed(
                                 key = { "popular_artists:${it.videoId}" },
                                 name = { it.artist },
                                 thumbnailUrl = { it.thumbnailUrl },
+                                seed = { it.channelId },
                                 onArtistClick = { onArtistClick(it.channelId) },
                             )
                         }
@@ -333,6 +334,7 @@ fun LazyListScope.musicHomeFeed(
                 key = { "artists_for_you:${it.channelId}" },
                 name = { it.name },
                 thumbnailUrl = { it.thumbnailUrl },
+                seed = { it.channelId },
                 onArtistClick = { onArtistClick(it.channelId) },
             )
         }

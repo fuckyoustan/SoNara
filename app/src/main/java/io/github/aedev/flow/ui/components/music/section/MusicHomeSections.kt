@@ -114,6 +114,7 @@ fun MusicTrackCardShelf(
                 key = key,
                 modifier = modifier,
                 subtitle = subtitle,
+                preferredItemWidth = thumbnailHeight,
                 leading = leading,
                 action = action,
             ) { track ->
@@ -130,6 +131,7 @@ fun MusicTrackCardShelf(
                     onClick = { track.open(onTrackClick, onCollectionClick) },
                     onLongClick = { track.open(onTrackMenu, onCollectionMenu) },
                     artworkKey = track.videoId.takeIf { track.isCollection && onCollectionClick != null },
+                    carouselItemScope = this,
                 )
             }
         }
@@ -170,6 +172,7 @@ private fun MusicTrack.open(
 /**
  * A lane of album or playlist cards.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MusicCollectionShelf(
     title: String,
@@ -188,6 +191,7 @@ fun MusicCollectionShelf(
         items = collections,
         key = { "$keyNamespace:${it.id}" },
         modifier = modifier,
+        preferredItemWidth = thumbnailHeight,
         action = action,
     ) { collection ->
         MusicCollectionCard(
@@ -198,6 +202,7 @@ fun MusicCollectionShelf(
             onClick = { onCollectionClick(collection) },
             onLongClick = { onCollectionMenu(collection) },
             artworkKey = collection.id,
+            carouselItemScope = this,
         )
     }
 }
@@ -205,6 +210,7 @@ fun MusicCollectionShelf(
 /**
  * A lane of artist portraits in the artist shape, for any model that carries a name and artwork.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T> MusicArtistShelf(
     title: String,
@@ -212,6 +218,7 @@ fun <T> MusicArtistShelf(
     key: (T) -> Any,
     name: (T) -> String,
     thumbnailUrl: (T) -> String?,
+    seed: (T) -> String,
     onArtistClick: (T) -> Unit,
     modifier: Modifier = Modifier,
     action: MusicSectionAction? = null,
@@ -222,6 +229,7 @@ fun <T> MusicArtistShelf(
         items = artists,
         key = key,
         modifier = modifier,
+        preferredItemWidth = ArtistPortraitSize,
         action = action,
     ) { artist ->
         MusicCollectionCard(
@@ -229,9 +237,10 @@ fun <T> MusicArtistShelf(
             subtitle = subtitle(artist),
             thumbnailUrl = thumbnailUrl(artist),
             thumbnailHeight = ArtistPortraitSize,
-            shape = flowArtistShape(key(artist).toString()),
+            shape = flowArtistShape(seed(artist)),
             horizontalAlignment = Alignment.CenterHorizontally,
             onClick = { onArtistClick(artist) },
+            carouselItemScope = this,
         )
     }
 }
@@ -455,11 +464,12 @@ fun MusicSeedThumbnail(
     url: String,
     isArtist: Boolean,
     modifier: Modifier = Modifier,
+    seed: String? = null,
 ) {
     MusicThumbnail(
         thumbnailUrl = url,
         size = SeedThumbnailSize,
-        shape = if (isArtist) flowArtistShape() else MaterialTheme.shapes.small,
+        shape = if (isArtist) flowArtistShape(seed?.takeIf { it.isNotBlank() } ?: url) else MaterialTheme.shapes.small,
         modifier = modifier,
     )
 }

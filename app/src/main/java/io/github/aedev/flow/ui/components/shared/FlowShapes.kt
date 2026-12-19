@@ -11,8 +11,6 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.toPath
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Outline
@@ -20,17 +18,14 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.graphics.shapes.RoundedPolygon
 
-/**
- * Every artist portrait wears this shape, so an artist is recognisable as
- * one before the label is read. Albums and playlists keep the theme's rounded rectangles.
- */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun flowArtistShape(): Shape = MaterialShapes.Cookie9Sided.toShape()
+private const val ArtistShapePolygonCount = 9
+private const val ArtistShapeRotationSteps = 8
+private const val ArtistShapeRotationDegrees = 45
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-private val seededArtistPolygons =
+private val artistArtworkPolygons: List<RoundedPolygon> =
     listOf(
         MaterialShapes.Sunny,
         MaterialShapes.Cookie4Sided,
@@ -43,24 +38,46 @@ private val seededArtistPolygons =
         MaterialShapes.Bun,
     )
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+private val artistArtworkShapeCache = arrayOfNulls<Shape>(ArtistShapePolygonCount * ArtistShapeRotationSteps)
+
+/** The polygon and rotation an artist seed deterministically selects, or null for the default shape. */
+internal data class ArtistShapeChoice(
+    val polygonIndex: Int,
+    val rotationStep: Int,
+)
+
+internal fun artistShapeChoice(seed: String?): ArtistShapeChoice? {
+    if (seed.isNullOrBlank()) return null
+    val hash = seed.hashCode() and Int.MAX_VALUE
+    return ArtistShapeChoice(
+        polygonIndex = hash % ArtistShapePolygonCount,
+        rotationStep = (hash / ArtistShapePolygonCount) % ArtistShapeRotationSteps,
+    )
+}
+
 /**
- * An artist portrait's own shape: the same artist id always gets the same polygon and rotation, so the
- * shelf mixes shapes the way Metrolist's does while each artist stays recognisable.
+ * Every artist portrait wears a shape chosen from the seed, so an artist is recognisable as one
+ * before the label is read while neighbouring artists do not all look alike. Artists without a
+ * seed keep the original cookie shape; albums and playlists keep the theme's rounded rectangles.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun flowArtistShape(seed: String): Shape {
-    val hash = seed.hashCode() and Int.MAX_VALUE
-    val startAngle = ((hash / seededArtistPolygons.size) % 8) * 45
-    val polygon = seededArtistPolygons[hash % seededArtistPolygons.size]
-    val path = polygon.toPath(startAngle = startAngle)
-    return remember(path) { FittedPolygonShape(path) }
+fun flowArtistShape(seed: String? = null): Shape {
+    val choice = artistShapeChoice(seed) ?: return MaterialShapes.Cookie9Sided.toShape()
+    val cacheIndex = choice.polygonIndex * ArtistShapeRotationSteps + choice.rotationStep
+    return artistArtworkShapeCache[cacheIndex]
+        ?: run {
+            val polygon = artistArtworkPolygons[choice.polygonIndex]
+            val sourcePath = polygon.toPath(startAngle = choice.rotationStep * ArtistShapeRotationDegrees)
+            FittedPolygonShape(Path().apply { addPath(sourcePath) }.settled())
+                .also { artistArtworkShapeCache[cacheIndex] = it }
+        }
 }
 
-/** Rotating a polygon can push its bounds past the box; fitting the rotated bounds keeps it inside the artwork. */
-private class FittedPolygonShape(
-    private val sourcePath: Path,
-) : Shape {
+private fun Path.settled(): Path = apply { getBounds() }
+
+private class FittedPolygonShape(private val sourcePath: Path) : Shape {
     private val sourceBounds = sourcePath.getBounds()
 
     override fun createOutline(
@@ -69,13 +86,18 @@ private class FittedPolygonShape(
         density: Density,
     ): Outline {
         val path = Path().apply { addPath(sourcePath) }
-        if (sourceBounds.width > 0f && sourceBounds.height > 0f && size.width > 0f && size.height > 0f) {
+        if (
+            sourceBounds.width > 0f &&
+            sourceBounds.height > 0f &&
+            size.width > 0f &&
+            size.height > 0f
+        ) {
             val scale = minOf(size.width / sourceBounds.width, size.height / sourceBounds.height)
-            path.translate(-sourceBounds.center)
+            path.translate(-sourceBounds.center.x, -sourceBounds.center.y)
             path.transform(Matrix().apply { scale(scale, scale) })
-            path.translate(Offset(size.width / 2f, size.height / 2f))
+            path.translate(size.width / 2f, size.height / 2f)
         }
-        return Outline.Generic(path)
+        return Outline.Generic(path.settled())
     }
 }
 

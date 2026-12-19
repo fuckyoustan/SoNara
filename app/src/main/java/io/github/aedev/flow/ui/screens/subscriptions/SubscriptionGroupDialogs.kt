@@ -361,7 +361,7 @@ internal fun SubscriptionCreateEditGroupDialog(
                                 modifier =
                                     Modifier
                                         .size(ChannelAvatarSize)
-                                        .clip(subscriptionAvatarShape(channel.isMusic))
+                                        .clip(subscriptionAvatarShape(channel.isMusic, channel.id))
                                         .background(MaterialTheme.colorScheme.surfaceVariant),
                             )
                             Spacer(modifier = Modifier.width(ContentSpacing))

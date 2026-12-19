@@ -62,7 +62,8 @@ private val NewBadgeSpacing = 3.dp
  * circular, so the two kinds stay distinguishable before the label is read.
  */
 @Composable
-internal fun subscriptionAvatarShape(isMusic: Boolean): Shape = if (isMusic) flowArtistShape() else CircleShape
+internal fun subscriptionAvatarShape(isMusic: Boolean, seed: String? = null): Shape =
+    if (isMusic) flowArtistShape(seed) else CircleShape
 
 @Composable
 internal fun ChannelAvatarItem(
@@ -112,7 +113,7 @@ internal fun ChannelAvatarItem(
                 modifier =
                     Modifier
                         .size(AvatarSize)
-                        .clip(subscriptionAvatarShape(channel.isMusic))
+                        .clip(subscriptionAvatarShape(channel.isMusic, channel.id))
                         .background(MaterialTheme.colorScheme.surfaceVariant),
             )
             ChannelGroupBadge(channelId = channel.id)

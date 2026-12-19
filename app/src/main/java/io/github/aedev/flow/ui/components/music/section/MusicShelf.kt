@@ -12,15 +12,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.carousel.CarouselDefaults
 import androidx.compose.material3.carousel.CarouselItemScope
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
@@ -30,14 +28,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.aedev.flow.ui.components.currentGridThumbnailHeight
 import io.github.aedev.flow.ui.components.music.card.MusicHeroCaptionHeight
 import io.github.aedev.flow.ui.components.music.header.MusicSectionAction
 import io.github.aedev.flow.ui.components.music.header.MusicSectionHeader
 import io.github.aedev.flow.ui.components.shared.FlowSegmentedGap
 import io.github.aedev.flow.ui.components.shared.flowLaneItemWidth
 import io.github.aedev.flow.ui.components.shared.flowSegmentShape
+import io.github.aedev.flow.ui.components.shared.rememberGalleryFlingBehavior
 import io.github.aedev.flow.ui.theme.Dimensions
-import io.github.aedev.flow.ui.utils.rememberShelfFlingBehavior
 
 private val HeroLaneMaxWidth = 400.dp
 private val HeroLanePeek = 40.dp
@@ -50,6 +49,7 @@ private val TrackShelfColumnSpacing = 8.dp
  * [key] is required rather than defaulted: the same video id appears in several shelves at once, so
  * a lane that keys on a bare id collides with its neighbours and crashes the feed. Namespace it.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T> MusicShelf(
     title: String?,
@@ -57,12 +57,15 @@ fun <T> MusicShelf(
     key: (T) -> Any,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
+    preferredItemWidth: Dp = currentGridThumbnailHeight(),
     leading: (@Composable () -> Unit)? = null,
     action: MusicSectionAction? = null,
-    itemContent: @Composable (T) -> Unit,
+    itemContent: @Composable CarouselItemScope.(T) -> Unit,
 ) {
     val uniqueItems = remember(items) { items.distinctBy(key) }
     if (uniqueItems.isEmpty()) return
+    val carouselState = rememberCarouselState { uniqueItems.size }
+    val fling = rememberGalleryFlingBehavior(CarouselDefaults.multiBrowseFlingBehavior(carouselState))
 
     Column(modifier = modifier.fillMaxWidth()) {
         if (title != null) {
@@ -73,14 +76,18 @@ fun <T> MusicShelf(
                 action = action,
             )
         }
-        val listState = rememberLazyListState()
-        LazyRow(
-            state = listState,
-            flingBehavior = rememberShelfFlingBehavior(listState),
+        HorizontalMultiBrowseCarousel(
+            state = carouselState,
+            preferredItemWidth = preferredItemWidth,
+            itemSpacing = Dimensions.ItemSpacing,
+            flingBehavior = fling,
             contentPadding = PaddingValues(horizontal = Dimensions.ContentPaddingHorizontal),
-            horizontalArrangement = Arrangement.spacedBy(Dimensions.ItemSpacing),
-        ) {
-            items(items = uniqueItems, key = key) { item -> itemContent(item) }
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = Dimensions.ContentPaddingVertical),
+        ) { index ->
+            itemContent(uniqueItems[index])
         }
     }
 }

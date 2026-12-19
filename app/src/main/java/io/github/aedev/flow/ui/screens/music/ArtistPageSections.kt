@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -15,6 +16,7 @@ import io.github.aedev.flow.data.recommendation.music.MusicArtistInsights
 import io.github.aedev.flow.ui.components.music.header.MusicSectionAction
 import io.github.aedev.flow.ui.components.music.item.MusicTrackItem
 import io.github.aedev.flow.ui.components.music.item.MusicVideoCard
+import io.github.aedev.flow.ui.components.music.item.MusicVideoCardWidth
 import io.github.aedev.flow.ui.components.music.section.MusicShelf
 import io.github.aedev.flow.ui.components.shared.FlowSegmentedGap
 import io.github.aedev.flow.ui.components.shared.flowSegmentShape
@@ -48,6 +50,7 @@ internal fun LazyListScope.segmentedTracks(
 }
 
 /** A row of 16:9 video cards with Play all; a card plays just that video. Nothing when [videos] is empty. */
+@OptIn(ExperimentalMaterial3Api::class)
 internal fun LazyListScope.artistVideoShelf(
     key: String,
     @StringRes titleRes: Int,
@@ -60,6 +63,7 @@ internal fun LazyListScope.artistVideoShelf(
             title = stringResource(titleRes),
             items = videos,
             key = { "$key:${it.videoId}" },
+            preferredItemWidth = MusicVideoCardWidth,
             action = MusicSectionAction.PlayAll { onTrackClick(videos.first(), videos) },
         ) { video ->
             MusicVideoCard(
@@ -68,6 +72,7 @@ internal fun LazyListScope.artistVideoShelf(
                 thumbnailUrl = video.thumbnailUrl,
                 mediaId = video.videoId,
                 onClick = { onTrackClick(video, listOf(video)) },
+                carouselItemScope = this,
             )
         }
     }
