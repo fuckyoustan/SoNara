@@ -41,6 +41,7 @@ import io.github.aedev.flow.notification.DailyLimitGuard
 import io.github.aedev.flow.notification.NotificationHelper
 import io.github.aedev.flow.platform.memory.DeviceTier
 import io.github.aedev.flow.platform.memory.HeapSampler
+import io.github.aedev.flow.platform.memory.WebViewIdleRelease
 import io.github.aedev.flow.player.GlobalPlayerState
 import io.github.aedev.flow.player.PlaybackShutdown
 import io.github.aedev.flow.player.SleepTimerManager
@@ -194,6 +195,7 @@ class FlowApplication :
         FlowCrashHandler.install(this)
         registerActivityLifecycleCallbacks(ActivityCreationBreadcrumbs())
         heapSampler.install()
+        WebViewIdleRelease.install()
         YouTube.limitResponsesInFlight(InnerTubeBodyGate.permitsFor(deviceTier.isSmallHeap))
         if (deviceTier.isSmallHeap) YouTube.limitChannelBrowseChars(ChannelBrowseCache.SMALL_HEAP_MAX_CHARS)
 

@@ -6,6 +6,7 @@
 - The About screen links Telegram to EverythingAboutArchive and points Website to the SoNara GitHub repository for now.
 - Floating navigation uses PingPimp-style selected pills with animated labels, and keeps its scrub feedback above the pills.
 - The Telegram contact row uses the Telegram brand mark.
+- Flow frees its hidden web engines two minutes after you leave the app with nothing playing, which lowers background memory use. The next video rebuilds them on demand.
 - You can pin songs, albums and playlists to the speed dial from their menus, including ones that are not in your library. Playlists pinned before this update need pinning again.
 - Speed dial tiles show the title over a dark fade, and artist photos use a mix of shapes, like Metrolist.
 - Music shelves snap to the first item you reach and a hard swipe moves a few items instead of the whole row.
