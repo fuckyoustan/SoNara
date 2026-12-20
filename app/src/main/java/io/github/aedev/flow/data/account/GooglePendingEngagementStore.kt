@@ -17,7 +17,7 @@ import javax.inject.Singleton
 
 private val Context.googlePendingEngagementDataStore by safePreferencesDataStore(
     name = "google_pending_engagement",
-    scope = StoreScope.PROFILE_LIBRARY,
+    scope = StoreScope.PROFILE_PRIVATE,
 )
 
 @Serializable
