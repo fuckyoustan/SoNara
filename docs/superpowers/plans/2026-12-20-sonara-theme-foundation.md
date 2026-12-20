@@ -19,7 +19,7 @@
 - `ThemeMode` is stored by name: add `SONARA`, never rename or remove an entry.
 - ktlint (Spotless): ASCII-sorted imports with `javax` last, 140-column lines, no unused imports, no consecutive blank lines.
 - File size budgets from AGENTS.md. No new comments except a non-obvious WHY.
-- One nightly note: `.github/nightly-notes/2026-12-20-feat-google-login.md` (sections `New`, `Improved`, `Fixed`), checked with `python3 .github/scripts/nightly_notes.py --check`.
+- One nightly note: `.github/nightly-notes/2026-12-17-feat-google-login.md` (the branch's existing note, appended) (sections `New`, `Improved`, `Fixed`), checked with `python3 .github/scripts/nightly_notes.py --check`.
 - Commit messages end with `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` and `Claude-Session: https://claude.ai/code/session_01UzDRV2wSQZvxatz7ZhzURh`.
 
 ## Review Focus
@@ -173,7 +173,7 @@ Push; Expected CI: Checks, Unit tests, Lint pass.
 **Files:**
 - Modify: `app/src/main/java/io/github/aedev/flow/ui/theme/Type.kt`
 - Modify: `app/src/test/java/io/github/aedev/flow/ui/theme/FlowTypographyTest.kt`
-- Create: `.github/nightly-notes/2026-12-20-feat-google-login.md`
+- Create: `.github/nightly-notes/2026-12-17-feat-google-login.md` (the branch's existing note, appended)
 
 **Interfaces:**
 - Consumes: `flowTypography(family)`, `Typography.cardTitle`, `Typography.cardTitleSmall`.
@@ -189,7 +189,7 @@ Change only the values listed under Produces. `displaySmall` and `headlineSmall`
 
 - [ ] **Step 3: Nightly note**
 
-Create `.github/nightly-notes/2026-12-20-feat-google-login.md` in the format of the existing notes, with `New`: the SoNara palette (default for unset themes); `Improved`: rounder shapes and thumbnails, retuned type weights. Run `python3 .github/scripts/nightly_notes.py --check` and expect exit 0.
+Create `.github/nightly-notes/2026-12-17-feat-google-login.md` (the branch's existing note, appended) in the format of the existing notes, with `New`: the SoNara palette (default for unset themes); `Improved`: rounder shapes and thumbnails, retuned type weights. Run `python3 .github/scripts/nightly_notes.py --check` and expect exit 0.
 
 - [ ] **Step 4: Commit and CI**
 

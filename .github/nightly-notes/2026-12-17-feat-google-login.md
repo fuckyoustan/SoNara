@@ -4,3 +4,5 @@
 - The About screen describes Telegram as "Channel SoNara" and Website as "Kode sumber SoNara".
 - The music speed dial now shows your own playlists when there is no listening history and nothing is pinned, instead of disappearing.
 - Music playlists in Library > Playlists can be pinned to or unpinned from the speed dial from their long-press and more menus.
+- SoNara has its own default palette in warm coral instead of YouTube red; choosing Flow Default or any other theme still works as before
+- Corners are rounder across cards, sheets and thumbnails, and titles use a slightly bolder type scale

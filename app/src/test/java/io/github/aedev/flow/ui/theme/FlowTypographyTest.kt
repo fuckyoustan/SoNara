@@ -63,12 +63,16 @@ class FlowTypographyTest {
     }
 
     @Test
-    fun `the system font scale keeps today's values`() {
+    fun `the system font scale is SoNara's`() {
         val flow = flowTypography(FlowFontFamily)
         assertThat(flow.displayLarge.fontSize).isEqualTo(34.sp)
         assertThat(flow.displayLarge.fontWeight).isEqualTo(FontWeight.Bold)
         assertThat(flow.titleLarge.fontSize).isEqualTo(18.sp)
-        assertThat(flow.bodyMedium.letterSpacing).isEqualTo(0.25.sp)
+        assertThat(flow.bodyMedium.letterSpacing).isEqualTo(0.2.sp)
+        assertThat(flow.displayLarge.letterSpacing).isEqualTo((-0.5).sp)
+        assertThat(flow.headlineMedium.letterSpacing).isEqualTo((-0.25).sp)
+        assertThat(flow.titleLarge.fontWeight).isEqualTo(FontWeight.SemiBold)
+        assertThat(flow.titleMedium.fontWeight).isEqualTo(FontWeight.SemiBold)
         assertThat(flow.labelSmall.fontSize).isEqualTo(11.sp)
         assertThat(flow.displayLargeEmphasized.fontWeight).isEqualTo(FontWeight.ExtraBold)
         assertThat(flow.bodyLargeEmphasized.fontWeight).isEqualTo(FontWeight.Medium)

@@ -22,7 +22,7 @@ private fun baseTypography(family: FontFamily) =
                 fontWeight = FontWeight.Bold,
                 fontSize = 34.sp,
                 lineHeight = 40.sp,
-                letterSpacing = 0.sp,
+                letterSpacing = (-0.5).sp,
             ),
         displayMedium =
             TextStyle(
@@ -30,7 +30,7 @@ private fun baseTypography(family: FontFamily) =
                 fontWeight = FontWeight.Bold,
                 fontSize = 28.sp,
                 lineHeight = 36.sp,
-                letterSpacing = 0.sp,
+                letterSpacing = (-0.5).sp,
             ),
         displaySmall = MaterialScale.displaySmall.copy(fontFamily = family),
         // Headline - Screen titles
@@ -40,7 +40,7 @@ private fun baseTypography(family: FontFamily) =
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 24.sp,
                 lineHeight = 32.sp,
-                letterSpacing = 0.sp,
+                letterSpacing = (-0.25).sp,
             ),
         headlineMedium =
             TextStyle(
@@ -48,14 +48,14 @@ private fun baseTypography(family: FontFamily) =
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 20.sp,
                 lineHeight = 28.sp,
-                letterSpacing = 0.sp,
+                letterSpacing = (-0.25).sp,
             ),
         headlineSmall = MaterialScale.headlineSmall.copy(fontFamily = family),
         // Title - Card titles, section headers
         titleLarge =
             TextStyle(
                 fontFamily = family,
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.SemiBold,
                 fontSize = 18.sp,
                 lineHeight = 24.sp,
                 letterSpacing = 0.sp,
@@ -63,7 +63,7 @@ private fun baseTypography(family: FontFamily) =
         titleMedium =
             TextStyle(
                 fontFamily = family,
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.SemiBold,
                 fontSize = 16.sp,
                 lineHeight = 22.sp,
                 letterSpacing = 0.1.sp,
@@ -83,7 +83,7 @@ private fun baseTypography(family: FontFamily) =
                 fontWeight = FontWeight.Normal,
                 fontSize = 16.sp,
                 lineHeight = 24.sp,
-                letterSpacing = 0.5.sp,
+                letterSpacing = 0.3.sp,
             ),
         bodyMedium =
             TextStyle(
@@ -91,7 +91,7 @@ private fun baseTypography(family: FontFamily) =
                 fontWeight = FontWeight.Normal,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
-                letterSpacing = 0.25.sp,
+                letterSpacing = 0.2.sp,
             ),
         bodySmall =
             TextStyle(
