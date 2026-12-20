@@ -13,7 +13,6 @@
     <string name="subscriptions_open_channel">Open channel</string>
     <string name="subscriptions_pinned_section">Pinned</string>
     <string name="top_bar_subscriptions_title">Subscriptions</string>
-    <string name="top_bar_close_search">Close search</string>
     <string name="view_all_button_label">All</string>
     <string name="subscribed">Subscribed</string>
     <string name="no_subscriptions_yet">No Subscriptions Yet</string>
@@ -69,9 +68,6 @@
     <string name="library_playlists_label">Playlists</string>
     <string name="auto_group_music_playlists">Music playlists</string>
     <string name="auto_group_video_playlists">Video playlists</string>
-    <string name="library_music_playlists_label">Music Playlists</string>
-    <string name="library_music_playlists_subtitle">Your music collections</string>
-    <string name="library_liked_videos_label">Likes</string>
     <string name="library_saved_shorts_label">Saved Shorts</string>
     <string name="library_watch_later_label">Watch Later</string>
     <string name="library_downloads_label">Downloads</string>
@@ -79,18 +75,13 @@
     <string name="library_local_media_subtitle">Play videos and music on this device</string>
     <string name="local_media_title">Local media</string>
     <string name="local_on_device">On this device</string>
-    <string name="local_media_rescan">Rescan</string>
-    <string name="local_media_scanning">Scanning your device…</string>
     <string name="local_media_empty_title">No %1$s found</string>
     <string name="local_media_empty_body">Videos and music stored on this device will appear here.</string>
     <string name="local_media_permission_title">Permission needed</string>
     <string name="local_media_permission_body">Allow access to your media so SoNara can find and play local videos and music.</string>
     <string name="local_media_grant">Grant access</string>
     <string name="library_settings_data_header"><![CDATA[Settings & Data]]></string>
-    <string name="library_manage_data_label">Manage Data</string>
-    <string name="library_manage_data_subtitle">Clear cache and history</string>
     <string name="about">About</string>
-    <string name="empty_description">No description available</string>
     <string name="clear_all">Clear All</string>
     <string name="clear_watch_history_alert_title">Clear watch history?</string>
     <string name="clear_watch_history_alert_body">This will remove all videos from your watch history. This action cannot be undone.</string>
@@ -112,7 +103,6 @@
     <string name="liked_music">Liked Music</string>
     <string name="liked_videos">Likes</string>
     <string name="share_song">Share song</string>
-    <string name="empty_liked">No Likes</string>
     <string name="empty_liked_body">Your liked content will appear here</string>
     <string name="empty_liked_videos">No liked videos</string>
     <string name="empty_liked_music">No liked music</string>
@@ -123,10 +113,6 @@
     <string name="downloaded">Downloaded</string>
     <string name="download">Download</string>
     <string name="download_all">Download all</string>
-    <plurals name="download_all_confirmation">
-        <item quantity="one">Download %1$d video? This may use significant storage.</item>
-        <item quantity="other">Download all %1$d videos? This may use significant storage.</item>
-    </plurals>
     <string name="save">Save</string>
     <string name="saved">Saved</string>
     <string name="playlist_filter_owned">Owned</string>
@@ -134,7 +120,6 @@
     <string name="playlist_creation_menu_close">Close playlist creation menu</string>
     <string name="add_to_library">Add to library</string>
     <string name="saved_to_library">Saved to library</string>
-    <string name="failed_to_save_to_library">Failed to save to library</string>
     <string name="open">Open</string>
     <string name="up_next">UP NEXT</string>
     <string name="lyrics">LYRICS</string>
@@ -341,9 +326,7 @@
     <string name="repeat_mode_off">Repeat off</string>
     <string name="repeat_mode_all">Repeat all</string>
     <string name="repeat_mode_one">Repeat one</string>
-    <string name="loading_track">Loading track...</string>
     <string name="error_occurred">An error occurred</string>
-    <string name="playing_from">Playing from</string>
     <string name="autoplay">Autoplay</string>
     <string name="move_up">Move up</string>
     <string name="move_down">Move down</string>
@@ -398,27 +381,18 @@
     <string name="lyrics_display_header">Display</string>
     <string name="playing">Playing</string>
     <string name="remove">Remove</string>
-    <string name="related_content">Related Content</string>
-    <string name="no_related_content">No related content found</string>
     <string name="share_message_template">Check out this song: %1$s by %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hz</string>
     <string name="kbps">kbps</string>
     <string name="audio_bitrate_kbps_template">%1$d kbps</string>
-    <string name="filter_discover">Discover</string>
     <string name="filter_popular">Popular</string>
-    <string name="filter_deep_cuts">Deep cuts</string>
-    <string name="filter_workout">Workout</string>
-    <string name="track_details">Track Details</string>
     <string name="title_label">Title</string>
-    <string name="explicit_badge">E</string>
     <string name="artist_label">Artist</string>
     <string name="album_label">Album</string>
     <string name="video_id_label">Video ID</string>
     <string name="codec_label">Codec</string>
     <string name="sample_rate_label">Sample Rate</string>
     <string name="bitrate_label">Bitrate</string>
-    <string name="channels_label">Channels</string>
-    <string name="audio_info_not_available">Audio stream information not available yet.</string>
     <string name="undo">Undo</string>
     <string name="video_bar_closed">Video closed</string>
     <string name="subscribed_to">Subscribed to %s</string>
@@ -435,7 +409,6 @@
     <string name="quality_auto">Auto</string>
     <string name="quality_auto_template">Auto (%1$dp)</string>
     <string name="quality_auto_with_resolution">Auto (%1$s)</string>
-    <string name="video_marked_not_interested">Video marked as not interested</string>
     <string name="play_mode_suggestion_title">Play Mode Suggestion</string>
     <string name="play_mode_suggestion_body">This video is less than 2 minutes long. Would you like to switch to a specialized player?</string>
     <string name="shorts_player">Shorts Player</string>
@@ -455,25 +428,20 @@
     <string name="download_deleted">Download deleted</string>
     <string name="action_undo">Undo</string>
     <string name="cd_delete_download">Delete %1$s</string>
-    <string name="cd_video_thumbnail">Video thumbnail for %1$s</string>
-    <string name="cd_track_artwork">Track artwork for %1$s</string>
     <!-- Save to Playlist Dialog -->
     <string name="save_to">Save to...</string>
     <string name="watch_later">Watch later</string>
-    <string name="watch_later_unsave">Unsave Watch Later</string>
     <string name="create_new_playlist">Create new playlist</string>
     <string name="playlist_name">Name</string>
     <string name="playlist_description_optional">Description (optional)</string>
     <string name="create">Create</string>
     <!-- Video Quick Actions -->
-    <string name="save_to_playlist">Save to playlist</string>
     <string name="not_interested">Not interested</string>
     <string name="not_interested_toast">Got it! You\'ll see less content like this.</string>
     <string name="mark_as_repetitive">Mark as repetitive</string>
     <string name="mark_as_repetitive_toast">Got it. Less of this for a week.</string>
     <string name="mark_as_repetitive_subject_toast">Less of “%1$s” for a week</string>
     <string name="quick_actions_error_template">Error: %1$s</string>
-    <string name="quick_action_watched">Watched</string>
     <string name="quick_action_go_to">Go to</string>
     <string name="quick_action_artists">Artists</string>
     <string name="quick_action_failed">That didn\'t work. Try again.</string>
@@ -488,8 +456,6 @@
     <string name="i_like_this_toast">Got it! You\'ll see more content like this.</string>
     <string name="go_to_channel">Go to channel</string>
     <!-- Media Info Dialog -->
-    <string name="track_info">Track Information</string>
-    <string name="track_info_subtitle">Detailed technical and social metrics</string>
     <string name="views">Views</string>
     <string name="likes">Likes</string>
     <string name="dislikes">Dislikes</string>
@@ -512,7 +478,6 @@
     <string name="live_in_prefix">Live %1$s</string>
     <string name="upcoming_label">Upcoming</string>
     <string name="upcoming_waiting_count">%1$s waiting</string>
-    <string name="upcoming_video_overlay_title">This video is scheduled. Playback will unlock when it goes live.</string>
     <string name="upcoming_video_starts_in">Starts in</string>
     <string name="upcoming_video_reminder_action">Remind me</string>
     <string name="upcoming_video_reminder_enabled">Reminder set</string>
@@ -523,8 +488,6 @@
     <string name="copied_to_clipboard">Copied %1$s</string>
     <string name="unknown">Unknown</string>
     <string name="subscriptions_quick_access_title">Quick access</string>
-    <string name="subscriptions_compact_header">Jump into your latest subscribed channels.</string>
-    <string name="subscriptions_compact_header_with_music">Music channels are marked inline so the feed stays compact.</string>
     <string name="subscriptions_music_chip_label">Music</string>
     <string name="subscriptions_music_badge_cd">Music subscription</string>
     <string name="no_subscriptions_found">No subscriptions found</string>
@@ -533,8 +496,6 @@
     <string name="chat_replay">Chat replay</string>
     <string name="live_chat_connecting">Connecting to live chat…</string>
     <string name="live_chat_empty">Waiting for messages…</string>
-    <string name="live_chat_show">Show chat</string>
-    <string name="live_chat_hide">Hide chat</string>
     <string name="live_chat_jump_to_latest">Jump to latest chat message</string>
     <!-- Comments -->
     <string name="comments">Comments</string>
@@ -590,15 +551,9 @@
     <!-- Spoken for the creator's avatar on a thread's replies button, e.g. "MKBHD replied" -->
     <string name="comment_creator_replied">%1$s replied</string>
     <string name="comment_creator_replied_unnamed">The creator replied</string>
-    <string name="select_text">Select Text</string>
     <string name="pinned_comment">Pinned comment</string>
     <string name="pinned_by_creator">Pinned by creator</string>
     <!-- Update Dialog -->
-    <string name="new_update_available">New Update Available</string>
-    <string name="update_available_template">%1$s is now available</string>
-    <string name="release_notes">RELEASE NOTES</string>
-    <string name="update_flow">Update SoNara</string>
-    <string name="maybe_later">Maybe later</string>
     <!-- Navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_shorts">Shorts</string>
@@ -610,7 +565,6 @@
     <string name="subscription_bell_alerts_turn_on">Turn on</string>
     <string name="search">Search</string>
     <string name="settings">Settings</string>
-    <string name="select_artist">Select Artist</string>
     <string name="description">Description</string>
     <string name="desc_see_more">See more</string>
     <string name="description_video_card_source" translatable="false">YouTube</string>
@@ -638,11 +592,7 @@
     <string name="play_next_desc">Plays after the current song</string>
     <string name="add_to_queue">Add to queue</string>
     <string name="add_to_queue_desc">Add to end of queue</string>
-    <string name="similar_content">Similar Content</string>
-    <string name="no_similar_content_found">No similar content found</string>
     <string name="radio_source_template">Radio • %1$s</string>
-    <string name="unknown_source">Unknown source</string>
-    <string name="added_to_playlist_toast">Added to playlist</string>
     <string name="already_downloaded_toast">Already downloaded</string>
     <string name="download_already_running">This video is already downloading</string>
     <string name="download_replaces_existing">Replaces the copy you already downloaded</string>
@@ -652,14 +602,11 @@
     <string name="download_error_toast">Download error: %1$s</string>
     <string name="audio_effects">Audio Effects</string>
     <string name="more_header">More</string>
-    <string name="view_artist">View Artist</string>
     <string name="view_album">View Album</string>
     <string name="album_art">Album art</string>
-    <string name="close_player">Close player</string>
     <string name="views_template">%1$s views</string>
     <string name="chapters">Chapters</string>
     <string name="transcript">Transcript</string>
-    <string name="transcript_show">Show transcript</string>
     <string name="transcript_subtitle">Follow along using the transcript.</string>
     <string name="transcript_unavailable">No transcript is available for this video</string>
     <string name="transcript_search_hint">Search transcript</string>
@@ -674,7 +621,6 @@
     <string name="transcript_too_long_to_copy">Too long to copy. Save it as a file instead</string>
     <string name="transcript_saved">Transcript saved</string>
     <string name="transcript_save_failed">Couldn\'t save the transcript</string>
-    <string name="channel_links">Links</string>
     <string name="artist">Artist</string>
     <string name="playlist">Playlist</string>
     <string name="app_name_uppercase">SoNara</string>
@@ -693,7 +639,6 @@
     <string name="manage_groups">Manage Groups</string>
     <string name="new_group">New Group</string>
     <string name="edit_group">Edit Group</string>
-    <string name="delete_group">Delete Group</string>
     <string name="group_name_label">Group name</string>
     <string name="no_groups_yet">No groups yet. Create one to filter your feed.</string>
     <string name="group_hide">Hide group</string>
@@ -760,11 +705,9 @@
     <string name="search_videos_channels_placeholder">Search videos, channels...</string>
     <string name="search_voice_prompt">Speak to search…</string>
     <string name="search_failed">Search failed</string>
-    <string name="loading_more">Loading more…</string>
     <string name="load_failed">Load failed</string>
     <string name="recent_searches">Recent Searches</string>
     <string name="recent_searches_show_all">Show all</string>
-    <string name="search_empty_prompt">Search for videos, music and more</string>
     <string name="import_success_count">Imported %1$d %2$s</string>
     <string name="import_success">%1$s imported successfully</string>
     <string name="trending">Trending</string>
@@ -777,7 +720,6 @@
     <string name="search_filter_movies">Movies</string>
     <string name="search_filters_title">Filters</string>
     <string name="search_filters_apply">Apply</string>
-    <string name="search_filters_reset">Reset</string>
     <string name="search_filter_group_type">Type</string>
     <string name="search_filter_group_duration">Duration</string>
     <string name="search_filter_group_upload_date">Upload date</string>
@@ -800,14 +742,10 @@
     <string name="search_feature_3d">3D</string>
     <string name="search_feature_location">Location</string>
     <string name="search_feature_purchased">Purchased</string>
-    <string name="search_results_estimated">About %1$s results</string>
     <string name="search_shelf_show_more">Show more</string>
     <string name="search_shelf_show_less">Show less</string>
     <string name="search_channel_go_to">Go to channel</string>
     <string name="search_toggle_view_mode">Toggle search result view</string>
-    <string name="filter_upload_date">Upload date</string>
-    <string name="filter_duration">Duration</string>
-    <string name="filter_sort_by">Sort by</string>
     <string name="filter_hd">HD</string>
     <string name="filter_4k">4K</string>
     <!-- 1440p resolution badge; the 4K and HD badges reuse filter_4k and filter_hd -->
@@ -831,12 +769,7 @@
     <string name="sort_relevance">Relevance</string>
     <string name="sort_view_count">View count</string>
     <!-- Channel Screen -->
-    <string name="channel_default_title">Channel</string>
     <string name="channel_banner">Channel banner</string>
-    <string name="channel_about_handle">Handle</string>
-    <string name="channel_about_joined">Joined</string>
-    <string name="channel_about_country">Country</string>
-    <string name="channel_about_videos">Videos</string>
     <string name="channel_about_links">Links</string>
     <string name="note_title">Note</string>
     <string name="sync_collection_notes">Notes</string>
@@ -880,7 +813,6 @@
     <string name="note_play_from">Play from %1$s</string>
     <string name="note_copy_text">Copy text</string>
     <string name="note_copied">Note copied</string>
-    <string name="note_deleted">Note deleted</string>
     <string name="note_unknown_video">Video</string>
     <string name="note_channel_title">Note about this channel</string>
     <string name="note_video_title">Note about this video</string>
@@ -892,7 +824,6 @@
     <string name="content_settings_video_notes_subtitle">Show a note in the video description</string>
     <string name="channel_about_more_info">More info</string>
     <string name="channel_post_image_count">%1$d / %2$d</string>
-    <string name="channel_post_poll_votes">%1$s</string>
     <string name="channel_avatar">Channel avatar</string>
     <string name="subscribe">Subscribe</string>
     <string name="unlike">Unlike</string>
@@ -909,9 +840,6 @@
     <string name="share_community_post">Share community post</string>
     <string name="post_title">Post</string>
     <string name="post_load_failed">Couldn\'t load this post</string>
-    <string name="end_of_queue">End of queue</string>
-    <string name="no_videos_found">No videos found</string>
-    <string name="no_shorts_found">No shorts found</string>
     <string name="no_playlists_found">No playlists found</string>
     <string name="subscribers_count_template">%1$s subscribers</string>
     <string name="views_count_short_template">%1$s views</string>
@@ -927,9 +855,7 @@
     <string name="channel_none_watched_body">Videos you finish show up here.</string>
     <string name="channel_watch_filter_show_all">Show all</string>
     <!-- History Screen -->
-    <string name="music_history">Music History</string>
     <string name="remove_from_history">Remove from history</string>
-    <string name="share_song_chooser">Share song</string>
     <string name="time_today">Today</string>
     <string name="time_yesterday">Yesterday</string>
     <string name="time_earlier">Earlier</string>
@@ -965,19 +891,11 @@
     <!-- Settings Screen -->
     <string name="settings_title">Settings</string>
     <string name="settings_flow_engine_header">SoNara Engine</string>
-    <string name="settings_active_learning">ACTIVE LEARNING</string>
-    <string name="settings_reset_brain_title">Reset Flow Personality?</string>
-    <string name="settings_reset_brain_body">This erases your Flow Brain profile.\n\n• Learned topics are forgotten.\n• Personality traits reset.\n• Recommendations go back to default.\n\nThis cannot be undone.</string>
-    <string name="settings_reset_everything">Reset Everything</string>
-    <string name="settings_analyzing_interactions">Analyzing your interactions...</string>
-    <string name="settings_view_analytics">View Analytics</string>
     <!-- Deep Flow Mode -->
     <string name="deep_flow_mode_title">Deep Flow Mode</string>
     <string name="deep_flow_mode_subtitle">Pause learning and search history</string>
-    <string name="deep_flow_learning_paused">LEARNING PAUSED</string>
     <string name="deep_flow_expires_in">Expires in %s</string>
     <string name="deep_flow_expire_duration_title">Auto-disable after</string>
-    <string name="deep_flow_expire_duration_subtitle">Learning resumes automatically after %s</string>
     <string name="deep_flow_save_history_title">Save to watch history</string>
     <string name="deep_flow_save_history_subtitle">Keep watch history without teaching recommendations</string>
     <string name="deep_flow_scrobble_title">Scrobble during Deep Flow</string>
@@ -1004,12 +922,8 @@
         <item quantity="one">%1$d hour</item>
         <item quantity="other">%1$d hours</item>
     </plurals>
-    <string name="settings_header_appearance">Appearance</string>
-    <string name="settings_header_content_playback">Content &amp; Playback</string>
-    <string name="settings_header_data_management">Data Management</string>
     <string name="settings_header_about">About</string>
     <string name="settings_header_notifications">Notifications</string>
-    <string name="settings_item_notifications">Notification Preferences</string>
     <string name="settings_item_notifications_subtitle">Control which notifications SoNara can send</string>
     <string name="notif_settings_title">Notification Preferences</string>
     <string name="notif_type_new_videos">New Videos</string>
@@ -1052,33 +966,10 @@
     <string name="settings_item_theme">Theme</string>
     <string name="settings_item_app_icon">App Icon</string>
     <string name="settings_item_app_icon_subtitle">Customize your launcher icon</string>
-    <string name="settings_item_content_prefs">Content Preferences</string>
-    <string name="settings_item_content_prefs_subtitle">Block topics you don\'t want to see</string>
-    <string name="settings_item_player">Player Settings</string>
-    <string name="settings_item_player_subtitle">Autoplay, Background Play, SponsorBlock</string>
-    <string name="settings_item_proxy">Proxy Settings</string>
-    <string name="settings_item_proxy_subtitle">Route remote traffic through HTTP or SOCKS5</string>
-    <string name="settings_item_quality">Video &amp; Music Quality</string>
-    <string name="settings_item_quality_subtitle">Video resolution and music audio quality</string>
-    <string name="settings_item_content_display">Content Display</string>
-    <string name="settings_item_content_display_subtitle">Grid size, thumbnails, layout</string>
     <string name="settings_item_app_language">App Language</string>
     <string name="settings_item_app_language_subtitle">Use your device language or choose one manually</string>
-    <string name="settings_item_buffer">Buffer Settings</string>
     <string name="settings_item_buffer_subtitle">Configure video buffering behavior</string>
-    <string name="settings_item_downloads">Download Settings</string>
-    <string name="settings_item_downloads_subtitle">Performance, Storage, Threads</string>
-    <string name="settings_item_region">Trending Region</string>
-    <string name="settings_item_search_history">Search &amp; History</string>
-    <string name="settings_item_search_history_subtitle">Clear history, manage suggestions</string>
-    <string name="settings_item_time_management">Time Management</string>
-    <string name="settings_item_time_management_subtitle">Usage stats, Bedtime reminders</string>
-    <string name="settings_item_export_data">Export Data</string>
-    <string name="settings_item_export_data_subtitle">Backup your data</string>
-    <string name="settings_item_import_data">Import Data</string>
-    <string name="settings_item_import_data_subtitle">Restore from backup or import from other apps</string>
     <string name="settings_item_about_flow">About SoNara</string>
-    <string name="settings_item_about_flow_subtitle">Version, License, Contributors</string>
     <string name="settings_item_support">Support &amp; Donations</string>
     <string name="settings_item_support_subtitle">Help support the development of SoNara</string>
     <string name="settings_region_dialog_title">Select Region</string>
@@ -1088,61 +979,8 @@
     <string name="settings_export_failed">Export failed: %1$s</string>
     <!-- Appearance Screen -->
     <string name="appearance_title">Appearance</string>
-    <string name="appearance_subtitle">Personalize your SoNara experience</string>
-    <string name="appearance_current_theme">CURRENT THEME</string>
-    <string name="appearance_category_all">All</string>
-    <string name="appearance_category_light">Light</string>
-    <string name="appearance_category_dark">Dark</string>
-    <string name="appearance_category_custom">Custom</string>
-    <string name="appearance_category_special">Special</string>
-    <plurals name="appearance_themes_count_all">
-        <item quantity="one">%1$d theme</item>
-        <item quantity="other">%1$d themes</item>
-    </plurals>
-    <string name="appearance_applied_toast">Applied: %1$s</string>
-    <string name="appearance_customize_theme">Customize Theme</string>
-    <string name="appearance_customizer_title">Custom Theme Editor</string>
-    <string name="appearance_customizer_variant_title">%1$s custom theme</string>
-    <string name="appearance_customizer_subtitle">Adjust every Material 3 color role and preview changes instantly</string>
     <string name="appearance_customizer_format_hint">Hex format: #RRGGBB or #AARRGGBB</string>
-    <string name="appearance_customizer_reset">Reset</string>
     <string name="appearance_customizer_save">Save Theme</string>
-    <string name="appearance_role_primary">Primary</string>
-    <string name="appearance_role_on_primary">On Primary</string>
-    <string name="appearance_role_primary_container">Primary Container</string>
-    <string name="appearance_role_on_primary_container">On Primary Container</string>
-    <string name="appearance_role_inverse_primary">Inverse Primary</string>
-    <string name="appearance_role_secondary">Secondary</string>
-    <string name="appearance_role_on_secondary">On Secondary</string>
-    <string name="appearance_role_secondary_container">Secondary Container</string>
-    <string name="appearance_role_on_secondary_container">On Secondary Container</string>
-    <string name="appearance_role_tertiary">Tertiary</string>
-    <string name="appearance_role_on_tertiary">On Tertiary</string>
-    <string name="appearance_role_tertiary_container">Tertiary Container</string>
-    <string name="appearance_role_on_tertiary_container">On Tertiary Container</string>
-    <string name="appearance_role_background">Background</string>
-    <string name="appearance_role_on_background">On Background</string>
-    <string name="appearance_role_surface">Surface</string>
-    <string name="appearance_role_on_surface">On Surface</string>
-    <string name="appearance_role_surface_variant">Surface Variant</string>
-    <string name="appearance_role_on_surface_variant">On Surface Variant</string>
-    <string name="appearance_role_surface_tint">Surface Tint</string>
-    <string name="appearance_role_inverse_surface">Inverse Surface</string>
-    <string name="appearance_role_inverse_on_surface">Inverse On Surface</string>
-    <string name="appearance_role_error">Error</string>
-    <string name="appearance_role_on_error">On Error</string>
-    <string name="appearance_role_error_container">Error Container</string>
-    <string name="appearance_role_on_error_container">On Error Container</string>
-    <string name="appearance_role_outline">Outline</string>
-    <string name="appearance_role_outline_variant">Outline Variant</string>
-    <string name="appearance_role_scrim">Scrim</string>
-    <string name="appearance_role_surface_bright">Surface Bright</string>
-    <string name="appearance_role_surface_dim">Surface Dim</string>
-    <string name="appearance_role_surface_container_lowest">Surface Container Lowest</string>
-    <string name="appearance_role_surface_container_low">Surface Container Low</string>
-    <string name="appearance_role_surface_container">Surface Container</string>
-    <string name="appearance_role_surface_container_high">Surface Container High</string>
-    <string name="appearance_role_surface_container_highest">Surface Container Highest</string>
     <string name="appearance_variant_title">Theme style</string>
     <string name="appearance_variant_light">Light</string>
     <string name="appearance_variant_dark">Dark</string>
@@ -1152,14 +990,9 @@
     <string name="appearance_color_saturation">Saturation</string>
     <string name="appearance_color_brightness">Brightness</string>
     <string name="appearance_color_alpha">Opacity</string>
-    <string name="appearance_navigate_back">Navigate back</string>
-    <string name="appearance_selected">Selected</string>
-    <string name="appearance_system_defaults_title">System Default Themes</string>
-    <string name="appearance_system_defaults_subtitle">Choose which theme is used when your device switches between light and dark mode.</string>
     <string name="appearance_system_light_theme">Light mode theme</string>
     <string name="appearance_system_dark_theme">Dark mode theme</string>
     <!-- App Icon Picker -->
-    <string name="app_icon_picker_subtitle">Choose a launcher icon style. The change takes effect immediately and the launcher will briefly refresh.</string>
     <string name="app_icon_picker_warning">Changing the icon may remove SoNara from your home screen for a moment. Add it back from the app drawer if needed.</string>
     <string name="app_icon_apply_toast">Icon updated - your launcher will refresh</string>
     <string name="icon_name_flow_red">Flow Red</string>
@@ -1181,7 +1014,6 @@
     <string name="icon_name_expressive_pill">Pill</string>
     <!-- Player Appearance -->
     <string name="player_appearance_title">Player Appearance</string>
-    <string name="player_appearance_header">Customize Player Controls</string>
     <string name="player_appearance_style_title">Music Progress Bar Style</string>
     <string name="player_appearance_style_subtitle">Select the visual style of the seek bar</string>
     <string name="player_background_style_title">Music Player Background</string>
@@ -1236,8 +1068,6 @@
     <string name="remove_from_saved_shorts">Remove from Saved Shorts</string>
     <string name="shorts_showing_more_like_this">We\'ll show more like this</string>
     <string name="shorts_showing_less_like_this">Got it, showing less of this</string>
-    <string name="settings_item_player_appearance">Player Appearance</string>
-    <string name="settings_item_player_appearance_subtitle">Customize progress bar style</string>
     <string name="style_default">Expressive</string>
     <string name="style_thick">Thick</string>
     <string name="style_compact">Compact</string>
@@ -1245,8 +1075,6 @@
     <string name="style_squiggly">Squiggly</string>
     <string name="style_slim">Ultra Slim</string>
     <string name="player_appearance_gestures_header">Gestures</string>
-    <string name="player_appearance_swipe_gestures_title">Brightness &amp; Volume Gestures</string>
-    <string name="player_appearance_swipe_gestures_subtitle">Swipe left/right edge to adjust brightness and volume in fullscreen</string>
     <string name="player_appearance_brightness_gesture_title">Brightness Gesture</string>
     <string name="player_appearance_brightness_gesture_subtitle">Swipe the left edge in fullscreen to adjust brightness</string>
     <string name="player_appearance_remember_brightness_title">Remember Brightness</string>
@@ -1262,9 +1090,7 @@
     <string name="player_appearance_controls_while_loading_title">Controls While Loading</string>
     <string name="player_appearance_controls_while_loading_subtitle">Show controls before the video finishes loading</string>
     <string name="player_appearance_long_press_speed_title">Long-press Playback Speed</string>
-    <string name="player_appearance_long_press_speed_subtitle">Choose the temporary speed used while holding the player</string>
     <string name="player_appearance_long_press_speed_disabled">Disabled</string>
-    <string name="mini_player_header">Mini Player Customizations</string>
     <string name="mini_player_size">Mini Player Size</string>
     <string name="mini_player_small">Small</string>
     <string name="mini_player_large">Large</string>
@@ -1295,7 +1121,6 @@
     <string name="skip_button_subtitle">Show rewind/forward 10s buttons on the mini player</string>
     <string name="player_nav_btn_title">Show Next/Prev Buttons</string>
     <string name="player_nav_btn_subtitle">Show next and previous video buttons on the mini player</string>
-    <string name="player_appearance_fullscreen_header">Fullscreen</string>
     <string name="player_adaptive_size_title">Adaptive Player Size</string>
     <string name="player_adaptive_size_subtitle">Grow the player for taller videos. Off keeps it 16:9.</string>
     <string name="player_fullscreen_zoom_to_fill_title">Zoom to fill in fullscreen</string>
@@ -1371,17 +1196,9 @@
     <string name="lyrics_provider_youtube_hosts" translatable="false">music.youtube.com</string>
     <!-- Theme Names & Descriptions -->
     <string name="theme_name_system_default">System Default</string>
-    <string name="theme_desc_system_default">Follows your device between light and dark.</string>
     <string name="theme_name_material_you">Material You</string>
     <string name="theme_desc_material_you">Colours drawn from your wallpaper on Android 12 and newer.</string>
     <string name="theme_name_pure_light">Pure Light</string>
-    <string name="theme_desc_pure_light">Clean &amp; minimal</string>
-    <string name="theme_name_mint_fresh">Mint Fresh</string>
-    <string name="theme_desc_mint_fresh">A light palette with cool, refreshing mint accents.</string>
-    <string name="theme_name_rose_petal">Rose Petal</string>
-    <string name="theme_desc_rose_petal">A light palette with warm, gentle rose tones.</string>
-    <string name="theme_name_sky_blue">Sky Blue</string>
-    <string name="theme_desc_sky_blue">A light, airy palette with open sky blues.</string>
     <string name="theme_name_cream_paper">Cream Paper</string>
     <string name="theme_desc_cream_paper">Warm paper tones for cosy daytime reading.</string>
     <string name="theme_name_sonara">SoNara</string>
@@ -1389,43 +1206,21 @@
     <string name="theme_name_classic_dark">Flow Default</string>
     <string name="theme_desc_classic_dark">The Flow palette with the YouTube red accent.</string>
     <string name="theme_name_true_black">True Black</string>
-    <string name="theme_desc_true_black">Pure OLED</string>
     <string name="theme_name_monochrome">Monochrome</string>
     <string name="theme_desc_monochrome">A neutral, distraction-free palette with maximum clarity.</string>
     <string name="theme_name_custom">Custom</string>
-    <string name="theme_desc_custom">Your own palette, with every colour editable.</string>
-    <string name="theme_name_midnight">Midnight</string>
-    <string name="theme_desc_midnight">Deep, focused blacks for late-night viewing.</string>
     <string name="theme_name_deep_ocean">Deep Ocean</string>
     <string name="theme_desc_deep_ocean">Calm blues drawn from deep water.</string>
-    <string name="theme_name_forest">Forest</string>
-    <string name="theme_desc_forest">Natural greens with grounded surfaces.</string>
     <string name="theme_name_lavender">Lavender</string>
     <string name="theme_desc_lavender">Calm violet tones with gentle contrast.</string>
-    <string name="theme_name_sunset">Sunset</string>
-    <string name="theme_desc_sunset">Warm, vibrant oranges for the evening.</string>
-    <string name="theme_name_nebula">Nebula</string>
-    <string name="theme_desc_nebula">Bold cosmic purples with deep surfaces.</string>
-    <string name="theme_name_rose_gold">Rose Gold</string>
-    <string name="theme_desc_rose_gold">Elegant rose-gold accents on warm darks.</string>
-    <string name="theme_name_arctic">Arctic</string>
-    <string name="theme_desc_arctic">Crisp icy blues with clear contrast.</string>
-    <string name="theme_name_mint_night">Mint Night</string>
-    <string name="theme_desc_mint_night">Cool mint accents on a quiet dark base.</string>
-    <string name="theme_name_crimson">Crimson</string>
-    <string name="theme_desc_crimson">A bold, powerful red on deep darks.</string>
     <string name="theme_name_cosmic_void">Cosmic Void</string>
     <string name="theme_desc_cosmic_void">Near-black depths with electric violet.</string>
-    <string name="theme_name_solar_flare">Solar Flare</string>
-    <string name="theme_desc_solar_flare">Blazing golds and ambers on dark gold.</string>
     <string name="theme_name_cyberpunk">Cyberpunk</string>
     <string name="theme_desc_cyberpunk">Neon magenta and cyan for a future city.</string>
     <string name="theme_name_royal_gold">Royal Gold</string>
     <string name="theme_desc_royal_gold">Rich, prestigious golds on deep darks.</string>
     <string name="theme_name_nordic">Nord</string>
     <string name="theme_desc_nordic">An arctic, north-bluish palette.</string>
-    <string name="theme_name_espresso">Espresso</string>
-    <string name="theme_desc_espresso">Rich, warm coffee browns.</string>
     <string name="theme_name_gunmetal">Gunmetal</string>
     <string name="theme_desc_gunmetal">Industrial greys with a cool metal edge.</string>
     <string name="theme_name_catppuccin" translatable="false">Catppuccin</string>
@@ -1461,9 +1256,6 @@
     <string name="theme_desc_caffeine">Coffee tones balanced with cream and espresso.</string>
     <string name="theme_desc_claude">Warm clay accents on paper-like surfaces.</string>
     <!-- Content Settings -->
-    <string name="content_settings_title">Content Settings</string>
-    <string name="content_settings_header_display">Display</string>
-    <string name="content_settings_header_home_layout">Home Layout</string>
     <string name="content_settings_home_layout_title">Home Display Mode</string>
     <string name="content_settings_home_layout_subtitle">Other feeds follow it until you switch theirs</string>
     <string name="content_settings_home_columns_title">Cards per row</string>
@@ -1471,24 +1263,14 @@
     <string name="content_settings_home_columns_auto">Auto</string>
     <string name="content_settings_layout_grid">Grid</string>
     <string name="content_settings_layout_list">List</string>
-    <string name="content_settings_grid_size_title">Grid Item Size</string>
-    <string name="content_settings_grid_size_subtitle">Controls the size of album art and content cards</string>
     <string name="content_settings_grid_big_title">Big</string>
-    <string name="content_settings_grid_big_desc">Larger thumbnails</string>
     <string name="content_settings_grid_small_title">Small</string>
-    <string name="content_settings_grid_small_desc">Compact view</string>
-    <string name="content_settings_header_preview">Preview</string>
-    <string name="content_settings_preview_album_art">Album Art Preview</string>
-    <string name="content_settings_preview_big">Big - 128dp thumbnails</string>
-    <string name="content_settings_preview_small">Small - 104dp thumbnails</string>
-    <string name="content_settings_dynamic_components">Dynamic Components</string>
     <string name="settings_show_related_videos_title">Show related videos</string>
     <string name="settings_show_related_videos_subtitle">Display related videos below the video player</string>
     <string name="settings_related_collections_title">Playlists and Shorts in related</string>
     <string name="settings_related_collections_subtitle">Show playlists, Mixes and Shorts among related videos</string>
     <string name="settings_keywords_related_collections">mix, mixes, playlist, shorts, shelf, up next</string>
     <!-- Home Feed -->
-    <string name="content_settings_header_home_feed">Home Feed</string>
     <string name="content_settings_home_feed_title">Enable Home Feed</string>
     <string name="content_settings_home_feed_subtitle">Show recommendations on Home</string>
     <string name="content_settings_home_reselect_refresh_title">Refresh Home when reselected</string>
@@ -1510,13 +1292,10 @@
     <string name="content_settings_home_feed_disabled_title">Home Feed Disabled</string>
     <string name="content_settings_home_feed_disabled_body">Personalized recommendations are turned off. You can re-enable this in Content Settings.</string>
     <!-- Video Player Related Card Style -->
-    <string name="content_settings_header_player">Video Player</string>
     <string name="content_settings_related_card_style_title">Related Video Card Style</string>
     <string name="content_settings_related_card_style_subtitle">Choose how related videos appear in the player panel</string>
     <string name="content_settings_related_card_compact">Compact</string>
-    <string name="content_settings_related_card_compact_desc">Thumbnail and info side by side</string>
     <string name="content_settings_related_card_full_width">Full Width</string>
-    <string name="content_settings_related_card_full_width_desc">Large thumbnail with title below</string>
     <string name="content_settings_video_title_lines_title">Video Title Lines</string>
     <string name="content_settings_video_title_lines_subtitle">How many lines to show for video titles in the player</string>
     <string name="settings_hashtags_above_title">Hashtags above the title</string>
@@ -1569,7 +1348,6 @@
     <string name="content_settings_hide_watched_shorts_subtitle">Keep Shorts you finished out of shelves and the Shorts feed</string>
     <string name="content_settings_hide_watched_suggestions_title">Hide watched videos from suggestions</string>
     <string name="content_settings_hide_watched_suggestions_subtitle">Keep them out of Up next and autoplay</string>
-    <string name="content_settings_header_content_components">Content Components</string>
     <string name="content_settings_restored_music_mini_player_title">Show restored music mini player</string>
     <string name="content_settings_restored_music_mini_player_subtitle">Show your last music session after it\'s restored</string>
     <string name="settings_open_music_player_on_play_title">Open the full player for new songs</string>
@@ -1600,7 +1378,6 @@
     <string name="content_settings_shorts_player_prompt_title">Shorts player suggestion</string>
     <string name="content_settings_shorts_player_prompt_subtitle">Ask before opening videos under 2 minutes as Shorts</string>
     <string name="categories_region_picker_desc">Change trending region (current: %1$s)</string>
-    <string name="content_settings_header_nav_tabs">Navigation Tabs</string>
     <string name="settings_home_nav_tab_title">Home tab</string>
     <string name="settings_home_nav_tab_subtitle">Show Home in the navigation bar</string>
     <string name="content_settings_comments_enabled_title">Comments</string>
@@ -1678,8 +1455,6 @@
     <string name="category_fashion">Fashion</string>
     <string name="categories_chart_source">YouTube Music charts</string>
     <string name="categories_rate_limited">YouTube is limiting requests right now. Try again in a few minutes.</string>
-    <string name="categories_shelf_see_all">See all</string>
-    <string name="categories_shelf_back">Back to all shelves</string>
     <string name="settings_continue_watching_title">Continue Watching shelf</string>
     <string name="settings_continue_watching_subtitle">Show a shelf of in-progress videos on the home screen.</string>
     <string name="continue_watching_title">Continue Watching</string>
@@ -1696,7 +1471,6 @@
     <string name="player_settings_audio_bar_tap_video_detail">Opens the player and plays the video</string>
     <string name="player_mini_player_continue_watching_label">Continue watching</string>
     <!-- Player Settings -->
-    <string name="player_settings_title">Player Settings</string>
     <string name="proxy_settings_title">Proxy Settings</string>
     <string name="proxy_settings_description">Route remote traffic through an HTTP or SOCKS5 proxy. Casting and local devices stay direct.</string>
     <string name="proxy_settings_enabled">Enable Proxy</string>
@@ -1775,17 +1549,13 @@
     <string name="player_settings_custom_speeds_title">Custom Playback Speeds</string>
     <string name="player_settings_custom_speeds_subtitle">Set your own speed presets for the player</string>
     <string name="player_settings_custom_speeds_header">Speed Presets</string>
-    <string name="player_settings_custom_speeds_add_hint">e.g. 1.35</string>
     <string name="player_settings_custom_speeds_input_error">Enter a valid speed between 0.1 and 10.0</string>
     <string name="player_settings_custom_speeds_empty">No presets added. Add one below.</string>
-    <string name="player_settings_custom_speeds_add">Add preset</string>
     <string name="player_settings_custom_speeds_remove">Remove</string>
     <string name="player_settings_speed_slider_title">Speed Slider Mode</string>
     <string name="player_settings_speed_slider_subtitle">Use a continuous slider to set any playback speed</string>
     <string name="speed_slider_decrease">Decrease speed</string>
     <string name="speed_slider_increase">Increase speed</string>
-    <string name="speed_slider_reset">Reset to 1×</string>
-    <string name="speed_slider_apply">Apply</string>
     <string name="playback_speed_multiplier">%1$s×</string>
     <string name="playback_speed_multiplier_precise">%1$.2f×</string>
     <string name="player_settings_normalize_volume">Normalize volume</string>
@@ -1829,11 +1599,7 @@
     <string name="global_loop">Global Video Loop</string>
     <string name="global_loop_subtitle">Loop all videos by default</string>
     <!-- SponsorBlock per-category segment actions (Player Appearance) -->
-    <string name="sb_settings_title">SponsorBlock, DeArrow &amp; RYD</string>
-    <string name="sb_settings_subtitle">Segment actions, DeArrow controls, and dislike count settings</string>
-    <string name="sb_settings_general_header">General</string>
     <string name="sb_segments_header">SponsorBlock Segment Actions</string>
-    <string name="sb_contribute_header">Contribute to SponsorBlock</string>
     <string name="sb_contribute_toggle_title">Contribute to SponsorBlock</string>
     <string name="sb_contribute_toggle_subtitle">Show a button in the player to submit new segments</string>
     <string name="sb_user_id_title">SponsorBlock User ID</string>
@@ -1902,10 +1668,6 @@
     <!-- Misc -->
     <string name="btn_save">Save</string>
     <string name="btn_cancel">Cancel</string>
-    <string name="player_settings_show_pip">Show PiP Button</string>
-    <string name="player_settings_show_pip_subtitle">Show manual PiP button in player controls</string>
-    <string name="player_settings_header_video">Video</string>
-    <string name="player_settings_header_audio">Audio</string>
     <string name="player_settings_play_during_calls">Play During Calls</string>
     <string name="player_settings_play_during_calls_subtitle">Keep playing during phone and app calls</string>
     <string name="player_settings_audio_language">Preferred Audio Language</string>
@@ -1920,7 +1682,6 @@
     <string name="player_settings_subtitle_language_none_desc">Use the first caption track the video offers</string>
     <string name="player_settings_auto_enable_subtitles">Turn Captions On Automatically</string>
     <string name="player_settings_auto_enable_subtitles_subtitle">Turn on captions in your preferred language</string>
-    <string name="player_settings_video_codec">Default Video Codec</string>
     <string name="quality_codec_av1_no_hardware">%1$s. No hardware AV1 here, so another codec plays</string>
     <string name="player_settings_video_codec_dialog_title">Default Video Codec</string>
     <string name="player_settings_video_codec_dialog_body">The codec SoNara picks first. You can still choose any codec from the quality menu. H.264 plays smoothest on most devices. AV1 and VP9 use less data but need more power.</string>
@@ -1930,7 +1691,6 @@
     <string name="player_settings_video_codec_fallback_dialog_body">Used when a video isn\'t available in your preferred codec. Automatic usually picks H.264.</string>
     <string name="player_settings_video_codec_fallback_auto_desc">Let the app choose (prefers H.264)</string>
     <!-- Player Gestures -->
-    <string name="player_settings_header_gestures">Gestures</string>
     <string name="player_settings_double_tap_seek">Double-Tap Seek Duration</string>
     <plurals name="player_settings_double_tap_seek_subtitle">
         <item quantity="one">%1$d second per side double-tap</item>
@@ -1971,8 +1731,6 @@
     <!-- Video and Music Quality Settings -->
     <string name="video_quality_title">Video Quality</string>
     <string name="video_quality_warning">Higher quality uses more data</string>
-    <string name="video_quality_wifi_header">Wi-Fi Quality</string>
-    <string name="video_quality_cellular_header">Cellular Quality</string>
     <string name="music_quality_header">Music Audio Quality</string>
     <string name="music_quality_auto">Auto</string>
     <string name="music_quality_high">High</string>
@@ -2011,13 +1769,7 @@
     <string name="disk_read_ahead_whole_video">Whole video</string>
     <string name="disk_read_ahead_unmetered_only">Only on Wi-Fi</string>
     <string name="disk_read_ahead_unmetered_only_summary">Not on mobile data or metered networks</string>
-    <string name="buffer_switch_to_custom">Switch to \'Custom\' to enable sliders.</string>
-    <string name="buffer_label_min">Min Buffer: %1$ds</string>
-    <string name="buffer_label_max">Max Buffer: %1$ds</string>
-    <string name="buffer_label_playback">Start Playback: %1$ds</string>
-    <string name="buffer_label_rebuffer">Resume after Rebuffer: %1$ds</string>
     <!-- Cache Size Settings -->
-    <string name="cache_size_header">Media Cache Size</string>
     <string name="cache_size_desc">Cached songs also play offline. Applies after a restart.</string>
     <string name="cache_size_100mb">100 MB</string>
     <string name="cache_size_200mb">200 MB</string>
@@ -2056,55 +1808,25 @@
     <string name="back">Back</string>
     <string name="btn_close">Close</string>
     <!-- Shorts Screen -->
-    <string name="loading_shorts">Loading shorts…</string>
     <string name="error_short_load">An error occurred</string>
-    <string name="speed_2x">2x Speed</string>
     <string name="cd_liked">Liked</string>
     <string name="cd_pause">Pause</string>
     <string name="cd_play">Play</string>
     <string name="cd_more_options">More Options</string>
     <string name="cd_short_watched">Watched</string>
-    <string name="shorts_original_sound">Original Sound - %1$s</string>
     <string name="shorts_linked_video">Related video</string>
-    <string name="view_count_billion_suffix">B</string>
-    <string name="view_count_million_suffix">M</string>
-    <string name="view_count_thousand_suffix">K</string>
     <string name="action_like">Like</string>
-    <string name="action_dislike">Dislike</string>
     <string name="action_comments">Comments</string>
     <string name="action_save">Save</string>
     <string name="action_share">Share</string>
-    <string name="action_description">Description</string>
     <string name="action_subscribe">Subscribe</string>
-    <string name="action_search">Search</string>
     <!-- User Preferences Screen -->
-    <string name="content_preferences_title">Content Preferences</string>
-    <string name="content_preferences_subtitle">Customize what you see</string>
-    <string name="interests_tab">Interests</string>
-    <string name="blocked_tab">Blocked</string>
-    <plurals name="topics_count_template">
-        <item quantity="one">%1$d topic</item>
-        <item quantity="other">%1$d topics</item>
-    </plurals>
-    <string name="your_interests_title">Your Interests</string>
     <string name="your_interests_desc">Pick topics to shape your recommendations.</string>
-    <string name="currently_following">Currently Following</string>
-    <string name="tap_to_remove">Tap to remove</string>
-    <string name="add_topics">Add Topics</string>
-    <string name="browse_by_category">Browse by category</string>
-    <string name="hidden_content_title">Hidden Content</string>
     <string name="hidden_content_desc">Videos about these topics won\'t be recommended. You can also tap Not interested on any video.</string>
     <string name="block_topic_title">Block a Topic</string>
-    <string name="enter_keywords_to_hide">Enter keywords to hide</string>
     <string name="block_topic_placeholder">e.g., makeup, fortnite, asmr</string>
-    <string name="desc_add_topic">Add topic</string>
     <string name="quick_add">Quick Add</string>
-    <string name="common_topics_to_block">Common topics to block</string>
     <string name="currently_blocked">Currently Blocked</string>
-    <plurals name="topics_blocked_count_plural">
-        <item quantity="one">%1$d topic</item>
-        <item quantity="other">%1$d topics</item>
-    </plurals>
     <string name="desc_remove_topic">Remove %1$s</string>
     <string name="desc_unblock_topic">Unblock %1$s</string>
     <plurals name="selected_count_template">
@@ -2112,34 +1834,22 @@
         <item quantity="other">%1$d selected</item>
     </plurals>
     <string name="select_videos">Select</string>
-    <string name="cancel_selection">Cancel selection</string>
     <string name="select_all">Select all</string>
     <string name="deselect_all">Deselect all</string>
-    <string name="delete_selected">Delete selected</string>
     <!-- Time Management Screen -->
-    <string name="time_management_title">Time management</string>
-    <string name="time_management_subtitle">Track and control your screen time</string>
     <string name="stats_disclaimer">Based on your watch history in SoNara. Actual use may differ.</string>
     <string name="tools_to_manage_time">Tools to manage your time</string>
-    <string name="remind_bedtime">Remind me when it\'s bedtime</string>
-    <string name="start_time">Start time</string>
-    <string name="end_time">End time</string>
     <string name="bedtime_notification_note">A notification will be sent at start time.</string>
-    <string name="remind_break">Remind me to take a break</string>
     <string name="reminder_frequency">Reminder frequency</string>
     <plurals name="every_min_template">
         <item quantity="one">Every %1$d min</item>
         <item quantity="other">Every %1$d min</item>
     </plurals>
-    <string name="stats_today">Today</string>
-    <string name="stats_last_7_days">Last 7 days</string>
     <string name="frequency_dialog_title">Frequency</string>
     <plurals name="every_minutes_template">
         <item quantity="one">Every %1$d minute</item>
         <item quantity="other">Every %1$d minutes</item>
     </plurals>
-    <string name="this_week">This Week</string>
-    <string name="total_hours_template">Total: %s hours</string>
     <string name="no_watch_data">No watch data yet</string>
     <string name="bedtime_reminder_title">Bedtime Reminder</string>
     <string name="bedtime_reminder_subtitle">Get notified when it\'s time to sleep</string>
@@ -2164,19 +1874,12 @@
     <string name="times_up_keep_watching">Keep watching</string>
     <string name="times_up_keep_watching_wait">Keep watching in %1$d s</string>
     <string name="times_up_keep_watching_note">Keep watching adds 15 minutes.</string>
-    <string name="sleep_window">Sleep window:</string>
     <string name="frequency_description">How often to remind you</string>
-    <string name="tools_subtitle">Set reminders to balance your viewing habits</string>
     <string name="bedtime_start_title">Bedtime Start</string>
     <string name="bedtime_end_title">Wake Up Time</string>
     <string name="confirm">Confirm</string>
     <!-- Sleep Timer -->
     <string name="sleep_timer">Sleep Timer</string>
-    <string name="sleep_timer_duration">Duration</string>
-    <plurals name="sleep_timer_minutes">
-        <item quantity="one">%1$d min</item>
-        <item quantity="other">%1$d min</item>
-    </plurals>
     <string name="sleep_timer_min_label">5 min</string>
     <string name="sleep_timer_max_label">120 min</string>
     <string name="sleep_timer_custom_label">Custom time</string>
@@ -2188,7 +1891,6 @@
     <string name="sleep_timer_end_of_media">End of current song</string>
     <string name="sleep_timer_reset">Reset</string>
     <string name="sleep_timer_cancel_timer">Cancel Timer</string>
-    <string name="sleep_timer_active_label">Sleep timer active</string>
     <string name="sleep_timer_close_app">Close app when timer ends</string>
     <string name="sleep_timer_close_app_desc">Exit app to preserve battery</string>
     <string name="sleep_timer_will_close_app">App will close when timer ends</string>
@@ -2229,24 +1931,15 @@
     <string name="period_three_months">3 months</string>
     <string name="period_six_months">6 months</string>
     <string name="period_one_year">1 year</string>
-    <plurals name="days_count_template">
-        <item quantity="one">%1$d day</item>
-        <item quantity="other">%1$d days</item>
-    </plurals>
     <!-- Import Data Screen -->
-    <string name="import_data_title">Import Data</string>
     <string name="import_flow_backup_success">Flow backup imported successfully</string>
     <string name="import_flow_backup_failed_template">Failed to import Flow backup: %1$s</string>
-    <string name="import_newpipe_failed_template">Failed to import NewPipe backup: %1$s</string>
-    <string name="import_youtube_failed_template">Failed to import YouTube backup: %1$s</string>
     <string name="import_flow_backup_item_title">Import Flow Backup</string>
     <string name="import_flow_backup_desc">Restore your history, settings, and subscriptions from a Flow backup file.</string>
     <string name="import_from_newpipe">Import from NewPipe</string>
     <string name="import_from_newpipe_desc">Import subscriptions from a NewPipe export file (JSON).</string>
     <string name="import_from_libretube">Import from LibreTube</string>
     <string name="import_from_libretube_desc">Import subscriptions from a LibreTube backup file (JSON).</string>
-    <string name="import_playlists_section_title">Playlists</string>
-    <string name="import_playlists_section_subtitle">Import video playlists from other apps</string>
     <string name="import_newpipe_playlists">Import NewPipe Playlists</string>
     <string name="import_newpipe_playlists_desc">Import your NewPipe local playlists from a backup ZIP file.</string>
     <string name="import_libretube_playlists">Import LibreTube Playlists</string>
@@ -2254,8 +1947,6 @@
     <string name="import_yt_takeout_all">Import from Google Takeout</string>
     <string name="import_yt_takeout_all_desc">Subscriptions, history, searches, playlists, likes and your YouTube Music library from Google Takeout. Pick every ZIP of the export.</string>
     <!-- Music Apps Import -->
-    <string name="import_music_apps_section_title">Music Apps</string>
-    <string name="import_music_apps_section_subtitle">Import your music library from other players</string>
     <string name="import_from_metrolist">Import from Metrolist</string>
     <string name="import_from_metrolist_desc">Import music playlists from a Metrolist backup file (.zip). Playlists appear in your Music Library.</string>
     <string name="settings_backup_source_spotify">Spotify</string>
@@ -2292,15 +1983,11 @@
     <string name="import_label_newpipe_playlists">NewPipe playlists</string>
     <string name="import_label_libretube_playlists">LibreTube playlists</string>
     <string name="import_label_youtube_takeout">YouTube Takeout</string>
-    <string name="import_subscriptions_section_title">Subs</string>
-    <string name="import_history_section_title">History</string>
     <string name="import_freetube_history">Import FreeTube History</string>
     <string name="import_freetube_history_desc">Import your watch history from a FreeTube export JSON file.</string>
     <string name="import_newpipe_history">Import NewPipe History</string>
     <string name="import_newpipe_history_desc">Import your watch history from a NewPipe backup ZIP or newpipe.db file.</string>
     <!-- YouTube Data Import (Watch History & Playlists) -->
-    <string name="import_yt_data_section_title">YouTube Data</string>
-    <string name="import_yt_data_section_subtitle">Import additional data from YouTube Takeout</string>
     <string name="import_yt_watch_history">Import Watch History</string>
     <string name="import_yt_watch_history_desc">Import your watch history from YouTube Takeout (watch-history.html).</string>
     <string name="import_yt_likes">Import Likes</string>
@@ -2344,17 +2031,13 @@
     <string name="import_yt_watch_later_desc">Import a YouTube Takeout CSV straight into your Watch Later list, whatever the file is named.</string>
     <string name="import_yt_music_playlist">Import YouTube Music Playlist</string>
     <string name="import_yt_music_playlist_desc">Import a music playlist from YouTube Music Takeout CSV. Appears under Music Playlists.</string>
-    <string name="import_yt_history_failed_template">Failed to import watch history: %1$s</string>
     <plurals name="import_yt_playlist_success_template">
         <item quantity="one">Imported playlist “%1$s” with %2$d video</item>
         <item quantity="other">Imported playlist “%1$s” with %2$d videos</item>
     </plurals>
     <string name="import_yt_playlist_failed_template">Failed to import playlist: %1$s</string>
-    <string name="import_yt_history_empty_error">No watch history entries found in this file. Make sure it is a YouTube Takeout watch-history.html file.</string>
     <string name="import_yt_playlist_empty_error">No videos found in this CSV. Make sure it is a YouTube Takeout playlist CSV file.</string>
     <!-- Download Settings Screen -->
-    <string name="download_settings_title">Download Settings</string>
-    <string name="permissions_header">Permissions</string>
     <string name="files_access_title">Files access</string>
     <string name="files_access_granted_subtitle">Allowed</string>
     <string name="files_access_denied_subtitle">Tap to allow, so every download is listed</string>
@@ -2362,39 +2045,23 @@
     <string name="media_access_granted_subtitle">Granted</string>
     <string name="media_access_denied_subtitle">Tap to allow</string>
     <string name="audio_access_title">Music &amp; audio access</string>
-    <string name="audio_access_granted_subtitle">Granted</string>
     <string name="audio_access_denied_subtitle">Tap to allow</string>
     <string name="storage_header">Storage</string>
     <string name="internal_storage_label">Internal Storage</string>
-    <string name="free_space_template">%1$s free</string>
-    <string name="total_space_template">Total: %1$s</string>
-    <string name="location_label">Location</string>
     <string name="video_download_location_label">Video download location</string>
     <string name="music_download_location_label">Music download location</string>
     <string name="music_download_location_summary">Songs and audio-only downloads</string>
-    <string name="internal_app_storage_label">Internal App Storage</string>
-    <string name="preferences_header">Preferences</string>
-    <string name="default_video_quality_label">Default Video Quality</string>
     <string name="default_download_codec_label">Default Download Codec</string>
     <string name="default_download_codec_auto_subtitle">Uses your last choice or the current video\'s codec</string>
     <string name="download_over_wifi_only">Download over Wi-Fi only</string>
     <string name="reduce_data_usage_subtitle">Reduce data usage</string>
     <string name="performance_header">Performance</string>
-    <string name="parallel_downloading_title">Parallel Downloading</string>
-    <string name="parallel_downloading_subtitle">Download files in multiple chunks for max speed.</string>
     <string name="concurrent_threads_title">Connections per file</string>
     <string name="concurrent_downloads_title">Downloads at once</string>
     <string name="concurrent_downloads_summary">How many files download at the same time</string>
-    <plurals name="threads_per_download_template">
-        <item quantity="one">%1$d thread per download</item>
-        <item quantity="other">%1$d threads per download</item>
-    </plurals>
     <string name="performance_optimization_note">More at once can be faster but uses more battery and heat.</string>
     <string name="location_dialog_subtitle">Choose where downloaded files are saved on your device.</string>
-    <string name="location_preset_header">Preset Locations</string>
-    <string name="location_custom_header">Custom Location</string>
     <string name="location_downloads_label">Downloads / Flow</string>
-    <string name="location_movies_label">Movies / Flow</string>
     <string name="location_internal_app_label">Internal App Storage</string>
     <string name="location_internal_app_desc">Private to SoNara. Removed if you uninstall.</string>
     <string name="location_custom_saf_label">Browse…</string>
@@ -2406,13 +2073,6 @@
     <string name="location_manual_dialog_title">Custom Download Path</string>
     <string name="location_manual_hint">/storage/emulated/0/…</string>
     <string name="location_manual_confirm">Save</string>
-    <string name="location_badge_recommended">Recommended</string>
-    <string name="location_badge_active">Active</string>
-    <string name="select_threads_count_desc">Select threads count (1-8):</string>
-    <plurals name="threads_count_label">
-        <item quantity="one">%1$d thread</item>
-        <item quantity="other">%1$d threads</item>
-    </plurals>
     <!-- Donations Screen -->
     <string name="support_donations_title">Support &amp; Donations</string>
     <string name="support_flow_dev_title">Support SoNara Development</string>
@@ -2437,7 +2097,6 @@
     <string name="about_creator_name" translatable="false">fuckyoustan</string>
     <string name="about_original_creator_name" translatable="false">A-EDev</string>
     <string name="about_original_creator_role">Creator of Flow</string>
-    <string name="section_other">Other</string>
     <string name="about_website">Website</string>
     <string name="about_website_address">Kode sumber SoNara</string>
     <string name="about_telegram">Telegram</string>
@@ -2452,35 +2111,17 @@
     <string name="about_changelog">Changelog</string>
     <string name="whats_new_in_flow">What\'s new in SoNara</string>
     <string name="about_device_info">Device Info</string>
-    <string name="gnu_license_full_title">GNU General Public License</string>
     <string name="loading_ellipsis">Loading...</string>
-    <string name="error_license_load">Could not load license file.</string>
     <string name="no_changelog_found_message">No changelog found.</string>
-    <string name="error_changelog_load">Could not load changelog file.</string>
-    <string name="app_logo_desc">App Logo</string>
     <string name="v_version_template">v%1$s (%2$s)</string>
-    <string name="manufacturer_label">Manufacturer: %1$s</string>
-    <string name="model_label">Model: %1$s</string>
-    <string name="board_label">Board: %1$s</string>
-    <string name="arch_label">Arch: %1$s</string>
-    <string name="android_sdk_label">Android SDK: %1$s</string>
-    <string name="os_label">OS: Android %1$s</string>
-    <string name="density_label">Density: %1$s</string>
-    <string name="about_title">About</string>
     <string name="section_app">App</string>
     <string name="section_contact">Contact</string>
     <string name="section_legal">Legal</string>
     <string name="section_device">Device</string>
-    <string name="donate_item_title">Donate</string>
-    <string name="support_dev_subtitle">Support development</string>
-    <string name="btn_ok">OK</string>
     <string name="btn_copy">Copy</string>
     <string name="github_label">GitHub</string>
     <!-- Playlists & Playlist Details -->
     <string name="new_playlist_button">New Playlist</string>
-    <string name="your_playlists_header">Your Playlists</string>
-    <string name="saved_playlists_header">Saved Playlists</string>
-    <string name="create_playlist_empty_desc">Create your first playlist to organize your favorite videos</string>
     <string name="my_playlist_placeholder">My Playlist</string>
     <string name="add_description_placeholder">Add a description...</string>
     <string name="edit_playlist_action">Edit playlist</string>
@@ -2488,12 +2129,10 @@
     <string name="remove_from_playlist_action">Remove from playlist</string>
     <string name="playlist_empty_title">This playlist is empty</string>
     <string name="playlist_empty_desc">Add videos from the video player\nto build your playlist</string>
-    <string name="playlist_downloading_template">Downloading: %1$s</string>
     <string name="playlist_downloads_queued">Queued %1$d/%2$d downloads</string>
     <string name="playlist_download_queue_empty">Could not queue any downloads from this playlist</string>
     <string name="delete_playlist_dialog_title">Delete playlist?</string>
     <string name="delete_playlist_dialog_text">This will permanently delete \'%1$s\' and all its videos.</string>
-    <string name="playlist_sort_options">Playlist sort options</string>
     <string name="playlist_sort_manual">Manual</string>
     <string name="playlist_sort_date_added_newest">Date added (newest)</string>
     <string name="playlist_sort_date_added_oldest">Date added (oldest)</string>
@@ -2507,9 +2146,6 @@
     <string name="remove_selected_playlist_text">They will be removed from this playlist.</string>
     <string name="remove_selected_watch_later_text">They will be removed from Watch later.</string>
     <!-- Onboarding -->
-    <string name="welcome_to_flow">Welcome to SoNara</string>
-    <string name="onboarding_subtitle">Tell us what you\'re interested in</string>
-    <string name="onboarding_instructions">Select at least 3 topics to personalize your experience</string>
     <string name="onboarding_interests_title">What do you enjoy?</string>
     <string name="onboarding_interests_hint">Pick at least %1$d topics to personalise your feed. %2$d more to go.</string>
     <string name="onboarding_interests_ready">Great selection. You can always update this later in settings.</string>
@@ -2523,8 +2159,6 @@
         <item quantity="other">%1$d channels added</item>
     </plurals>
     <string name="onboarding_channels_subscribers">%1$s subscribers</string>
-    <string name="onboarding_channels_subscribed">Subscribed</string>
-    <string name="onboarding_channels_subscribe">Subscribe</string>
     <string name="onboarding_channels_results_header">Channels</string>
     <string name="onboarding_import_title">Import your data</string>
     <string name="onboarding_import_subtitle">Bring your subscriptions and history from other apps. Everything is optional.</string>
@@ -2539,10 +2173,6 @@
         <item quantity="other">Master backup restored. %1$s are restored the next time you open them.</item>
     </plurals>
     <string name="master_restore_too_many">This backup would make more than %1$d profiles. Delete a profile, then try again.</string>
-    <string name="onboarding_backup_restore_section">Backup &amp; Restore</string>
-    <string name="onboarding_topic_selected">Selected</string>
-    <string name="onboarding_topic_not_selected">Not selected</string>
-    <string name="onboarding_import_failed_template">Import failed: %1$s</string>
     <string name="onboarding_step_interests">Interests</string>
     <string name="onboarding_step_channels">Channels</string>
     <string name="onboarding_step_import">Import</string>
@@ -2554,11 +2184,7 @@
         <item quantity="one">%d import</item>
         <item quantity="other">%d imports</item>
     </plurals>
-    <string name="onboarding_imported_count">Imported %1$d %2$s</string>
-    <string name="onboarding_imported">%1$s imported</string>
     <string name="onboarding_btn_skip">Skip</string>
-    <string name="onboarding_btn_finish">Finish</string>
-    <string name="btn_skip_for_now">Skip for now</string>
     <string name="onboarding_btn_continue">Continue</string>
     <string name="onboarding_btn_back">Back</string>
     <string name="onboarding_step_alerts">Alerts</string>
@@ -2596,8 +2222,6 @@
         <item quantity="one">%d import</item>
         <item quantity="other">%d imports</item>
     </plurals>
-    <string name="cd_collapse_category">Collapse</string>
-    <string name="cd_expand_category">Expand</string>
     <!-- Categories -->
     <string name="category_gaming">Gaming</string>
     <string name="category_music">Music</string>
@@ -2610,18 +2234,7 @@
     <string name="category_science_nature">Science &amp; Nature</string>
     <string name="category_news_current_events">News &amp; Current Events</string>
     <!-- Flow Personality Screen -->
-    <string name="flow_control_center">Flow Control Center</string>
     <string name="action_refresh">Refresh</string>
-    <string name="loading_neural_matrix">Loading Neural Matrix...</string>
-    <string name="neural_interest_map_subtitle">Your neural interest map</string>
-    <string name="cognitive_fingerprint">Cognitive Fingerprint</string>
-    <string name="content_dna_subtitle">Your content DNA</string>
-    <string name="topic_weights">Topic Weights</string>
-    <string name="topic_weights_subtitle">Full transparency on what drives your feed</string>
-    <string name="temporal_patterns">Temporal Patterns</string>
-    <string name="temporal_patterns_subtitle">How your interests shift by time of day</string>
-    <string name="channel_memory">Channel Memory</string>
-    <string name="channel_memory_subtitle">Implicit feedback from your viewing history</string>
     <string name="persona_initiate_title">The Initiate</string>
     <string name="persona_initiate_description">Just getting started. Your profile is still forming.</string>
     <string name="persona_audiophile_title">The Audiophile</string>
@@ -2642,31 +2255,13 @@
     <string name="persona_specialist_description">Laser-focused on a few niches. You know what you like.</string>
     <string name="persona_explorer_title">The Explorer</string>
     <string name="persona_explorer_description">Chaotic and beautiful. A bit of everything.</string>
-    <string name="channel_memory_empty">No channels in memory.</string>
-    <string name="algorithm_insights">Algorithm Insights</string>
-    <string name="algorithm_insights_subtitle">Under the hood</string>
-    <string name="filters_title">Filters</string>
-    <string name="blocked_topics_channels_subtitle">Blocked topics and channels</string>
-    <string name="reset_neural_profile_title">Reset Neural Profile?</string>
-    <string name="reset_neural_profile_body">This will permanently erase:\n\n• All learned preferences\n• Long-term personality vector\n• Time-context patterns\n• Channel affinity scores\n\nYour feed will return to a cold-start state.</string>
-    <string name="erase_everything">Erase Everything</string>
-    <string name="stats_interactions">Interactions</string>
-    <string name="stats_topics">Topics</string>
-    <string name="empty_bubble_cloud_message">Watch some videos to populate your interest nebula!</string>
-    <string name="export_profile_data">Export Profile Data</string>
-    <string name="flow_neural_profile_export_subject">Flow Neural Profile Export</string>
     <!-- Music Playlists Screen -->
-    <string name="screen_title_music_library">Music Library</string>
-    <string name="header_your_collection">Your Collection</string>
-    <string name="subtitle_liked_music">Your liked songs</string>
-    <string name="subtitle_history">Songs you listened to</string>
     <string name="empty_music_playlists">No music playlists yet</string>
     <string name="rename_playlist_title">Rename Playlist</string>
     <string name="action_rename">Rename</string>
     <string name="link_copied">Link copied</string>
     <string name="link_cannot_open">No app on this device can open this link</string>
     <string name="copy_video_link">Copy video link</string>
-    <string name="copy_channel_link">Copy channel link</string>
     <string name="share_link_cd">Share Link</string>
     <string name="section_singles">Singles</string>
     <string name="section_featured_on">Featured on</string>
@@ -2682,38 +2277,22 @@
     <string name="section_fans_also_like">Fans also like</string>
     <string name="artist_views_template">%1$s • %2$s views</string>
     <string name="action_view_all">View all</string>
-    <string name="search_content_description">Search</string>
     <string name="unknown_error">Unknown error</string>
     <string name="action_retry">Retry</string>
     <string name="empty_moods_genres">No moods &amp; genres available</string>
     <string name="title_browse">Browse</string>
     <string name="empty_browse_content">No content available</string>
-    <string name="label_featured">FEATURED</string>
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="status_playing">Playing</string>
     <string name="label_explicit">Explicit</string>
     <string name="queue_position_template">%1$d / %2$d</string>
     <string name="chart_position_template">#%1$d</string>
-    <string name="next_up_template">%1$s: %2$s</string>
-    <string name="equalizer_frequency_label">F</string>
-    <string name="equalizer_gain_label">G</string>
-    <string name="equalizer_q_label">Q</string>
     <string name="status_downloaded">Downloaded</string>
     <string name="title_create_playlist">Create Playlist</string>
-    <string name="label_playlist_name">Playlist Name</string>
-    <string name="placeholder_playlist_name">My Awesome Playlist</string>
-    <string name="label_description_optional">Description (Optional)</string>
-    <string name="placeholder_playlist_desc">My favorite tracks...</string>
     <string name="action_create">Create</string>
-    <string name="action_cancel">Cancel</string>
     <string name="title_add_to_playlist">Add to Playlist</string>
-    <string name="action_create_new_playlist">Create New Playlist</string>
     <string name="empty_playlists_dialog">No playlists yet. Create one to get started!</string>
-    <string name="action_remove_from_favorites">Remove from Favorites</string>
-    <string name="action_add_to_favorites">Add to Favorites</string>
-    <string name="action_listen_now">Listen Now</string>
     <string name="action_play_all">Play all</string>
-    <string name="loading_music">Loading music...</string>
     <!-- Enhanced Music Screen -->
     <string name="screen_title_music">MUSIC</string>
     <string name="section_listen_again">Listen again</string>
@@ -2735,14 +2314,12 @@
     <string name="section_rotation_night">Your late-night rotation</string>
     <string name="source_your_rotation">Your rotation</string>
     <string name="music_genre_affinity_title">Genres and moods</string>
-    <string name="music_genre_affinity_subtitle">Learned from the genre and mood surfaces you actually play</string>
     <string name="recommendations_header">Recommendations</string>
     <string name="not_interested_desc">Show less from this artist for a while</string>
     <string name="dont_recommend_artist">Don\'t recommend %1$s</string>
     <string name="dont_recommend_artist_desc">Never suggest this artist again</string>
     <string name="feedback_not_interested_applied">You\'ll see less of %1$s</string>
     <string name="feedback_artist_blocked">%1$s won\'t be recommended anymore</string>
-    <string name="music_prefs_section_title">Music recommendations</string>
     <string name="music_endless_radio_title">Endless radio</string>
     <string name="music_endless_radio_desc">Add similar songs when the queue ends</string>
     <string name="music_radio_similar_mix_title">Mix in similar songs</string>
@@ -2775,8 +2352,6 @@
     <string name="settings_resume_from_headphones_summary">A Play button on headphones restarts your last songs</string>
     <string name="playback_background_restricted_title">Background activity is restricted</string>
     <string name="playback_background_restricted_subtitle">Your phone may stop SoNara when you swipe it away. Tap to allow it.</string>
-    <string name="settings_music_side_swipes_title">Speed and volume swipes</string>
-    <string name="settings_music_side_swipes_summary">Swipe the left side for speed, the right for volume</string>
     <string name="settings_music_speed_swipe_title">Speed swipe</string>
     <string name="settings_music_speed_swipe_summary">Swipe up or down on the left side of the player</string>
     <string name="settings_music_volume_swipe_title">Volume swipe</string>
@@ -2807,9 +2382,6 @@
     <string name="music_audio_offload_title">Audio offload</string>
     <string name="music_audio_offload_desc">Saves battery. Some phones play silence with it on</string>
     <string name="section_other_versions">Other versions</string>
-    <string name="music_blocked_artists_title">Blocked artists</string>
-    <string name="music_blocked_artists_empty">No blocked artists</string>
-    <string name="music_unblock">Unblock</string>
     <string name="export_music_brain_title">Export Music Engine Data</string>
     <string name="export_music_brain_desc">Save your music taste profile as a JSON file</string>
     <string name="import_music_brain_title">Import Music Engine Data</string>
@@ -2818,47 +2390,14 @@
     <string name="music_brain_export_failed">Music engine export failed</string>
     <string name="music_brain_import_success">Music engine data imported</string>
     <string name="music_brain_import_failed">Music engine import failed</string>
-    <string name="music_persona_overview_title">Music Taste</string>
-    <string name="music_persona_overview_subtitle">What the music engine has learned from your listening</string>
     <string name="music_persona_maturity_cold">Cold start</string>
     <string name="music_persona_maturity_warming">Warming up</string>
     <string name="music_persona_maturity_mature">Mature</string>
-    <string name="music_metric_total_plays">Counted plays</string>
-    <string name="music_metric_total_plays_detail">50%+ listens</string>
-    <string name="music_metric_artists">Artists</string>
-    <string name="music_metric_artists_detail">with learned taste</string>
-    <string name="music_metric_tracks">Tracked tracks</string>
-    <string name="music_metric_tracks_detail">repeat histories</string>
-    <string name="music_metric_on_repeat">On Repeat</string>
-    <string name="music_metric_on_repeat_detail">hot right now</string>
     <string name="music_discovery_appetite">Discovery appetite</string>
     <string name="music_discovery_appetite_detail">How much new music the engine mixes in</string>
-    <string name="music_top_artists_title">Top Artists</string>
-    <string name="music_top_artists_subtitle">Your strongest affinities right now</string>
-    <string name="music_top_artist_plays">%1$d plays</string>
-    <string name="music_listening_patterns_title">Listening Rhythm</string>
-    <string name="music_listening_patterns_subtitle">When you actually listen, from real play timestamps</string>
-    <string name="music_bucket_weekday_morning">Weekday mornings</string>
-    <string name="music_bucket_weekday_afternoon">Weekday afternoons</string>
-    <string name="music_bucket_weekday_evening">Weekday evenings</string>
-    <string name="music_bucket_weekday_night">Weekday nights</string>
-    <string name="music_bucket_weekend_morning">Weekend mornings</string>
-    <string name="music_bucket_weekend_afternoon">Weekend afternoons</string>
-    <string name="music_bucket_weekend_evening">Weekend evenings</string>
-    <string name="music_bucket_weekend_night">Weekend nights</string>
-    <string name="music_bucket_plays">%1$d plays</string>
-    <string name="music_blocked_artists_subtitle">Artists the engine will never recommend</string>
-    <string name="music_persona_empty">Play some music and the engine will start learning</string>
     <string name="section_daily_discover">Your Daily Discover</string>
     <string name="section_quick_picks">Quick picks</string>
     <string name="section_speed_dial">Speed dial</string>
-    <string name="shuffle_play">Shuffle play</string>
-    <string name="feeling_lucky">Feeling lucky?</string>
-    <string name="daily_discover_sounds_like">Sounds like %1$s</string>
-    <string name="daily_discover_because_you_listen_to">Because you listen to %1$s</string>
-    <string name="daily_discover_similar_to">Similar to %1$s</string>
-    <string name="daily_discover_based_on">Based on %1$s</string>
-    <string name="daily_discover_for_fans_of">For fans of %1$s</string>
     <string name="section_recommended">Recommended</string>
     <string name="section_recently_played">Recently played</string>
     <string name="auto_tab_for_you">For you</string>
@@ -2881,32 +2420,18 @@
     <string name="section_top_artists_in">Top artists in %1$s</string>
     <string name="section_top_artists_global">Top artists worldwide</string>
     <string name="similar_to">Similar to</string>
-    <string name="section_similar_to">Similar to %1$s</string>
-    <string name="subtitle_similar_to">Based on your listening history</string>
     <string name="section_other_performances">Other performances</string>
     <string name="section_more_from">More from</string>
     <string name="section_vibe_vibes">%1$s Vibes</string>
     <string name="subtitle_community_playlists">Community Playlists</string>
-    <string name="playlist_author_community">Community Playlist</string>
-    <string name="playlist_description_community">Curated playlist of %1$s music from our community</string>
     <!-- Music Player Screen -->
     <string name="radio">Radio</string>
     <!-- Audio Settings -->
     <string name="audio_settings_title">Audio Settings</string>
-    <string name="label_preset">Preset</string>
-    <string name="template_bass_boost">Bass Boost: %1$ddB</string>
     <string name="label_tempo_pitch">Tempo &amp; Pitch</string>
     <string name="action_reset">Reset</string>
     <string name="template_pitch">Pitch: %1$d Semitones</string>
-    <string name="label_parametric_equalizer">Parametric Equalizer</string>
-    <string name="action_add_band">Add Band</string>
-    <string name="template_preamp">Preamp: %1$.1fdB</string>
-    <string name="template_freq">%1$dHz</string>
-    <string name="template_gain">%1$.1fdB</string>
-    <string name="template_q">%1$.1f</string>
     <string name="equalizer">Equalizer</string>
-    <string name="action_save_preset">Save preset</string>
-    <string name="label_preset_name">Preset name</string>
     <string name="eq_preset_flat">Flat</string>
     <string name="eq_preset_acoustic">Acoustic</string>
     <string name="eq_preset_bass_boost">Bass boost</string>
@@ -3032,23 +2557,7 @@
     <string name="artist_source_template">Artist: %1$s</string>
     <string name="top_picks_for_you">Top Picks for You</string>
     <string name="no_results_found">No results found</string>
-    <string name="no_tracks_available">No tracks available</string>
     <!-- Library Screen -->
-    <string name="tab_favorites">Favorites</string>
-    <string name="create_playlist_subtitle">Organize your music</string>
-    <string name="empty_playlists_title">No Playlists Yet</string>
-    <string name="empty_playlists_subtitle">Create your first playlist to organize your favorite tracks</string>
-    <string name="empty_favorites_title">No Favorites Yet</string>
-    <string name="empty_favorites_subtitle">Tap the heart icon on any track to add it to your favorites</string>
-    <plurals name="favorites_count_template">
-        <item quantity="one">%1$d favorite track</item>
-        <item quantity="other">%1$d favorite tracks</item>
-    </plurals>
-    <string name="empty_history_title">No History Yet</string>
-    <string name="empty_history_subtitle">Start listening to music to see your history here</string>
-    <string name="empty_downloads_title">No Downloads Yet</string>
-    <string name="empty_downloads_subtitle">Download tracks for offline playback</string>
-    <string name="total_size">Total Size</string>
     <string name="tracks_count_template">%1$s tracks</string>
     <!-- Player Controls -->
     <string name="btn_minimize">Minimize</string>
@@ -3074,14 +2583,8 @@
     <string name="shorts_auto_scroll_active_template">Auto %1$ds</string>
     <string name="shorts_quality">Quality</string>
     <string name="shorts_no_audio_tracks">No audio tracks available</string>
-    <string name="shorts_audio_original">Original</string>
-    <string name="shorts_audio_dubbed">Dubbed</string>
     <!-- Shorts Quality Settings -->
-    <string name="shorts_quality_settings_title">Shorts Video Quality</string>
-    <string name="shorts_quality_settings_subtitle">Quality when watching Shorts</string>
     <string name="shorts_quality_warning">Higher quality uses more data.</string>
-    <string name="shorts_quality_wifi_header">Shorts Wi-Fi Quality</string>
-    <string name="shorts_quality_cellular_header">Shorts Cellular Quality</string>
     <!-- Video Queue / Play Next -->
     <string name="play_next_video">Play next</string>
     <string name="play_next_video_desc">Plays after the current video</string>
@@ -3089,10 +2592,8 @@
     <string name="add_video_to_queue_desc">Add to end of video queue</string>
     <string name="added_to_queue_toast">Added to queue</string>
     <string name="play_next_toast">Will play next</string>
-    <string name="no_active_queue_toast">No active video queue. Start playing a video first.</string>
     <!-- Player Dialogs -->
     <string name="download_video">Download Video</string>
-    <string name="select_quality">Select your preferred quality</string>
     <string name="no_download_streams">No download streams available</string>
     <!-- Compact download dialog -->
     <string name="download_audio">Audio</string>
@@ -3112,9 +2613,7 @@
     <string name="download_menu_style_title">Download menu style</string>
     <string name="download_menu_style_subtitle">Choose how the download sheet looks</string>
     <string name="download_menu_style_classic">Classic</string>
-    <string name="download_menu_style_classic_desc">Every quality on one screen</string>
     <string name="download_menu_style_compact">Compact</string>
-    <string name="download_menu_style_compact_desc">Editable title, dropdowns and thread count</string>
     <string name="download_ask_every_time_title">Ask every time</string>
     <string name="download_ask_every_time_summary">When off, Download uses your download quality</string>
     <string name="share_download_with_flow">Download with SoNara</string>
@@ -3129,20 +2628,13 @@
     <string name="download_sheet_all_languages">All languages</string>
     <string name="downloading_template">Downloading %1$s...</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="section_downloading">Downloading</string>
-    <string name="section_incomplete_downloads">Incomplete downloads</string>
-    <string name="section_completed">Completed</string>
     <string name="download_status_queued">Queued</string>
     <string name="download_status_paused">Paused</string>
     <string name="download_status_failed">Failed</string>
     <string name="download_status_cancelled">Cancelled</string>
     <string name="download_progress_percent">%1$d%%</string>
     <string name="download_status_paused_template">%1$d%% • %2$s</string>
-    <string name="file_size_kb">%1$s KB</string>
-    <string name="file_size_mb">%1$s MB</string>
-    <string name="file_size_gb">%1$s GB</string>
     <string name="removed_from_history">Removed from history</string>
-    <string name="removed_from_likes">Removed from likes</string>
     <string name="delete_download_dialog_title">Delete download?</string>
     <string name="delete_download_dialog_text">%1$s will be removed from this device.</string>
     <string name="library_empty_title">Your library is empty</string>
@@ -3169,7 +2661,6 @@
         <item quantity="other">Download %1$d new videos</item>
     </plurals>
     <string name="library_settings_subtitle">Playback, downloads, appearance and data</string>
-    <string name="content_settings_header_library">Library</string>
     <string name="content_settings_library_previews_title">Library previews</string>
     <string name="content_settings_library_previews_subtitle">Show a row of items under each Library section</string>
     <string name="remove_incomplete_downloads">Remove incomplete downloads</string>
@@ -3206,9 +2697,7 @@
     <string name="next_up">Next</string>
     <!-- Cast / Chromecast -->
     <string name="cast_to_tv">Cast to TV</string>
-    <string name="cast_connecting">Connecting to cast device…</string>
     <string name="cast_connected">Casting</string>
-    <string name="cast_disconnected">Cast disconnected</string>
     <string name="dlna_cast_to_device">Cast to Device</string>
     <string name="dlna_no_devices">No DLNA/UPnP renderers found on this network.\n\nMake sure your TV or media player (VLC, Kodi, etc.) is on the same Wi-Fi network and has media renderer mode enabled.</string>
     <string name="dlna_searching">Searching for DLNA devices...</string>
@@ -3276,7 +2765,6 @@
     <string name="import_master_backup_title">Import Master Backup</string>
     <string name="import_master_backup_desc">Restore both app data and engine profile from a single master backup file</string>
     <string name="import_master_backup_success">Master backup restored successfully</string>
-    <string name="import_master_backup_failed">Failed to import master backup</string>
     <!-- Device Sync (FLOW-SYNC/1) -->
     <string name="sync_devices_title">Sync devices</string>
     <string name="play_on_title">Play on</string>
@@ -3316,7 +2804,6 @@
     <string name="linked_consent_allowed">Allowed</string>
     <string name="linked_consent_declined">Not allowed</string>
     <string name="linked_create_title">Create a group</string>
-    <string name="linked_create_body">Start linking on a SoNara sync server, in a WebDAV folder, or on this network</string>
     <string name="linked_where_title">Where should your devices sync?</string>
     <string name="linked_restore_where_title">Where is the group?</string>
     <string name="linked_where_server">A SoNara sync server</string>
@@ -3553,7 +3040,6 @@
     <string name="sync_one_time_title">One-time transfer</string>
     <string name="sync_send_to_device">Send to a device</string>
     <string name="sync_receive_from_device">Receive from a device</string>
-    <string name="sync_pairing_title">How should the devices pair?</string>
     <string name="sync_show_qr_here">Show a QR code here</string>
     <string name="sync_scan_other_qr">Scan the other device\'s QR</string>
     <string name="sync_send_show_qr_hint">The other device scans this code.</string>
@@ -3576,7 +3062,6 @@
     <string name="sync_continue">Continue</string>
     <string name="sync_qr_scan_on_target_sending">Scan this on the device you\'re sending to</string>
     <string name="sync_qr_scan_on_target_receiving">Scan this on the device you\'re receiving from</string>
-    <string name="sync_expires_in">Expires in %1$ds</string>
     <string name="sync_qr_network_note">Both devices must be on the same Wi-Fi or hotspot.</string>
     <string name="sync_qr_advertised_address">This device: %1$s</string>
     <string name="sync_sas_title">Do the verification codes match?</string>
@@ -3586,14 +3071,12 @@
     <string name="sync_sas_match">They match</string>
     <string name="sync_consent_title">Merge incoming data?</string>
     <string name="sync_consent_note">A backup is made first. Merging never overwrites or duplicates anything.</string>
-    <string name="sync_bullet_item">• %1$s</string>
     <string name="sync_decline">Decline</string>
     <string name="sync_merge">Merge</string>
     <string name="sync_transferring">Syncing %1$s…</string>
     <string name="sync_progress_fraction">%1$d / %2$d</string>
     <string name="sync_complete">Sync complete 🎉</string>
     <string name="sync_synced_with">Synced with %1$s</string>
-    <string name="sync_done_collection_stats">%1$s: +%2$d added, %3$d updated, %4$d skipped</string>
     <string name="sync_done_button">Done</string>
     <string name="sync_failed_title">Sync failed</string>
     <string name="sync_try_again">Try again</string>
@@ -3618,8 +3101,6 @@
     <string name="sync_error_declined">The merge was declined. Nothing was transferred.</string>
     <string name="sync_error_protocol">The two devices couldn\'t agree on the sync steps. Update SoNara on both devices and try again.</string>
     <string name="sync_error_peer">The other device reported a problem: %1$s</string>
-    <string name="sync_step_title_send">Send</string>
-    <string name="sync_step_title_receive">Receive</string>
     <string name="sync_step_title_pair">Pair devices</string>
     <string name="sync_step_title_scan">Scan QR code</string>
     <string name="sync_step_title_manual">Enter connection data</string>
@@ -3649,9 +3130,7 @@
     <string name="sync_done_stats_summary">%1$d added · %2$d updated · %3$d skipped</string>
     <string name="sync_scanning_hint">Hold the other device\'s QR code inside the frame.</string>
     <!-- Automated Backups -->
-    <string name="auto_backup_title">Automated Backups</string>
     <string name="auto_backup_subtitle">Schedule automatic backups to a folder</string>
-    <string name="auto_backup_screen_title">Automated Backups</string>
     <string name="auto_backup_schedule_section">Schedule</string>
     <string name="auto_backup_type_section">Backup Type</string>
     <string name="auto_backup_folder_section">Backup Folder</string>
@@ -3664,19 +3143,14 @@
     <string name="auto_backup_type_brain">Engine Profile</string>
     <string name="auto_backup_type_master">Master Backup</string>
     <string name="auto_backup_folder_label">Backup Folder</string>
-    <string name="auto_backup_pick_folder">Pick Folder</string>
     <string name="auto_backup_no_folder">No folder selected</string>
     <string name="auto_backup_last_run">Last backup: %s</string>
     <string name="auto_backup_last_run_label">Last Backup</string>
-    <string name="auto_backup_never_run">No backup yet</string>
     <string name="auto_backup_run_now">Back Up Now</string>
     <string name="auto_backup_success">Backup completed successfully</string>
     <string name="auto_backup_failed">Backup failed</string>
     <string name="auto_backup_notification_channel">Automated Backups</string>
     <!-- Export Data Screen -->
-    <string name="export_data_screen_title">Export Data</string>
-    <string name="export_data_section_header">Choose Export Type</string>
-    <string name="export_data_section_subtitle">Select what you want to export and save to your device</string>
     <string name="export_newpipe_subs_title">Export subscriptions (NewPipe format)</string>
     <string name="export_newpipe_subs_desc">A NewPipe JSON file. In NewPipe, use Import from previous export.</string>
     <string name="export_newpipe_subs_success">NewPipe subscriptions exported successfully</string>
@@ -3716,8 +3190,6 @@
     <string name="error_yt_music_premium_hint">This track is only available to YouTube Music Premium subscribers.</string>
     <string name="error_channel_terminated">Channel has been terminated</string>
     <string name="error_channel_terminated_hint">This channel no longer exists on YouTube.</string>
-    <string name="error_captcha">YouTube CAPTCHA required</string>
-    <string name="error_captcha_hint">YouTube is asking for bot verification. Please open YouTube in a browser and solve the CAPTCHA, then try again.</string>
     <string name="error_bot_wall">YouTube is blocking this network</string>
     <string name="error_bot_wall_hint">Try another network or turn off your VPN.</string>
     <string name="error_bot_wall_network_hint">Try mobile data or a VPN, or wait a while. This usually clears on its own.</string>
@@ -3728,8 +3200,6 @@
     <string name="error_login_required_hint">YouTube only plays this video for signed-in accounts.</string>
     <string name="error_not_available">Video not available</string>
     <string name="error_not_available_hint">This video may have been deleted, made private, or removed by YouTube.</string>
-    <string name="error_not_supported">Content type not supported</string>
-    <string name="error_not_supported_hint">This format or content type cannot be played in SoNara.</string>
     <string name="error_no_internet">No internet connection</string>
     <string name="error_no_internet_hint">Check your Wi-Fi or mobile data and try again.</string>
     <string name="error_timeout">Connection timed out</string>
@@ -3746,8 +3216,6 @@
     <string name="error_codec_issue_hint">Your device could not decode this stream. Try selecting a lower quality.</string>
     <string name="error_playback_failed">Playback failed</string>
     <string name="error_playback_failed_hint">An unexpected player error occurred. Please try again.</string>
-    <string name="error_extraction_failed">Failed to parse video data</string>
-    <string name="error_extraction_failed_hint">YouTube may have updated its format. SoNara will be updated soon — please try again later.</string>
     <string name="error_generic">Failed to load video</string>
     <string name="error_generic_hint">An unknown error occurred. Please try again.</string>
     <string name="music_playback_warning_forbidden">Music stream access was denied. YouTube may be limiting this IP; try reloading or switching network/VPN.</string>
@@ -3928,7 +3396,6 @@
     <string name="reset">Reset</string>
     <string name="diagnostics_no_crashes">No crash reports</string>
     <string name="diagnostics_no_session_logs">No warnings or errors in this session.</string>
-    <string name="diagnostics_loading">Reading logs…</string>
     <string name="diagnostics_copied">Report copied to clipboard</string>
     <!-- Merge/Add entire playlist into another playlist (#263) -->
     <string name="add_all_to_playlist">Add to my playlist</string>
@@ -3939,117 +3406,41 @@
     </plurals>
     <string name="merge_playlist_no_playlists">No playlists yet. Create one first!</string>
     <!-- Profile Export/Import Toasts -->
-    <string name="profile_export_success">Profile exported successfully</string>
-    <string name="profile_export_failed">Export failed</string>
-    <string name="profile_import_success">Profile imported successfully</string>
-    <string name="profile_import_failed">Import failed - invalid file</string>
     <!-- Learning Stats Section -->
-    <string name="learning_stats_title">Learning Signals</string>
-    <string name="learning_stats_subtitle">What the engine currently remembers</string>
     <string name="metric_interactions">Interactions</string>
-    <string name="metric_interactions_detail">clicks, watches, skips</string>
     <string name="metric_topics">Topics</string>
-    <string name="metric_topics_detail">weighted interests</string>
-    <string name="metric_evidence">Evidence</string>
-    <string name="metric_evidence_detail">validated topics</string>
     <string name="metric_channels">Channels</string>
-    <string name="metric_channels_detail">affinity entries</string>
     <string name="metric_history">History</string>
-    <string name="metric_history_detail">watch references</string>
     <string name="metric_feed_memory">Feed Memory</string>
-    <string name="metric_feed_memory_detail">recently shown</string>
-    <string name="metric_filters">Filters</string>
-    <string name="metric_filters_detail">blocked items</string>
     <string name="metric_suppressed">Suppressed</string>
-    <string name="metric_suppressed_detail">cooldown items</string>
     <!-- Profile Maturity Section -->
     <string name="profile_maturity_label">Profile maturity</string>
-    <string name="profile_maturity_detail">Higher maturity means the profile has enough signals to be stable</string>
     <!-- Taste Shape Section -->
-    <string name="taste_shape_title">Taste Shape</string>
-    <string name="taste_shape_subtitle">Global profile compared with the active time context</string>
     <string name="taste_pacing">Pacing</string>
-    <string name="taste_pacing_context">Current context: %1$s</string>
     <string name="taste_complexity">Complexity</string>
     <string name="taste_duration">Duration preference</string>
-    <string name="taste_duration_detail">Higher values lean toward longer videos</string>
     <string name="taste_live_affinity">Live affinity</string>
-    <string name="taste_live_affinity_detail">How much live content fits the profile</string>
     <string name="taste_topic_breadth">Topic breadth</string>
-    <plurals name="taste_topic_breadth_detail">
-        <item quantity="one">%1$d topic in the global vector</item>
-        <item quantity="other">%1$d topics in the global vector</item>
-    </plurals>
     <!-- Interest Weights Section -->
-    <string name="interest_weights_title">Interest Weights</string>
-    <string name="interest_weights_subtitle">Highest weighted topics after probation and evidence checks</string>
-    <string name="interest_weights_empty">No topic weights yet.</string>
     <!-- Time Patterns Section -->
-    <string name="time_patterns_title">Time Patterns</string>
-    <string name="time_patterns_subtitle">Swipe through weekday and weekend context vectors</string>
-    <string name="time_bucket_label_now">Now</string>
-    <string name="time_bucket_no_topics">No topics recorded</string>
-    <string name="time_bucket_top_topics">Top topics</string>
-    <string name="time_bucket_topics_count">Topics</string>
-    <string name="time_bucket_pace">Pace</string>
-    <string name="time_bucket_complexity">Complexity</string>
-    <string name="time_bucket_duration">Duration</string>
     <!-- Time Bucket Display Names -->
-    <string name="time_bucket_weekday_morning">Weekday morning</string>
-    <string name="time_bucket_weekday_afternoon">Weekday afternoon</string>
-    <string name="time_bucket_weekday_evening">Weekday evening</string>
-    <string name="time_bucket_weekday_night">Weekday night</string>
-    <string name="time_bucket_weekend_morning">Weekend morning</string>
-    <string name="time_bucket_weekend_afternoon">Weekend afternoon</string>
-    <string name="time_bucket_weekend_evening">Weekend evening</string>
-    <string name="time_bucket_weekend_night">Weekend night</string>
     <!-- Time Bucket Windows -->
-    <string name="time_window_morning">6 AM - 12 PM</string>
-    <string name="time_window_afternoon">12 PM - 6 PM</string>
-    <string name="time_window_evening">6 PM - 12 AM</string>
-    <string name="time_window_night">12 AM - 6 AM</string>
     <!-- Channel Affinity Section -->
     <string name="channel_affinity_strong">Strong</string>
     <string name="channel_affinity_balanced">Balanced</string>
     <string name="channel_affinity_cooling">Cooling</string>
-    <string name="channel_affinity_score">affinity score</string>
     <!-- Discovery Status Section -->
-    <string name="discovery_status_title">Discovery Status</string>
-    <string name="discovery_status_subtitle">Queries and guardrails currently shaping exploration</string>
-    <string name="discovery_queries">Queries</string>
-    <string name="discovery_queries_detail">ready now</string>
     <string name="discovery_query_memory">Query Memory</string>
-    <string name="discovery_query_memory_detail">recent token sets</string>
-    <string name="discovery_rejections">Rejections</string>
-    <string name="discovery_rejections_detail">topic patterns</string>
     <string name="discovery_shorts_seen">Shorts Seen</string>
-    <string name="discovery_shorts_seen_detail">repeat guard</string>
     <!-- Blocked Content Section -->
-    <string name="blocked_content_title">Filters</string>
-    <string name="blocked_content_subtitle">Topics and channels excluded from recommendations</string>
-    <string name="blocked_topics_header">Blocked topics</string>
-    <string name="blocked_channels_header">Blocked channels</string>
-    <string name="blocked_item_unblock_topic">Unblock topic</string>
-    <string name="blocked_item_unblock_channel">Unblock channel</string>
-    <string name="blocked_item_showing_count">Showing %1$d of %2$d</string>
     <!-- Profile Data Section -->
-    <string name="profile_data_title">Profile Data</string>
-    <string name="profile_data_subtitle">Backup, restore, or reset the local recommendation profile</string>
-    <string name="profile_action_export">Export profile</string>
-    <string name="profile_action_export_detail">Save the current profile as JSON</string>
-    <string name="profile_action_import">Import profile</string>
-    <string name="profile_action_import_detail">Restore a profile backup</string>
-    <string name="profile_action_reset">Reset profile</string>
-    <string name="profile_action_reset_detail">Erase learned preferences and start fresh</string>
     <!-- Reset Profile Dialog -->
     <string name="reset_profile_dialog_title">Reset profile?</string>
-    <string name="reset_profile_dialog_message">This clears the local recommendation profile and starts learning again from zero.</string>
     <string name="reset_profile_confirm">Reset</string>
     <!-- Taste Chart Labels -->
     <string name="taste_chart_profile">Profile</string>
     <string name="taste_chart_now">Now</string>
     <!-- Topic Evidence -->
-    <string name="topic_score_prefix">Score</string>
     <!-- Date & Time Display (#481) -->
     <string name="settings_item_datetime">Date &amp; Time</string>
     <string name="settings_item_datetime_subtitle">Customize how upload dates are shown</string>
@@ -4077,7 +3468,6 @@
     <string name="player_appearance_volume_boost_subtitle">Let the volume swipe go past the system maximum</string>
     <!-- Shorts playback speed (#496) -->
     <string name="shorts_playback_speed">Playback speed</string>
-    <string name="speed_normal">Normal</string>
     <!-- Export / delete watch history (#507) -->
     <string name="export_watch_history_title">Watch history</string>
     <string name="export_watch_history_desc">Export as YouTube-history JSON (imports into LibreTube and SoNara)</string>
@@ -4095,7 +3485,6 @@
     <string name="recognition_keep_playing">Keep the music playing</string>
     <string name="listening">Listening…</string>
     <string name="processing">Processing…</string>
-    <string name="no_match_found">No match found</string>
     <string name="recognition_error">Recognition failed</string>
     <string name="try_again">Try again</string>
     <string name="search_in_flow">Search in SoNara</string>
@@ -4131,18 +3520,14 @@
     <string name="discord_presence_ready_as">Linked as %1$s · connects during playback</string>
     <string name="discord_presence_connected">Connected</string>
     <string name="discord_presence_connected_as">Connected as %1$s</string>
-    <string name="discord_presence_connected_account">Discord account: %1$s</string>
     <string name="discord_presence_unavailable">Unavailable in this build</string>
     <string name="discord_presence_connection_error">Connection error</string>
     <string name="discord_presence_linking">Waiting for Discord sign-in…</string>
     <string name="discord_presence_connecting">Connecting to Discord…</string>
-    <string name="discord_presence_connect">Connect Discord account</string>
     <string name="discord_presence_connect_action">Connect</string>
-    <string name="discord_presence_disconnect">Disconnect and unlink</string>
     <string name="discord_presence_unlink_action">Unlink</string>
     <string name="discord_presence_retry">Retry connection</string>
     <string name="discord_presence_description">Show what you play as your Discord status.</string>
-    <string name="discord_presence_connection_section">Connection</string>
     <string name="discord_presence_account">Discord account</string>
     <string name="discord_presence_privacy_section">Privacy and account risk</string>
     <string name="discord_presence_privacy_title">Privacy</string>
@@ -4153,7 +3538,6 @@
     <string name="discord_presence_risk_accept">I understand, connect</string>
     <string name="discord_error_not_initialized">Discord Rich Presence has not initialized.</string>
     <string name="discord_error_enable_before_connect">Enable Discord Rich Presence before connecting an account.</string>
-    <string name="discord_error_unavailable">Discord Rich Presence is unavailable in this build.</string>
     <string name="discord_error_open_flow">Open SoNara before connecting Discord.</string>
     <string name="discord_error_connection_in_progress">A Discord connection is already in progress.</string>
     <string name="discord_error_login_timeout">Discord sign-in timed out.</string>
@@ -4269,9 +3653,6 @@
     <string name="widget_next">Next track</string>
     <string name="widget_previous">Previous track</string>
     <string name="widget_like">Like</string>
-    <string name="widget_artwork">Album artwork</string>
-    <string name="widget_open_downloads">Open downloads</string>
-    <string name="widget_open_history">Open history</string>
     <string name="widget_no_recent">Videos you watch will appear here</string>
     <string name="widget_no_downloads">Your downloads will appear here</string>
     <string name="widget_unlike">Remove from liked</string>
@@ -4288,7 +3669,6 @@
     <string name="widget_browse_downloads">Browse downloads</string>
     <string name="widget_shuffle">Shuffle</string>
     <string name="widget_identify_song">Identify song</string>
-    <string name="widget_open_music">Open Music</string>
     <string name="widget_config_shortcuts">Shortcuts</string>
     <string name="widget_config_shortcuts_footer">Choose up to four. Search is always there.</string>
     <string name="widget_playlist_label">Playlist</string>
@@ -4321,35 +3701,20 @@
     <string name="ui_replay">Replay</string>
     <string name="ui_skip_back_10_seconds">Skip Back 10s</string>
     <string name="ui_skip_forward_10_seconds">Skip Forward 10s</string>
-    <string name="ui_queued_for_download">Queued for download</string>
-    <string name="ui_downloading">Downloading</string>
-    <string name="ui_in_library">In library</string>
     <string name="ui_navigate">Navigate</string>
-    <string name="ui_options">Options</string>
     <string name="ui_selected">Selected</string>
-    <string name="ui_flow_logo">SoNara logo</string>
     <string name="ui_list_view">List view</string>
     <string name="ui_grid_view">Grid view</string>
-    <string name="ui_back">Back</string>
     <string name="ui_add_songs">Add songs</string>
-    <string name="ui_close_search">Close search</string>
     <string name="ui_save_to_library">Save to library</string>
     <string name="ui_remove_from_library">Remove from library</string>
-    <string name="ui_clear">Clear</string>
     <string name="ui_delete_from_playlist">Delete from playlist</string>
     <string name="ui_added">Added</string>
     <string name="ui_sync_lyrics">Sync lyrics</string>
-    <string name="ui_downloading_playlist">Downloading playlist</string>
     <string name="ui_no_songs_found">No songs found</string>
     <string name="ui_search_songs_to_add">Search songs to add…</string>
-    <string name="ui_add_songs_to_playlist">Add songs to playlist</string>
-    <string name="ui_show_less">Show less</string>
-    <string name="ui_show_more">Show more</string>
     <string name="ui_try_sabr_download">Try SABR Download</string>
     <string name="ui_audio_only">Audio Only</string>
-    <string name="ui_no_crash_logs">No crash logs</string>
-    <string name="ui_copy_log">Copy Log</string>
-    <string name="ui_clear_and_continue">Clear &amp; Continue</string>
     <string name="crash_title">SoNara closed unexpectedly</string>
     <string name="crash_subtitle">This report stays on your device until you share it.</string>
     <string name="crash_summary_error">Error</string>
@@ -4363,15 +3728,10 @@
     <string name="crash_report">Report</string>
     <string name="crash_continue">Continue</string>
     <string name="crash_report_copied">Full report copied. Paste it into the Logs field.</string>
-    <string name="ui_crashed_last_session">SoNara crashed last session</string>
-    <string name="ui_copy_log_description">Copy the log below and paste it into a GitHub issue so it can be fixed.</string>
     <string name="ui_search_settings">Search settings…</string>
     <string name="ui_custom_interest_title">Add Custom Interest</string>
-    <string name="ui_custom_interest_subtitle">Type any topic you want to follow</string>
     <string name="ui_custom_interest_hint">Custom interest (e.g. Jazz, Astrophysics)</string>
     <string name="ui_add_interest">Add interest</string>
-    <string name="ui_version">Version %1$s</string>
-    <string name="update_download_prompt">A new version of SoNara is available (%1$s). Download the latest APK?</string>
     <string name="ui_instrumental">I N S T R U M E N T A L</string>
     <string name="ui_playlist_empty">Playlist is empty</string>
     <plurals name="ui_downloading_videos">
@@ -4380,7 +3740,6 @@
     </plurals>
     <string name="ui_playlist_saved_to_library">Playlist saved to library</string>
     <string name="ui_playlist_removed_from_library">Playlist removed from library</string>
-    <string name="ui_download_audio">Downloading audio: %1$skbps %2$s</string>
     <string name="audio_track_original">Original</string>
     <string name="audio_track_dubbed">Dubbed</string>
     <string name="subtitle_load_failed">Couldn’t load %1$s subtitles — try again</string>
@@ -4395,37 +3754,19 @@
         <item quantity="other">%d segments in this video</item>
     </plurals>
     <string name="ui_started_download">Started download: %1$s</string>
-    <string name="ui_download_start_failed">Download failed to start: %1$s</string>
     <!-- Localization follow-up: toasts and feedback (#738) -->
     <string name="toast_unsubscribed_from">Unsubscribed from %1$s</string>
     <string name="toast_subscribed_to">Subscribed to %1$s</string>
     <string name="toast_removed_from_watch_later">Removed from Watch Later</string>
     <string name="toast_added_to_watch_later">Added to Watch Later</string>
     <string name="toast_fetching_download_links">Fetching download links…</string>
-    <string name="toast_download_started">Download started: %1$s</string>
-    <string name="toast_trying_sabr_download">Trying SABR download…</string>
-    <string name="toast_sabr_download_started">SABR download started</string>
-    <string name="toast_sabr_download_started_for_video">SABR download started: %1$s</string>
     <string name="toast_no_download_source">No download source available</string>
-    <string name="toast_sabr_download_failed">SABR download failed: %1$s</string>
     <string name="toast_copied_to_clipboard">Copied to clipboard</string>
     <string name="toast_playlist_deleted">Playlist deleted</string>
     <string name="toast_playlist_renamed">Playlist renamed</string>
     <string name="toast_starting_playlist_download">Starting download for %1$s…</string>
-    <plurals name="toast_downloaded_tracks_from_playlist">
-        <item quantity="one">Downloaded %1$d track from %2$s</item>
-        <item quantity="other">Downloaded %1$d tracks from %2$s</item>
-    </plurals>
-    <string name="toast_failed_to_download_playlist">Failed to download playlist</string>
-    <string name="toast_error_downloading_playlist">Error downloading playlist</string>
-    <plurals name="toast_downloaded_tracks">
-        <item quantity="one">Downloaded %1$d track</item>
-        <item quantity="other">Downloaded %1$d tracks</item>
-    </plurals>
     <string name="toast_added_to_playlist">Added to playlist</string>
     <string name="toast_failed_to_add_track">Failed to add track</string>
-    <string name="toast_removed_from_playlist">Removed from playlist</string>
-    <string name="toast_failed_to_remove_track">Failed to remove track</string>
     <string name="toast_saved_playlist_to_music_library">Playlist saved to your music library</string>
     <string name="playlist_move_to_music">Move to Music</string>
     <string name="playlist_move_to_videos">Move to Videos</string>
@@ -4451,10 +3792,6 @@
     <plurals name="notification_downloads_active">
         <item quantity="one">Downloading %1$d item</item>
         <item quantity="other">Downloading %1$d items</item>
-    </plurals>
-    <plurals name="notification_downloads_paused">
-        <item quantity="one">%1$d download paused</item>
-        <item quantity="other">%1$d downloads paused</item>
     </plurals>
     <string name="notification_more">+%1$d more</string>
     <string name="notification_new_videos">New videos</string>
@@ -4527,11 +3864,9 @@
     <string name="error_failed_to_load_videos">Failed to load videos.</string>
     <string name="error_invalid_channel_url">Invalid channel URL</string>
     <string name="error_channel_link_not_found">Couldn\'t find the channel this link points to</string>
-    <string name="error_channel_loading_timed_out">Channel loading timed out</string>
     <string name="error_failed_to_load_feed">Failed to load feed</string>
     <string name="error_failed_to_load_channel">Failed to load channel</string>
     <string name="error_failed_to_load_shorts">Failed to load shorts</string>
-    <string name="error_failed_to_load_more_shorts">Failed to load more shorts</string>
     <string name="error_search_timed_out">Search timed out</string>
     <string name="error_filter_search_timed_out">Filter search timed out</string>
     <string name="error_failed_to_load_playlist">Failed to load playlist</string>
@@ -4658,13 +3993,11 @@
     <string name="error_playback_device">Playback device error: %1$s</string>
     <string name="error_content_protection">Content protection error: %1$s</string>
     <string name="error_playback_stopped">Playback stopped due to critical error</string>
-    <string name="error_invalid_media_streams">Failed to load media: Invalid streams</string>
     <string name="error_failed_to_load_media">Failed to load media: %1$s</string>
     <string name="error_failed_to_load_media_invalid_streams">Failed to load media: Invalid streams</string>
     <string name="error_playback_retry_hint">Try again later or check your network connection.</string>
     <string name="error_video_decoder_failed">The video decoder stopped working</string>
     <string name="error_video_decoder_failed_hint">Tap Retry to load the video again.</string>
-    <string name="download_waiting_for_wifi">Waiting for WiFi</string>
     <string name="download_waiting_network">Waiting for network</string>
     <string name="notification_download_waiting_network">Waiting for network. It resumes on its own.</string>
     <string name="download_waiting_storage">Waiting for storage</string>
@@ -4687,27 +4020,10 @@
     <string name="download_collection_delete_files">Delete downloads</string>
     <string name="download_collection_keep_files">Keep files</string>
     <string name="download_merging_audio_video">Merging audio &amp; video…</string>
-    <string name="download_muxing_incompatible">Muxing failed - audio format incompatible with video container. Try re-downloading.</string>
-    <string name="download_muxing_failed_retry">Muxing failed — try re-downloading.</string>
-    <string name="download_url_expired">URL expired (403). Re-fetch needed.</string>
-    <string name="download_stream_blocked_403">Stream blocked or expired (HTTP 403). Try another quality or codec, or try again later.</string>
-    <string name="download_sabr_failed">SABR download failed</string>
-    <string name="download_sabr_failed_try_again">SABR download failed. Please try again.</string>
-    <string name="download_failed_video_length">Failed to get video content length</string>
-    <string name="download_failed_audio_length">Failed to get audio content length</string>
-    <string name="download_workers_failed">One or more workers failed</string>
-    <string name="download_block_failed">Block %1$s failed: %2$s</string>
-    <string name="import_migrate_description">Migrate your subscriptions and history from other platforms to SoNara seamlessly.</string>
-    <string name="import_backup_restore">Backup &amp; Restore</string>
-    <string name="import_manage_backups">Manage your SoNara backups</string>
-    <string name="import_external_services">External Services</string>
-    <string name="import_other_youtube_clients">Import from other YouTube clients</string>
-    <string name="imported_successfully">%1$s imported successfully</string>
     <string name="importing_label">Importing %1$s…</string>
     <string name="imported_from_google_takeout">Imported from Google Takeout</string>
     <string name="imported_playlist_fallback">Imported Playlist</string>
     <!-- Localization follow-up: fallback labels (#738) -->
-    <string name="fallback_playing">Playing…</string>
     <string name="empty_saved_shorts">No saved shorts yet</string>
     <string name="settings_search_no_results">No settings found for "%1$s"</string>
     <string name="settings_lyrics_provider_order_description">Tried from top to bottom. Drag to reorder.</string>
@@ -4723,22 +4039,9 @@
         <item quantity="one">%1$d min</item>
         <item quantity="other">%1$d min</item>
     </plurals>
-    <string name="duration_hours_short">%1$dh</string>
     <string name="duration_hours_minutes_short">%1$dh %2$dm</string>
-    <string name="storage_size_gb">%1$.1f GB</string>
-    <string name="duration_hours_decimal">%1$.1fh</string>
     <string name="duration_minutes_short">%1$dm</string>
-    <string name="fallback_unknown_title">Unknown Title</string>
-    <string name="fallback_unknown_channel">Unknown Channel</string>
-    <string name="fallback_unknown_playlist">Unknown Playlist</string>
     <string name="fallback_unknown_artist">Unknown Artist</string>
-    <string name="fallback_unknown_album">Unknown Album</string>
-    <string name="fallback_unknown_video">Unknown Video</string>
-    <string name="fallback_local_video">Local video</string>
-    <string name="fallback_local_audio">Local audio</string>
-    <string name="fallback_your_saved_shorts">Your saved shorts</string>
-    <string name="fallback_your_watch_later_list">Your watch later list</string>
-    <string name="fallback_downloaded_locally">Downloaded locally</string>
     <string name="fallback_more_results">More results</string>
     <string name="remove_from_queue">Remove from queue</string>
     <string name="removed_from_queue">Removed from queue</string>
@@ -4848,7 +4151,6 @@
     <string name="settings_theme_follow_system">Follow system</string>
     <string name="settings_theme_follow_system_summary">Match your device\'s light or dark mode</string>
     <string name="settings_theme_palettes">Palettes</string>
-    <string name="settings_theme_edit_custom">Edit custom theme</string>
     <string name="settings_keywords_theme">dark mode, night mode, light mode, colours, palette, accent</string>
     <string name="settings_keywords_style">dark mode, night mode, light mode, amoled, pure black, oled</string>
     <string name="settings_keywords_app_icon">launcher, home screen icon, logo</string>
@@ -4880,7 +4182,6 @@
     <string name="settings_custom_theme_use">Use it</string>
     <string name="settings_custom_theme_editing">Palette to edit</string>
     <string name="settings_custom_group_surfaces">Background and surfaces</string>
-    <string name="settings_custom_group_outline">Outline and scrim</string>
     <string name="settings_color_hex">Hex colour</string>
     <string name="settings_value_pair">%1$s · %2$s</string>
     <string name="settings_shorts_tab_disabled_summary">Shorts are turned off in Feeds &amp; content</string>
@@ -5088,7 +4389,6 @@
     <string name="settings_storage_access_summary">Also lets Local media list files saved by other apps</string>
     <string name="settings_storage_usage">%1$s free of %2$s</string>
     <string name="settings_location_default">Default</string>
-    <string name="settings_music_folder_label">Music / Flow</string>
     <string name="settings_keywords_downloads">save offline, folder, storage, sd card</string>
     <string name="settings_keywords_cache">cache size, cache limit, media cache, storage, disk space</string>
     <string name="settings_section_notification_types">Notify me about</string>
@@ -5119,7 +4419,6 @@
     <string name="stream_client_android_vr_desc">Often stops a minute in, then SoNara switches client</string>
     <string name="settings_show_password">Show password</string>
     <string name="settings_hide_password">Hide password</string>
-    <string name="settings_proxy_unsaved">You have unsaved changes</string>
     <string name="settings_keywords_history">recent searches, privacy, forget, delete, autocomplete</string>
     <string name="settings_keywords_wellbeing">screen time, digital wellbeing, sleep, bedtime, break, watch time, usage, daily limit, time limit</string>
     <string name="settings_sleep_window_summary">Sleep window: %1$s</string>
@@ -5359,7 +4658,6 @@
     <string name="recap_passed_title">What you passed on</string>
     <string name="recap_passed_subtitle">Skipped early, disliked or hidden</string>
     <string name="recap_skipped_videos">Videos you skipped</string>
-    <string name="recap_skipped_channels">Channels you skipped most</string>
     <string name="recap_skipped_tracks">Songs you skipped</string>
     <string name="recap_dislikes">Dislikes</string>
     <string name="recap_not_interested">Not interested</string>
@@ -5397,7 +4695,6 @@
     <string name="recap_insight_marathon_body">At least one day went past three hours</string>
     <string name="recap_insight_time_saver">Time saver</string>
     <string name="recap_insight_time_saver_body">SponsorBlock gave you real time back</string>
-    <string name="recap_open">See your recap</string>
     <string name="recap_ready_title">Your %1$s recap is ready</string>
     <string name="recap_ready_body">See what you watched and listened to, and share it if you like</string>
     <string name="recap_ready_open">Open</string>
@@ -5410,7 +4707,6 @@
     <string name="recap_story_top_channel">Your top channel</string>
     <string name="recap_story_top_channel_body">%1$s, %2$s of watching</string>
     <string name="recap_story_repeat">On repeat</string>
-    <string name="recap_story_repeat_body">You watched it %1$s</string>
     <string name="recap_story_topics">Where your mind went</string>
     <string name="recap_story_clock">Your clock</string>
     <string name="recap_story_streak">Your longest streak</string>
@@ -5422,7 +4718,6 @@
     <string name="recap_story_passed">What you passed on</string>
     <string name="recap_story_formats">How you watch</string>
     <string name="recap_story_sponsor">Time SponsorBlock gave back</string>
-    <string name="recap_story_summary">Your %1$s, in one card</string>
     <string name="recap_story_share">Share</string>
     <string name="recap_story_share_title">Share your recap</string>
     <string name="recap_story_share_text">My %1$s in SoNara: %2$s</string>
@@ -5435,7 +4730,6 @@
     <string name="recap_story_play">Play</string>
     <string name="recap_summary_top_channel">Top channel</string>
     <string name="recap_summary_top_artist">Top artist</string>
-    <string name="recap_summary_top_topic">Top topic</string>
     <!-- Playlist search, file export and import -->
     <string name="search_in_playlist">Search in playlist</string>
     <string name="playlist_search_no_results">No videos match “%1$s”</string>
@@ -5490,7 +4784,6 @@
     <string name="liked_videos_empty_title">No liked videos yet</string>
     <string name="liked_videos_empty_body">Videos you like show up here</string>
     <string name="remove_selected_likes_text">They will be unliked.</string>
-    <string name="removed_from_liked_music">Removed from Liked music</string>
     <string name="liked_video_template">Liked %1$s</string>
     <string name="liked_music_empty_title">No liked songs yet</string>
     <string name="liked_music_empty_body">Songs you like in the music player show up here</string>
@@ -5675,7 +4968,6 @@
     <string name="scrobbling_open_data">Use open music data</string>
     <string name="scrobbling_open_data_summary">Similar artists and songs from ListenBrainz and MusicBrainz</string>
     <string name="scrobbling_own_key_values">API key and secret</string>
-    <string name="scrobbling_own_key_missing">Not set</string>
     <string name="scrobbling_options">Options</string>
     <string name="scrobbling_now_playing">Show now playing</string>
     <string name="scrobbling_now_playing_summary">Services see the song while it plays</string>

@@ -70,7 +70,6 @@
     <string name="subscriptions_open_channel">சேனலைத் திற</string>
     <string name="subscriptions_pinned_section">பொருத்தப்பட்டவை</string>
     <string name="top_bar_subscriptions_title">பின்தொடர்பவை</string>
-    <string name="top_bar_close_search">தேடலை மூடு</string>
     <string name="view_all_button_label">அனைத்தும்</string>
     <string name="subscribed">பின்தொடரப்பட்டது</string>
     <string name="no_subscriptions_yet">இன்னும் எதையும் பின்தொடரவில்லை</string>
