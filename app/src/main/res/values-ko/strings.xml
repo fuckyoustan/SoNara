@@ -1189,14 +1189,9 @@
     <string name="select_threads_count_desc">스레드 수 선택(1~8):</string>
     <string name="support_donations_title">후원 및 기부</string>
     <string name="support_flow_dev_title">SoNara 개발 후원</string>
-    <string name="support_flow_dev_desc">Flow가 유용하고 개발을 후원하고 싶다면 Open Collective, Patreon 또는 아래 암호화폐 주소로 지원할 수 있습니다. 여러분의 후원은 프로젝트를 계속 유지하는 데 큰 도움이 됩니다!</string>
-    <string name="support_flow_patreon">Patreon에서 SoNara 후원</string>
     <string name="thank_you_support_message">후원해 주셔서 감사합니다! ❤️</string>
-    <string name="address_copied_toast">주소를 클립보드에 복사했습니다</string>
-    <string name="donation_address_clip_label">기부 주소</string>
     <string name="donation_prompt_title">Flow를 잘 사용하고 계신가요?</string>
     <string name="donation_prompt_message">Flow는 무료 오픈 소스이며 광고와 추적기 없이 만들어졌습니다. 기기에서 유용하게 사용하고 있다면 개발 후원을 고려해 주세요. 프로젝트를 계속 유지하는 데 정말 큰 도움이 됩니다.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">개발 후원</string>
     <string name="donation_prompt_later">나중에</string>
     <string name="donation_prompt_never">다시 표시하지 않음</string>
@@ -2661,7 +2656,6 @@
     <plurals name="threads_count_label">
         <item quantity="other">%1$d 스레드</item>
     </plurals>
-    <string name="support_flow_open_collective">Open Collective에서 SoNara 지원</string>
     <string name="about_reddit">레딧</string>
     <string name="about_reddit_subtitle">r/Flow_Official</string>
     <string name="about_notices">오픈소스 공지</string>
@@ -3694,7 +3688,6 @@
     <string name="settings_search_no_results">\"%1$s\"에 대한 설정을 찾을 수 없습니다.</string>
     <string name="settings_lyrics_provider_order_description">위에서 아래로 시도했습니다. 재정렬하려면 드래그하세요.</string>
     <string name="import_running_background">이 화면에서 나갈 수 있습니다. 가져오기가 계속 실행됩니다.</string>
-    <string name="donations_cryptocurrency">암호화폐</string>
     <string name="import_no_history_entries">파일에서 시청 기록 항목을 찾을 수 없습니다.</string>
     <string name="import_no_videos">재생목록 파일에 동영상이 없습니다.</string>
     <string name="import_no_likes">좋아요를 찾을 수 없습니다. Google 계정을 영어로 사용하여 YouTube에 대한 내 활동을 JSON으로 내보냅니다.</string>

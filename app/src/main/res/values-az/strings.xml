@@ -1190,14 +1190,9 @@
     <string name="select_threads_count_desc">Axın sayını seçin (1-8):</string>
     <string name="support_donations_title">Dəstək və İanələr</string>
     <string name="support_flow_dev_title">SoNara İnkişafını Dəstəkləyin</string>
-    <string name="support_flow_dev_desc">Əgər SoNara sizin üçün faydalıdırsa, onu aşağıdan Open Collective, Patreon və ya kripto ilə dəstəkləyə bilərsiniz. Təşəkkürlər!</string>
-    <string name="support_flow_patreon">Patreon-da SoNara-u dəstəkləyin</string>
     <string name="thank_you_support_message">Dəstəyiniz üçün təşəkkür edirik! ❤️</string>
-    <string name="address_copied_toast">Ünvan buferə kopyalandı</string>
-    <string name="donation_address_clip_label">İanə Ünvanı</string>
     <string name="donation_prompt_title">SoNara xoşunuza gəlirmi?</string>
     <string name="donation_prompt_message">SoNara pulsuzdur, açıq mənbəlidir və reklamsızdır. Əgər telefonunuzda yer tutubsa, kiçik bir dəstək onun işləməyə davam etməsini təmin edir.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">İnkişafı dəstəklə</string>
     <string name="donation_prompt_later">Bəlkə sonra</string>
     <string name="donation_prompt_never">Təkrar göstərmə</string>
@@ -2707,7 +2702,6 @@
         <item quantity="one">%1$d axın</item>
         <item quantity="other">%1$d axın</item>
     </plurals>
-    <string name="support_flow_open_collective">Open Collective-də SoNara-u dəstəkləyin</string>
     <string name="about_reddit">Reddit</string>
     <string name="about_reddit_subtitle">r/Flow_Official</string>
     <string name="about_notices">Açıq mənbə bildirişləri</string>
@@ -3776,7 +3770,6 @@
     <string name="settings_search_no_results">%1$s üçün heç bir tənzimləmə tapılmadı</string>
     <string name="settings_lyrics_provider_order_description">Yuxarıdan aşağıya sınaqdan keçirildi. Yenidən sıralamaq üçün sürükləyin.</string>
     <string name="import_running_background">Bu ekrandan ayrıla bilərsiniz. İdxal davam edir.</string>
-    <string name="donations_cryptocurrency">KRİPTOVALYUTA</string>
     <string name="import_no_history_entries">Faylda heç bir izləmə tarixçəsi qeydi tapılmadı</string>
     <string name="import_no_videos">Oxutma siyahısı faylında heç bir video tapılmadı</string>
     <string name="import_no_likes">Bəyənilən tapılmadı. Google hesabınız ingilis dilində olmaqla YouTube üçün Fəaliyyətimi JSON kimi ixrac edin.</string>

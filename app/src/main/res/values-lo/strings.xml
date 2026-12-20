@@ -1633,15 +1633,9 @@
     <string name="select_threads_count_desc">ເລືອກຫົວຂໍ້ນັບ (1-8):</string>
     <string name="support_donations_title">ການຊ່ວຍເຫຼືອ &amp; ການບໍລິຈາກ</string>
     <string name="support_flow_dev_title">ສະຫນັບສະຫນູນການພັດທະນາ SoNara</string>
-    <string name="support_flow_dev_desc">ຖ້າ SoNara ເປັນປະໂຫຍດສໍາລັບທ່ານ, ທ່ານສາມາດສະຫນັບສະຫນູນມັນຢູ່ໃນ Open Collective, Patreon ຫຼືດ້ວຍ crypto ຂ້າງລຸ່ມນີ້. ຂອບໃຈ!</string>
-    <string name="support_flow_open_collective">ຮອງຮັບ SoNara ໃນ Open Collective</string>
-    <string name="support_flow_patreon">ຮອງຮັບ SoNara ໃນ Patreon</string>
     <string name="thank_you_support_message">ຂອບໃຈສໍາລັບການສະຫນັບສະຫນູນຂອງທ່ານ! ❤️</string>
-    <string name="address_copied_toast">ສຳເນົາທີ່ຢູ່ໃສ່ຄລິບບອດແລ້ວ</string>
-    <string name="donation_address_clip_label">ທີ່ຢູ່ການບໍລິຈາກ</string>
     <string name="donation_prompt_title">ເພີດເພີນໄປກັບ SoNara ບໍ?</string>
     <string name="donation_prompt_message">SoNara ແມ່ນບໍ່ເສຍຄ່າ, ເປີດແຫຼ່ງ ແລະບໍ່ມີໂຄສະນາ. ຖ້າຫາກວ່າມັນໄດ້ຮັບຈຸດໃນໂທລະສັບຂອງທ່ານ, ການສະຫນັບສະຫນູນພຽງເລັກນ້ອຍເຮັດໃຫ້ມັນດໍາເນີນການ.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">ສະຫນັບສະຫນູນການພັດທະນາ</string>
     <string name="donation_prompt_later">ບາງທີຕໍ່ມາ</string>
     <string name="donation_prompt_never">ຢ່າສະແດງອີກ</string>
@@ -3448,7 +3442,6 @@
     <string name="settings_search_no_results">ບໍ່ພົບການຕັ້ງຄ່າສຳລັບ \"%1$s\"</string>
     <string name="settings_lyrics_provider_order_description">ພະຍາຍາມຈາກເທິງລົງລຸ່ມ. ລາກເພື່ອຈັດຮຽງໃໝ່.</string>
     <string name="import_running_background">ທ່ານສາມາດອອກຈາກຫນ້າຈໍນີ້ໄດ້. ການນໍາເຂົ້າຍັງສືບຕໍ່ດໍາເນີນການ.</string>
-    <string name="donations_cryptocurrency">CRYPTOCURRENCY</string>
     <string name="import_no_history_entries">ບໍ່ພົບລາຍການປະຫວັດການເບິ່ງໃນໄຟລ໌</string>
     <string name="import_no_videos">ບໍ່ພົບວິດີໂອໃນໄຟລ໌ລາຍການຫຼິ້ນ</string>
     <string name="import_no_likes">ບໍ່ພົບສິ່ງທີ່ມັກ. ສົ່ງອອກກິດຈະກໍາຂອງຂ້ອຍສໍາລັບ YouTube ເປັນ JSON, ດ້ວຍບັນຊີ Google ຂອງທ່ານໃນພາສາອັງກິດ.</string>

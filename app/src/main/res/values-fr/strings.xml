@@ -2382,18 +2382,10 @@
     <!-- Donations Screen -->
     <string name="support_donations_title">Assistance et dons</string>
     <string name="support_flow_dev_title">Soutenir le développement de SoNara</string>
-    <string name="support_flow_dev_desc">Si SoNara vous est utile, vous pouvez soutenir le projet sur Open Collective, Patreon ou en cryptomonnaie ci-dessous. Merci !</string>
-    <string name="support_flow_open_collective">Soutenir SoNara sur Open Collective</string>
-    <string name="support_flow_patreon">Soutenir SoNara sur Patreon</string>
     <string name="thank_you_support_message">Merci pour votre soutien ! ❤️</string>
-    <string name="address_copied_toast">Adresse copiée dans le presse-papiers</string>
-    <string name="donation_address_clip_label">Adresse de don</string>
     <!-- One-time support prompt -->
     <string name="donation_prompt_title">Vous appréciez SoNara ?</string>
     <string name="donation_prompt_message">SoNara est gratuit, open source et sans publicité. S\'il a trouvé sa place sur votre téléphone, un petit soutien aide à poursuivre le projet.</string>
-    <string name="donation_method_open_collective" translatable="false">Open Collective</string>
-    <string name="donation_method_patreon" translatable="false">Patreon</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">Soutenir le développement</string>
     <string name="donation_prompt_later">Plus tard</string>
     <string name="donation_prompt_never">Ne plus afficher</string>
@@ -4599,7 +4591,6 @@
     <string name="settings_search_no_results">Aucun paramètre trouvé pour « %1$s »</string>
     <string name="settings_lyrics_provider_order_description">Essayés de haut en bas. Faites glisser pour réorganiser.</string>
     <string name="import_running_background">Vous pouvez quitter cet écran. L\'importation continue en arrière-plan.</string>
-    <string name="donations_cryptocurrency">CRYPTOMONNAIE</string>
     <string name="import_no_history_entries">Aucune entrée d\'historique de lecture trouvée dans le fichier</string>
     <string name="import_no_videos">Aucune vidéo trouvée dans le fichier de playlist</string>
     <string name="import_no_likes">Aucune mention J\'aime trouvée. Exportez Mon activité pour YouTube au format JSON, avec votre compte Google en anglais.</string>

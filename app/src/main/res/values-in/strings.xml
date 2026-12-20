@@ -949,11 +949,7 @@
     <string name="select_threads_count_desc">Pilih jumlah thread (1-8):</string>
     <string name="support_donations_title">Dukungan &amp; Donasi</string>
     <string name="support_flow_dev_title">Dukung Pengembangan SoNara</string>
-    <string name="support_flow_dev_desc">Jika SoNara bermanfaat bagi Anda, Anda dapat mendukungnya melalui Open Collective, Patreon, atau mata uang kripto di bawah ini. Terima kasih!</string>
-    <string name="support_flow_patreon">Dukung SoNara di Patreon</string>
     <string name="thank_you_support_message">Terima kasih atas dukungan Anda! ❤️</string>
-    <string name="address_copied_toast">Alamat disalin ke papan klip</string>
-    <string name="donation_address_clip_label">Alamat Donasi</string>
     <string name="about_creator">Pembuat</string>
     <string name="about_website">Situs Web</string>
     <string name="github_subtitle">Kode sumber &amp; Masalah</string>
@@ -1607,7 +1603,6 @@
     <string name="player_settings_video_codec_auto_desc">Biarkan aplikasi memilih (mengutamakan H.264)</string>
     <string name="donation_prompt_title">Menikmati SoNara?</string>
     <string name="donation_prompt_message">SoNara gratis, open source, dan tanpa iklan. Jika SoNara layak mendapat tempat di ponsel Anda, sedikit dukungan akan membantunya tetap berjalan.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">Dukung pengembangan</string>
     <string name="donation_prompt_later">Mungkin nanti</string>
     <string name="donation_prompt_never">Jangan tampilkan lagi</string>
@@ -2314,7 +2309,6 @@
     <string name="settings_search_no_results">Tidak ada pengaturan yang ditemukan untuk %1$s</string>
     <string name="settings_lyrics_provider_order_description">Dicoba dari atas ke bawah. Seret untuk mengurutkan ulang.</string>
     <string name="import_running_background">Anda dapat meninggalkan layar ini. Proses impor tetap berjalan.</string>
-    <string name="donations_cryptocurrency">MATA UANG KRIPTO</string>
     <string name="import_no_history_entries">Tidak ada entri riwayat tontonan yang ditemukan di file</string>
     <string name="import_no_videos">Tidak ada video yang ditemukan di file daftar putar</string>
     <string name="import_no_content">Tidak ada konten yang dapat diimpor yang ditemukan di cadangan ini</string>
@@ -4250,7 +4244,6 @@
     <plurals name="import_takeout_part_ads_removed">
         <item quantity="other">%d iklan dihapus dari riwayat</item>
     </plurals>
-    <string name="support_flow_open_collective">Dukung SoNara di Open Collective</string>
     <string name="about_notices">Pemberitahuan sumber terbuka</string>
     <string name="about_notices_summary">Daftar kata dan kode dari proyek lain</string>
     <string name="onboarding_import_subtitle_profile">Impor subscription dan riwayat dari aplikasi lain ke %1$s. Semuanya opsional.</string>

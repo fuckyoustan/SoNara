@@ -936,11 +936,7 @@
     <string name="select_threads_count_desc">Виберіть кількість потоків (1–8):</string>
     <string name="support_donations_title">Підтримка та пожертви</string>
     <string name="support_flow_dev_title">Підтримайте розробку SoNara</string>
-    <string name="support_flow_dev_desc">Якщо сервіс SoNara вам корисний, ви можете підтримати його на Open Collective, Patreon або за допомогою криптовалюти, як показано нижче. Дякуємо!</string>
-    <string name="support_flow_patreon">Підтримайте SoNara на Patreon</string>
     <string name="thank_you_support_message">Дякую вам за вашу підтримку! ❤️</string>
-    <string name="address_copied_toast">Адреса скопійована до буферу обміну</string>
-    <string name="donation_address_clip_label">Адреса для пожертв</string>
     <string name="about_creator">Автор</string>
     <string name="about_website">Сайт</string>
     <string name="github_subtitle">Вихідний код та помилки</string>
@@ -1612,7 +1608,6 @@
     <string name="player_settings_video_codec_auto_desc">Дозволити застосунку вибрати (перевага надається H.264)</string>
     <string name="donation_prompt_title">Насолоджуєтеся SoNara?</string>
     <string name="donation_prompt_message">SoNara — безплатний застосунок із відкритим вихідним кодом і без реклами. Якщо він заслужив місце на вашому телефоні, невелика підтримка допоможе йому й надалі працювати.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">Підтримати розробку</string>
     <string name="donation_prompt_later">Можливо пізніше</string>
     <string name="donation_prompt_never">Більше не показувати</string>
@@ -2274,7 +2269,6 @@
     <string name="settings_search_no_results">Налаштувань для %1$s не знайдено</string>
     <string name="settings_lyrics_provider_order_description">Спробуйте зверху вниз. Перетягніть, щоб змінити порядок.</string>
     <string name="import_running_background">Можете закрити цей екран. Імпорт продовжує виконуватися.</string>
-    <string name="donations_cryptocurrency">КРИПТОВАЛЮТА</string>
     <string name="import_no_history_entries">У файлі не знайдено записів історії переглядів</string>
     <string name="import_no_videos">У файлі списку відтворення не знайдено жодного відео</string>
     <string name="import_no_content">У цій резервній копії не знайдено вмісту для імпорту</string>
@@ -4440,7 +4434,6 @@
         <item quantity="many">%d списків відтворення в Music</item>
         <item quantity="other">%d списків відтворення в Music</item>
     </plurals>
-    <string name="support_flow_open_collective">Підтримати SoNara на Open Collective</string>
     <string name="about_notices">Повідомлення щодо відкритого ПЗ</string>
     <string name="about_notices_summary">Списки слів та код з інших проєктів</string>
     <string name="onboarding_import_subtitle_profile">Імпортувати підписки та історію з інших застосунків у %1$s. Усе це є необов’язковим.</string>

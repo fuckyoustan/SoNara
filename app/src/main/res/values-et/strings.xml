@@ -1820,15 +1820,9 @@
     </plurals>
     <string name="support_donations_title">Toetus ja annetused</string>
     <string name="support_flow_dev_title">Toetage SoNara arendust</string>
-    <string name="support_flow_dev_desc">Kui SoNara on teile kasulik, saate seda toetada Open Collective, Patreon või alloleva krüptoga. Aitäh!</string>
-    <string name="support_flow_open_collective">Toetage SoNara mudelil Open Collective</string>
-    <string name="support_flow_patreon">Toetage SoNara mudelil Patreon</string>
     <string name="thank_you_support_message">Täname teid toetuse eest! ❤️</string>
-    <string name="address_copied_toast">Aadress kopeeriti lõikelauale</string>
-    <string name="donation_address_clip_label">Annetusaadress</string>
     <string name="donation_prompt_title">Kas teile meeldib SoNara?</string>
     <string name="donation_prompt_message">SoNara on tasuta, avatud lähtekoodiga ja reklaamivaba. Kui see teenis teie telefonis koha, aitab väike tugi seda jätkata.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">Toetada arengut</string>
     <string name="donation_prompt_later">Võib-olla hiljem</string>
     <string name="donation_prompt_never">Ära näita uuesti</string>
@@ -3745,7 +3739,6 @@
     <string name="settings_search_no_results">„%1$s” jaoks ei leitud ühtegi seadet</string>
     <string name="settings_lyrics_provider_order_description">Proovitud ülevalt alla. Lohistage ümberjärjestamiseks.</string>
     <string name="import_running_background">Võite sellelt ekraanilt lahkuda. Importimine jätkub.</string>
-    <string name="donations_cryptocurrency">KRÜPTOVALUUTA</string>
     <string name="import_no_history_entries">Failist ei leitud ühtegi vaatamisajaloo kirjet</string>
     <string name="import_no_videos">Esitusloendi failist ei leitud ühtegi videot</string>
     <string name="import_no_likes">Meeldimisi ei leitud. Eksportige minu tegevused YouTube jaoks JSON-vormingus oma Google\'i kontoga inglise keeles.</string>

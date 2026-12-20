@@ -1191,14 +1191,9 @@
     <string name="select_threads_count_desc">Chọn số luồng (1-8):</string>
     <string name="support_donations_title">Hỗ trợ &amp; Quyên góp</string>
     <string name="support_flow_dev_title">Hỗ trợ phát triển SoNara</string>
-    <string name="support_flow_dev_desc">Nếu SoNara hữu ích với bạn, bạn có thể ủng hộ trên Open Collective, Patreon hoặc bằng tiền mã hóa bên dưới. Cảm ơn bạn!</string>
-    <string name="support_flow_patreon">Hỗ trợ SoNara trên Patreon</string>
     <string name="thank_you_support_message">Cảm ơn bạn đã ủng hộ! ❤️</string>
-    <string name="address_copied_toast">Đã sao chép địa chỉ</string>
-    <string name="donation_address_clip_label">Địa chỉ quyên góp</string>
     <string name="donation_prompt_title">Bạn thích SoNara?</string>
     <string name="donation_prompt_message">SoNara miễn phí, mã nguồn mở và không quảng cáo. Nếu SoNara xứng đáng có một chỗ trên điện thoại của bạn, một chút hỗ trợ sẽ giúp dự án tiếp tục.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">Hỗ trợ phát triển</string>
     <string name="donation_prompt_later">Để sau</string>
     <string name="donation_prompt_never">Không hiện lại</string>
@@ -2260,7 +2255,6 @@
     <string name="settings_search_no_results">Không tìm thấy cài đặt cho “%1$s”</string>
     <string name="settings_lyrics_provider_order_description">Thử từ trên xuống dưới. Kéo để sắp xếp lại.</string>
     <string name="import_running_background">Bạn có thể rời khỏi trang — quá trình nhập vẫn tiếp tục trong nền.</string>
-    <string name="donations_cryptocurrency">TIỀN MÃ HÓA</string>
     <string name="import_no_history_entries">Không tìm thấy lịch sử xem nào trong tệp</string>
     <string name="import_no_videos">Không tìm thấy video nào trong tệp danh sách phát</string>
     <string name="import_no_content">Không tìm thấy nội dung nào có thể nhập trong bản sao lưu này</string>
@@ -2874,7 +2868,6 @@
     <plurals name="threads_count_label">
         <item quantity="other">%1$d luồng</item>
     </plurals>
-    <string name="support_flow_open_collective">Hỗ trợ SoNara trên Open Collective</string>
     <string name="about_notices">Thông báo mã nguồn mở</string>
     <string name="about_notices_summary">Danh sách từ và mã từ các dự án khác</string>
     <string name="playlist_downloading_template">Đang tải xuống: %1$s</string>

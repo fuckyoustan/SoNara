@@ -1796,15 +1796,9 @@
     </plurals>
     <string name="support_donations_title">پشتیبانی و کمکهای مالی</string>
     <string name="support_flow_dev_title">پشتیبانی از توسعه SoNara</string>
-    <string name="support_flow_dev_desc">اگر SoNara برای شما مفید است، می توانید آن را در Open Collective، Patreon یا با رمزنگاری زیر پشتیبانی کنید. متشکرم</string>
-    <string name="support_flow_open_collective">پشتیبانی از SoNara در Open Collective</string>
-    <string name="support_flow_patreon">پشتیبانی از SoNara در Patreon</string>
     <string name="thank_you_support_message">از حمایت شما متشکرم ❤️</string>
-    <string name="address_copied_toast">آدرس در کلیپ بورد کپی شد</string>
-    <string name="donation_address_clip_label">آدرس اهدا</string>
     <string name="donation_prompt_title">از SoNara لذت می برید؟</string>
     <string name="donation_prompt_message">SoNara رایگان، منبع باز و بدون آگهی است. اگر در تلفن شما جایگاهی کسب کرد، کمی پشتیبانی آن را ادامه می دهد.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">پشتیبانی از توسعه</string>
     <string name="donation_prompt_later">شاید بعدا</string>
     <string name="donation_prompt_never">دیگر نشان نده</string>
@@ -3737,7 +3731,6 @@
     <string name="settings_search_no_results">هیچ تنظیماتی برای \"%1$s\" یافت نشد</string>
     <string name="settings_lyrics_provider_order_description">از بالا به پایین تلاش کرد. برای سفارش مجدد بکشید.</string>
     <string name="import_running_background">می توانید این صفحه را ترک کنید. واردات همچنان ادامه دارد.</string>
-    <string name="donations_cryptocurrency">کریپتوکارنسی</string>
     <string name="import_no_history_entries">هیچ ورودی تاریخچه تماشا در فایل یافت نشد</string>
     <string name="import_no_videos">هیچ ویدیویی در فایل لیست پخش یافت نشد</string>
     <string name="import_no_likes">لایک پیدا نشد با حساب Google خود به زبان انگلیسی، فعالیت من را برای YouTube به صورت JSON صادر کنید.</string>

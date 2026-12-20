@@ -778,10 +778,7 @@
     <string name="select_threads_count_desc">थ्रेड्स की संख्या चुनें (1-8):</string>
     <string name="support_donations_title">सहायता और दान</string>
     <string name="support_flow_dev_title">SoNara विकास का समर्थन करें</string>
-    <string name="support_flow_dev_desc">यदि आप SoNara को उपयोगी पाते हैं और इसके विकास का समर्थन करना चाहते हैं, तो आप Open Collective, Patreon या नीचे दिए गए पतों पर दान कर सकते हैं। आपका समर्थन परियोजना को जीवित रखने में मदद करता है!</string>
     <string name="thank_you_support_message">आपके समर्थन के लिए धन्यवाद! ❤️</string>
-    <string name="address_copied_toast">पता क्लिपबोर्ड पर कॉपी किया गया</string>
-    <string name="donation_address_clip_label">दान पता</string>
     <string name="about_creator">निर्माता</string>
     <string name="about_website">वेबसाइट</string>
     <string name="github_subtitle">स्रोत कोड और मुद्दे</string>
@@ -2127,11 +2124,8 @@
         <item quantity="one">%1$d धागा</item>
         <item quantity="other">%1$d धागे</item>
     </plurals>
-    <string name="support_flow_open_collective">Open Collective पर SoNara का समर्थन करें</string>
-    <string name="support_flow_patreon">Patreon पर SoNara का समर्थन करें</string>
     <string name="donation_prompt_title">SoNara का आनंद ले रहे हैं?</string>
     <string name="donation_prompt_message">SoNara मुफ़्त, खुला स्रोत और विज्ञापन-मुक्त है। यदि इसने आपके फ़ोन पर एक स्थान अर्जित किया है, तो थोड़ा सा समर्थन इसे चालू रखता है।</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">विकास का समर्थन करें</string>
     <string name="donation_prompt_later">शायद बाद में</string>
     <string name="donation_prompt_never">दोबारा मत दिखाना</string>
@@ -3755,7 +3749,6 @@
     <string name="settings_search_no_results">\"%1$s\" के लिए कोई सेटिंग नहीं मिली</string>
     <string name="settings_lyrics_provider_order_description">ऊपर से नीचे तक कोशिश की. पुन: व्यवस्थित करने के लिए खींचें।</string>
     <string name="import_running_background">आप इस स्क्रीन को छोड़ सकते हैं. आयात चालू रहता है।</string>
-    <string name="donations_cryptocurrency">cryptocurrency</string>
     <string name="import_no_history_entries">फ़ाइल में कोई घड़ी-इतिहास प्रविष्टियाँ नहीं मिलीं</string>
     <string name="import_no_videos">प्लेलिस्ट फ़ाइल में कोई वीडियो नहीं मिला</string>
     <string name="import_no_likes">कोई लाइक नहीं मिला. YouTube के लिए मेरी गतिविधि को अंग्रेजी में अपने Google खाते से JSON के रूप में निर्यात करें।</string>

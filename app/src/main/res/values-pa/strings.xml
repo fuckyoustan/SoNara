@@ -1799,15 +1799,9 @@
     </plurals>
     <string name="support_donations_title">ਸਹਾਇਤਾ ਅਤੇ ਦਾਨ</string>
     <string name="support_flow_dev_title">SoNara ਵਿਕਾਸ ਦਾ ਸਮਰਥਨ ਕਰੋ</string>
-    <string name="support_flow_dev_desc">ਜੇਕਰ SoNara ਤੁਹਾਡੇ ਲਈ ਲਾਭਦਾਇਕ ਹੈ, ਤਾਂ ਤੁਸੀਂ Open Collective, Patreon ਜਾਂ ਹੇਠਾਂ ਕ੍ਰਿਪਟੋ ਦੇ ਨਾਲ ਇਸਦਾ ਸਮਰਥਨ ਕਰ ਸਕਦੇ ਹੋ। ਤੁਹਾਡਾ ਧੰਨਵਾਦ!</string>
-    <string name="support_flow_open_collective">Open Collective \'ਤੇ SoNara ਦਾ ਸਮਰਥਨ ਕਰੋ</string>
-    <string name="support_flow_patreon">Patreon \'ਤੇ SoNara ਦਾ ਸਮਰਥਨ ਕਰੋ</string>
     <string name="thank_you_support_message">ਤੁਹਾਡੇ ਸਮਰਥਨ ਲਈ ਧੰਨਵਾਦ! ❤️</string>
-    <string name="address_copied_toast">ਪਤਾ ਕਲਿੱਪਬੋਰਡ \'ਤੇ ਕਾਪੀ ਕੀਤਾ ਗਿਆ</string>
-    <string name="donation_address_clip_label">ਦਾਨ ਦਾ ਪਤਾ</string>
     <string name="donation_prompt_title">SoNara ਦਾ ਆਨੰਦ ਮਾਣ ਰਹੇ ਹੋ?</string>
     <string name="donation_prompt_message">SoNara ਮੁਫ਼ਤ, ਓਪਨ ਸੋਰਸ ਅਤੇ ਵਿਗਿਆਪਨ-ਮੁਕਤ ਹੈ। ਜੇਕਰ ਇਸਨੇ ਤੁਹਾਡੇ ਫ਼ੋਨ \'ਤੇ ਇੱਕ ਸਥਾਨ ਹਾਸਲ ਕੀਤਾ ਹੈ, ਤਾਂ ਥੋੜਾ ਜਿਹਾ ਸਮਰਥਨ ਇਸਨੂੰ ਜਾਰੀ ਰੱਖਦਾ ਹੈ।</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">ਵਿਕਾਸ ਦਾ ਸਮਰਥਨ ਕਰੋ</string>
     <string name="donation_prompt_later">ਸ਼ਾਇਦ ਬਾਅਦ ਵਿੱਚ</string>
     <string name="donation_prompt_never">ਦੁਬਾਰਾ ਨਾ ਦਿਖਾਓ</string>
@@ -3737,7 +3731,6 @@
     <string name="settings_search_no_results">\"%1$s\" ਲਈ ਕੋਈ ਸੈਟਿੰਗ ਨਹੀਂ ਮਿਲੀ</string>
     <string name="settings_lyrics_provider_order_description">ਉਪਰ ਤੋਂ ਹੇਠਾਂ ਤੱਕ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ। ਮੁੜ ਕ੍ਰਮਬੱਧ ਕਰਨ ਲਈ ਘਸੀਟੋ।</string>
     <string name="import_running_background">ਤੁਸੀਂ ਇਸ ਸਕ੍ਰੀਨ ਨੂੰ ਛੱਡ ਸਕਦੇ ਹੋ। ਆਯਾਤ ਚੱਲਦਾ ਰਹਿੰਦਾ ਹੈ।</string>
-    <string name="donations_cryptocurrency">ਕ੍ਰਿਪਟੋਕਰੰਸੀ</string>
     <string name="import_no_history_entries">ਫਾਈਲ ਵਿੱਚ ਕੋਈ ਵਾਚ-ਇਤਿਹਾਸ ਐਂਟਰੀਆਂ ਨਹੀਂ ਮਿਲੀਆਂ</string>
     <string name="import_no_videos">ਪਲੇਲਿਸਟ ਫਾਈਲ ਵਿੱਚ ਕੋਈ ਵੀਡੀਓ ਨਹੀਂ ਮਿਲੇ</string>
     <string name="import_no_likes">ਕੋਈ ਪਸੰਦ ਨਹੀਂ ਮਿਲੀ। YouTube ਲਈ ਮੇਰੀ ਗਤੀਵਿਧੀ ਨੂੰ JSON ਵਜੋਂ, ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਆਪਣੇ Google ਖਾਤੇ ਨਾਲ ਨਿਰਯਾਤ ਕਰੋ।</string>

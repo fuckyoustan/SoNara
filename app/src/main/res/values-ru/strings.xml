@@ -1319,8 +1319,6 @@
     <string name="add_video_to_queue_desc">Добавить в конец очереди</string>
     <string name="support_donations_title">Поддержка и донаты</string>
     <string name="support_flow_dev_title">Поддержка разработки SoNara</string>
-    <string name="support_flow_dev_desc">Если SoNara вам полезен, вы можете поддержать его на Open Collective, Patreon или с помощью криптовалюты ниже. Спасибо!</string>
-    <string name="support_flow_patreon">Поддержать SoNara на Patreon</string>
     <string name="thank_you_support_message">Спасибо за вашу поддержку! ❤️</string>
     <string name="deep_flow_save_history_subtitle">Сохранять историю просмотров, не используя её для формирования рекомендаций</string>
     <string name="deep_flow_save_history_title">Записывать историю просмотра</string>
@@ -1437,8 +1435,6 @@
     <string name="location_badge_recommended">Рекомендовано</string>
     <string name="location_badge_active">Активный</string>
     <string name="select_threads_count_desc">Выберите количество потоков (1-8):</string>
-    <string name="address_copied_toast">Адрес скопирован в буфер обмена</string>
-    <string name="donation_address_clip_label">Адрес для пожертвований</string>
     <string name="similar_to">Похоже на</string>
     <string name="section_top_albums">Лучшие альбомы</string>
     <string name="section_similar_to">Похоже на %1$s</string>
@@ -1634,7 +1630,6 @@
     <string name="frequency_description">Как часто напоминать</string>
     <string name="tools_subtitle">Установите напоминания, чтобы сбалансировать свои зрительские привычки</string>
     <string name="donation_prompt_title">Нравится SoNara?</string>
-    <string name="donation_prompt_methods">Открытый коллектив · Patreon · Биткойн · Эфириум · Солана · USDT · Monero</string>
     <string name="about_creator">Автор</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">Основная библиотека парсинга</string>
@@ -2271,7 +2266,6 @@
     <string name="settings_search_no_results">Ничего не найдено по запросу: %1$s</string>
     <string name="settings_lyrics_provider_order_description">Попробовано сверху донизу. Перетаскивайте, чтобы изменить порядок.</string>
     <string name="import_running_background">Вы можете покинуть этот экран. Импорт продолжится.</string>
-    <string name="donations_cryptocurrency">КРИПТОВАЛЮТА</string>
     <string name="import_no_history_entries">В файле не найдена история просмотра</string>
     <string name="import_no_videos">В файле плейлиста не найдены видео</string>
     <string name="import_no_content">В резервной копии не найдены данные для импорта</string>
@@ -2966,7 +2960,6 @@
     <string name="concurrent_downloads_title">Загрузок за один раз</string>
     <string name="concurrent_downloads_summary">Сколько файлов загрузить одновременно</string>
     <string name="download_location_not_writable">Сохранить там невозможно. Использовать %1$s</string>
-    <string name="support_flow_open_collective">Поддержка SoNara на Open Collective</string>
     <string name="about_notices">Уведомления об открытом исходном коде</string>
     <string name="about_notices_summary">Списки слов и код из других проектов.</string>
     <string name="playlist_downloading_template">Загрузка: %1$s</string>

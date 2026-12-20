@@ -9,3 +9,4 @@
 - The selected filter chip fills with the accent colour, and the comments preview on the watch page follows the theme corner radius
 - Library opens with your Google account card, and the music player cover has larger rounded corners
 - Settings opens with your Google account card that leads to Integrations, and the engine section is named SoNara Engine
+- Support & Donations now links to PayPal and SociaBuzz and shows a QRIS code in place of the crypto wallets

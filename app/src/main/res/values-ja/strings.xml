@@ -1750,15 +1750,9 @@
     </plurals>
     <string name="support_donations_title">サポートと寄付</string>
     <string name="support_flow_dev_title">Flow開発をサポート</string>
-    <string name="support_flow_dev_desc">SoNara が役立つ場合は、Open Collective、Patreon、または以下の暗号でサポートできます。ありがとう！</string>
-    <string name="support_flow_open_collective">Open Collective で SoNara をサポート</string>
-    <string name="support_flow_patreon">Patreon で SoNara をサポート</string>
     <string name="thank_you_support_message">ご支援ありがとうございます! ❤️</string>
-    <string name="address_copied_toast">アドレスをクリップボードにコピーしました</string>
-    <string name="donation_address_clip_label">寄付先住所</string>
     <string name="donation_prompt_title">SoNara をお楽しみですか?</string>
     <string name="donation_prompt_message">SoNara は無料、オープンソース、広告なしです。あなたの携帯電話にスポットを当てたら、少しのサポートがそれを継続させます。</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">サポート開発</string>
     <string name="donation_prompt_later">たぶん後で</string>
     <string name="donation_prompt_never">二度と表示しない</string>
@@ -3500,7 +3494,6 @@
     <string name="settings_search_no_results">「%1$s」の設定が見つかりません</string>
     <string name="settings_lyrics_provider_order_description">上から下まで試してみました。ドラッグして並べ替えます。</string>
     <string name="import_running_background">この画面から離れても構いません。インポートは実行を続けます。</string>
-    <string name="donations_cryptocurrency">暗号通貨</string>
     <string name="import_no_history_entries">ファイル内に視聴履歴エントリが見つかりません</string>
     <string name="import_no_videos">再生リスト ファイルに動画が見つかりません</string>
     <string name="import_no_likes">高評価した動画は見つかりませんでした。英語の Google アカウントを使用して、YouTube のマイ アクティビティを JSON としてエクスポートします。</string>

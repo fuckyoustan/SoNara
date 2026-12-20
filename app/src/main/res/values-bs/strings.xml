@@ -1851,15 +1851,9 @@
     </plurals>
     <string name="support_donations_title">Podrška i donacije</string>
     <string name="support_flow_dev_title">Podrška razvoju SoNara</string>
-    <string name="support_flow_dev_desc">Ako vam je SoNara koristan, možete ga podržati na Open Collective, Patreon ili pomoću kriptovalute ispod. Hvala vam!</string>
-    <string name="support_flow_open_collective">Podržava SoNara na Open Collective</string>
-    <string name="support_flow_patreon">Podržava SoNara na Patreon</string>
     <string name="thank_you_support_message">Hvala vam na podršci! ❤️</string>
-    <string name="address_copied_toast">Adresa je kopirana u međuspremnik</string>
-    <string name="donation_address_clip_label">Adresa za donaciju</string>
     <string name="donation_prompt_title">Uživate u SoNara?</string>
     <string name="donation_prompt_message">SoNara je besplatan, otvorenog koda i bez oglasa. Ako je zaslužio mjesto na vašem telefonu, mala podrška će ga održati.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">Podrška razvoju</string>
     <string name="donation_prompt_later">Možda kasnije</string>
     <string name="donation_prompt_never">Ne prikazuj ponovo</string>
@@ -3828,7 +3822,6 @@
     <string name="settings_search_no_results">Nisu pronađene postavke za \"%1$s\"</string>
     <string name="settings_lyrics_provider_order_description">Probano od vrha do dna. Prevucite da promijenite redoslijed.</string>
     <string name="import_running_background">Možete napustiti ovaj ekran. Uvoz se nastavlja.</string>
-    <string name="donations_cryptocurrency">KRIPTOVALUTA</string>
     <string name="import_no_history_entries">U datoteci nisu pronađeni unosi historije gledanja</string>
     <string name="import_no_videos">Nema pronađenih videozapisa u datoteci plejliste</string>
     <string name="import_no_likes">Nisu pronađeni lajkovi. Izvezite moju aktivnost za YouTube kao JSON, sa svojim Google računom na engleskom.</string>

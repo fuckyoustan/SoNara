@@ -1750,15 +1750,9 @@
     </plurals>
     <string name="support_donations_title">支持同捐款</string>
     <string name="support_flow_dev_title">支持 SoNara 開發</string>
-    <string name="support_flow_dev_desc">如果 SoNara 對你有用，你可以喺 Open Collective 、 Patreon 或者下面嘅加密貨幣上面支援佢。多謝你！</string>
-    <string name="support_flow_open_collective">喺 Open Collective 上面支援 SoNara</string>
-    <string name="support_flow_patreon">喺 Patreon 上面支援 SoNara</string>
     <string name="thank_you_support_message">多謝你嘅支持！ ❤ ️</string>
-    <string name="address_copied_toast">地址複製咗去剪貼簿</string>
-    <string name="donation_address_clip_label">捐款地址</string>
     <string name="donation_prompt_title">享受緊 SoNara ？</string>
     <string name="donation_prompt_message">SoNara 係免費嘅，開放源碼同埋冇廣告。如果佢喺你部手機上面搵到一個位置，少少支持就可以令佢繼續運作。</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">支持發展</string>
     <string name="donation_prompt_later">可能遲啲</string>
     <string name="donation_prompt_never">唔好再顯示</string>
@@ -3655,7 +3649,6 @@
     <string name="settings_search_no_results">搵唔到「 %1$s 」嘅設定</string>
     <string name="settings_lyrics_provider_order_description">由上到下試過。拖曳就可以重新排序。</string>
     <string name="import_running_background">你可以離開呢個畫面。匯入繼續執行。</string>
-    <string name="donations_cryptocurrency">加密貨幣</string>
     <string name="import_no_history_entries">喺檔案入面搵唔到任何觀看記錄項目</string>
     <string name="import_no_videos">喺播放清單檔案入面搵唔到影片</string>
     <string name="import_no_likes">搵唔到讚好。將我嘅 YouTube 活動匯出為 JSON ，同埋用英文嘅 Google 帳戶。</string>

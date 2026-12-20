@@ -1225,14 +1225,9 @@
     <string name="select_threads_count_desc">Selecione a quantidade de núcleos (1-8):</string>
     <string name="support_donations_title">Apoio &amp; Doações</string>
     <string name="support_flow_dev_title">Apoie o Desenvolvimento do SoNara</string>
-    <string name="support_flow_dev_desc">Se o SoNara é útil para ti, você pode apoiar seu desenvolvimento no Open Collective, Patreon ou criptomoedas abaixo. Obrigado!</string>
-    <string name="support_flow_patreon">Apoie o SoNara no Patreon</string>
     <string name="thank_you_support_message">Obrigada pelo seu apoio! ❤️</string>
-    <string name="address_copied_toast">Endereço copiado para a área de transferência</string>
-    <string name="donation_address_clip_label">Endereço para doações</string>
     <string name="donation_prompt_title">Está Curtindo o SoNara?</string>
     <string name="donation_prompt_message">O SoNara é gratuito, de código aberto e sem anúncios. Se ele conquistou um lugar no seu celular, um pequeno suporte ajuda o a continuar.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">Apoiar o desenvolvimento</string>
     <string name="donation_prompt_later">Talvez mais tarde</string>
     <string name="donation_prompt_never">Não mostrar novamente</string>
@@ -2239,7 +2234,6 @@
     <string name="settings_search_no_results">Nenhuma configuração para %1$s foi encontrada</string>
     <string name="settings_lyrics_provider_order_description">Começa de cima para baixo. Arraste para reordenar.</string>
     <string name="import_running_background">Você pode deixar esta tela. A importação continua funcionando.</string>
-    <string name="donations_cryptocurrency">CRIPTOMOEDAS</string>
     <string name="import_no_history_entries">Nenhuma entrada de histórico de visualização encontrada no arquivo</string>
     <string name="import_no_videos">Nenhum vídeo encontrado no arquivo da playlist</string>
     <string name="import_no_content">Nenhum conteúdo importável foi encontrado neste backup</string>
@@ -3765,7 +3759,6 @@
     <string name="lyrics_provider_kugou">KuGou</string>
     <string name="notif_check_interval_off_new_videos">Desligado enquanto Novos Vídeos estiver desligado</string>
     <string name="queue_move_to_end">Ir para o final</string>
-    <string name="support_flow_open_collective">Apoie o SoNara no Open Collective</string>
     <string name="settings_music_resume_summary">Inciar faixas de mais de 10 minutos a partir de onde você parou</string>
     <string name="settings_music_side_swipes_title">Gestos de velocidade e volume</string>
     <string name="auto_tab_for_you">Para você</string>

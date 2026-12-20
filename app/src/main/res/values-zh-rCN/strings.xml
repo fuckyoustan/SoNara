@@ -1189,14 +1189,9 @@
     <string name="select_threads_count_desc">选择线程数 (1-8)：</string>
     <string name="support_donations_title">支持与捐赠</string>
     <string name="support_flow_dev_title">支持Flow开发</string>
-    <string name="support_flow_dev_desc">如果您发现 SoNara 有用并愿意支持其开发，您可以在 Open Collective 或 Patreon 上支持它，或通过下面的加密地址进行捐赠。您的支持有助于使项目保持活力！</string>
-    <string name="support_flow_patreon">在 Patreon 上支持 SoNara</string>
     <string name="thank_you_support_message">感谢您的支持！ ❤️</string>
-    <string name="address_copied_toast">地址已复制到剪贴板</string>
-    <string name="donation_address_clip_label">捐款地址</string>
     <string name="donation_prompt_title">喜欢Flow吗？</string>
     <string name="donation_prompt_message">SoNara 是免费、开源的，并且没有广告或跟踪器。如果它在您的设备上赢得了一席之地，请考虑支持其开发 - 它确实有助于保持项目的活力。</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">支持发展</string>
     <string name="donation_prompt_later">也许稍后</string>
     <string name="donation_prompt_never">不再显示</string>
@@ -2970,7 +2965,6 @@
     <string name="import_takeout_step_activity">点赞和搜索记录</string>
     <string name="import_takeout_music_library_name">YouTube Music 媒体库</string>
     <string name="import_yt_watch_later_desc">将 Google Takeout 导出的 YouTube CSV 文件直接导入「稍后观看」，文件名不限。</string>
-    <string name="support_flow_open_collective">在 Open Collective 上支持 SoNara</string>
     <string name="about_reddit_subtitle">r/Flow_Official</string>
     <string name="newpipe_extractor_credit">Flow 的 YouTube 内容提取功能由此起步</string>
     <string name="about_notices">开源声明</string>
@@ -4047,7 +4041,6 @@
     <string name="settings_search_no_results">未找到 %1$s 的设置</string>
     <string name="settings_lyrics_provider_order_description">按从上到下的顺序尝试。拖动可调整顺序。</string>
     <string name="import_running_background">你可以离开此页面，导入会继续运行。</string>
-    <string name="donations_cryptocurrency">加密货币</string>
     <string name="import_no_history_entries">文件中没有观看记录</string>
     <string name="import_no_videos">播放列表文件中没有视频</string>
     <string name="import_no_likes">未找到点赞记录。请将 Google 账号语言设为英语，再把 YouTube 的「我的活动」导出为 JSON。</string>

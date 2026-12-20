@@ -665,10 +665,7 @@
     <string name="select_threads_count_desc">حدد عدد التقسيمات (١-٨):</string>
     <string name="support_donations_title">الدعم والتبرعات</string>
     <string name="support_flow_dev_title">إدعم تطوير SoNara</string>
-    <string name="support_flow_dev_desc">إذا كان SoNara مفيدًا لك، يمكنك دعمه عبر Open Collective, Patreon أو بالعملات الرقمية أدناه. شكرًا لك!</string>
     <string name="thank_you_support_message">شكراً لدعمكم! ❤️</string>
-    <string name="address_copied_toast">تم نسخ العنوان إلى الحافظة</string>
-    <string name="donation_address_clip_label">عنوان التبرع</string>
     <string name="about_creator">المنشئ</string>
     <string name="about_website">الموقع الإلكتروني</string>
     <string name="github_subtitle">شفرة المصدر و المشاكل</string>
@@ -1310,7 +1307,6 @@
     <string name="settings_item_app_language_subtitle">استخدم لغة جهازك أو اختر لغة يدويًا</string>
     <string name="settings_language_dialog_title">إختر لغة التطبيق</string>
     <string name="settings_language_system_default">‌الإفتراضي للنظام</string>
-    <string name="support_flow_patreon">إدعم SoNara على Patreon</string>
     <string name="select_text">حدد النص</string>
     <string name="resume">إستأنف</string>
     <string name="import_playlists_section_title">قوائم التشغيل</string>
@@ -1614,7 +1610,6 @@
     <string name="live_chat_jump_to_latest">إنتقل إلى أحدث رسالة دردشة</string>
     <string name="donation_prompt_title">هل تستمتع بFlow؟</string>
     <string name="donation_prompt_message">SoNara مجاني ومفتوح المصدر وخالٍ من الإعلانات. إذا كان SoNara يستحق مكانًا على هاتفك، فإن القليل من الدعم يساعد على استمراره.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">إدعم التطوير</string>
     <string name="donation_prompt_later">رُبما لاحقاً</string>
     <string name="donation_prompt_never">لا تظهر مجدداً</string>
@@ -2269,7 +2264,6 @@
     <string name="settings_search_no_results">لم يتم العثور على إعدادات لـ %1$s</string>
     <string name="settings_lyrics_provider_order_description">تم الترتيب من الأعلى إلى الأسفل. اسحب لإعادة الترتيب.</string>
     <string name="import_running_background">يمكنك مغادرة هذه الشاشة. سيستمر الاستيراد في الخلفية.</string>
-    <string name="donations_cryptocurrency">العملات المشفرة</string>
     <string name="import_no_history_entries">لم يتم العثور على أي مدخلات لسجل المشاهدة في الملف</string>
     <string name="import_no_videos">لم يتم العثور على أي فيديوهات في ملف قائمة التشغيل</string>
     <string name="import_no_content">لم يتم العثور على أي محتوى قابل للاستيراد في هذه النسخة الاحتياطية</string>
@@ -4633,7 +4627,6 @@
     </plurals>
     <string name="deep_flow_on_search_title">إظهار في البحث</string>
     <string name="deep_flow_on_search_subtitle">مفتاح تبديل Deep Flow فوق عمليات البحث الأخيرة</string>
-    <string name="support_flow_open_collective">ادعم SoNara على Open Collective</string>
     <string name="auto_tab_for_you">مقترح لك</string>
     <string name="auto_tab_queue">قائمة التشغيل</string>
     <string name="taste_unknown_channel">قناة غير معروفة</string>

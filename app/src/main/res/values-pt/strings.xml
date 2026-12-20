@@ -1855,15 +1855,9 @@
     </plurals>
     <string name="support_donations_title">Apoio e Donativos</string>
     <string name="support_flow_dev_title">Suporte ao desenvolvimento SoNara</string>
-    <string name="support_flow_dev_desc">Se SoNara for útil para si, pode apoiá-lo em Open Collective, Patreon ou com encriptação abaixo. Obrigado!</string>
-    <string name="support_flow_open_collective">Suporte SoNara em Open Collective</string>
-    <string name="support_flow_patreon">Suporte SoNara em Patreon</string>
     <string name="thank_you_support_message">Obrigado pelo seu apoio! ❤️</string>
-    <string name="address_copied_toast">Endereço copiado para a área de transferência</string>
-    <string name="donation_address_clip_label">Endereço de doação</string>
     <string name="donation_prompt_title">Gosta de SoNara?</string>
     <string name="donation_prompt_message">SoNara é gratuito, de código aberto e sem anúncios. Se ganhou um lugar no seu telefone, um pouco de apoio mantém-no a funcionar.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">Apoiar o desenvolvimento</string>
     <string name="donation_prompt_later">Talvez mais tarde</string>
     <string name="donation_prompt_never">Não mostre novamente</string>
@@ -3828,7 +3822,6 @@
     <string name="settings_search_no_results">Não foram encontradas configurações para \"%1$s\"</string>
     <string name="settings_lyrics_provider_order_description">Tentei de cima para baixo. Arraste para reordenar.</string>
     <string name="import_running_background">Pode sair desta tela. A importação continua em execução.</string>
-    <string name="donations_cryptocurrency">CRIPTOMOEDA</string>
     <string name="import_no_history_entries">Nenhuma entrada de histórico de exibição encontrada no ficheiro</string>
     <string name="import_no_videos">Nenhum vídeo encontrado no ficheiro da playlist</string>
     <string name="import_no_likes">Nenhum gosto encontrado. Exporte a Minha Atividade para o YouTube como JSON, com a sua conta Google em inglês.</string>

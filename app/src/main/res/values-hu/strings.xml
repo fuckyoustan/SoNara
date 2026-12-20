@@ -1796,15 +1796,9 @@
     </plurals>
     <string name="support_donations_title">Támogatás és adományok</string>
     <string name="support_flow_dev_title">Támogassa az SoNara fejlesztést</string>
-    <string name="support_flow_dev_desc">Ha az SoNara hasznos az Ön számára, akkor támogathatja az Open Collective, Patreon vagy az alábbi titkosítással. Köszönöm!</string>
-    <string name="support_flow_open_collective">Az SoNara támogatása az Open Collective rendszeren</string>
-    <string name="support_flow_patreon">Az SoNara támogatása az Patreon rendszeren</string>
     <string name="thank_you_support_message">Köszönjük a támogatást! ❤️</string>
-    <string name="address_copied_toast">A cím a vágólapra másolva</string>
-    <string name="donation_address_clip_label">Adományozási cím</string>
     <string name="donation_prompt_title">Tetszik az SoNara?</string>
     <string name="donation_prompt_message">Az SoNara ingyenes, nyílt forráskódú és hirdetésmentes. Ha helyet kapott a telefonodon, akkor egy kis támogatás megtartja.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">Támogassa a fejlesztést</string>
     <string name="donation_prompt_later">Talán később</string>
     <string name="donation_prompt_never">Ne mutasd újra</string>
@@ -3737,7 +3731,6 @@
     <string name="settings_search_no_results">Nem találhatók beállítások a következőhöz: \"%1$s\"</string>
     <string name="settings_lyrics_provider_order_description">Felülről lefelé próbálva. Húzza át az átrendezéshez.</string>
     <string name="import_running_background">Elhagyhatja ezt a képernyőt. Az importálás folyamatosan fut.</string>
-    <string name="donations_cryptocurrency">KRIPTOVALTA</string>
     <string name="import_no_history_entries">Nem található megtekintési előzmény bejegyzés a fájlban</string>
     <string name="import_no_videos">Nem találhatók videók a lejátszási lista fájljában</string>
     <string name="import_no_likes">Nem találhatók kedvelések. Exportálja az YouTube tevékenységeimet JSON formátumban angol nyelvű Google-fiókjával.</string>

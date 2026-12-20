@@ -1797,15 +1797,9 @@
     </plurals>
     <string name="support_donations_title">Ɛiwen i yisefka</string>
     <string name="support_flow_dev_title">Ɛiwen SoNara n usnulfu</string>
-    <string name="support_flow_dev_desc">Ma yella SoNara d ayen i k-yefkan, tzemreḍ ad t-id-tesɛiḍ deg Open Collective, Patreon neɣ s crypto ddaw-a. Tanemmirt!</string>
-    <string name="support_flow_open_collective">SoNara deg Open Collective</string>
-    <string name="support_flow_patreon">SoNara deg Patreon</string>
     <string name="thank_you_support_message">Tanemmirt ɣef uɛiwen-nwen!</string>
-    <string name="address_copied_toast">Tansa i d-yettwaɣen ɣer tmacint.</string>
-    <string name="donation_address_clip_label">Tansa n tneflit</string>
     <string name="donation_prompt_title">Tezha SoNara?</string>
     <string name="donation_prompt_message">SoNara d azref, d amaru i yeffɣen d ur d-yeffɣen ara inagan. Ma yella yewwi-d taḍect deg tilifun-ik, cwiṭ n usekles i t-id-yeḥwes.</string>
-    <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">Ɛiwen n usnulfu</string>
     <string name="donation_prompt_later">Ahat ticki.</string>
     <string name="donation_prompt_never">Ur ttɛawademt ara tikkelt nniḍen.</string>
@@ -3738,7 +3732,6 @@
     <string name="settings_search_no_results">Ulac iwumi yufan i \"%1$s\"</string>
     <string name="settings_lyrics_provider_order_description">Ɛeṛḍet seg uqacuc ar d aqacu. Ṛuḥet i uεeddi.</string>
     <string name="import_running_background">Tzemreḍ ad teǧǧeḍ taferruct-a. Teddukla-nni teqqim tetteddu.</string>
-    <string name="donations_cryptocurrency">CRYPTOCURT</string>
     <string name="import_no_history_entries">Ulac tizmilin n umezruy i d-yufan deg faylu</string>
     <string name="import_no_videos">Ulac tividyuyin i d-yufan deg afaylu n umuɣ</string>
     <string name="import_no_likes">Ulac wid i d-iεǧben. Export My Activity for YouTube as JSON, s usekcum-ik n Google s teglizit.</string>
