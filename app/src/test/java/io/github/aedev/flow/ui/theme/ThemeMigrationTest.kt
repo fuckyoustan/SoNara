@@ -50,4 +50,12 @@ class ThemeMigrationTest {
         assertNull(ThemeMode.fromStored("NOT_A_THEME"))
         assertNull(ThemeMode.fromStored(null))
     }
+
+    @Test
+    fun `an unset system theme resolves to sonara and a stored sonara reads back`() {
+        assertEquals(ThemeMode.SONARA, ThemeMode.SYSTEM.resolveSystemDefault(isSystemDark = true))
+        assertEquals(ThemeMode.SONARA, ThemeMode.SYSTEM.resolveSystemDefault(isSystemDark = false))
+        assertEquals(ThemeMode.SONARA, ThemeMode.fromStored("SONARA"))
+        assertEquals(ThemeMode.DARK, ThemeMode.DARK.resolveSystemDefault(isSystemDark = true))
+    }
 }

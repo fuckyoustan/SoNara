@@ -1384,8 +1384,10 @@
     <string name="theme_desc_sky_blue">A light, airy palette with open sky blues.</string>
     <string name="theme_name_cream_paper">Cream Paper</string>
     <string name="theme_desc_cream_paper">Warm paper tones for cosy daytime reading.</string>
+    <string name="theme_name_sonara">SoNara</string>
+    <string name="theme_desc_sonara">Warm coral on soft neutral surfaces. SoNara's own look.</string>
     <string name="theme_name_classic_dark">Flow Default</string>
-    <string name="theme_desc_classic_dark">The original SoNara palette with the YouTube red accent.</string>
+    <string name="theme_desc_classic_dark">The Flow palette with the YouTube red accent.</string>
     <string name="theme_name_true_black">True Black</string>
     <string name="theme_desc_true_black">Pure OLED</string>
     <string name="theme_name_monochrome">Monochrome</string>

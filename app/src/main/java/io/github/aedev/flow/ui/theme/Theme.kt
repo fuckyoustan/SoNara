@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontFamily
 enum class ThemeMode {
     SYSTEM,
     DARK,
+    SONARA,
     MONOCHROME,
     CATPPUCCIN,
     GREEN_APPLE,
@@ -111,8 +112,8 @@ fun ThemeMode.canonicalFamily(): ThemeMode =
 
 fun ThemeMode.resolveSystemDefault(
     isSystemDark: Boolean,
-    systemLightThemeMode: ThemeMode = ThemeMode.DARK,
-    systemDarkThemeMode: ThemeMode = ThemeMode.DARK,
+    systemLightThemeMode: ThemeMode = ThemeMode.SONARA,
+    systemDarkThemeMode: ThemeMode = ThemeMode.SONARA,
 ): ThemeMode {
     if (this != ThemeMode.SYSTEM) return canonicalFamily()
 
@@ -122,8 +123,8 @@ fun ThemeMode.resolveSystemDefault(
 
 fun ThemeMode.isEffectivelyDark(
     isSystemDark: Boolean,
-    systemLightThemeMode: ThemeMode = ThemeMode.DARK,
-    systemDarkThemeMode: ThemeMode = ThemeMode.DARK,
+    systemLightThemeMode: ThemeMode = ThemeMode.SONARA,
+    systemDarkThemeMode: ThemeMode = ThemeMode.SONARA,
     themeVariant: ThemeVariant? = null,
 ): Boolean {
     if (this == ThemeMode.SYSTEM) return isSystemDark
@@ -160,8 +161,8 @@ fun FlowTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     themeVariant: ThemeVariant = ThemeVariant.DARK,
     customTheme: CustomTheme? = null,
-    systemLightThemeMode: ThemeMode = ThemeMode.DARK,
-    systemDarkThemeMode: ThemeMode = ThemeMode.DARK,
+    systemLightThemeMode: ThemeMode = ThemeMode.SONARA,
+    systemDarkThemeMode: ThemeMode = ThemeMode.SONARA,
     systemDarkThemeVariant: ThemeVariant = ThemeVariant.DARK,
     fontFamily: FontFamily = FlowFontFamily,
     content: @Composable () -> Unit,
