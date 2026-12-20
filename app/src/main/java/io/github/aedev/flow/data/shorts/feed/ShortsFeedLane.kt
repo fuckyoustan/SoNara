@@ -27,6 +27,8 @@ data class ShortsLaneItem(
 data class ShortsFeedProfile(
     val subscribedChannelIds: Set<String>,
     val isColdStart: Boolean,
+    // Signed in to a Google account: the viewer's own seeds outweigh the never-ending generic chain.
+    val signedIn: Boolean = false,
 ) {
     val hasSubscriptions: Boolean
         get() = subscribedChannelIds.isNotEmpty()

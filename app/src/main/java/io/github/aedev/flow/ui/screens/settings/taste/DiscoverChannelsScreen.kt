@@ -80,6 +80,7 @@ private fun SettingsListScope.suggestions(
                     onToggle = { viewModel.toggleSubscription(channel.channelId, channel.name, avatar.orEmpty()) },
                     onNotificationsChange = { viewModel.setNotifications(channel.channelId, it) },
                     organize = discoverOrganize(channel.channelId, channel.name, avatar, channel.channelId in state.subscribedIds),
+                    artistSeed = channel.channelId,
                 )
             }
         }
@@ -126,6 +127,7 @@ private fun SettingsListScope.neighbours(
                     onToggle = { viewModel.toggleSubscription(channel.channelId, channel.name, avatar.orEmpty()) },
                     onNotificationsChange = { viewModel.setNotifications(channel.channelId, it) },
                     organize = discoverOrganize(channel.channelId, channel.name, avatar, channel.channelId in state.subscribedIds),
+                    artistSeed = channel.channelId,
                 )
             }
         }
@@ -169,6 +171,7 @@ private fun SettingsListScope.results(
                             onToggle = { viewModel.toggleSubscription(channel.id, channel.name, channel.thumbnailUrl) },
                             onNotificationsChange = { viewModel.setNotifications(channel.id, it) },
                             organize = discoverOrganize(channel.id, channel.name, channel.thumbnailUrl, channel.id in state.subscribedIds),
+                            artistSeed = channel.id,
                         )
                     }
                 }

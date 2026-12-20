@@ -75,6 +75,8 @@ internal fun PlaylistRowMenuButton(
     onDownload: (() -> Unit)?,
     onRename: (() -> Unit)?,
     onDelete: () -> Unit,
+    isPinned: Boolean = false,
+    onTogglePin: (() -> Unit)? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box {
@@ -89,6 +91,8 @@ internal fun PlaylistRowMenuButton(
             onDownload = onDownload,
             onRename = onRename,
             onDelete = onDelete,
+            isPinned = isPinned,
+            onTogglePin = onTogglePin,
         )
     }
 }

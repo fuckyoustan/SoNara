@@ -7,6 +7,8 @@ import androidx.compose.ui.res.stringResource
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.local.LikedVideoInfo
 import io.github.aedev.flow.data.local.PlaylistRepository
+import io.github.aedev.flow.data.local.PinnedSpeedDialItem
+import io.github.aedev.flow.data.local.SpeedDialPinKind
 import io.github.aedev.flow.data.music.model.ArtistDetails
 import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
@@ -20,6 +22,7 @@ class MusicHomeLibrary(
     val subscriptions: List<ArtistDetails> = emptyList(),
     val hidden: Set<MusicHomeShelf> = emptySet(),
     val onPlaylistClick: (String) -> Unit = {},
+    val onPlaylistMenu: (MusicPlaylist) -> Unit = {},
     val onAllPlaylistsClick: () -> Unit = {},
     val onAllSubscriptionsClick: () -> Unit = {},
     val discovery: List<MusicTrack> = emptyList(),
@@ -38,7 +41,7 @@ internal fun LazyListScope.yourLibrary(
                 collections = yourPlaylists(library.likedMusic?.copy(title = likedTitle), library.playlists, library.hidden),
                 keyNamespace = "your_playlists",
                 onCollectionClick = { library.onPlaylistClick(it.id) },
-                onCollectionMenu = { library.onPlaylistClick(it.id) },
+                onCollectionMenu = { library.onPlaylistMenu(it) },
                 action = MusicSectionAction.Navigate(library.onAllPlaylistsClick),
                 collectionSubtitle = { stringResource(R.string.tracks_count_template, it.trackCount) },
             )
@@ -52,6 +55,7 @@ internal fun LazyListScope.yourLibrary(
                 key = { "your_subscriptions:${it.channelId}" },
                 name = { it.name },
                 thumbnailUrl = { it.thumbnailUrl },
+                seed = { it.channelId },
                 onArtistClick = { onArtistClick(it.channelId) },
                 action = MusicSectionAction.Navigate(library.onAllSubscriptionsClick),
             )
@@ -72,6 +76,30 @@ internal fun yourPlaylists(
     val card = likedMusic?.takeIf { MusicHomeShelf.LIKED_MUSIC !in hidden }
     return listOfNotNull(card) + playlists
 }
+
+/**
+ * What the speed dial shows when there is no listening history and nothing is pinned: the listener's own
+ * playlists, so the section is never missing from a new or sparsely used account. [likedTitle] names Liked music.
+ */
+internal fun speedDialLibraryFallback(
+    likedMusic: MusicPlaylist?,
+    playlists: List<MusicPlaylist>,
+    hidden: Set<MusicHomeShelf>,
+    likedTitle: String,
+    limit: Int = SPEED_DIAL_FALLBACK_LIMIT,
+): List<PinnedSpeedDialItem> =
+    yourPlaylists(likedMusic?.copy(title = likedTitle), playlists, hidden)
+        .take(limit)
+        .map {
+            PinnedSpeedDialItem(
+                id = it.id,
+                title = it.title,
+                thumbnailUrl = it.thumbnailUrl.ifBlank { null },
+                kind = SpeedDialPinKind.PLAYLIST,
+            )
+        }
+
+internal const val SPEED_DIAL_FALLBACK_LIMIT = 8
 
 /** The Liked music card for [liked], newest first: its cover and song count, or null with no likes. The screen names it. */
 internal fun likedMusicCard(liked: List<LikedVideoInfo>): MusicPlaylist? =

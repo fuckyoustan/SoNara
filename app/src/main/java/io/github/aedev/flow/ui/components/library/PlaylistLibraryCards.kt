@@ -6,6 +6,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -30,6 +32,8 @@ internal fun MusicPlaylistLibraryCard(
     onDownload: (() -> Unit)?,
     onRename: (() -> Unit)?,
     onDelete: () -> Unit,
+    isPinned: Boolean,
+    onTogglePin: () -> Unit,
 ) {
     var showMenu by remember { mutableStateOf(false) }
 
@@ -50,12 +54,14 @@ internal fun MusicPlaylistLibraryCard(
             onDownload = onDownload,
             onRename = onRename,
             onDelete = onDelete,
+            isPinned = isPinned,
+            onTogglePin = onTogglePin,
             modifier = Modifier.align(Alignment.TopEnd),
         )
     }
 }
 
-/** Download, rename and delete for a playlist in the library, offering only what is passed. */
+/** Pin, download, rename and delete for a playlist in the library, offering only what is passed. */
 @Composable
 internal fun PlaylistActionsMenu(
     expanded: Boolean,
@@ -64,12 +70,24 @@ internal fun PlaylistActionsMenu(
     onRename: (() -> Unit)?,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
+    isPinned: Boolean = false,
+    onTogglePin: (() -> Unit)? = null,
 ) {
     DropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismiss,
         modifier = modifier.ignoreHeldOk(),
     ) {
+        if (onTogglePin != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(if (isPinned) R.string.unpin_from_speed_dial else R.string.pin_to_speed_dial)) },
+                onClick = {
+                    onDismiss()
+                    onTogglePin()
+                },
+                leadingIcon = { Icon(if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin, contentDescription = null) },
+            )
+        }
         if (onDownload != null) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.download)) },

@@ -96,7 +96,7 @@ fun MusicCollectionRow(
             modifier =
                 Modifier
                     .size(56.dp)
-                    .clip(if (item is ArtistItem) flowArtistShape() else MaterialTheme.shapes.small),
+                    .clip(if (item is ArtistItem) flowArtistShape(item.id) else MaterialTheme.shapes.small),
             contentScale = ContentScale.Crop,
         )
         Spacer(modifier = Modifier.width(16.dp))

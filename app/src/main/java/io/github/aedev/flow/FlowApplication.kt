@@ -10,6 +10,8 @@ import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import dagger.hilt.android.HiltAndroidApp
 import io.github.aedev.flow.applock.AppLock
+import io.github.aedev.flow.data.account.GoogleAccountManager
+import io.github.aedev.flow.data.account.GoogleLibrarySync
 import io.github.aedev.flow.data.contentfilter.MembersOnlyFilter
 import io.github.aedev.flow.data.contentfilter.aislist.AiListRepository
 import io.github.aedev.flow.data.local.PlayerPreferences
@@ -39,6 +41,7 @@ import io.github.aedev.flow.notification.DailyLimitGuard
 import io.github.aedev.flow.notification.NotificationHelper
 import io.github.aedev.flow.platform.memory.DeviceTier
 import io.github.aedev.flow.platform.memory.HeapSampler
+import io.github.aedev.flow.platform.memory.WebViewIdleRelease
 import io.github.aedev.flow.player.GlobalPlayerState
 import io.github.aedev.flow.player.PlaybackShutdown
 import io.github.aedev.flow.player.SleepTimerManager
@@ -96,6 +99,9 @@ class FlowApplication :
     lateinit var visitorIdentityStore: VisitorIdentityStore
 
     @Inject
+    lateinit var googleAccountManager: GoogleAccountManager
+
+    @Inject
     internal lateinit var homeFeedLanguageReset: HomeFeedLanguageReset
 
     @Inject
@@ -103,6 +109,9 @@ class FlowApplication :
 
     @Inject
     lateinit var postSwitchWork: PostSwitchWork
+
+    @Inject
+    lateinit var googleLibrarySync: GoogleLibrarySync
 
     @Inject
     lateinit var profileSlices: dagger.Lazy<ProfileSlices>
@@ -150,6 +159,7 @@ class FlowApplication :
 
     companion object {
         private const val TAG = "FlowApplication"
+        private const val LIBRARY_FILL_DELAY_MS = 8_000L
         lateinit var appContext: Context
             private set
     }
@@ -185,6 +195,7 @@ class FlowApplication :
         FlowCrashHandler.install(this)
         registerActivityLifecycleCallbacks(ActivityCreationBreadcrumbs())
         heapSampler.install()
+        WebViewIdleRelease.install()
         YouTube.limitResponsesInFlight(InnerTubeBodyGate.permitsFor(deviceTier.isSmallHeap))
         if (deviceTier.isSmallHeap) YouTube.limitChannelBrowseChars(ChannelBrowseCache.SMALL_HEAP_MAX_CHARS)
 
@@ -255,6 +266,18 @@ class FlowApplication :
             playerPreferences.streamClient.distinctUntilChanged().collect(StreamClientChoice::set)
         }
 
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            // After the first screens load, so the account lists do not compete with them.
+            kotlinx.coroutines.delay(LIBRARY_FILL_DELAY_MS)
+            try {
+                googleLibrarySync.fillEmptyPlaylists()
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Saved playlists not filled: ${e.message}")
+            }
+        }
+
         YouTube.onVisitorDataChanged = visitorIdentityStore::save
         WebPoTokenSession.bindIdentityStore(visitorIdentityStore)
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
@@ -267,6 +290,13 @@ class FlowApplication :
                 Log.w(TAG, "visitorData restore error: ${e.message}")
             }
             warmups.onIdentityRestored()
+        }
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            try {
+                googleAccountManager.restore()
+            } catch (e: Exception) {
+                Log.w(TAG, "Google account restore error: ${e.message}")
+            }
         }
 
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -50,17 +51,17 @@ import io.github.aedev.flow.ui.components.layout.navigation.FlowTab
 import io.github.aedev.flow.ui.components.layout.topbar.FlowScrollAwayLayout
 import io.github.aedev.flow.ui.components.layout.topbar.FlowTopBar
 import io.github.aedev.flow.ui.components.layout.topbar.rememberFlowScrollAwayState
-import io.github.aedev.flow.ui.components.music.section.HomeSectionType
 import io.github.aedev.flow.ui.components.music.section.MusicHomeLibrary
 import io.github.aedev.flow.ui.components.music.section.musicHomeFeed
 import io.github.aedev.flow.ui.components.music.sheet.LocalMusicMenus
+import io.github.aedev.flow.ui.components.music.sheet.toCollectionActionItem
 import io.github.aedev.flow.ui.components.shared.FlowErrorState
 import io.github.aedev.flow.ui.components.shared.FlowPullToRefreshBox
 import io.github.aedev.flow.ui.components.shared.MusicScreenShimmerLoading
+import io.github.aedev.flow.ui.components.shared.firstUppercaseOnly
 import io.github.aedev.flow.ui.utils.reachUnderStatusBar
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filter
-import java.util.Random
 
 private val FeedBottomClearance = 96.dp
 
@@ -91,6 +92,8 @@ fun EnhancedMusicScreen(
     val musicSubscriptions by libraryViewModel.subscriptions.collectAsStateWithLifecycle()
     val hiddenShelves by libraryViewModel.hiddenShelves.collectAsStateWithLifecycle()
     val discovery by libraryViewModel.discovery.collectAsStateWithLifecycle()
+    val pinnedItems by libraryViewModel.pinnedItems.collectAsStateWithLifecycle()
+    val musicMenus = LocalMusicMenus.current
     val library =
         remember(
             ownPlaylists,
@@ -101,6 +104,7 @@ fun EnhancedMusicScreen(
             onAllPlaylistsClick,
             onAllSubscriptionsClick,
             discovery,
+            musicMenus,
         ) {
             MusicHomeLibrary(
                 playlists = ownPlaylists,
@@ -108,6 +112,7 @@ fun EnhancedMusicScreen(
                 subscriptions = musicSubscriptions,
                 hidden = hiddenShelves,
                 onPlaylistClick = onPlaylistClick,
+                onPlaylistMenu = { musicMenus.openCollection(it.toCollectionActionItem(isAlbum = false)) },
                 onAllPlaylistsClick = onAllPlaylistsClick,
                 onAllSubscriptionsClick = onAllSubscriptionsClick,
                 discovery = discovery,
@@ -116,41 +121,6 @@ fun EnhancedMusicScreen(
         }
     val musicListState = rememberLazyListState()
     val quickPicksGridState = rememberLazyGridState()
-
-    // Planner-lite: the brain's maturity decides which sections lead the page —
-    // a cold brain has nothing personal to say, a mature one leads with taste.
-    val sectionOrder =
-        remember(uiState.sessionSeed, uiState.brainMaturity) {
-            val defaultOrder = HomeSectionType.entries
-            val anchored =
-                when (uiState.brainMaturity) {
-                    "cold_start" -> {
-                        listOf(
-                            HomeSectionType.CHARTS,
-                            HomeSectionType.MOODS_AND_GENRES,
-                            HomeSectionType.NEW_RELEASES,
-                        )
-                    }
-
-                    "mature" -> {
-                        listOf(
-                            HomeSectionType.QUICK_PICKS,
-                            HomeSectionType.SIMILAR_TO,
-                            HomeSectionType.FROM_COMMUNITY,
-                        )
-                    }
-
-                    else -> {
-                        listOf(
-                            HomeSectionType.QUICK_PICKS,
-                            HomeSectionType.FROM_COMMUNITY,
-                            HomeSectionType.DAILY_DISCOVER,
-                        )
-                    }
-                }
-            val dynamicPool = defaultOrder - anchored
-            anchored + dynamicPool.shuffled(Random(uiState.sessionSeed))
-        }
 
     // Scroll to top and refresh when tapping the music tab while already on this screen
     LaunchedEffect(Unit) {
@@ -162,8 +132,6 @@ fun EnhancedMusicScreen(
                 viewModel.refresh()
             }
     }
-    val musicMenus = LocalMusicMenus.current
-
     val shellSnackbar = LocalFlowSnackbarHostState.current
     val snackbarHostState = shellSnackbar ?: remember { SnackbarHostState() }
     val refreshFailed = stringResource(R.string.music_refresh_failed)
@@ -202,7 +170,7 @@ fun EnhancedMusicScreen(
             hideOnScroll = topBarHideOnScroll,
             header = {
                 FlowTopBar(
-                    title = stringResource(R.string.screen_title_music),
+                    title = stringResource(R.string.screen_title_music).firstUppercaseOnly(),
                     actions = {
                         IconButton(onClick = onSearchClick) {
                             Icon(Icons.Outlined.Search, stringResource(R.string.search))
@@ -263,7 +231,6 @@ fun EnhancedMusicScreen(
                         ) {
                             musicHomeFeed(
                                 uiState = uiState,
-                                sectionOrder = sectionOrder,
                                 quickPickTracks = quickPickTracks,
                                 speedDialTracks = speedDialTracks,
                                 popularArtists = popularArtists,
@@ -280,6 +247,7 @@ fun EnhancedMusicScreen(
                                 onLoadMore = { viewModel.loadMoreHomeContent() },
                                 onChipRetry = { viewModel.retryHomeChip() },
                                 onChipLoadMore = { viewModel.loadMoreHomeChip() },
+                                pinnedItems = pinnedItems,
                             )
                         }
                     }

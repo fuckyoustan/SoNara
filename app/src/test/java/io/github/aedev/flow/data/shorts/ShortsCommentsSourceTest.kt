@@ -32,6 +32,7 @@ class ShortsCommentsSourceTest {
         mockk {
             coEvery { firstPage(any(), any()) } returns CommentsPageResult(comments = listOf(comment("watch")))
             coEvery { timed(any(), any()) } returns CommentsPageResult(comments = listOf(comment("timed")))
+            coEvery { postComment(any(), any()) } returns Result.success(Unit)
         }
 
     private fun comment(id: String) = Comment(id = id, author = "a", authorThumbnail = "", text = id, likeCount = 0, publishedTime = "")
@@ -107,5 +108,14 @@ class ShortsCommentsSourceTest {
             assertThat(source.firstPage("reel", sortToken = null).comments.map { it.id }).containsExactly("watch")
             assertThat(source.timed("reel", "token").comments.map { it.id }).containsExactly("timed")
             assertThat(browsed).isEmpty()
+        }
+
+    @Test
+    fun `posting a reel comment falls back to the watch-page writer`() =
+        runTest {
+            val result = source.postComment("reel", "hello")
+
+            assertThat(result).isEqualTo(Result.success(Unit))
+            coVerify { fallback.postComment("reel", "hello") }
         }
 }

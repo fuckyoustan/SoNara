@@ -6,6 +6,7 @@ import io.github.aedev.flow.data.model.Comment
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.model.VideoCollaborator
 import io.github.aedev.flow.innertube.models.AccountInfo
+import io.github.aedev.flow.innertube.models.Album
 import io.github.aedev.flow.innertube.models.AlbumItem
 import io.github.aedev.flow.innertube.models.Artist
 import io.github.aedev.flow.innertube.models.ArtistItem
@@ -48,6 +49,7 @@ import io.github.aedev.flow.innertube.models.response.PlayerResponse
 import io.github.aedev.flow.innertube.models.response.ResolveUrlResponse
 import io.github.aedev.flow.innertube.models.response.SearchResponse
 import io.github.aedev.flow.innertube.models.response.channelVideoCountText
+import io.github.aedev.flow.innertube.pages.AccountFeedPage
 import io.github.aedev.flow.innertube.pages.AlbumPage
 import io.github.aedev.flow.innertube.pages.ArtistItemsContinuationPage
 import io.github.aedev.flow.innertube.pages.ArtistItemsPage
@@ -128,6 +130,7 @@ import io.github.aedev.flow.innertube.pages.search.toSearchResultsPage
 import io.github.aedev.flow.innertube.pages.stringOrNull
 import io.github.aedev.flow.innertube.pages.throwIfRefused
 import io.github.aedev.flow.innertube.pages.timedLyricLines
+import io.github.aedev.flow.innertube.pages.toAccountFeedPage
 import io.github.aedev.flow.innertube.pages.toCommentRepliesPage
 import io.github.aedev.flow.innertube.pages.toLiveMetadataUpdate
 import io.github.aedev.flow.innertube.pages.toMixPlaylistPage
@@ -172,6 +175,7 @@ import kotlin.random.Random
 object YouTube {
     private val innerTube = InnerTube()
     private val bodyGate = InnerTubeBodyGate()
+    private const val SLOW_COMMENTS_MS = 1_500L
     private const val CHANNEL_VIDEOS_PARAMS = "EgZ2aWRlb3PyBgQKAjoA"
     private const val CHANNEL_LIVE_PARAMS = "EgdzdHJlYW1z8gYECgJ6AA%3D%3D"
     private const val CHANNEL_POSTS_PARAMS = "EgVwb3N0c_IGBAoCSgA="
@@ -866,8 +870,39 @@ object YouTube {
                     channelId = "VL$playlistId".takeIf { continuation == null },
                     params = params.takeIf { continuation == null },
                     continuation = continuation,
+                    authenticated = true,
                 )
             response.parsedJson().toVideoPlaylistPage()
+        }
+
+    /**
+     * One of the signed-in account's own lists, by browse id: `FEwhat_to_watch` (recommendations),
+     * `FEhistory` or `FEchannels` (subscriptions). Needs [useLoginForBrowse]; signed out, the site
+     * answers with a sign-in prompt and the page comes back empty.
+     */
+    suspend fun accountFeedPage(
+        browseId: String,
+        continuation: String? = null,
+    ): Result<AccountFeedPage> =
+        runCatching {
+            innerTube
+                .channelBrowse(
+                    client = currentWebClient(),
+                    channelId = browseId.takeIf { continuation == null },
+                    continuation = continuation,
+                    authenticated = true,
+                ).parsedJson()
+                .let { json ->
+                    json.toAccountFeedPage().also { page ->
+                        // YouTube marks a request it recognised as signed in; without it the feed is the generic one.
+                        val signedIn = Regex("\"key\":\"logged_in\",\"value\":\"(\\d)\"").find(json.toString())?.groupValues?.get(1)
+                        Log.w("AccountFeed", "$browseId logged_in=$signedIn videos=${page.videos.size} channels=${page.channels.size}")
+                        if (page.videos.isEmpty() && page.channels.isEmpty()) {
+                            // The shape of an empty answer is what tells a changed layout from a signed-out one.
+                            Log.w("AccountFeed", "$browseId came back empty: ${json.toString().take(400)}")
+                        }
+                    }
+                }
         }
 
     /** A mix's queue, which is the only list of it: the playlist browse refuses mixes. */
@@ -1292,10 +1327,13 @@ object YouTube {
                     album = albumItem,
                     songs =
                         if (withSongs) {
-                            albumSongs(
-                                playlistId,
-                                albumItem,
-                            ).getOrThrow()
+                            val shelf = albumSongs(playlistId, albumItem)
+                            shelf.getOrNull().orEmpty().ifEmpty {
+                                // The album's own track shelf came back empty or unreadable: its playlist lists the same songs.
+                                Log.w("AlbumPage", "$browseId: album shelf gave no songs (${shelf.exceptionOrNull()}); reading playlist $playlistId")
+                                val inAlbum = Album(albumItem.title, albumItem.browseId)
+                                playlist(playlistId).getOrNull()?.songs.orEmpty().map { it.copy(album = inAlbum) }
+                            }
                         } else {
                             emptyList()
                         },
@@ -1546,14 +1584,29 @@ object YouTube {
                 ?.musicResponsiveHeaderRenderer
         }.getOrNull()
 
-    suspend fun playlist(playlistId: String): Result<PlaylistPage> =
+    /**
+     * Anonymous first, like every public page; the account's cookies are only for a playlist the
+     * anonymous request cannot read (private, or one of the account's own such as liked songs).
+     */
+    suspend fun playlist(playlistId: String): Result<PlaylistPage> {
+        if (!useLoginForBrowse || playlistId in ACCOUNT_PLAYLISTS) return playlistPage(playlistId, login = true)
+        val anonymous = playlistPage(playlistId, login = false)
+        return if (anonymous.isSuccess && anonymous.getOrThrow().songs.isNotEmpty()) anonymous else playlistPage(playlistId, login = true)
+    }
+
+    private val ACCOUNT_PLAYLISTS = setOf("LM", "SE", "WL", "LL")
+
+    private suspend fun playlistPage(
+        playlistId: String,
+        login: Boolean,
+    ): Result<PlaylistPage> =
         runCatching {
             val response =
                 innerTube
                     .browse(
                         client = currentMusicClient(),
                         browseId = "VL$playlistId",
-                        setLogin = true,
+                        setLogin = login,
                     ).parsedBody<BrowseResponse>()
             val base =
                 response.contents
@@ -2247,10 +2300,11 @@ object YouTube {
         cpn: String?,
         reloadToken: String? = null,
         client: YouTubeClient = YouTubeClient.WEB,
+        authenticated: Boolean = false,
     ): Result<PlayerResponse> =
         runCatching {
             innerTube
-                .playerWeb(videoId, signatureTimestamp, poToken, visitorData, locale, cpn, reloadToken, webClients.live(client))
+                .playerWeb(videoId, signatureTimestamp, poToken, visitorData, locale, cpn, reloadToken, webClients.live(client), authenticated)
                 .parsedBody<PlayerResponse>()
         }
 
@@ -2303,8 +2357,21 @@ object YouTube {
         playlistId: String? = null,
     ): Result<JsonElement> =
         runCatching {
-            innerTube.nextWatch(videoId = videoId, playlistId = playlistId).parsedJson()
+            val anonymous = innerTube.nextWatch(videoId = videoId, playlistId = playlistId).parsedJson()
+            // An age-restricted video's watch page comes back without its related lane and comments until it is
+            // asked for as the signed-in account.
+            if (useLoginForBrowse && !anonymous.toString().contains("secondaryResults")) {
+                val signedIn = innerTube.nextWatch(videoId = videoId, playlistId = playlistId, authenticated = true).parsedJson()
+                if (signedIn.toString().contains("secondaryResults")) {
+                    signedInWatchVideos.add(videoId)
+                    return@runCatching signedIn
+                }
+            }
+            anonymous
         }
+
+    /** Videos whose watch page only answered as the signed-in account; their comment pages are asked the same way. */
+    private val signedInWatchVideos: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     /** The playlist panel's next videos after a [WatchPlaylistWindow], from its continuation [token]. */
     suspend fun watchPlaylistContinuation(token: String): Result<Pair<List<Video>, String?>?> =
@@ -2337,6 +2404,34 @@ object YouTube {
     /** The comment section of an already-fetched watch response: its continuation, or that comments are off. */
     fun commentsSection(watchNext: JsonElement): VideoCommentsSection? = watchNext.videoCommentsSection()
 
+    suspend fun postComment(
+        videoId: String,
+        text: String,
+    ): Result<Unit> =
+        runCatching {
+            check(useLoginForBrowse) { "A Google account is required to post a comment" }
+            require(text.isNotBlank()) { "Comment text cannot be blank" }
+            val section =
+                innerTube
+                    .nextWatch(videoId = videoId, authenticated = true)
+                    .parsedJson()
+                    .videoCommentsSection()
+            val firstPage =
+                (section as? VideoCommentsSection.Open)?.let { open ->
+                    innerTube
+                        .nextWatch(continuation = open.token, authenticated = true)
+                        .parsedJson()
+                        .toVideoCommentsPage(videoId)
+                }
+            val params =
+                firstPage
+                    ?.createCommentParams
+                    ?.takeIf(String::isNotBlank)
+                    ?: error("YouTube did not provide a comment composer for this video")
+            innerTube.createComment(currentMusicClient(), params, text.trim())
+            Unit
+        }
+
     /** The sort menu and count in [watchNext]'s comments panel, from an already-fetched watch response. */
     fun commentsPanelHeader(watchNext: JsonElement): VideoCommentsPanelHeader? = watchNext.videoCommentsPanelHeader()
 
@@ -2345,10 +2440,20 @@ object YouTube {
         ownVideoId: String?,
     ): Result<VideoCommentsPage> =
         runCatching {
-            innerTube
-                .nextWatch(continuation = continuation)
-                .parsedJson()
-                .toVideoCommentsPage(ownVideoId)
+            val startedAt = System.currentTimeMillis()
+            val response =
+                innerTube.nextWatch(continuation = continuation, authenticated = ownVideoId != null && ownVideoId in signedInWatchVideos)
+            val fetched = System.currentTimeMillis()
+            val page = response.parsedJson().toVideoCommentsPage(ownVideoId)
+            val done = System.currentTimeMillis()
+            if (done - startedAt >= SLOW_COMMENTS_MS) {
+                Log.w(
+                    "Comments",
+                    "page of ${page.comments.size} took ${done - startedAt}ms: " +
+                        "request ${fetched - startedAt}ms, parse ${done - fetched}ms",
+                )
+            }
+            page
         }
 
     /** YouTube's Timed comments for the section [continuation] opens, in playback order. */

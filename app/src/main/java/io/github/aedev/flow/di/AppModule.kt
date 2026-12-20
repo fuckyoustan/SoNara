@@ -20,6 +20,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import io.github.aedev.flow.BuildConfig
 import io.github.aedev.flow.data.images.DrawnSizeImageInterceptor
+import io.github.aedev.flow.data.images.SlowImageListener
 import io.github.aedev.flow.data.localmedia.MediaRetrieverDecoderFactory
 import io.github.aedev.flow.data.localmedia.MediaStoreThumbnailFetcher
 import io.github.aedev.flow.data.recommendation.FlowNeuroEngine
@@ -76,7 +77,8 @@ object AppModule {
                     .directory(context.cacheDir.resolve(IMAGE_CACHE_DIR).toOkioPath())
                     .apply { if (limit != null) maxSizeBytes(limit) else maxSizePercent(AUTOMATIC_DISK_SHARE) }
                     .build()
-            }.crossfade(true)
+            }.eventListenerFactory(SlowImageListener)
+            .crossfade(true)
             // Low-RAM phones decode opaque images at half the memory, as YouTube does on them.
             .allowRgb565(context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true)
             .apply { if (BuildConfig.DEBUG) logger(DebugLogger()) }

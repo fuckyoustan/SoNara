@@ -106,15 +106,11 @@ internal fun isFreshSubscribedCandidate(
     return false
 }
 
-internal fun List<Video>.filterValid(): List<Video> =
-    this.filter {
-        !it.isShort && (it.duration > 0 || it.isLive)
-    }
+// A length is not required: the rows come back without one for some responses, and dropping them emptied the whole Home.
+internal fun List<Video>.filterValid(): List<Video> = this.filter { !it.isShort }
 
 internal fun List<GraphCandidate>.filterValidGraph(): List<GraphCandidate> =
-    filter { candidate ->
-        !candidate.video.isShort && (candidate.video.duration > 0 || candidate.video.isLive)
-    }
+    filter { candidate -> !candidate.video.isShort }
 
 /**
  * Filter that extracts shorts from a video list for the shelf.
@@ -164,3 +160,48 @@ internal fun List<GraphCandidate>.filterWatchedGraph(watchedIds: Set<String>): L
     if (watchedIds.isEmpty()) return this
     return filter { !watchedIds.contains(it.video.id) }
 }
+
+/** How many of these videos each Home filter would drop; for the diagnostics log when a feed comes out empty. */
+internal fun List<Video>.filterBreakdown(
+    watched: Set<String>,
+    exclusions: io.github.aedev.flow.data.recommendation.FeedExclusions,
+    now: Long,
+): String =
+    "total=$size short=${count { it.isShort }} noDuration=${count { it.duration <= 0 && !it.isLive }} " +
+        "watched=${count { it.id in watched }} notRecent=${count { !isRecentHomeSuggestion(it, now) }} " +
+        "excluded=${count { exclusions.hidesFromRecommendations(it) }} live=${count { it.isLive }} upcoming=${count { it.isUpcoming }}"
+
+/**
+ * Puts the signed-in account's own recommendations first: two of them for every card of the app's
+ * mix across the first [ACCOUNT_INTERLEAVE_SPAN] cards, so what YouTube picked for this account is
+ * most of the top of Home and the app's discovery fills in between; the rest of the mix follows.
+ * With no account videos the mix is returned as it is.
+ */
+internal fun interleaveAccountVideos(
+    mix: List<Video>,
+    account: List<Video>,
+): List<Video> {
+    if (account.isEmpty()) return mix
+    if (account.size >= ACCOUNT_ONLY_MIN) {
+        // A full account feed is YouTube's own pick for this viewer and is the whole page: the app's own
+        // recommendations live under the Mix SoNara chip instead of sitting among them.
+        return account.distinctBy { it.id }
+    }
+    val taken = HashSet<String>()
+    val result = ArrayList<Video>(mix.size + account.size)
+    val fromMix = mix.iterator()
+    val fromAccount = account.iterator()
+    var slot = 0
+    while (result.size < ACCOUNT_INTERLEAVE_SPAN && (fromMix.hasNext() || fromAccount.hasNext())) {
+        val source = if (slot % 3 != 2) fromAccount else fromMix
+        slot++
+        if (!source.hasNext()) continue
+        val video = source.next()
+        if (taken.add(video.id)) result += video
+    }
+    fromMix.forEachRemaining { if (taken.add(it.id)) result += it }
+    return result
+}
+
+private const val ACCOUNT_INTERLEAVE_SPAN = 60
+private const val ACCOUNT_ONLY_MIN = 24

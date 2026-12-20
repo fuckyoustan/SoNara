@@ -98,6 +98,8 @@ class ShortsViewModel
         val hasMoreComments: StateFlow<Boolean> = comments.hasMore
         val commentTotalText: StateFlow<String?> = comments.totalText
         val commentsDisabled: StateFlow<Boolean> = comments.isDisabled
+        val isPostingComment: StateFlow<Boolean> = comments.isPostingComment
+        val commentError = comments.commentError
 
         val oldestCommentsCapped: StateFlow<Boolean> = comments.oldestCapped
 
@@ -353,6 +355,10 @@ class ShortsViewModel
         ) = comments.selectTimed(videoId, orders)
 
         fun loadMoreComments(videoId: String) = comments.loadMore(videoId)
+
+        fun postComment(videoId: String, text: String) = comments.postComment(videoId, text)
+
+        fun clearCommentError() = comments.clearCommentError()
 
         fun loadCommentReplies(comment: Comment) {
             val currentShort = _uiState.value.shorts.getOrNull(_uiState.value.currentIndex) ?: return

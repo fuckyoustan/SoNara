@@ -36,7 +36,7 @@ class HomeChipPoliciesTest {
     fun `chips keep a fixed order and hide what has nothing to show`() {
         val chips = visibleChips(listOf(claude), emptyKeys = setOf("live"), hasMixSeeds = false, hasWatched = true, selected = "all")
 
-        assertThat(chips.map { it.key }).containsExactly("all", "interest:claude", "new", "recent", "watched").inOrder()
+        assertThat(chips.map { it.key }).containsExactly("all", "interest:claude", "appmix", "new", "recent", "watched").inOrder()
     }
 
     @Test

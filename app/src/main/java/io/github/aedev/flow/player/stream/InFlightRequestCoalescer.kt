@@ -12,6 +12,11 @@ import kotlinx.coroutines.withContext
 
 internal class InFlightRequestCoalescer<K, V>(
     private val scope: CoroutineScope,
+    /**
+     * Whether the work is cancelled once its last waiter leaves. Work that is bounded by its own
+     * timeout and worth caching can be left to finish, so a waiter that gave up does not throw it away.
+     */
+    private val cancelWhenUnobserved: Boolean = true,
 ) {
     private data class Request<V>(
         val deferred: Deferred<V>,
@@ -55,7 +60,7 @@ internal class InFlightRequestCoalescer<K, V>(
                 mutex.withLock {
                     if (requests[key] !== activeRequest) return@withLock false
                     activeRequest.waiterCount--
-                    if (activeRequest.waiterCount == 0 && activeRequest.deferred.isActive) {
+                    if (cancelWhenUnobserved && activeRequest.waiterCount == 0 && activeRequest.deferred.isActive) {
                         requests.remove(key)
                         true
                     } else {

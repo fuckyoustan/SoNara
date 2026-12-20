@@ -17,6 +17,7 @@ class SabrExoPlayerDataSource(
 
     override fun open(dataSpec: DataSpec): Long {
         uri = dataSpec.uri
+        android.util.Log.w("SabrDataSource", "open ${dataSpec.uri} position=${dataSpec.position}")
         SabrSeekPosition.targetMs(dataSpec.position)?.let(onSeek)
         opened = true
         transferInitializing(dataSpec)
@@ -31,7 +32,10 @@ class SabrExoPlayerDataSource(
     ): Int {
         if (!opened) return C.RESULT_END_OF_INPUT
         val bytesRead = buffer.read(target, offset, length)
-        if (bytesRead == -1) return C.RESULT_END_OF_INPUT
+        if (bytesRead == -1) {
+            android.util.Log.w("SabrDataSource", "end of input for $uri")
+            return C.RESULT_END_OF_INPUT
+        }
         if (bytesRead > 0) bytesTransferred(bytesRead)
         return bytesRead
     }

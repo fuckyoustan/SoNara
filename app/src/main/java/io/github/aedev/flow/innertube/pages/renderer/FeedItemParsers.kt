@@ -86,6 +86,11 @@ private fun JsonObject.toVideoRendererItem(owner: FeedItemOwner): FeedItem? {
     val upcomingStartMs = signals.scheduledStart?.takeIf { isUpcoming }?.times(1000L)
     val collaborators = videoRendererCollaborators()
     val isShort = signals.isShort
+    if (!isShort && !isLive && !isUpcoming && parseDurationText(this["lengthText"].youtubeText()) == null) {
+        DurationProbe.report("videoRenderer") {
+            "lengthText=${this["lengthText"]} overlays=${this["thumbnailOverlays"].toString().take(500)} keys=$keys"
+        }
+    }
     val video =
         Video(
             id = videoId,
@@ -421,7 +426,11 @@ private fun JsonObject.toPostThreadItem(owner: FeedItemOwner): FeedItem? =
         .objectOrNull()
         ?.toPostItem(owner)
 
-internal fun parseDurationText(text: String?): Int? {
+private val DOTTED_DURATION = Regex("""\d{1,2}(\.\d{2}){1,2}""")
+
+internal fun parseDurationText(raw: String?): Int? {
+    // Some locales (Indonesian) write a length with dots: "20.43".
+    val text = raw?.trim()?.let { if (DOTTED_DURATION.matches(it)) it.replace('.', ':') else it }
     if (text.isNullOrBlank() || !text.contains(':')) return null
     val parts = text.trim().split(':').map { it.toIntOrNull() ?: return null }
     return when (parts.size) {
@@ -435,3 +444,15 @@ internal fun parseDurationText(text: String?): Int? {
 internal fun String.leadingCount(): Int? = parseYouTubeViewCount(this).takeIf { it > 0 }?.coerceAtMost(Int.MAX_VALUE.toLong())?.toInt()
 
 internal fun List<VideoCollaborator>.avatarUrls(): List<String> = map { it.thumbnailUrl }.filter(String::isNotBlank)
+
+/** Logs one video row that came without a length, once per session: the report keeps warnings, and an empty Home has no other trace. */
+internal object DurationProbe {
+    private val reported = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    fun report(
+        kind: String,
+        detail: () -> String,
+    ) {
+        if (reported.compareAndSet(false, true)) android.util.Log.w("DurationProbe", "$kind without duration: ${detail()}")
+    }
+}

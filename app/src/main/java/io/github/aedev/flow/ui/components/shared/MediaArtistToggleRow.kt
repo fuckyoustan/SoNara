@@ -31,6 +31,7 @@ fun MediaArtistToggleRow(
     shape: Shape,
     onToggle: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    artistSeed: String? = null,
 ) {
     val toggleDescription = stringResource(if (picked) R.string.favourite_artists_remove else R.string.favourite_artists_add, name)
     SegmentedListItem(
@@ -41,7 +42,7 @@ fun MediaArtistToggleRow(
         leadingContent = {
             ArtworkThumbnail(
                 thumbnailUrl = thumbnailUrl.ifBlank { null },
-                shape = flowArtistShape(),
+                shape = flowArtistShape(artistSeed),
                 placeholder = Icons.Rounded.Person,
             )
         },

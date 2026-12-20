@@ -103,6 +103,21 @@ object PoTokenGenerator {
         }
     }
 
+    /**
+     * Destroys the WebView and forgets the session, keeping the WebView cookie jar: the next token request
+     * attests again on a new WebView. For when the app has been idle in the background, where a live renderer
+     * is the cost and nothing needs a token.
+     */
+    suspend fun release() {
+        webPoTokenGenLock.withLock {
+            withContext(NonCancellable + Dispatchers.Main) { webPoTokenGenerator?.close() }
+            webPoTokenGenerator = null
+            webPoTokenSessionId = null
+            webPoTokenStreamingPot = null
+            webPoTokenStreamingPotLowTrust = false
+        }
+    }
+
     fun prewarmWebClient(sessionId: String): Boolean {
         if (sessionId.isBlank() || !webViewSupported || webViewBadImpl) return false
         return try {

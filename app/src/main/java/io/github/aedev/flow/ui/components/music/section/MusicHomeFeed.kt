@@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.local.PinnedSpeedDialItem
+import io.github.aedev.flow.data.local.SpeedDialPinKind
 import io.github.aedev.flow.data.music.model.MusicItemType
 import io.github.aedev.flow.data.music.model.MusicPlaylist
 import io.github.aedev.flow.data.music.model.MusicTrack
@@ -35,7 +37,6 @@ import io.github.aedev.flow.ui.screens.music.MusicUiState
 @Suppress("LongParameterList")
 fun LazyListScope.musicHomeFeed(
     uiState: MusicUiState,
-    sectionOrder: List<HomeSectionType>,
     quickPickTracks: List<MusicTrack>,
     speedDialTracks: List<MusicTrack>,
     popularArtists: List<MusicTrack>,
@@ -52,6 +53,7 @@ fun LazyListScope.musicHomeFeed(
     onLoadMore: () -> Unit,
     onChipRetry: () -> Unit,
     onChipLoadMore: () -> Unit,
+    pinnedItems: List<PinnedSpeedDialItem> = emptyList(),
 ) {
     val downloaded = uiState.downloadedTrackIds
 
@@ -88,7 +90,197 @@ fun LazyListScope.musicHomeFeed(
         return
     }
 
-    yourLibrary(library, onArtistClick)
+    val serverShelves = MusicHomeLayout.serverShelves(uiState.dynamicSections)
+
+    fun sections(order: List<HomeSectionType>) {
+        order.filter { shown(MusicHomeShelf.of(it)) }.forEach { sectionType ->
+            when (sectionType) {
+                HomeSectionType.DAILY_DISCOVER -> {
+                    dailyDiscover(uiState.dailyDiscover, downloaded, onSongClick, onTrackMenu)
+                }
+
+                HomeSectionType.QUICK_PICKS -> {
+                    quickPicks(quickPickTracks, downloaded, quickPicksGridState, onSongClick, onTrackMenu)
+                }
+
+                HomeSectionType.FROM_COMMUNITY -> {
+                    community(uiState.communityPlaylists, downloaded, onAlbumClick, onSongClick, onTrackMenu, onCollectionMenu)
+                }
+
+                HomeSectionType.RECOMMENDED -> {
+                    trackShelf(
+                        id = "recommended",
+                        titleRes = R.string.section_recommended,
+                        tracks = uiState.recommendedTracks,
+                        downloaded = downloaded,
+                        playFrom = "recommended",
+                        onSongClick = onSongClick,
+                        onTrackMenu = onTrackMenu,
+                    )
+                }
+
+                HomeSectionType.SIMILAR_TO -> {
+                    similarTo(uiState, downloaded, onSongClick, onArtistClick, onAlbumClick, onTrackMenu, ::trackCollectionMenu)
+                }
+
+                HomeSectionType.LIVE_PERFORMANCES -> {
+                    mediaShelf(
+                        id = "live_performances",
+                        titleRes = R.string.section_live_performances,
+                        tracks = uiState.livePerformances,
+                        downloaded = downloaded,
+                        onTrackClick = { onSongClick(it, uiState.livePerformances, "live_performances") },
+                        onPlayAll = {
+                            uiState.livePerformances.firstOrNull()?.let {
+                                onSongClick(it, uiState.livePerformances, "live_performances")
+                            }
+                        },
+                        onTrackMenu = onTrackMenu,
+                    )
+                }
+
+                HomeSectionType.MUSIC_VIDEOS_FOR_YOU -> {
+                    val videos = uiState.musicVideosForYou.ifEmpty { uiState.musicVideos }
+                    mediaShelf(
+                        id = "music_videos_for_you",
+                        titleRes = R.string.section_music_videos_for_you,
+                        tracks = videos,
+                        downloaded = downloaded,
+                        onTrackClick = onVideoClick,
+                        onPlayAll = { videos.firstOrNull()?.let(onVideoClick) },
+                        onTrackMenu = onTrackMenu,
+                    )
+                }
+
+                HomeSectionType.MUSIC_VIDEOS -> {
+                    mediaShelf(
+                        id = "music_videos",
+                        titleRes = R.string.section_music_videos,
+                        tracks = if (uiState.musicVideosForYou.isEmpty()) uiState.musicVideos else emptyList(),
+                        downloaded = downloaded,
+                        onTrackClick = onVideoClick,
+                        onPlayAll = { uiState.musicVideos.firstOrNull()?.let(onVideoClick) },
+                        onTrackMenu = onTrackMenu,
+                    )
+                }
+
+                HomeSectionType.GENRES -> {
+                    genres(uiState.genreTracks, downloaded, onSongClick, onTrackMenu)
+                }
+
+                HomeSectionType.DYNAMIC_HOME -> {
+                    Unit
+                }
+
+                HomeSectionType.TOP_ALBUMS -> {
+                    collectionShelf(
+                        id = "top_albums",
+                        titleRes = R.string.section_top_albums,
+                        collections = uiState.topAlbums,
+                        isAlbum = true,
+                        onAlbumClick = onAlbumClick,
+                        onCollectionMenu = ::collectionMenu,
+                    )
+                }
+
+                HomeSectionType.FAVORITE_ARTIST_ALBUMS -> {
+                    collectionShelf(
+                        id = "favorite_artist_albums",
+                        titleRes = R.string.section_from_artists_you_love,
+                        collections = uiState.favoriteArtistAlbums,
+                        isAlbum = true,
+                        onAlbumClick = onAlbumClick,
+                        onCollectionMenu = ::collectionMenu,
+                    )
+                }
+
+                HomeSectionType.NEW_RELEASES -> {
+                    newReleases(uiState.newReleases, downloaded, onSongClick, onAlbumClick, onTrackMenu, ::trackCollectionMenu)
+                }
+
+                HomeSectionType.CHARTS -> {
+                    charts(uiState.trendingSongs, downloaded, onSongClick, onTrackMenu)
+                    chartPlaylists(uiState.chartCountryCode, uiState.chartPlaylists, onAlbumClick, ::collectionMenu)
+                    chartArtists(uiState.chartCountryCode, uiState.chartArtists, onArtistClick)
+                }
+
+                HomeSectionType.POPULAR_ARTISTS -> {
+                    if (popularArtists.isNotEmpty()) {
+                        item(key = "popular_artists", contentType = MusicShelfContentType.Artists) {
+                            MusicArtistShelf(
+                                title = stringResource(R.string.section_popular_artists),
+                                artists = popularArtists,
+                                key = { "popular_artists:${it.videoId}" },
+                                name = { it.artist },
+                                thumbnailUrl = { it.thumbnailUrl },
+                                seed = { it.channelId },
+                                onArtistClick = { onArtistClick(it.channelId) },
+                            )
+                        }
+                    }
+                }
+
+                HomeSectionType.MIXED_FOR_YOU -> {
+                    collectionShelf(
+                        id = "mixed_for_you",
+                        titleRes = R.string.section_mixed_for_you,
+                        collections = uiState.featuredPlaylists,
+                        isAlbum = false,
+                        onAlbumClick = onAlbumClick,
+                        onCollectionMenu = ::collectionMenu,
+                    )
+                }
+
+                HomeSectionType.MOODS_AND_GENRES -> {
+                    if (uiState.moodsAndGenres.isNotEmpty()) {
+                        item(key = "moods_and_genres", contentType = MusicShelfContentType.Moods) {
+                            MusicMoodsShelf(
+                                moods = uiState.moodsAndGenres,
+                                onMoodClick = { onMoodsClick(it) },
+                                onSeeAll = { onMoodsClick(null) },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    val speedDialHasOwnContent = speedDialTracks.isNotEmpty() || pinnedItems.isNotEmpty()
+    val speedDialHasLibrary = yourPlaylists(library.likedMusic, library.playlists, library.hidden).isNotEmpty()
+    if (shown(MusicHomeShelf.SPEED_DIAL) && (speedDialHasOwnContent || speedDialHasLibrary)) {
+        item(key = "speed_dial", contentType = MusicShelfContentType.SpeedDial) {
+            val likedTitle = stringResource(R.string.liked_music_playlist)
+            val tiles =
+                if (speedDialHasOwnContent) {
+                    pinnedItems
+                } else {
+                    speedDialLibraryFallback(library.likedMusic, library.playlists, library.hidden, likedTitle)
+                }
+            SpeedDialSection(
+                speedDialTracks = speedDialTracks,
+                onSongClick = onSongClick,
+                onTrackMenu = onTrackMenu,
+                pinnedItems = tiles,
+                onPlaylistClick = library.onPlaylistClick,
+                onAlbumClick = onAlbumClick,
+                onPinnedSongMenu = onTrackMenu,
+                onPinnedCollectionMenu = {
+                    onCollectionMenu(
+                        MusicCollectionActionItem(
+                            id = it.id,
+                            title = it.title,
+                            subtitle = it.subtitle,
+                            thumbnailUrl = it.thumbnailUrl,
+                            isAlbum = it.kind == SpeedDialPinKind.ALBUM,
+                        ),
+                    )
+                },
+            )
+        }
+    }
+
+    sections(MusicHomeLayout.leadingSections)
 
     if (shown(MusicHomeShelf.LISTEN_AGAIN) && uiState.listenAgain.isNotEmpty()) {
         item(key = "listen_again", contentType = MusicShelfContentType.TrackCards) {
@@ -102,6 +294,12 @@ fun LazyListScope.musicHomeFeed(
             )
         }
     }
+
+    if (shown(MusicHomeShelf.DYNAMIC_HOME)) {
+        dynamicHome(serverShelves.head, downloaded, onSongClick, onAlbumClick, onTrackMenu, ::trackCollectionMenu)
+    }
+
+    yourLibrary(library, onArtistClick)
 
     if (shown(MusicHomeShelf.ON_REPEAT) && uiState.onRepeatTracks.isNotEmpty()) {
         item(key = "on_repeat", contentType = MusicShelfContentType.BrainTracks) {
@@ -122,17 +320,6 @@ fun LazyListScope.musicHomeFeed(
                 title = stringResource(rotationBucket.rotationTitleRes()),
                 tracks = uiState.rotationTracks,
                 playFrom = "rotation",
-                onSongClick = onSongClick,
-                onTrackMenu = onTrackMenu,
-            )
-        }
-    }
-
-    if (shown(MusicHomeShelf.SPEED_DIAL) && speedDialTracks.isNotEmpty()) {
-        item(key = "speed_dial", contentType = MusicShelfContentType.SpeedDial) {
-            SpeedDialSection(
-                speedDialTracks = speedDialTracks,
-                downloadedTrackIds = downloaded,
                 onSongClick = onSongClick,
                 onTrackMenu = onTrackMenu,
             )
@@ -171,6 +358,7 @@ fun LazyListScope.musicHomeFeed(
                 key = { "artists_for_you:${it.channelId}" },
                 name = { it.name },
                 thumbnailUrl = { it.thumbnailUrl },
+                seed = { it.channelId },
                 onArtistClick = { onArtistClick(it.channelId) },
             )
         }
@@ -178,155 +366,8 @@ fun LazyListScope.musicHomeFeed(
 
     similarDiscovery(library, downloaded, onSongClick, onTrackMenu)
 
-    sectionOrder.filter { shown(MusicHomeShelf.of(it)) }.forEach { sectionType ->
-        when (sectionType) {
-            HomeSectionType.DAILY_DISCOVER -> {
-                dailyDiscover(uiState.dailyDiscover, downloaded, onSongClick, onTrackMenu)
-            }
-
-            HomeSectionType.QUICK_PICKS -> {
-                quickPicks(quickPickTracks, downloaded, quickPicksGridState, onSongClick, onTrackMenu)
-            }
-
-            HomeSectionType.FROM_COMMUNITY -> {
-                community(uiState.communityPlaylists, downloaded, onAlbumClick, onSongClick, onTrackMenu, onCollectionMenu)
-            }
-
-            HomeSectionType.RECOMMENDED -> {
-                trackShelf(
-                    id = "recommended",
-                    titleRes = R.string.section_recommended,
-                    tracks = uiState.recommendedTracks,
-                    downloaded = downloaded,
-                    playFrom = "recommended",
-                    onSongClick = onSongClick,
-                    onTrackMenu = onTrackMenu,
-                )
-            }
-
-            HomeSectionType.SIMILAR_TO -> {
-                similarTo(uiState, downloaded, onSongClick, onArtistClick, onAlbumClick, onTrackMenu, ::trackCollectionMenu)
-            }
-
-            HomeSectionType.LIVE_PERFORMANCES -> {
-                mediaShelf(
-                    id = "live_performances",
-                    titleRes = R.string.section_live_performances,
-                    tracks = uiState.livePerformances,
-                    downloaded = downloaded,
-                    onTrackClick = { onSongClick(it, uiState.livePerformances, "live_performances") },
-                    onPlayAll = {
-                        uiState.livePerformances.firstOrNull()?.let {
-                            onSongClick(it, uiState.livePerformances, "live_performances")
-                        }
-                    },
-                    onTrackMenu = onTrackMenu,
-                )
-            }
-
-            HomeSectionType.MUSIC_VIDEOS_FOR_YOU -> {
-                val videos = uiState.musicVideosForYou.ifEmpty { uiState.musicVideos }
-                mediaShelf(
-                    id = "music_videos_for_you",
-                    titleRes = R.string.section_music_videos_for_you,
-                    tracks = videos,
-                    downloaded = downloaded,
-                    onTrackClick = onVideoClick,
-                    onPlayAll = { videos.firstOrNull()?.let(onVideoClick) },
-                    onTrackMenu = onTrackMenu,
-                )
-            }
-
-            HomeSectionType.MUSIC_VIDEOS -> {
-                mediaShelf(
-                    id = "music_videos",
-                    titleRes = R.string.section_music_videos,
-                    tracks = if (uiState.musicVideosForYou.isEmpty()) uiState.musicVideos else emptyList(),
-                    downloaded = downloaded,
-                    onTrackClick = onVideoClick,
-                    onPlayAll = { uiState.musicVideos.firstOrNull()?.let(onVideoClick) },
-                    onTrackMenu = onTrackMenu,
-                )
-            }
-
-            HomeSectionType.GENRES -> {
-                genres(uiState.genreTracks, downloaded, onSongClick, onTrackMenu)
-            }
-
-            HomeSectionType.DYNAMIC_HOME -> {
-                dynamicHome(uiState, downloaded, onSongClick, onAlbumClick, onTrackMenu, ::trackCollectionMenu)
-            }
-
-            HomeSectionType.TOP_ALBUMS -> {
-                collectionShelf(
-                    id = "top_albums",
-                    titleRes = R.string.section_top_albums,
-                    collections = uiState.topAlbums,
-                    isAlbum = true,
-                    onAlbumClick = onAlbumClick,
-                    onCollectionMenu = ::collectionMenu,
-                )
-            }
-
-            HomeSectionType.FAVORITE_ARTIST_ALBUMS -> {
-                collectionShelf(
-                    id = "favorite_artist_albums",
-                    titleRes = R.string.section_from_artists_you_love,
-                    collections = uiState.favoriteArtistAlbums,
-                    isAlbum = true,
-                    onAlbumClick = onAlbumClick,
-                    onCollectionMenu = ::collectionMenu,
-                )
-            }
-
-            HomeSectionType.NEW_RELEASES -> {
-                newReleases(uiState.newReleases, downloaded, onSongClick, onAlbumClick, onTrackMenu, ::trackCollectionMenu)
-            }
-
-            HomeSectionType.CHARTS -> {
-                charts(uiState.trendingSongs, downloaded, onSongClick, onTrackMenu)
-                chartPlaylists(uiState.chartCountryCode, uiState.chartPlaylists, onAlbumClick, ::collectionMenu)
-                chartArtists(uiState.chartCountryCode, uiState.chartArtists, onArtistClick)
-            }
-
-            HomeSectionType.POPULAR_ARTISTS -> {
-                if (popularArtists.isNotEmpty()) {
-                    item(key = "popular_artists", contentType = MusicShelfContentType.Artists) {
-                        MusicArtistShelf(
-                            title = stringResource(R.string.section_popular_artists),
-                            artists = popularArtists,
-                            key = { "popular_artists:${it.videoId}" },
-                            name = { it.artist },
-                            thumbnailUrl = { it.thumbnailUrl },
-                            onArtistClick = { onArtistClick(it.channelId) },
-                        )
-                    }
-                }
-            }
-
-            HomeSectionType.MIXED_FOR_YOU -> {
-                collectionShelf(
-                    id = "mixed_for_you",
-                    titleRes = R.string.section_mixed_for_you,
-                    collections = uiState.featuredPlaylists,
-                    isAlbum = false,
-                    onAlbumClick = onAlbumClick,
-                    onCollectionMenu = ::collectionMenu,
-                )
-            }
-
-            HomeSectionType.MOODS_AND_GENRES -> {
-                if (uiState.moodsAndGenres.isNotEmpty()) {
-                    item(key = "moods_and_genres", contentType = MusicShelfContentType.Moods) {
-                        MusicMoodsShelf(
-                            moods = uiState.moodsAndGenres,
-                            onMoodClick = { onMoodsClick(it) },
-                            onSeeAll = { onMoodsClick(null) },
-                        )
-                    }
-                }
-            }
-        }
+    if (shown(MusicHomeShelf.DYNAMIC_HOME)) {
+        dynamicHome(serverShelves.tail, downloaded, onSongClick, onAlbumClick, onTrackMenu, ::trackCollectionMenu)
     }
 
     if (uiState.homeContinuation != null) {
@@ -335,6 +376,8 @@ fun LazyListScope.musicHomeFeed(
             if (uiState.isMoreLoading) FlowFeedProgress() else Box(modifier = Modifier.height(0.dp))
         }
     }
+
+    sections(MusicHomeLayout.trailingSections)
 }
 
 /** The time-of-day rotation's title, on the Music page and in the car. */

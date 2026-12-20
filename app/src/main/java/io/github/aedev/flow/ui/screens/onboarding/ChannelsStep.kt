@@ -120,6 +120,7 @@ private fun LazyListScope.channelResults(
                         shape = flowSegmentShape(index, state.results.size),
                         onToggle = { onSubscribeToggle(channel) },
                         onNotificationsChange = { onNotificationsChange(channel.id, it) },
+                        artistSeed = channel.id,
                     )
                 }
                 val modifier = Modifier.animateItem().padding(bottom = FlowSegmentedGap)

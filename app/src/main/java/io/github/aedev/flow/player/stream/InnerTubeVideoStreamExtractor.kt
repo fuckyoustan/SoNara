@@ -529,6 +529,29 @@ object InnerTubeVideoStreamExtractor {
             }
         }
 
+    /**
+     * Audio for a song only the signed-in account may hear (age-restricted). The web clients answer
+     * such a request with a SABR session and no direct formats, which the music player cannot play,
+     * so the login-capable TV and music clients are asked with the account's cookies instead.
+     */
+    suspend fun extractSignedInAudio(videoId: String): VideoExtractionResult? {
+        if (!YouTube.useLoginForBrowse) return null
+        val reasons = mutableListOf<String>()
+        val result =
+            tryDirectClients(
+                videoId,
+                listOf(YouTubeClient.WEB_REMIX, YouTubeClient.TVHTML5, YouTubeClient.TVHTML5_SIMPLY_EMBEDDED_PLAYER),
+                reasons,
+                allowUntransformedN = true,
+                poTokenIdentity = YouTube.dataSyncId?.takeIf { it.isNotBlank() },
+            )?.takeIf { r -> r.audioFormats.any { !it.url.isNullOrEmpty() } }
+        PlayerDiagnostics.logWarning(
+            TAG,
+            "signed-in audio $videoId: ${result?.usedClient?.clientName ?: "none"} ${reasons.joinToString(" | ")}",
+        )
+        return result
+    }
+
     @OptIn(UnstableApi::class)
     private suspend fun tryDirectClients(
         videoId: String,
@@ -537,6 +560,7 @@ object InnerTubeVideoStreamExtractor {
         allowUntransformedN: Boolean = false,
         liveDetected: BooleanArray? = null,
         retryTimeoutOnce: Boolean = false,
+        poTokenIdentity: String? = null,
     ): VideoExtractionResult? =
         coroutineScope {
             val sts: Int? =
@@ -551,7 +575,13 @@ object InnerTubeVideoStreamExtractor {
             // Skipped when no client here can carry the token: minting only to cancel it left the
             // shared BotGuard session needing a fresh attestation on the next open.
             val mintable = clients.any { it.attestation == AttestationPlatform.WEB }
-            val mint = if (mintable) async { WebPoTokenSession.mintBounded(videoId) } else null
+            val mint =
+                when {
+                    !mintable -> null
+                    // A signed-in session's token is graded against the account, not the anonymous visitor.
+                    poTokenIdentity != null -> async { WebPoTokenSession.mintForVisitorData(videoId, poTokenIdentity) }
+                    else -> async { WebPoTokenSession.mintBounded(videoId) }
+                }
             var mintLogged = false
 
             suspend fun awaitMint(): PoTokenResult? {
@@ -827,7 +857,7 @@ object InnerTubeVideoStreamExtractor {
             }
             val sts = withTimeoutOrNull(SIGNATURE_TIMESTAMP_WAIT_MS) { CipherDeobfuscator.ensureSignatureTimestamp() }
 
-            val playerResponse =
+            suspend fun requestPlayer(authenticated: Boolean) =
                 withTimeoutOrNull(WEB_PLAYER_TIMEOUT_MS) {
                     YouTube
                         .playerWeb(
@@ -839,8 +869,19 @@ object InnerTubeVideoStreamExtractor {
                             cpn = cpn,
                             reloadToken = reloadToken,
                             client = liveClient,
+                            authenticated = authenticated,
                         ).getOrNull()
                 }
+            val anonymousResponse = requestPlayer(authenticated = false)
+            // An age-restricted video answers LOGIN_REQUIRED to an anonymous request; the signed-in account can watch it.
+            val accountResponse =
+                if (anonymousResponse?.playabilityStatus?.status == "LOGIN_REQUIRED" && YouTube.useLoginForBrowse) {
+                    requestPlayer(authenticated = true)
+                } else {
+                    null
+                }
+            val playerResponse = accountResponse ?: anonymousResponse
+            val signedInPlayback = accountResponse?.playabilityStatus?.status == "OK"
             if (playerResponse == null) {
                 failureReasons.add("$label: timeout or null response")
                 Log.w(TAG, "$label+SABR: player request timeout/null")
@@ -931,12 +972,28 @@ object InnerTubeVideoStreamExtractor {
             val decipheredFormats = rawFormats.decipherWhilePossible(videoId)
             primeRemoteNsigIfNeeded(videoId, decipheredFormats)
             val streamingPot = poToken.streamingDataPoToken.takeIf { it.isNotEmpty() }
+            val strictFormats = decipheredFormats.mapNotNull { it.withPlayableUrl(videoId, allowUntransformedN = false) }
+            // Signed-in age-gated media has no other route, so an audio ladder whose n-transform fails
+            // is still offered untransformed: throttled playback beats none for the music player.
             val playableFormats =
-                decipheredFormats
-                    .mapNotNull { it.withPlayableUrl(videoId, allowUntransformedN = false) }
-                    .let { formats ->
-                        if (streamingPot == null) formats else formats.map { it.withUrlPoToken(streamingPot) }
+                (
+                    if (strictFormats.none { it.isAudio } && signedInPlayback) {
+                        Log.w(
+                            TAG,
+                            "$label+SABR $videoId: audio n-transform failed on " +
+                                "${decipheredFormats.count { it.isAudio }}/${decipheredFormats.size} formats " +
+                                "(withUrl=${decipheredFormats.count { !it.url.isNullOrEmpty() }}); retrying audio untransformed",
+                        )
+                        strictFormats +
+                            decipheredFormats
+                                .filter { it.isAudio && !it.url.isNullOrEmpty() }
+                                .mapNotNull { it.withPlayableUrl(videoId, allowUntransformedN = true) }
+                    } else {
+                        strictFormats
                     }
+                ).let { formats ->
+                    if (streamingPot == null) formats else formats.map { it.withUrlPoToken(streamingPot) }
+                }
             val videoFormats = playableFormats.filter { !it.isAudio && it.height != null }
             val audioFormats = playableFormats.filter { it.isAudio }
 
@@ -956,7 +1013,9 @@ object InnerTubeVideoStreamExtractor {
             // A session plays on its own once GVS attests it, which only a page token achieves;
             // one on the jnn token is cut at a minute, so the ladder is better off trying the next
             // client than returning a result that only looks playable.
-            if ((videoFormats.isEmpty() || audioFormats.isEmpty()) && allowSessionOnly && pageToken != null) {
+            // An age-restricted video watched signed in has no other route: its direct formats fail the
+            // cipher/n step and every token-free client is refused, so the SABR session is what plays.
+            if ((videoFormats.isEmpty() || audioFormats.isEmpty()) && (signedInPlayback || (allowSessionOnly && pageToken != null))) {
                 PlayerDiagnostics.logWarning(TAG, "$label+SABR $videoId: playing the attested session alone")
                 return VideoExtractionResult(
                     videoFormats = emptyList(),

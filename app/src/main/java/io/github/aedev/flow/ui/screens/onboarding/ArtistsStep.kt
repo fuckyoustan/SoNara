@@ -98,6 +98,7 @@ private fun LazyListScope.artistSection(
             shape = flowSegmentShape(index, artists.size),
             onToggle = { onToggle(artist, it) },
             modifier = Modifier.animateItem().padding(bottom = FlowSegmentedGap),
+            artistSeed = artist.id,
         )
     }
 }

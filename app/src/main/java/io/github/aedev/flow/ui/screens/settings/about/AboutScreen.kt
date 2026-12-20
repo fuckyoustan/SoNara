@@ -1,6 +1,8 @@
 package io.github.aedev.flow.ui.screens.settings.about
 
 import android.os.Build
+import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,15 +54,17 @@ import io.github.aedev.flow.ui.screens.settings.index.DestinationIndex
 
 private enum class AboutDialog { CHANGELOG, DEVICE, NOTICES }
 
-private const val WEBSITE_URL = "https://flow-tube.org"
-private const val GITHUB_URL = "https://github.com/Flow-Tube/Flow"
-private const val REDDIT_URL = "https://www.reddit.com/r/Flow_Official/"
-private const val CREATOR_URL = "https://github.com/A-EDev"
+private const val WEBSITE_URL = "https://github.com/fuckyoustan/SoNara"
+private const val GITHUB_URL = "https://github.com/fuckyoustan/SoNara"
+private const val TELEGRAM_URL = "https://t.me/EverythingAboutArchive"
+private const val CREATOR_URL = "https://github.com/fuckyoustan"
+private const val ORIGINAL_CREATOR_URL = "https://github.com/A-EDev"
 private const val NEWPIPE_URL = "https://github.com/TeamNewPipe/NewPipeExtractor"
-private const val LICENSE_URL = "https://github.com/Flow-Tube/Flow/blob/main/License"
-private const val CREATOR_AVATAR_URL = "https://github.com/A-EDev.png?size=144"
+private const val LICENSE_URL = "https://github.com/fuckyoustan/SoNara/blob/main/License"
+private const val CREATOR_AVATAR_URL = "https://github.com/fuckyoustan.png?size=144"
+private const val ORIGINAL_CREATOR_AVATAR_URL = "https://github.com/A-EDev.png?size=144"
 
-private val LogoSize = 72.dp
+private val LogoSize = 96.dp
 private val HeaderPadding = 24.dp
 private val HeaderSpacing = 8.dp
 private val AvatarSize = 48.dp
@@ -83,7 +87,26 @@ internal fun AboutScreen(
     ) {
         item("about.header") { AboutHeader() }
         group(key = "about.creator") {
-            row(AboutIndex.creator.key) { shape -> CreatorRow(shape = shape, onClick = { open(CREATOR_URL) }) }
+            row(AboutIndex.creator.key) { shape ->
+                CreatorRow(
+                    shape = shape,
+                    overline = R.string.about_creator,
+                    name = R.string.about_creator_name,
+                    role = R.string.settings_creator_role,
+                    avatarUrl = CREATOR_AVATAR_URL,
+                    onClick = { open(CREATOR_URL) },
+                )
+            }
+            row(AboutIndex.originalCreator.key) { shape ->
+                CreatorRow(
+                    shape = shape,
+                    overline = R.string.about_original_creator,
+                    name = R.string.about_original_creator_name,
+                    role = R.string.about_original_creator_role,
+                    avatarUrl = ORIGINAL_CREATOR_AVATAR_URL,
+                    onClick = { open(ORIGINAL_CREATOR_URL) },
+                )
+            }
         }
         group(key = "about.app", header = R.string.section_app) {
             nav(AboutIndex.changelog, icon = Icons.Outlined.History, showChevron = false, onClick = { dialog = AboutDialog.CHANGELOG })
@@ -96,7 +119,7 @@ internal fun AboutScreen(
         group(key = "about.contact", header = R.string.section_contact) {
             nav(AboutIndex.website, icon = Icons.Outlined.Public, showChevron = false, onClick = { open(WEBSITE_URL) })
             nav(AboutIndex.github, iconRes = R.drawable.ic_github, showChevron = false, onClick = { open(GITHUB_URL) })
-            nav(AboutIndex.reddit, icon = IconReddit, showChevron = false, onClick = { open(REDDIT_URL) })
+            nav(AboutIndex.telegram, icon = IconTelegram, showChevron = false, onClick = { open(TELEGRAM_URL) })
         }
         group(key = "about.legal", header = R.string.section_legal) {
             nav(AboutIndex.license, icon = Icons.Outlined.Description, showChevron = false, onClick = { open(LICENSE_URL) })
@@ -137,11 +160,10 @@ private fun AboutHeader() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(HeaderSpacing),
     ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_notification_logo),
+        Image(
+            painter = painterResource(R.drawable.ic_launcher_foreground),
             contentDescription = null,
-            modifier = Modifier.size(LogoSize),
-            tint = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.size(LogoSize).clip(CircleShape),
         )
         Text(
             text = stringResource(R.string.app_name),
@@ -160,6 +182,10 @@ private fun AboutHeader() {
 @Composable
 private fun CreatorRow(
     shape: Shape,
+    @StringRes overline: Int,
+    @StringRes name: Int,
+    @StringRes role: Int,
+    avatarUrl: String,
     onClick: () -> Unit,
 ) {
     var avatarLoaded by remember { mutableStateOf(false) }
@@ -177,7 +203,7 @@ private fun CreatorRow(
                     Icon(Icons.Outlined.Person, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 AsyncImage(
-                    model = CREATOR_AVATAR_URL,
+                    model = avatarUrl,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     onSuccess = { avatarLoaded = true },
@@ -185,10 +211,10 @@ private fun CreatorRow(
                 )
             }
         },
-        overlineContent = { Text(stringResource(R.string.about_creator)) },
-        supportingContent = { Text(stringResource(R.string.settings_creator_role)) },
+        overlineContent = { Text(stringResource(overline)) },
+        supportingContent = { Text(stringResource(role)) },
         trailingContent = { Icon(painterResource(R.drawable.ic_github), contentDescription = null) },
     ) {
-        Text(stringResource(R.string.about_creator_name), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(name), style = MaterialTheme.typography.titleMedium)
     }
 }

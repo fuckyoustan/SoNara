@@ -21,10 +21,19 @@ internal class MusicMediaSourceFactory(
     private val maxVideoHeight: () -> Int,
 ) : MediaSource.Factory by audio {
     override fun createMediaSource(mediaItem: MediaItem): MediaSource {
+        val sabr = sabrSource(mediaItem)
+        Log.w(TAG, "source for ${mediaItem.mediaId}: ${if (sabr != null) "SABR session" else "direct"}")
+        sabr?.let { return it }
         val audioSource = audio.createMediaSource(mediaItem)
         if (!MusicVideoItems.showsVideo(mediaItem)) return audioSource
         val video = videoSource(mediaItem.mediaId) ?: return audioSource
         return MergingMediaSource(true, true, audioSource, video)
+    }
+
+    /** An age-restricted song: its signed-in SABR session, played as audio only. */
+    private fun sabrSource(mediaItem: MediaItem): MediaSource? {
+        val info = MusicPlayerUtils.sabrSession(mediaItem.mediaId) ?: return null
+        return MusicSabrSessions.open(mediaItem, info)
     }
 
     private fun videoSource(mediaId: String): MediaSource? {

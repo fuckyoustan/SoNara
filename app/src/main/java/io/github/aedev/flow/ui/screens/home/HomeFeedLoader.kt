@@ -137,6 +137,7 @@ internal class HomeFeedLoader(
         feedJob =
             scope.launch(PerformanceDispatcher.networkIO) {
                 try {
+                    Log.w(HOME_LOG_TAG, "Home load start: force=$forceRefresh")
                     session.discoveryQueries.clear()
                     session.searchPages.reset()
                     // A refresh restarts the discovery tree at its roots (broad pass);
@@ -147,6 +148,7 @@ internal class HomeFeedLoader(
                     session.currentQueryIndex = 0
 
                     val userSubs = session.subscriptionScope().boosted
+                    Log.w(HOME_LOG_TAG, "Home queries=${session.discoveryQueries.size} subs=${userSubs.size}")
                     val region = playerPreferences.trendingRegion.first()
                     val fetchStart = System.currentTimeMillis()
 
@@ -197,10 +199,19 @@ internal class HomeFeedLoader(
                             }
                         }
 
+                    Log.w(
+                        HOME_LOG_TAG,
+                        "Wave1 done in ${System.currentTimeMillis() - fetchStart}ms: " +
+                            "discovery=${results.discovery.sumOf { it.second.size }} related=${results.related.candidates.size}",
+                    )
                     val discoveryPairs = results.discovery
                     val rawDiscovery = discoveryPairs.flatMap { it.second }
                     val relatedFetch = results.related
-                    val rawRelated = relatedFetch.candidates
+                    val accountCandidates =
+                        runCatching { feedSources.accountRecommendations() }.getOrDefault(emptyList())
+                    Log.w(HOME_LOG_TAG, "Account feed: ${accountCandidates.size} (${System.currentTimeMillis() - fetchStart}ms)")
+                    val graphIds = relatedFetch.candidates.mapTo(HashSet()) { it.video.id }
+                    val rawRelated = relatedFetch.candidates + accountCandidates.filter { it.video.id !in graphIds }
 
                     // Stale-query feedback: queries whose results are mostly
                     // already-shown get skipped by the next generation cycle.
@@ -308,7 +319,23 @@ internal class HomeFeedLoader(
                             totalInteractions = brain.totalInteractions,
                             laneMix = laneMix,
                         )
-                    val finalMix = mix.videos
+                    val accountVideos =
+                        accountCandidates
+                            .map { it.video.copy(fromAccount = true) }
+                            .filterValid()
+                            .filterWatched(watched)
+                            .filterNot(exclusions::hidesFromRecommendations)
+                    // A followed channel's avatar is already stored: paint it with the card rather than after a lookup.
+                    val followedAvatars =
+                        runCatching {
+                            subscriptionRepository
+                                .getAllSubscriptions()
+                                .first()
+                                .filter {
+                                    it.channelThumbnail.isNotEmpty() && !ThumbnailUrlResolver.isUnusableChannelAvatar(it.channelThumbnail)
+                                }.associate { it.channelId to it.channelThumbnail }
+                        }.getOrDefault(emptyMap())
+                    val finalMix = interleaveAccountVideos(mix.videos, accountVideos).enrichAvatars(followedAvatars)
                     session.subsBacklog = mix.subsBacklog
                     session.channelMemoryQuota = mix.quotas[FeedSource.CHANNEL_MEMORY] ?: 0
                     session.relatedPickIds.clear()
@@ -317,6 +344,34 @@ internal class HomeFeedLoader(
                         .mapTo(session.relatedPickIds) { it.video.id }
 
                     if (finalMix.isEmpty()) {
+                        Log.w(
+                            HOME_LOG_TAG,
+                            "Home mix empty: subs=${lanes.subsPoolSize} discovery=${lanes.discoveryPoolSize} " +
+                                "memory=${lanes.memoryPoolSize} related=${rawRelated.size} subCount=${userSubs.size} " +
+                                "watched=${watched.size} quotas=${mix.quotas}",
+                        )
+                        Log.w(HOME_LOG_TAG, "Home filters discovery: ${rawDiscovery.filterBreakdown(watched, exclusions, now)}")
+                        Log.w(HOME_LOG_TAG, "Home filters related: ${rawRelated.map { it.video }.filterBreakdown(watched, exclusions, now)}")
+                        // The lanes kept nothing, but the fetches did return videos: show those rather than a blank Home.
+                        val rescue =
+                            (accountCandidates.map { it.video } + rawRelated.map { it.video } + rawDiscovery)
+                                .filter { !it.isShort && it.id.isNotBlank() }
+                                .distinctBy { it.id }
+                                .filterWatched(watched)
+                        if (rescue.isNotEmpty()) {
+                            uiState.update {
+                                it.copy(
+                                    videos = rescue,
+                                    isFlowFeed = true,
+                                    isLoading = false,
+                                    isRefreshing = false,
+                                    error = null,
+                                    lastRefreshTime = now,
+                                )
+                            }
+                            HomeFeedCache.update(rescue, uiState.value.shorts)
+                            return@launch
+                        }
                         settleWithoutFeed(error = null)
                         return@launch
                     }
@@ -400,6 +455,18 @@ internal class HomeFeedLoader(
                         } else {
                             settled.copy(videos = visibleFeed, origins = origins)
                         }
+                    }
+                    // Warning level on purpose: the diagnostics report keeps only warnings and errors, and an empty Home has no other trace.
+                    Log.w(
+                        HOME_LOG_TAG,
+                        "Home lanes: discovery=${rawDiscovery.size} related=${relatedFetch.candidates.size} " +
+                            "account=${accountCandidates.size} mix=${spacedMix.size} visible=${visibleFeed.size}",
+                    )
+                    if (visibleFeed.isEmpty() && accountCandidates.isNotEmpty()) {
+                        // The lanes gave nothing: show what YouTube recommends to the signed-in account instead of a blank Home.
+                        val fallback = accountCandidates.map { it.video }.distinctBy { it.id }
+                        uiState.update { it.copy(videos = fallback, isFlowFeed = true, isLoading = false, isRefreshing = false, error = null) }
+                        visibleFeed = fallback
                     }
                     HomeFeedCache.update(visibleFeed, rankedShorts ?: uiState.value.shorts)
                     persistentHomeFeedCache.saveLastFeed(spacedMix, origins)

@@ -107,7 +107,9 @@ class ShortsStreamResolver internal constructor(
     private val extractions = lruCache<String, Expiring<VideoExtractionResult>>(MAX_EXTRACTIONS)
     private val streams = lruCache<String, Expiring<ShortPlaybackStreams>>(MAX_STREAMS)
     private val scope = CoroutineScope(SupervisorJob() + PerformanceDispatcher.networkIO)
-    private val extractionCoalescer = InFlightRequestCoalescer<String, VideoExtractionResult?>(scope)
+    // A reel swiped past mid-extraction used to cancel it, so a slow network never finished one and each swipe
+    // started over; left to finish (it has its own timeout), the result is cached for when the reel is reached.
+    private val extractionCoalescer = InFlightRequestCoalescer<String, VideoExtractionResult?>(scope, cancelWhenUnobserved = false)
     private val streamCoalescer = InFlightRequestCoalescer<String, ShortPlaybackStreams?>(scope)
 
     fun trimMemory() {
@@ -123,7 +125,9 @@ class ShortsStreamResolver internal constructor(
         ShortsStartupTrace.onRequested(videoId)
         val codecKey = playerPreferences.videoCodecPriority.first()
         val stableVolume = playerPreferences.videoStableVolume.first()
-        val limitFrameRate = playerPreferences.limitFrameRate30.first()
+        // Auto plays a reel at 30 fps or less: the 60 fps rung of a reel is about twice the bytes, and the
+        // reports showed exactly those streams taking 5 to 12 seconds to start. A picked quality is left alone.
+        val limitFrameRate = playerPreferences.limitFrameRate30.first() || targetHeight == 0
         val key = "$videoId|$targetHeight|$preferredAudioLanguage|$codecKey|$stableVolume|$limitFrameRate"
         cached(streams, key)?.let {
             ShortsStartupTrace.onStreamsResolved(videoId, cached = true, strategy = "cache")

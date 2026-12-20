@@ -39,6 +39,7 @@ fun MediaChannelSubscribeRow(
     onToggle: () -> Unit,
     onNotificationsChange: (Boolean) -> Unit,
     organize: ChannelOrganizeActions? = null,
+    artistSeed: String? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     SegmentedListItem(
@@ -54,7 +55,7 @@ fun MediaChannelSubscribeRow(
             val avatar =
                 Modifier
                     .size(AvatarSize)
-                    .clip(flowArtistShape())
+                    .clip(flowArtistShape(artistSeed))
                     .background(colors.surfaceContainerHighest)
             if (thumbnailUrl.isNullOrBlank()) {
                 Box(avatar, contentAlignment = Alignment.Center) {
