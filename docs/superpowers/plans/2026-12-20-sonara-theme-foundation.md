@@ -153,7 +153,7 @@ Expected failure before Step 2: `sonaraShapes` unresolved (compile error on CI).
 
 - [ ] **Step 2: Implement `SonaraShapes.kt`**
 
-`SonaraCorners` holds ExtraSmall 6.dp, Small 10.dp, Medium 14.dp, Large 20.dp, ExtraLarge 28.dp. `val sonaraShapes = Shapes(extraSmall = RoundedCornerShape(SonaraCorners.ExtraSmall), small = ..., medium = ..., large = ..., extraLarge = ...)` using named arguments, leaving the other Shapes parameters at their defaults.
+`SonaraCorners` holds ExtraSmall 6.dp, Small 10.dp, Medium 14.dp, Large 18.dp, ExtraLarge 28.dp. `val sonaraShapes = Shapes(extraSmall = RoundedCornerShape(SonaraCorners.ExtraSmall), small = ..., medium = ..., large = ..., extraLarge = ...)` using named arguments, leaving the other Shapes parameters at their defaults.
 
 - [ ] **Step 3: Wire it in**
 

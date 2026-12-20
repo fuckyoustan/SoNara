@@ -193,6 +193,7 @@ fun FlowTheme(
     CompositionLocalProvider(LocalExtendedColors provides extendedColors) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
+            shapes = sonaraShapes,
             motionScheme = MotionScheme.expressive(),
             typography = remember(fontFamily) { flowTypography(fontFamily) },
             content = content,
