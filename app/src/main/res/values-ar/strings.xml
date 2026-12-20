@@ -153,7 +153,7 @@
     <string name="notif_type_reminders">تذكيرات وقت استخدام الشاشة</string>
     <string name="notif_type_reminders_subtitle">تذكيرات بمواعيد النوم و الإستراحة من إدارة الوقت</string>
     <string name="notif_type_updates">تحديثات التطبيق</string>
-    <string name="notif_type_updates_subtitle">نبهني عندما يتوفر تحديث جديد لFlow</string>
+    <string name="notif_type_updates_subtitle">نبهني عندما يتوفر تحديث جديد لSoNara</string>
     <string name="notif_type_general">الإشعارات العامة</string>
     <string name="notif_type_general_subtitle">تنبيهات وإعلانات متنوعة من التطبيق</string>
     <string name="notif_system_settings">إعدادات إشعارات النظام</string>
@@ -203,8 +203,6 @@
     <string name="player_nav_btn_title">إظهار أزرار التالي/السابق</string>
     <string name="theme_name_cream_paper">ورق كريمي</string>
     <string name="theme_desc_cream_paper">درجات ورقية دافئة لقراءة مريحة خلال النهار.</string>
-    <string name="theme_name_classic_dark">الإعداد الافتراضي لـ Flow</string>
-    <string name="theme_desc_classic_dark">نسق SoNara الأصلي مع لمسات حمراء مستوحاة من يوتيوب.</string>
     <string name="theme_name_true_black">أسود نقي</string>
     <string name="theme_name_deep_ocean">محيط عميق</string>
     <string name="theme_desc_deep_ocean">درجات زرقاء هادئة مستوحاة من أعماق المياه.</string>
@@ -448,10 +446,10 @@
     <string name="period_three_months">3 أشهر</string>
     <string name="period_six_months">6 أشهر</string>
     <string name="period_one_year">1 سنة</string>
-    <string name="import_flow_backup_success">تم استيراد النسخة الاحتياطية من Flow بنجاح</string>
-    <string name="import_flow_backup_failed_template">فشل استيراد نسخة Flow الاحتياطية: %1$s</string>
-    <string name="import_flow_backup_item_title">استيراد نسخة احتياطية من Flow</string>
-    <string name="import_flow_backup_desc">استرد سجلك، إعداداتك و إشتراكاتك من ملف النسخ الاحتياطي لـ Flow.</string>
+    <string name="import_flow_backup_success">تم استيراد النسخة الاحتياطية من SoNara بنجاح</string>
+    <string name="import_flow_backup_failed_template">فشل استيراد نسخة SoNara الاحتياطية: %1$s</string>
+    <string name="import_flow_backup_item_title">استيراد نسخة احتياطية من SoNara</string>
+    <string name="import_flow_backup_desc">استرد سجلك، إعداداتك و إشتراكاتك من ملف النسخ الاحتياطي لـ SoNara.</string>
     <string name="import_from_newpipe">استرداد من NewPipe</string>
     <string name="import_from_newpipe_desc">إسترداد الإشتراكات من ملف استرداد NewPipe بصيغة (JSON).</string>
     <string name="import_from_libretube">استيراد من LibreTube</string>
@@ -770,7 +768,7 @@
     <string name="notifications_empty_body">لقد وصلت للنهاية! ستظهر التحديثات الجديدة من اشتراكاتك هنا.</string>
     <string name="notif_system_settings_subtitle">افتح إعدادات أندرويد لإدارة أذونات كل قناة على حدة</string>
     <string name="app_icon_apply_toast">تم تحديث الأيقونة - سيتم تحديث مشغل التطبيقات الخاص بك</string>
-    <string name="icon_name_flow_red">أحمر Flow</string>
+    <string name="icon_name_flow_red">أحمر SoNara</string>
     <string name="icon_name_dynamic">ألوان ديناميكية</string>
     <string name="player_nav_btn_subtitle">إظهار أزرار الفيديو التالي و السابق في المشغل المصغر</string>
     <string name="lyrics_provider_title">مُقدّم كلمات الأغاني</string>
@@ -995,7 +993,7 @@
     <string name="player_settings_overlay_lock_mode_subtitle">أظهر زر قفل المشغل لمنع اللمسات الغير مقصودة</string>
     <string name="appearance_system_light_theme">الوضع الفاتح</string>
     <string name="appearance_system_dark_theme">الوضع الداكن</string>
-    <string name="icon_name_flow_light">فاتح Flow</string>
+    <string name="icon_name_flow_light">فاتح SoNara</string>
     <string name="icon_name_material_sky">سماوي Material</string>
     <string name="icon_name_material_mint">نعناع Material</string>
     <string name="theme_name_material_you">الألوان الديناميكية</string>
@@ -1145,7 +1143,7 @@
     <string name="live_chat_connecting">جارٍ الاتصال بالدردشة المباشرة…</string>
     <string name="live_chat_empty">في إنتظار الرسائل…</string>
     <string name="live_chat_jump_to_latest">إنتقل إلى أحدث رسالة دردشة</string>
-    <string name="donation_prompt_title">هل تستمتع بFlow؟</string>
+    <string name="donation_prompt_title">هل تستمتع بSoNara؟</string>
     <string name="donation_prompt_message">SoNara مجاني ومفتوح المصدر وخالٍ من الإعلانات. إذا كان SoNara يستحق مكانًا على هاتفك، فإن القليل من الدعم يساعد على استمراره.</string>
     <string name="donation_prompt_support">إدعم التطوير</string>
     <string name="donation_prompt_later">رُبما لاحقاً</string>
@@ -1262,7 +1260,7 @@
     <string name="sync_error_peer_also_receive">الجهاز الآخر جاهز أيضاً على وضع الاستقبال. قم بضبطه على وضع الإرسال، ثم قم بالمسح الضوئي مرة أخرى.</string>
     <string name="sync_error_qr_expired">انتهت صلاحية هذا الرمز. اطلب من الجهاز الآخر إنشاء رمز جديد. إذا استمرت صلاحية الرموز في الانتهاء على الفور، فتحقق من صحة التاريخ والوقت على كلا الجهازين.</string>
     <string name="sync_error_qr_wrong_version">إصدار التطبيق غير متوافق على الجهاز الآخر.</string>
-    <string name="sync_error_qr_not_flow">هذه ليست بيانات اتصال صالحة لـ Flow.</string>
+    <string name="sync_error_qr_not_flow">هذه ليست بيانات اتصال صالحة لـ SoNara.</string>
     <string name="sync_error_qr_bad_address">بيانات الاتصال تفتقد إلى عنوان شبكة صالح.</string>
     <string name="upcoming_video_starts_in">يبدأ خلال</string>
     <string name="default_download_codec_label">برنامج الترميز الإفتراضي للتنزيل</string>
@@ -1542,7 +1540,7 @@
     <string name="discord_presence_gateway_warning">يستخدم هذا تسجيل الدخول عبر رمز Discord الخاص بك بدلًا من تسجيل الدخول الرسمي. هذا يخالف شروط خدمة Discord وقد يؤدي إلى تقييد حسابك أو حظره.</string>
     <string name="discord_presence_risk_dialog_title">هل تقبل مخاطر استخدام حساب Discord؟</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="discord_presence_risk_dialog_body">عند الاتصال، تمنح SoNara رمز Discord الخاص بك. يبقى مشفّرًا على هذا الجهاز ولا يُرسل إلا إلى Discord. تخالف هذه الطريقة شروط خدمة Discord، لذا قد يتم تقييد حسابك أو حظره.</string>
     <string name="discord_presence_risk_accept">أنا أفهم، اتصل</string>
@@ -2326,7 +2324,7 @@
         <item quantity="other">ستتم إزالة %d إشعار. لا يمكنك التراجع عن ذلك.</item>
     </plurals>
     <string name="onboarding_channels_results_header">القنوات</string>
-    <string name="onboarding_import_source_flow">النسخ الاحتياطي لـ Flow</string>
+    <string name="onboarding_import_source_flow">النسخ الاحتياطي لـ SoNara</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">كل شئ هنا اختياري. تحتوي الإعدادات على نفس خيارات الاستيراد.</string>
     <string name="onboarding_import_done">تم الاستيراد</string>
@@ -2882,7 +2880,7 @@
     <string name="settings_backup_tab_auto">تلقائي</string>
     <string name="settings_backup_full">نسخة احتياطية كاملة</string>
     <string name="settings_backup_individual">عمليات تصدير منفصلة</string>
-    <string name="settings_backup_restore_flow">استعادة من Flow</string>
+    <string name="settings_backup_restore_flow">استعادة من SoNara</string>
     <string name="settings_backup_source_youtube">YouTube و Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -4997,7 +4995,7 @@
     <string name="player_settings_ambient_motion_subtitle">مدى سرعة تفاعل الألوان مع الفيديو</string>
     <string name="player_settings_ambient_motion_smooth">سلس</string>
     <string name="player_settings_ambient_motion_responsive">سريع الاستجابة</string>
-    <string name="newpipe_extractor_credit">من أين بدأ استخراج YouTube في Flow</string>
+    <string name="newpipe_extractor_credit">من أين بدأ استخراج YouTube في SoNara</string>
     <string name="player_zoomed_to_fill">تكبير لملء الشاشة</string>
     <string name="player_seek_release_to_cancel">أفلِت للإلغاء</string>
     <string name="error_members_only">فيديو للأعضاء فقط</string>

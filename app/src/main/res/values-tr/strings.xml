@@ -423,10 +423,10 @@
     <string name="period_three_months">3 ay</string>
     <string name="period_six_months">6 ay</string>
     <string name="period_one_year">1 yıl</string>
-    <string name="import_flow_backup_success">Flow yedeği başarıyla içe aktardı</string>
-    <string name="import_flow_backup_failed_template">Flow yedeği içe aktarılamadı: %1$s</string>
-    <string name="import_flow_backup_item_title">Flow yedeğini içe aktar</string>
-    <string name="import_flow_backup_desc">Geçmişini, ayarlarını ve aboneliklerini bir Flow yedeğinden geri yükle.</string>
+    <string name="import_flow_backup_success">SoNara yedeği başarıyla içe aktardı</string>
+    <string name="import_flow_backup_failed_template">SoNara yedeği içe aktarılamadı: %1$s</string>
+    <string name="import_flow_backup_item_title">SoNara yedeğini içe aktar</string>
+    <string name="import_flow_backup_desc">Geçmişini, ayarlarını ve aboneliklerini bir SoNara yedeğinden geri yükle.</string>
     <string name="import_from_newpipe">NewPipe\'tan içe aktar</string>
     <string name="import_from_newpipe_desc">NewPipe yedek dosyasından (JSON) abonelikleri içe aktar.</string>
     <string name="import_from_libretube">LibreTube\'dan içe aktar</string>
@@ -452,8 +452,8 @@
     <string name="appearance_system_dark_theme">Karanlık mod teması</string>
     <string name="app_icon_picker_warning">Uyarı: Simge değişikliği, uygulama kısayolunu ana ekranından kısa bir süreliğine kaldırabilir. Gerekirse kısayolu tekrar ekle.</string>
     <string name="app_icon_apply_toast">Simge değiştirildi - Ana ekranın yenilenecek</string>
-    <string name="icon_name_flow_red">Flow Kırmızısı</string>
-    <string name="icon_name_flow_light">Flow Aydınlık</string>
+    <string name="icon_name_flow_red">SoNara Kırmızısı</string>
+    <string name="icon_name_flow_light">SoNara Aydınlık</string>
     <string name="icon_name_amoled">Derin Amoled</string>
     <string name="icon_name_monochrome">Siyah Beyaz</string>
     <string name="icon_name_ghost">Hayalet</string>
@@ -510,8 +510,6 @@
     <string name="theme_name_pure_light">Saf Aydınlık</string>
     <string name="theme_name_cream_paper">Krem Kağıt</string>
     <string name="theme_desc_cream_paper">Gündüzleri keyifli okuma için sıcak kağıt tonları.</string>
-    <string name="theme_name_classic_dark">Klasik Koyu</string>
-    <string name="theme_desc_classic_dark">YouTube kırmızısı vurgulu orijinal SoNara paleti.</string>
     <string name="theme_name_true_black">Gerçek Siyah</string>
     <string name="theme_name_monochrome">Monokrom</string>
     <string name="theme_desc_monochrome">Maksimum netlik sunan, nötr ve dikkat dağıtmayan bir palet.</string>
@@ -1200,7 +1198,7 @@
     <string name="appearance_color_saturation">Doygunluk</string>
     <string name="appearance_color_brightness">Parlaklık</string>
     <string name="appearance_color_alpha">Saydamlık</string>
-    <string name="icon_name_flow_play">Flow Play</string>
+    <string name="icon_name_flow_play">SoNara Play</string>
     <string name="player_appearance_hide_music_artwork_title">Müzik oynatıcı kapağını gizle</string>
     <string name="player_appearance_hide_music_artwork_subtitle">Kapak yerine, kapaktan alınan rengin üzerinde uygulama simgesini göster</string>
     <string name="player_appearance_shorts_ui_title">Shorts oynatıcı arayüzü</string>
@@ -1360,7 +1358,7 @@
     <string name="sync_error_peer_also_receive">Diğer cihaz da Al olarak ayarlanmış. Onu Gönder olarak ayarla ve yeniden tara.</string>
     <string name="sync_error_qr_expired">Bu kodun süresi doldu. Diğer cihazdan yeni bir kod oluşturmasını isteyin. Kodlar hemen süresi doluyorsa, her iki cihazda da tarih ve saatin doğru olduğunu kontrol edin.</string>
     <string name="sync_error_qr_wrong_version">Diğer cihazdaki uygulama sürümü uyumlu değil.</string>
-    <string name="sync_error_qr_not_flow">Bu, Flow eşitleme koduna benzemiyor.</string>
+    <string name="sync_error_qr_not_flow">Bu, SoNara eşitleme koduna benzemiyor.</string>
     <string name="sync_error_qr_bad_address">Eşitleme kodunda geçerli bir ağ adresi yok.</string>
     <string name="player_settings_overlay_comments">Yorumlar düğmesi</string>
     <string name="player_settings_overlay_comments_subtitle">Yorumları yan panelde açmak için tam ekran oynatıcıda yorumlar düğmesi göster</string>
@@ -2182,7 +2180,7 @@
     <string name="concurrent_downloads_summary">Aynı anda kaç dosyanın indirileceği</string>
     <string name="download_location_not_writable">Oraya kaydedilemiyor. %1$s kullanılıyor</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="about_notices">Açık kaynak bildirimleri</string>
     <string name="about_notices_summary">Diğer projelerden kelime listeleri ve kodlar</string>
     <string name="about_license_name">GNU GPL v3</string>
@@ -2211,7 +2209,7 @@
     <string name="onboarding_step_interests">İlgi Alanları</string>
     <string name="onboarding_step_channels">Kanallar</string>
     <string name="onboarding_step_import">İçe Aktar</string>
-    <string name="onboarding_import_source_flow">Flow yedeği</string>
+    <string name="onboarding_import_source_flow">SoNara yedeği</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Buradaki her şey isteğe bağlıdır. Ayarlar bölümünde de aynı içe aktarmalar bulunur.</string>
     <string name="onboarding_import_done">İçe aktarıldı</string>
@@ -3097,7 +3095,7 @@
     <string name="settings_backup_tab_auto">Otomatik</string>
     <string name="settings_backup_full">Tam yedekleme</string>
     <string name="settings_backup_individual">Ayrı ayrı dışa aktarmalar</string>
-    <string name="settings_backup_restore_flow">Flow\'dan geri yükle</string>
+    <string name="settings_backup_restore_flow">SoNara\'dan geri yükle</string>
     <string name="settings_backup_source_youtube">YouTube ve Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -4350,7 +4348,7 @@
     <string name="player_settings_ambient_motion_responsive">Duyarlı</string>
     <string name="dearrow_thumbnails_only">Yalnızca DeArrow küçük resimleri</string>
     <string name="dearrow_thumbnails_only_subtitle">Yükleyicinin küçük resmini asla gösterme</string>
-    <string name="newpipe_extractor_credit">Flow\'un YouTube çıkarımının başladığı yer</string>
+    <string name="newpipe_extractor_credit">SoNara\'un YouTube çıkarımının başladığı yer</string>
     <string name="player_zoomed_to_fill">Dolduracak şekilde yakınlaştırıldı</string>
     <string name="player_seek_release_to_cancel">İptal etmek için bırakın</string>
     <string name="dlna_google_cast_unsupported">Chromecast ve diğer Google Cast cihazları desteklenmiyor.</string>

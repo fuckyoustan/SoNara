@@ -93,7 +93,7 @@
     <string name="settings_export_failed">Ekspor gagal: %1$s</string>
     <string name="appearance_title">Tampilan</string>
     <string name="app_icon_apply_toast">Ikon diperbarui - launcher Anda akan disegarkan</string>
-    <string name="icon_name_flow_red">Flow Merah</string>
+    <string name="icon_name_flow_red">SoNara Merah</string>
     <string name="icon_name_amoled">AMOLED Gelap</string>
     <string name="icon_name_monochrome">Monokrom</string>
     <string name="icon_name_ghost">Hantu</string>
@@ -354,8 +354,6 @@
     <string name="theme_name_pure_light">Terang Murni</string>
     <string name="theme_name_cream_paper">Kertas Krem</string>
     <string name="theme_desc_cream_paper">Nuansa kertas hangat untuk membaca nyaman di siang hari.</string>
-    <string name="theme_name_classic_dark">Default Flow</string>
-    <string name="theme_desc_classic_dark">Palet SoNara asli dengan aksen merah YouTube.</string>
     <string name="theme_name_true_black">Hitam Sejati</string>
     <string name="theme_name_monochrome">Monokrom</string>
     <string name="theme_desc_monochrome">Palet netral bebas gangguan dengan kejernihan maksimal.</string>
@@ -642,10 +640,10 @@
     <string name="period_three_months">3 bulan</string>
     <string name="period_six_months">6 bulan</string>
     <string name="period_one_year">1 tahun</string>
-    <string name="import_flow_backup_success">Cadangan Flow berhasil diimpor</string>
-    <string name="import_flow_backup_failed_template">Gagal mengimpor cadangan Flow: %1$s</string>
-    <string name="import_flow_backup_item_title">Impor Cadangan Flow</string>
-    <string name="import_flow_backup_desc">Pulihkan riwayat, pengaturan, dan langganan Anda dari file cadangan Flow.</string>
+    <string name="import_flow_backup_success">Cadangan SoNara berhasil diimpor</string>
+    <string name="import_flow_backup_failed_template">Gagal mengimpor cadangan SoNara: %1$s</string>
+    <string name="import_flow_backup_item_title">Impor Cadangan SoNara</string>
+    <string name="import_flow_backup_desc">Pulihkan riwayat, pengaturan, dan langganan Anda dari file cadangan SoNara.</string>
     <string name="import_from_newpipe">Impor dari NewPipe</string>
     <string name="import_from_newpipe_desc">Impor langganan dari file ekspor NewPipe (JSON).</string>
     <string name="import_from_libretube">Impor dari LibreTube</string>
@@ -999,7 +997,7 @@
     <string name="show_channel_shorts">Tampilkan Shorts dari channel ini</string>
     <string name="appearance_system_light_theme">Tema mode terang</string>
     <string name="appearance_system_dark_theme">Tema mode gelap</string>
-    <string name="icon_name_flow_light">Flow Light</string>
+    <string name="icon_name_flow_light">SoNara Light</string>
     <string name="icon_name_material_sky">Material Sky</string>
     <string name="icon_name_material_mint">Material Mint</string>
     <string name="player_adaptive_size_title">Ukuran Pemutar Adaptif</string>
@@ -1158,7 +1156,7 @@
     <string name="content_settings_share_without_text_subtitle">Bagikan hanya tautan video, tanpa pesan “Check out this video”</string>
     <string name="deep_flow_save_history_title">Simpan untuk melihat riwayat tontonan</string>
     <string name="deep_flow_save_history_subtitle">Simpan riwayat tontonan tanpa memengaruhi rekomendasi</string>
-    <string name="icon_name_flow_play">Flow mainkan</string>
+    <string name="icon_name_flow_play">SoNara mainkan</string>
     <string name="player_appearance_controls_while_loading_title">Kontrol Saat Memuat</string>
     <string name="player_appearance_controls_while_loading_subtitle">Tampilkan kontrol sebelum video selesai dimuat</string>
     <string name="player_settings_autoplay_countdown_title">Jeda putar otomatis</string>
@@ -1255,7 +1253,7 @@
     <string name="sync_error_peer_also_receive">Perangkat lain juga diatur ke mode Terima. Atur ke mode Kirim, lalu coba lagi.</string>
     <string name="sync_error_qr_expired">Kode ini telah kedaluwarsa. Minta perangkat lain membuat kode baru. Jika kode terus langsung kedaluwarsa, periksa apakah tanggal dan waktu di kedua perangkat sudah benar.</string>
     <string name="sync_error_qr_wrong_version">Versi aplikasi di perangkat lain tidak kompatibel.</string>
-    <string name="sync_error_qr_not_flow">Data koneksi Flow tersebut tampaknya tidak valid.</string>
+    <string name="sync_error_qr_not_flow">Data koneksi SoNara tersebut tampaknya tidak valid.</string>
     <string name="sync_error_qr_bad_address">Data koneksi tidak memiliki alamat jaringan yang valid.</string>
     <string name="subscriptions_sort_label">Urutkan channel</string>
     <string name="subscriptions_sort_default">Default</string>
@@ -1362,7 +1360,7 @@
     <string name="playback_speed_multiplier_precise">%1$.2f×</string>
     <string name="channel_metadata_unavailable">Informasi kanal tidak tersedia</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="equalizer">Ekualiser</string>
     <string name="audio_track_number_template">%1$s %2$d</string>
@@ -1484,7 +1482,7 @@
     <string name="tv_music_no_lyrics">Tidak ada lirik yang ditemukan</string>
     <string name="tv_music_radio">Radio</string>
     <string name="tv_settings_appearance">Tampilan</string>
-    <string name="tv_settings_flow_engine">Flow Engine</string>
+    <string name="tv_settings_flow_engine">SoNara Engine</string>
     <string name="tv_settings_sync">Sinkronkan perangkat</string>
     <string name="tv_sync_qr_session_active">Kode ini tetap aktif selama layar ini terbuka.</string>
     <string name="tv_remote_guide_title">Panduan remote &amp; keypad</string>
@@ -2128,7 +2126,7 @@
     <string name="nav_rail_state_expanded">Diperluas</string>
     <string name="nav_rail_state_collapsed">Diciutkan</string>
     <string name="onboarding_channels_results_header">Channel</string>
-    <string name="onboarding_import_source_flow">Cadangan Flow</string>
+    <string name="onboarding_import_source_flow">Cadangan SoNara</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Semua di sini bersifat opsional. Pengaturan memiliki impor yang sama.</string>
     <string name="onboarding_import_done">Diimpor</string>
@@ -2324,7 +2322,7 @@
     <string name="settings_backup_tab_auto">Otomatis</string>
     <string name="settings_backup_full">Cadangan lengkap</string>
     <string name="settings_backup_individual">Ekspor individual</string>
-    <string name="settings_backup_restore_flow">Pulihkan dari Flow</string>
+    <string name="settings_backup_restore_flow">Pulihkan dari SoNara</string>
     <string name="settings_backup_source_youtube">YouTube dan Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

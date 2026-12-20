@@ -165,7 +165,7 @@
     <string name="onboarding_channels_search_placeholder">チャンネルを検索…</string>
     <string name="onboarding_import_title">データのインポート</string>
     <string name="onboarding_import_subtitle">他のアプリから、登録チャンネルや再生履歴を引き継ぐことができます。スキップすることもできます。</string>
-    <string name="onboarding_import_source_flow">Flow バックアップ</string>
+    <string name="onboarding_import_source_flow">SoNara バックアップ</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">ここに表示されているものはオプションで、スキップできます。設定からもインポートできます。</string>
     <string name="onboarding_btn_skip">スキップ</string>
@@ -253,7 +253,7 @@
     <string name="library_local_media_subtitle">このデバイスで動画や音楽を再生する</string>
     <string name="local_media_empty_title">%1$s が見つかりませんでした</string>
     <string name="local_media_empty_body">このデバイスに保存されている動画や音楽はここに表示されます。</string>
-    <string name="local_media_permission_body">Flowがローカルの動画や音楽を見つけて再生できるように、メディアへのアクセスを許可してください。</string>
+    <string name="local_media_permission_body">SoNaraがローカルの動画や音楽を見つけて再生できるように、メディアへのアクセスを許可してください。</string>
     <string name="local_media_grant">アクセスを許可</string>
     <string name="cancel">キャンセル</string>
     <string name="empty_watch_history">視聴履歴がありません</string>
@@ -700,7 +700,7 @@
     <string name="settings_item_app_language">アプリの言語</string>
     <string name="settings_item_app_language_subtitle">デバイスの言語を使用するか、手動で言語を選択してください</string>
     <string name="settings_item_buffer_subtitle">動画のバッファリング動作を構成する</string>
-    <string name="settings_item_about_flow">Flowについて</string>
+    <string name="settings_item_about_flow">SoNaraについて</string>
     <string name="settings_item_support">サポートと寄付</string>
     <string name="settings_item_support_subtitle">SoNara の開発サポートを支援する</string>
     <string name="settings_region_dialog_title">地域の選択</string>
@@ -724,9 +724,9 @@
     <string name="appearance_system_dark_theme">ダークモードのテーマ</string>
     <string name="app_icon_picker_warning">アイコンを変更すると、SoNara がホーム画面から一時的に削除される場合があります。必要に応じて、アプリドロワーから再度追加します。</string>
     <string name="app_icon_apply_toast">アイコンが更新されました - ランチャーが更新されます</string>
-    <string name="icon_name_flow_red">Flow Red</string>
-    <string name="icon_name_flow_light">Flow Light</string>
-    <string name="icon_name_flow_play">Flow Play</string>
+    <string name="icon_name_flow_red">SoNara Red</string>
+    <string name="icon_name_flow_light">SoNara Light</string>
+    <string name="icon_name_flow_play">SoNara Play</string>
     <string name="icon_name_amoled">AMOLED ダーク</string>
     <string name="icon_name_monochrome">モノクローム</string>
     <string name="icon_name_ghost">ゴースト</string>
@@ -858,8 +858,6 @@
     <string name="theme_name_pure_light">ピュアライト</string>
     <string name="theme_name_cream_paper">クリームペーパー</string>
     <string name="theme_desc_cream_paper">温かみのある紙調で、日中の快適な読書に最適です。</string>
-    <string name="theme_name_classic_dark">Flowのデフォルト</string>
-    <string name="theme_desc_classic_dark">YouTube の赤いアクセントが付いたオリジナルの SoNara パレット。</string>
     <string name="theme_name_true_black">トゥルーブラック</string>
     <string name="theme_name_monochrome">モノクローム</string>
     <string name="theme_desc_monochrome">最大限の明瞭さを備えた、ニュートラルで気を散らすことのないパレット。</string>
@@ -1050,7 +1048,7 @@
     <string name="player_settings_background_play">バックグラウンド再生</string>
     <string name="pip_listen_in_background">バックグラウンドで聞く</string>
     <string name="player_settings_background_play_subtitle">アプリがバックグラウンドでも再生を続ける</string>
-    <string name="player_settings_keep_playing_after_swipe">Flowを閉じた後も再生を続けます</string>
+    <string name="player_settings_keep_playing_after_swipe">SoNaraを閉じた後も再生を続けます</string>
     <string name="player_settings_keep_playing_after_swipe_subtitle">SoNara をスワイプして最近使用したアプリから離れると、再生が続行されます</string>
     <string name="player_settings_shorts_background_play">Shorts バックグラウンド再生</string>
     <string name="player_settings_shorts_background_play_subtitle">アプリがバックグラウンドで動作しているときに Shorts の再生を続ける</string>
@@ -1336,10 +1334,10 @@
     <string name="period_three_months">3ヶ月</string>
     <string name="period_six_months">6ヶ月</string>
     <string name="period_one_year">1年</string>
-    <string name="import_flow_backup_success">Flow バックアップが正常にインポートされました</string>
-    <string name="import_flow_backup_failed_template">Flow バックアップのインポートに失敗しました: %1$s</string>
-    <string name="import_flow_backup_item_title">Flow バックアップのインポート</string>
-    <string name="import_flow_backup_desc">Flow バックアップ ファイルから履歴、設定、登録チャンネルを復元します。</string>
+    <string name="import_flow_backup_success">SoNara バックアップが正常にインポートされました</string>
+    <string name="import_flow_backup_failed_template">SoNara バックアップのインポートに失敗しました: %1$s</string>
+    <string name="import_flow_backup_item_title">SoNara バックアップのインポート</string>
+    <string name="import_flow_backup_desc">SoNara バックアップ ファイルから履歴、設定、登録チャンネルを復元します。</string>
     <string name="import_from_newpipe">NewPipeからインポート</string>
     <string name="import_from_newpipe_desc">NewPipe エクスポート ファイル (JSON) から登録チャンネルをインポートします。</string>
     <string name="import_from_libretube">LibreTube からインポート</string>
@@ -1432,7 +1430,7 @@
     <string name="location_manual_hint">/ストレージ/エミュレート/0/…</string>
     <string name="location_manual_confirm">保存</string>
     <string name="support_donations_title">サポートと寄付</string>
-    <string name="support_flow_dev_title">Flow開発をサポート</string>
+    <string name="support_flow_dev_title">SoNara開発をサポート</string>
     <string name="thank_you_support_message">ご支援ありがとうございます! ❤️</string>
     <string name="donation_prompt_title">SoNara をお楽しみですか?</string>
     <string name="donation_prompt_message">SoNara は無料、オープンソース、広告なしです。あなたの携帯電話にスポットを当てたら、少しのサポートがそれを継続させます。</string>
@@ -1442,7 +1440,7 @@
     <string name="about_creator">クリエイター</string>
     <string name="about_website">ウェブサイト</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">ソースコードと問題点</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">コア抽出ライブラリ</string>
@@ -1806,7 +1804,7 @@
     <string name="download_menu_style_compact">コンパクト</string>
     <string name="download_ask_every_time_title">毎回尋ねる</string>
     <string name="download_ask_every_time_summary">オフの場合、ダウンロードではダウンロード品質が使用されます</string>
-    <string name="share_download_with_flow">Flowでダウンロード</string>
+    <string name="share_download_with_flow">SoNaraでダウンロード</string>
     <string name="share_download_not_a_video">共有リンクからダウンロードできるのは動画のみです</string>
     <string name="downloads_storage_card_title">ストレージの概要</string>
     <string name="downloads_storage_card_summary">ダウンロードの上部に使用済みスペースと空きスペースを表示します</string>
@@ -2144,7 +2142,7 @@
     <string name="sync_error_peer_also_receive">他のデバイスも受信に設定されます。送信に設定して再度お試しください。</string>
     <string name="sync_error_qr_expired">このコードの有効期限は切れています。他のデバイスに新しいデバイスを作成するように依頼します。コードの有効期限がすぐに切れてしまう場合は、両方のデバイスの日付と時刻が正しいことを確認してください。</string>
     <string name="sync_error_qr_wrong_version">他のデバイスのアプリのバージョンに互換性がありません。</string>
-    <string name="sync_error_qr_not_flow">これは有効な Flow 接続データではないようです。</string>
+    <string name="sync_error_qr_not_flow">これは有効な SoNara 接続データではないようです。</string>
     <string name="sync_error_qr_bad_address">接続データに有効なネットワーク アドレスがありません。</string>
     <string name="sync_error_qr_not_local">このコードはローカル ネットワークの外側を指しているため、SoNara はローカル ネットワークに接続できません。自分のデバイスに表示されるコードのみを使用してください。</string>
     <string name="sync_error_no_peer">コードの有効期限が切れる前にデバイスが接続されていませんでした。両方のデバイスが同じ Wi-Fi 上にあることを確認してから、もう一度試してください。</string>
@@ -2460,7 +2458,7 @@
     <string name="processing">処理…</string>
     <string name="recognition_error">認識に失敗しました</string>
     <string name="try_again">もう一度やり直してください</string>
-    <string name="search_in_flow">Flowで検索</string>
+    <string name="search_in_flow">SoNaraで検索</string>
     <string name="recognition_search_history">認識された曲を検索</string>
     <string name="recognition_history_empty">認識された曲がここに表示されます</string>
     <string name="recognition_clear_history">履歴をクリアしますか？</string>
@@ -2493,7 +2491,7 @@
     <string name="discord_presence_risk_accept">わかりました、接続します</string>
     <string name="discord_error_not_initialized">Discord リッチ プレゼンスが初期化されていません。</string>
     <string name="discord_error_enable_before_connect">アカウントを接続する前に、Discord リッチ プレゼンスを有効にしてください。</string>
-    <string name="discord_error_open_flow">Discordに接続する前にFlowを開いてください。</string>
+    <string name="discord_error_open_flow">Discordに接続する前にSoNaraを開いてください。</string>
     <string name="discord_error_connection_in_progress">Discord 接続はすでに進行中です。</string>
     <string name="discord_error_login_timeout">Discordのサインインがタイムアウトになりました。</string>
     <string name="discord_error_login_cancelled">Discordの接続が解除されました。</string>
@@ -2507,7 +2505,7 @@
     <string name="discord_error_heartbeat_unacknowledged">Discord Gateway のハートビートが認識されませんでした。</string>
     <string name="discord_error_heartbeat_failed">Discord ゲートウェイのハートビートが失敗しました。</string>
     <string name="discord_account_fallback">Discordユーザー</string>
-    <string name="discord_presence_playing_fallback">Flowで再生中</string>
+    <string name="discord_presence_playing_fallback">SoNaraで再生中</string>
     <string name="discord_presence_by_creator">%1$s によって</string>
     <string name="settings_item_interface_mode">インターフェースモード</string>
     <string name="settings_item_interface_mode_subtitle">自動、モバイル、または TV レイアウトを選択します</string>
@@ -3036,7 +3034,7 @@
     <string name="settings_backup_tab_auto">自動</string>
     <string name="settings_backup_full">完全バックアップ</string>
     <string name="settings_backup_individual">個別にエクスポート</string>
-    <string name="settings_backup_restore_flow">Flowから復元</string>
+    <string name="settings_backup_restore_flow">SoNaraから復元</string>
     <string name="settings_backup_source_youtube">YouTube と Google Takeout （Google データのアーカイブ）</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -3235,7 +3233,7 @@
     <string name="recap_source_all">すべて</string>
     <string name="recap_source_video">動画</string>
     <string name="recap_source_music">音楽</string>
-    <string name="recap_total_time">Flowの時間</string>
+    <string name="recap_total_time">SoNaraの時間</string>
     <string name="recap_delta_up">以前よりも %1$s 増加</string>
     <string name="recap_delta_down">以前よりも %1$s 減少</string>
     <string name="recap_delta_same">前回とほぼ同じ</string>
@@ -3310,7 +3308,7 @@
     <string name="recap_ready_body">見たり聞いたりしたものを確認し、必要に応じて共有してください</string>
     <string name="recap_ready_open">開く</string>
     <string name="recap_ready_dismiss">今はしない</string>
-    <string name="recap_story_intro">%1$s のFlow</string>
+    <string name="recap_story_intro">%1$s のSoNara</string>
     <plurals name="recap_story_intro_body">
         <item quantity="other">%d 日間にわたる</item>
     </plurals>
@@ -3335,7 +3333,7 @@
     <string name="recap_story_next">次へ</string>
     <string name="recap_story_previous">前へ</string>
     <string name="recap_story_page">ページ %1$d/%2$d</string>
-    <string name="recap_story_made_with">Flowによる作成</string>
+    <string name="recap_story_made_with">SoNaraによる作成</string>
     <string name="recap_story_pause">一時停止</string>
     <string name="recap_story_play">再生</string>
     <string name="recap_summary_top_channel">トップチャンネル</string>
@@ -3589,7 +3587,7 @@
     <string name="settings_quality_lower_when_small">ミニプレイヤー・ピクチャーインピクチャーでは低画質</string>
     <string name="quality_auto_with_resolution">自動 (%1$s)</string>
     <string name="export_playlists_title">再生リスト</string>
-    <string name="export_playlists_desc">再生リスト、後で見る、高評価した動画や保存したショート動画などをまとめ、Flowが認識できるデータにします</string>
+    <string name="export_playlists_desc">再生リスト、後で見る、高評価した動画や保存したショート動画などをまとめ、SoNaraが認識できるデータにします</string>
     <string name="lyrics_glow_bright">発光</string>
     <string name="lyrics_on_lock_screen">ロック画面での歌詞</string>
     <string name="lyrics_animation_calm_detail">塗りつぶす、動かさない</string>

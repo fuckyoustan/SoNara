@@ -348,8 +348,8 @@
     <string name="appearance_system_dark_theme">Motyw trybu ciemnego</string>
     <string name="app_icon_picker_warning">Uwaga: Zmiana ikony wykorzystuje mechanizm systemu Android, który może tymczasowo usunąć skrót z ekranu głównego. Jeśli tak się stanie, wystarczy dodać go ponownie z listy aplikacji.</string>
     <string name="app_icon_apply_toast">Ikona zaktualizowana - aplikacja się włączy ponownie</string>
-    <string name="icon_name_flow_red">Flow Czerwony</string>
-    <string name="icon_name_flow_light">Flow Jasny</string>
+    <string name="icon_name_flow_red">SoNara Czerwony</string>
+    <string name="icon_name_flow_light">SoNara Jasny</string>
     <string name="icon_name_amoled">Czarny AMOLED</string>
     <string name="icon_name_monochrome">Monochromatyczny</string>
     <string name="icon_name_ghost">Duch</string>
@@ -405,8 +405,6 @@
     <string name="theme_desc_material_you">Kolory tapety na Androidzie 12+</string>
     <string name="theme_name_cream_paper">Kremowy Papier</string>
     <string name="theme_desc_cream_paper">Ciepły i przytulny</string>
-    <string name="theme_name_classic_dark">Flow Klasyczny Ciemny</string>
-    <string name="theme_desc_classic_dark">Oryginalna paleta SoNara z czerwonym akcentem YouTube</string>
     <string name="theme_name_true_black">Prawdziwa Czerń</string>
     <string name="theme_name_monochrome">Monochromatyczny</string>
     <string name="theme_desc_monochrome">Biała i czarna klarowność</string>
@@ -483,10 +481,10 @@
     <string name="proxy_type_http">HTTP</string>
     <string name="proxy_type_socks5">SOCKS5</string>
     <string name="player_settings_background_play">Odtwarzanie w Tle</string>
-    <string name="import_flow_backup_success">Kopia zapasowa Flow importowana pomyślnie</string>
-    <string name="import_flow_backup_failed_template">Importowanie kopii zapasowej Flow nie powiodło się: %1$s</string>
-    <string name="import_flow_backup_item_title">Importuj Kopię Zapasową Flow</string>
-    <string name="import_flow_backup_desc">Przywróć swoją historię, ustawienia i subskrypcje z pliku kopii zapasowej Flow.</string>
+    <string name="import_flow_backup_success">Kopia zapasowa SoNara importowana pomyślnie</string>
+    <string name="import_flow_backup_failed_template">Importowanie kopii zapasowej SoNara nie powiodło się: %1$s</string>
+    <string name="import_flow_backup_item_title">Importuj Kopię Zapasową SoNara</string>
+    <string name="import_flow_backup_desc">Przywróć swoją historię, ustawienia i subskrypcje z pliku kopii zapasowej SoNara.</string>
     <string name="import_from_newpipe">Importuj z NewPipe</string>
     <string name="import_from_newpipe_desc">Zaimportuj subskrypcje z pliku eksportu NewPipe (.json).</string>
     <string name="import_from_libretube">Importuj z LibreTube</string>
@@ -1013,7 +1011,7 @@
     <string name="subtitle_bold_text">Pogrubiony Tekst</string>
     <string name="subtitle_reset_default">Przywróć Domyślne</string>
     <string name="done">Gotowe</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="off">Wyłącz</string>
     <string name="cast_to_tv">Prześlij na TV</string>
     <string name="loop_video">Zapętl Film</string>
@@ -1179,7 +1177,7 @@
     <string name="appearance_color_saturation">Nasycenie</string>
     <string name="appearance_color_brightness">Jasność</string>
     <string name="appearance_color_alpha">Alfa</string>
-    <string name="icon_name_flow_play">Flow Play</string>
+    <string name="icon_name_flow_play">SoNara Play</string>
     <string name="shorts_saved">Short został zapisany</string>
     <string name="shorts_unsaved">Short nie został zapisany</string>
     <string name="autoplay_countdown_up_next">Następny</string>
@@ -1344,7 +1342,7 @@
     <string name="sync_try_again">Spróbuj ponownie</string>
     <string name="sync_qr_content_description">Synchronizuj kod QR</string>
     <string name="sync_error_qr_wrong_version">Niekompatybilna wersja aplikacji na drugim urządzeniu.</string>
-    <string name="sync_error_qr_not_flow">To nie wygląda na kod synchronizacji Flow.</string>
+    <string name="sync_error_qr_not_flow">To nie wygląda na kod synchronizacji SoNara.</string>
     <string name="auto_backup_failed">Błąd kopii zapasowej</string>
     <string name="error_age_restricted">Treść ograniczona wiekowo</string>
     <string name="error_private_video">Prywatny film</string>
@@ -1648,7 +1646,7 @@
     <string name="import_yt_watch_later_desc">Zaimportuj z pliku YouTube Takeout (.csv) bezpośrednio do listy Obejrzyj później, niezależnie od nazwy pliku.</string>
     <string name="settings_backup_source_youtube">YouTube i Google Takeout</string>
     <string name="import_music_brain_desc">Przywróć profil gustu muzycznego z pliku JSON</string>
-    <string name="settings_backup_restore_flow">Przywróć z Flow</string>
+    <string name="settings_backup_restore_flow">Przywróć z SoNara</string>
     <string name="import_music_brain_title">Importuj Dane Silnika Muzycznego</string>
     <string name="onboarding_import_footnote">Wszystko tutaj jest opcjonalne. W ustawieniach znajdują się te same opcje importu.</string>
     <plurals name="onboarding_import_count">
@@ -1657,7 +1655,7 @@
         <item quantity="many">%d do zaimportowania</item>
         <item quantity="other">%d do zaimportowania</item>
     </plurals>
-    <string name="onboarding_import_source_flow">Kopia Flow</string>
+    <string name="onboarding_import_source_flow">Kopia SoNara</string>
     <string name="onboarding_ready_title">Wszystko gotowe</string>
     <string name="favourite_artists_search">Szukaj artystów</string>
     <string name="music_search_section_artists">Artyści</string>

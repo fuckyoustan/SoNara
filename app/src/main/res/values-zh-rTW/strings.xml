@@ -328,9 +328,9 @@
     <string name="appearance_system_dark_theme">深色模式主題</string>
     <string name="app_icon_picker_warning">變更圖示可能會暫時將 SoNara 從主畫面移除。如有需要，請從應用程式抽屜將它加回主畫面。</string>
     <string name="app_icon_apply_toast">圖示已更新－啟動器將重新整理</string>
-    <string name="icon_name_flow_red">Flow Red</string>
-    <string name="icon_name_flow_light">Flow Light</string>
-    <string name="icon_name_flow_play">Flow Play</string>
+    <string name="icon_name_flow_red">SoNara Red</string>
+    <string name="icon_name_flow_light">SoNara Light</string>
+    <string name="icon_name_flow_play">SoNara Play</string>
     <string name="icon_name_amoled">AMOLED 黑</string>
     <string name="icon_name_monochrome">單色</string>
     <string name="icon_name_ghost">幽靈</string>
@@ -487,7 +487,7 @@
     <string name="deep_flow_mode_title">Deep Flow 模式</string>
     <string name="deep_flow_mode_subtitle">暫停學習和搜尋記錄</string>
     <string name="deep_flow_expires_in">將於 %s 後結束</string>
-    <string name="deep_flow_expire_duration_title">Deep Flow 停用計時器</string>
+    <string name="deep_flow_expire_duration_title">Deep SoNara 停用計時器</string>
     <string name="deep_flow_dialog_title">暫停時長</string>
     <string name="deep_flow_dialog_body">你要暫停學習多久？</string>
     <string name="deep_flow_enabled_message">已啟用 Deep Flow 模式</string>
@@ -525,8 +525,6 @@
     <string name="theme_name_pure_light">純淨淺色</string>
     <string name="theme_name_cream_paper">奶油紙韻</string>
     <string name="theme_desc_cream_paper">溫暖舒適</string>
-    <string name="theme_name_classic_dark">Flow 經典</string>
-    <string name="theme_desc_classic_dark">SoNara 的原始配色，搭配 YouTube 紅色點綴。</string>
     <string name="theme_name_true_black">純黑</string>
     <string name="theme_name_monochrome">黑白映像</string>
     <string name="theme_name_custom">自訂</string>
@@ -1484,10 +1482,10 @@
     <string name="period_three_months">3 個月</string>
     <string name="period_six_months">6 個月</string>
     <string name="period_one_year">1 年</string>
-    <string name="import_flow_backup_success">Flow 備份已成功匯入</string>
-    <string name="import_flow_backup_failed_template">無法匯入 Flow 備份：%1$s</string>
-    <string name="import_flow_backup_item_title">匯入 Flow 備份</string>
-    <string name="import_flow_backup_desc">從 Flow 備份檔還原你的記錄、設定和訂閱。</string>
+    <string name="import_flow_backup_success">SoNara 備份已成功匯入</string>
+    <string name="import_flow_backup_failed_template">無法匯入 SoNara 備份：%1$s</string>
+    <string name="import_flow_backup_item_title">匯入 SoNara 備份</string>
+    <string name="import_flow_backup_desc">從 SoNara 備份檔還原你的記錄、設定和訂閱。</string>
     <string name="import_from_newpipe">從 NewPipe 匯入</string>
     <string name="import_from_newpipe_desc">從 NewPipe 匯出檔（JSON） 匯入訂閱。</string>
     <string name="import_from_libretube">從 LibreTube 匯入</string>
@@ -1593,7 +1591,7 @@
     <string name="about_creator">開發者</string>
     <string name="about_website">網站</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">原始碼與問題回報</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">核心擷取函式庫</string>
@@ -1649,7 +1647,7 @@
     <string name="onboarding_step_interests">興趣</string>
     <string name="onboarding_step_channels">頻道</string>
     <string name="onboarding_step_import">匯入</string>
-    <string name="onboarding_import_source_flow">Flow 備份</string>
+    <string name="onboarding_import_source_flow">SoNara 備份</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">這裡的一切都是選用的，設定中也有相同的匯入功能。</string>
     <string name="onboarding_import_done">已匯入</string>
@@ -2079,7 +2077,7 @@
     <string name="sync_error_peer_also_send">對方裝置也設為「傳送」。請將它改為「接收」後再試一次。</string>
     <string name="sync_error_peer_also_receive">對方裝置也設為「接收」。請將它改為「傳送」後再試一次。</string>
     <string name="sync_error_qr_wrong_version">對方裝置的應用程式版本不相容。</string>
-    <string name="sync_error_qr_not_flow">這看起來不是有效的 Flow 連線資料。</string>
+    <string name="sync_error_qr_not_flow">這看起來不是有效的 SoNara 連線資料。</string>
     <string name="sync_error_qr_bad_address">連線資料缺少有效的網路位址。</string>
     <string name="sync_error_qr_not_local">此代碼指向區域網路以外，因此 SoNara 不會連線。請只使用你自己裝置顯示的代碼。</string>
     <string name="sync_error_no_peer">代碼失效前沒有任何裝置連線。請確認兩部裝置在同一個 Wi-Fi 下，然後再試一次。</string>
@@ -2885,7 +2883,7 @@
     <string name="settings_backup_tab_auto">自動</string>
     <string name="settings_backup_full">完整備份</string>
     <string name="settings_backup_individual">個別匯出</string>
-    <string name="settings_backup_restore_flow">從 Flow 還原</string>
+    <string name="settings_backup_restore_flow">從 SoNara 還原</string>
     <string name="settings_backup_source_youtube">YouTube 與 Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -4461,7 +4459,7 @@
     <plurals name="playlists_imported">
         <item quantity="other">已匯入 %d 個播放清單</item>
     </plurals>
-    <string name="newpipe_extractor_credit">Flow 的影片擷取功能起源於此</string>
+    <string name="newpipe_extractor_credit">SoNara 的影片擷取功能起源於此</string>
     <string name="error_members_only">會員專屬影片</string>
     <string name="error_members_only_hint">加入這個頻道即可觀看。</string>
     <string name="error_copyright_removed">因著作權問題遭到移除</string>

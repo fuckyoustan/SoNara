@@ -272,7 +272,7 @@
     <string name="appearance_customizer_save">Salva tema</string>
     <string name="app_icon_picker_warning">Cambiare icona potrebbe rimuovere momentaneamente SoNara dalla schermata home. Aggiungila nuovamente dal drawer delle app, se necessario.</string>
     <string name="app_icon_apply_toast">Icona aggiornata - il tuo launcher si aggiornerà</string>
-    <string name="icon_name_flow_red">Rosso Flow</string>
+    <string name="icon_name_flow_red">Rosso SoNara</string>
     <string name="icon_name_amoled">AMOLED scuro</string>
     <string name="icon_name_monochrome">Monocromatica</string>
     <string name="icon_name_ghost">Fantasma</string>
@@ -303,8 +303,6 @@
     <string name="theme_name_pure_light">Chiaro Puro</string>
     <string name="theme_name_cream_paper">Carta Crema</string>
     <string name="theme_desc_cream_paper">Tonalità cartacee calde per una lettura giornaliera facilitata.</string>
-    <string name="theme_name_classic_dark">Predefinito di Flow</string>
-    <string name="theme_desc_classic_dark">I colori originali di SoNara con il rosso di YouTube.</string>
     <string name="theme_name_true_black">Nero Assoluto</string>
     <string name="theme_name_monochrome">Monocromatico</string>
     <string name="theme_desc_monochrome">Una palette neutra, priva di distrazioni e progettata per la massima chiarezza visiva.</string>
@@ -581,10 +579,10 @@
     <string name="period_three_months">3 mesi</string>
     <string name="period_six_months">6 mesi</string>
     <string name="period_one_year">1 anno</string>
-    <string name="import_flow_backup_success">Backup di Flow importato correttamente</string>
-    <string name="import_flow_backup_failed_template">Impossibile importare il backup di Flow: %1$s</string>
-    <string name="import_flow_backup_item_title">Importa backup di Flow</string>
-    <string name="import_flow_backup_desc">Ripristina la tua cronologia, le impostazioni e le iscrizioni da un file di backup di Flow.</string>
+    <string name="import_flow_backup_success">Backup di SoNara importato correttamente</string>
+    <string name="import_flow_backup_failed_template">Impossibile importare il backup di SoNara: %1$s</string>
+    <string name="import_flow_backup_item_title">Importa backup di SoNara</string>
+    <string name="import_flow_backup_desc">Ripristina la tua cronologia, le impostazioni e le iscrizioni da un file di backup di SoNara.</string>
     <string name="import_from_newpipe">Importa da NewPipe</string>
     <string name="import_from_newpipe_desc">Importa iscrizioni da un file di esportazione di NewPipe (JSON).</string>
     <string name="import_from_libretube">Importa da LibreTube</string>
@@ -998,7 +996,7 @@
     <string name="player_settings_overlay_lock_mode_subtitle">Mostra un pulsante di blocco nel player per evitare tocchi accidentali</string>
     <string name="appearance_system_light_theme">Tema modalità chiara</string>
     <string name="appearance_system_dark_theme">Tema modalità scura</string>
-    <string name="icon_name_flow_light">Flow chiaro</string>
+    <string name="icon_name_flow_light">SoNara chiaro</string>
     <string name="icon_name_material_sky">Material cielo</string>
     <string name="icon_name_material_mint">Material menta</string>
     <string name="theme_name_material_you">Material You</string>
@@ -1167,7 +1165,7 @@
     <string name="player_settings_autoplay_countdown_title">Ritardo della riproduzione automatica</string>
     <string name="player_settings_autoplay_countdown_none">Nessuno (cambia immediatamente)</string>
     <string name="player_settings_autoplay_countdown_dialog_body">Conto alla rovescia prima che inizi il prossimo video. Puoi riavviare, annullare o saltare in avanti mentre conta.</string>
-    <string name="icon_name_flow_play">Flow Play</string>
+    <string name="icon_name_flow_play">SoNara Play</string>
     <string name="autoplay_countdown_up_next">A seguire</string>
     <string name="autoplay_countdown_next_video">Prossimo video</string>
     <string name="autoplay_countdown_cancel">Annulla</string>
@@ -1262,7 +1260,7 @@
     <string name="sync_error_peer_also_receive">Anche l\'altro dispositivo è impostato su Ricezione. Impostalo su Invio, quindi riprova.</string>
     <string name="sync_error_qr_expired">Questa sessione di abbinamento è scaduta. Chiedi all\'altro dispositivo di crearne una nuova.</string>
     <string name="sync_error_qr_wrong_version">Versione dell\'app incompatibile sull\'altro dispositivo.</string>
-    <string name="sync_error_qr_not_flow">Questi non sembrano dati di connessione di Flow validi.</string>
+    <string name="sync_error_qr_not_flow">Questi non sembrano dati di connessione di SoNara validi.</string>
     <string name="sync_error_qr_bad_address">I dati di connessione sono privi di un indirizzo di rete valido.</string>
     <string name="player_settings_overlay_comments">Pulsante Commenti</string>
     <string name="player_settings_overlay_comments_subtitle">Mostra un pulsante per i commenti nel lettore a schermo intero per aprirli in un pannello laterale</string>
@@ -1388,7 +1386,7 @@
     <string name="content_settings_hide_unplayable_subscriptions_title">Nascondi i video non riproducibili dalle Iscrizioni</string>
     <string name="content_settings_hide_unplayable_subscriptions_subtitle">Nascondi i video privati, rimossi e limitati che non riescono ad essere riprodotti</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="equalizer">Equalizzatore</string>
     <string name="discord_presence_title">Discord Rich Presence</string>
@@ -2386,7 +2384,7 @@
         <item quantity="other">Backup principale ripristinato. %1$s verranno ripristinati la prossima volta che li apri.</item>
     </plurals>
     <string name="master_restore_too_many">Questo backup creerebbe più di %1$d profili. Elimina un profilo, quindi riprova.</string>
-    <string name="onboarding_import_source_flow">Flow backup</string>
+    <string name="onboarding_import_source_flow">SoNara backup</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Tutto qui è facoltativo. Le impostazioni hanno le stesse importazioni.</string>
     <string name="onboarding_import_done">Importato</string>
@@ -3425,7 +3423,7 @@
     <string name="settings_backup_tab_auto">Automatico</string>
     <string name="settings_backup_full">Backup completo</string>
     <string name="settings_backup_individual">Esportazioni individuali</string>
-    <string name="settings_backup_restore_flow">Ripristina da Flow</string>
+    <string name="settings_backup_restore_flow">Ripristina da SoNara</string>
     <string name="settings_backup_source_youtube">YouTube e Google da asporto</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -4150,7 +4148,7 @@
         <item quantity="many">%d annunci rimossi dalla cronologia</item>
         <item quantity="other">%d annunci rimossi dalla cronologia</item>
     </plurals>
-    <string name="newpipe_extractor_credit">Dove ha inizio l\'estrazione di YouTube di Flow</string>
+    <string name="newpipe_extractor_credit">Dove ha inizio l\'estrazione di YouTube di SoNara</string>
     <string name="error_members_only">Video riservato ai membri</string>
     <string name="error_members_only_hint">Unisciti a questo canale su YouTube per guardarlo.</string>
     <string name="error_copyright_removed">Rimosso per motivi di copyright</string>

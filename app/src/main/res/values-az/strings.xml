@@ -410,9 +410,9 @@
     <string name="appearance_system_dark_theme">Qaranlıq rejim teması</string>
     <string name="app_icon_picker_warning">İkonun dəyişdirilməsi SoNara-u qısa müddətə əsas ekranınızdan silə bilər. Lazım gələrsə, tətbiq menyusundan onu yenidən əlavə edin.</string>
     <string name="app_icon_apply_toast">İkon yeniləndi - başlatıcınız yenilənəcək</string>
-    <string name="icon_name_flow_red">Flow Qırmızı</string>
-    <string name="icon_name_flow_light">Flow İşıqlı</string>
-    <string name="icon_name_flow_play">Flow Oynat</string>
+    <string name="icon_name_flow_red">SoNara Qırmızı</string>
+    <string name="icon_name_flow_light">SoNara İşıqlı</string>
+    <string name="icon_name_flow_play">SoNara Oynat</string>
     <string name="icon_name_amoled">AMOLED Qarası</string>
     <string name="icon_name_monochrome">Monoxrom</string>
     <string name="icon_name_ghost">Kabus</string>
@@ -486,8 +486,6 @@
     <string name="theme_name_pure_light">Saf Açıq</string>
     <string name="theme_name_cream_paper">Krem Kağızı</string>
     <string name="theme_desc_cream_paper">Rahat gündüz oxuması üçün isti kağız tonları.</string>
-    <string name="theme_name_classic_dark">Flow Standartı</string>
-    <string name="theme_desc_classic_dark">YouTube qırmızı vurğusu ilə orijinal SoNara palitrası.</string>
     <string name="theme_name_true_black">Əsl Qara</string>
     <string name="theme_name_monochrome">Monoxrom</string>
     <string name="theme_desc_monochrome">Ən yüksək aydınlıqda neytral, diqqət yayındırmayan palitra.</string>
@@ -836,10 +834,10 @@
     <string name="period_three_months">3 ay</string>
     <string name="period_six_months">6 ay</string>
     <string name="period_one_year">1 il</string>
-    <string name="import_flow_backup_success">Flow nüsxəsi uğurla idxal edildi</string>
-    <string name="import_flow_backup_failed_template">Flow nüsxəsini idxal etmək alınmadı: %1$s</string>
-    <string name="import_flow_backup_item_title">Flow Nüsxəsini İdxal Et</string>
-    <string name="import_flow_backup_desc">Tarixçənizi, tənzimləmələrinizi və abunəliklərinizi Flow nüsxəsi faylından bərpa edin.</string>
+    <string name="import_flow_backup_success">SoNara nüsxəsi uğurla idxal edildi</string>
+    <string name="import_flow_backup_failed_template">SoNara nüsxəsini idxal etmək alınmadı: %1$s</string>
+    <string name="import_flow_backup_item_title">SoNara Nüsxəsini İdxal Et</string>
+    <string name="import_flow_backup_desc">Tarixçənizi, tənzimləmələrinizi və abunəliklərinizi SoNara nüsxəsi faylından bərpa edin.</string>
     <string name="import_from_newpipe">NewPipe-dan İdxal Et</string>
     <string name="import_from_newpipe_desc">Abunəlikləri NewPipe ixrac faylından (JSON) idxal edin.</string>
     <string name="import_from_libretube">LibreTube-dan İdxal Et</string>
@@ -1202,7 +1200,7 @@
     <string name="sync_error_peer_also_receive">Digər cihaz da Qəbul etmə rejiminə təyin edilib. Onu Göndər rejiminə keçirin və yenidən cəhd edin.</string>
     <string name="sync_error_qr_expired">Bu kodun vaxtı bitib. Digər cihazdan təzə kod yaratmasını xahiş edin. Kodların vaxtı dərhal bitməyə davam edərsə, hər iki cihazda tarix və saatın düzgün olub-olmadığını yoxlayın.</string>
     <string name="sync_error_qr_wrong_version">Digər cihazda uyğun gəlməyən tətbiq versiyası.</string>
-    <string name="sync_error_qr_not_flow">Bu, etibarlı Flow bağlantı məlumatlarına oxşamır.</string>
+    <string name="sync_error_qr_not_flow">Bu, etibarlı SoNara bağlantı məlumatlarına oxşamır.</string>
     <string name="sync_error_qr_bad_address">Bağlantı məlumatlarında etibarlı şəbəkə ünvanı yoxdur.</string>
     <string name="auto_backup_subtitle">Qovluğa avtomatik nüsxələr təyin edin</string>
     <string name="auto_backup_schedule_section">Planlama</string>
@@ -2088,7 +2086,7 @@
     <string name="concurrent_downloads_summary">Eyni anda neçə faylın yüklənəcəyi</string>
     <string name="download_location_not_writable">Orada saxlanıla bilmir. %1$s istifadə edilir</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="about_notices">Açıq mənbə bildirişləri</string>
     <string name="about_notices_summary">Digər layihələrdən söz siyahıları və kod</string>
     <string name="about_license_name">GNU GPL v3</string>
@@ -2117,7 +2115,7 @@
     <string name="onboarding_step_interests">Maraqlar</string>
     <string name="onboarding_step_channels">Kanallar</string>
     <string name="onboarding_step_import">İdxal</string>
-    <string name="onboarding_import_source_flow">Flow nüsxəsi</string>
+    <string name="onboarding_import_source_flow">SoNara nüsxəsi</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Burada hər şey könüllüdür. Tənzimləmələrin də eyni idxalları var.</string>
     <string name="onboarding_import_done">İdxal edildi</string>
@@ -3264,7 +3262,7 @@
     <string name="settings_backup_tab_auto">Avtomatik</string>
     <string name="settings_backup_full">Tam nüsxə</string>
     <string name="settings_backup_individual">Fərdi ixraclar</string>
-    <string name="settings_backup_restore_flow">Flow-dan bərpa et</string>
+    <string name="settings_backup_restore_flow">SoNara-dan bərpa et</string>
     <string name="settings_backup_source_youtube">YouTube və Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -4496,7 +4494,7 @@
     <string name="dearrow_thumbnails_only">Yalnız DeArrow miniatürləri</string>
     <string name="dearrow_thumbnails_only_subtitle">Yükləyicinin miniatürünü heç vaxt göstərmə</string>
     <string name="error_members_only">Yalnız üzvlər videosu</string>
-    <string name="newpipe_extractor_credit">Flow-un YouTube çıxarışı harada başladı</string>
+    <string name="newpipe_extractor_credit">SoNara-un YouTube çıxarışı harada başladı</string>
     <string name="error_members_only_hint">İzləmək üçün YouTube-da bu kanala qoşul.</string>
     <string name="error_copyright_removed">Müəllif hüquqları üçün silindi</string>
     <string name="error_copyright_removed_hint">%1$s YouTube-un bu videonu silməsini istədi.</string>

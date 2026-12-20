@@ -623,9 +623,9 @@
     <string name="appearance_system_dark_theme">ຮູບແບບສີສັນມືດ</string>
     <string name="app_icon_picker_warning">ການປ່ຽນໄອຄອນອາດຈະເອົາ SoNara ອອກຈາກໜ້າຈໍຫຼັກຂອງທ່ານຊົ່ວຄາວ. ເພີ່ມມັນຄືນຈາກລິ້ນຊັກແອັບຖ້າຈຳເປັນ.</string>
     <string name="app_icon_apply_toast">ອັບເດດໄອຄອນ - ຕົວເປີດໃຊ້ຂອງທ່ານຈະໂຫຼດຂໍ້ມູນຄືນໃໝ່</string>
-    <string name="icon_name_flow_red">Flow ສີແດງ</string>
-    <string name="icon_name_flow_light">Flow ແສງ</string>
-    <string name="icon_name_flow_play">Flow ຫຼິ້ນ</string>
+    <string name="icon_name_flow_red">SoNara ສີແດງ</string>
+    <string name="icon_name_flow_light">SoNara ແສງ</string>
+    <string name="icon_name_flow_play">SoNara ຫຼິ້ນ</string>
     <string name="icon_name_amoled">AMOLED ມືດ</string>
     <string name="icon_name_monochrome">ໂມໂນໂຄມ</string>
     <string name="icon_name_ghost">ຜີ</string>
@@ -757,8 +757,6 @@
     <string name="theme_name_pure_light">ແສງສະຫວ່າງບໍລິສຸດ</string>
     <string name="theme_name_cream_paper">ເຈ້ຍສີຄີມ</string>
     <string name="theme_desc_cream_paper">ສຽງເຈ້ຍທີ່ອົບອຸ່ນສໍາລັບການອ່ານໃນຕອນກາງເວັນທີ່ສະດວກສະບາຍ.</string>
-    <string name="theme_name_classic_dark">Flow ຄ່າເລີ່ມຕົ້ນ</string>
-    <string name="theme_desc_classic_dark">palette SoNara ຕົ້ນສະບັບທີ່ມີການອອກສຽງສີແດງ YouTube.</string>
     <string name="theme_name_true_black">ສີດໍາທີ່ແທ້ຈິງ</string>
     <string name="theme_name_monochrome">ໂມໂນໂຄມ</string>
     <string name="theme_desc_monochrome">palette ທີ່ເປັນກາງ, ບໍ່ມີສິ່ງລົບກວນທີ່ມີຄວາມຊັດເຈນສູງສຸດ.</string>
@@ -1234,10 +1232,10 @@
     <string name="period_three_months">3 ເດືອນ</string>
     <string name="period_six_months">6 ເດືອນ</string>
     <string name="period_one_year">1 ປີ</string>
-    <string name="import_flow_backup_success">ການສຳຮອງຂໍ້ມູນ Flow ນຳເຂົ້າສຳເລັດແລ້ວ</string>
-    <string name="import_flow_backup_failed_template">ລົ້ມເຫລວໃນການນໍາເຂົ້າຂໍ້ມູນສຳຮອງ Flow: %1$s</string>
-    <string name="import_flow_backup_item_title">ນຳເຂົ້າ Flow Backup</string>
-    <string name="import_flow_backup_desc">ກູ້ຄືນປະຫວັດ, ການຕັ້ງຄ່າ ແລະການສະໝັກຮັບຊົມຂອງທ່ານຈາກໄຟລ໌ສຳຮອງ Flow.</string>
+    <string name="import_flow_backup_success">ການສຳຮອງຂໍ້ມູນ SoNara ນຳເຂົ້າສຳເລັດແລ້ວ</string>
+    <string name="import_flow_backup_failed_template">ລົ້ມເຫລວໃນການນໍາເຂົ້າຂໍ້ມູນສຳຮອງ SoNara: %1$s</string>
+    <string name="import_flow_backup_item_title">ນຳເຂົ້າ SoNara Backup</string>
+    <string name="import_flow_backup_desc">ກູ້ຄືນປະຫວັດ, ການຕັ້ງຄ່າ ແລະການສະໝັກຮັບຊົມຂອງທ່ານຈາກໄຟລ໌ສຳຮອງ SoNara.</string>
     <string name="import_from_newpipe">ນໍາເຂົ້າຈາກ NewPipe</string>
     <string name="import_from_newpipe_desc">ນຳເຂົ້າການສະໝັກຮັບຊົມຈາກໄຟລ໌ສົ່ງອອກ NewPipe (JSON).</string>
     <string name="import_from_libretube">ນຳເຂົ້າຈາກ LibreTube</string>
@@ -1331,7 +1329,7 @@
     <string name="about_creator">ຜູ້ສ້າງ</string>
     <string name="about_website">ເວັບໄຊທ໌</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">ລະຫັດແຫຼ່ງ &amp; ບັນຫາ</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">ຫໍສະຫມຸດສະກັດຫຼັກ</string>
@@ -1393,7 +1391,7 @@
     <string name="onboarding_step_interests">ຄວາມສົນໃຈ</string>
     <string name="onboarding_step_channels">ຊ່ອງ</string>
     <string name="onboarding_step_import">ນໍາເຂົ້າ</string>
-    <string name="onboarding_import_source_flow">ສຳຮອງຂໍ້ມູນ Flow</string>
+    <string name="onboarding_import_source_flow">ສຳຮອງຂໍ້ມູນ SoNara</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">ທຸກສິ່ງທຸກຢ່າງຢູ່ທີ່ນີ້ແມ່ນທາງເລືອກ. ການຕັ້ງຄ່າມີການນໍາເຂົ້າຄືກັນ.</string>
     <string name="onboarding_import_done">ນໍາເຂົ້າ</string>
@@ -1837,7 +1835,7 @@
     <string name="export_engine_data_subtitle">ສຳຮອງຂໍ້ມູນບຸກຄະລິກກະພາບ AI ແລະການຮຽນຮູ້ຂອງທ່ານ</string>
     <string name="export_engine_success">ສົ່ງອອກໂປຣໄຟລ໌ເຄື່ອງຈັກສຳເລັດແລ້ວ</string>
     <string name="export_engine_failed">ລົ້ມເຫລວໃນການສົ່ງອອກໂປຣໄຟລ໌ເຄື່ອງຈັກ</string>
-    <string name="import_engine_data">ນຳເຂົ້າ Flow Engine Data</string>
+    <string name="import_engine_data">ນຳເຂົ້າ SoNara Engine Data</string>
     <string name="import_engine_data_desc">ກູ້ຄືນໂປຣໄຟລ໌ບຸກຄະລິກກະພາບ AI ຂອງທ່ານຈາກໄຟລ໌ສຳຮອງ</string>
     <string name="import_engine_success">ຟື້ນຟູໂປຣໄຟລ໌ເຄື່ອງຈັກສຳເລັດແລ້ວ</string>
     <string name="import_engine_failed">ລົ້ມເຫລວໃນການນໍາເຂົ້າໂປຣໄຟລ໌ເຄື່ອງຈັກ</string>
@@ -2088,7 +2086,7 @@
     <string name="sync_error_peer_also_receive">ອຸປະກອນອື່ນຍັງຖືກຕັ້ງໃຫ້ຮັບ. ຕັ້ງມັນເປັນສົ່ງ, ຈາກນັ້ນລອງອີກຄັ້ງ.</string>
     <string name="sync_error_qr_expired">ລະຫັດນີ້ໝົດອາຍຸແລ້ວ. ຂໍໃຫ້ອຸປະກອນອື່ນສ້າງໃຫມ່. ຖ້າລະຫັດຍັງຄົງຫມົດອາຍຸໃນທັນທີ, ໃຫ້ກວດເບິ່ງວ່າວັນທີແລະເວລາຖືກຕ້ອງຢູ່ໃນອຸປະກອນທັງສອງ.</string>
     <string name="sync_error_qr_wrong_version">ເວີຊັນແອັບທີ່ບໍ່ເຂົ້າກັນໄດ້ຢູ່ໃນອຸປະກອນອື່ນ.</string>
-    <string name="sync_error_qr_not_flow">ນັ້ນບໍ່ຄືກັບຂໍ້ມູນການເຊື່ອມຕໍ່ Flow ທີ່ຖືກຕ້ອງ.</string>
+    <string name="sync_error_qr_not_flow">ນັ້ນບໍ່ຄືກັບຂໍ້ມູນການເຊື່ອມຕໍ່ SoNara ທີ່ຖືກຕ້ອງ.</string>
     <string name="sync_error_qr_bad_address">ຂໍ້ມູນການເຊື່ອມຕໍ່ບໍ່ມີທີ່ຢູ່ເຄືອຂ່າຍທີ່ຖືກຕ້ອງ.</string>
     <string name="sync_error_qr_not_local">ລະຫັດນີ້ຊີ້ຢູ່ນອກເຄືອຂ່າຍທ້ອງຖິ່ນຂອງທ່ານ, ດັ່ງນັ້ນ SoNara ຈະບໍ່ເຊື່ອມຕໍ່ກັບມັນ. ໃຊ້ລະຫັດທີ່ສະແດງໂດຍອຸປະກອນຂອງທ່ານເອງເທົ່ານັ້ນ.</string>
     <string name="sync_error_no_peer">ບໍ່ມີອຸປະກອນເຊື່ອມຕໍ່ກ່ອນທີ່ລະຫັດຈະໝົດອາຍຸ. ກວດເບິ່ງວ່າອຸປະກອນທັງສອງຢູ່ໃນ Wi-Fi ດຽວກັນ, ຈາກນັ້ນລອງອີກຄັ້ງ.</string>
@@ -2989,7 +2987,7 @@
     <string name="settings_backup_tab_auto">ອັດຕະໂນມັດ</string>
     <string name="settings_backup_full">ສຳຮອງຂໍ້ມູນເຕັມຮູບແບບ</string>
     <string name="settings_backup_individual">ການສົ່ງອອກສ່ວນບຸກຄົນ</string>
-    <string name="settings_backup_restore_flow">ຟື້ນຟູຈາກ Flow</string>
+    <string name="settings_backup_restore_flow">ຟື້ນຟູຈາກ SoNara</string>
     <string name="settings_backup_source_youtube">YouTube ແລະ Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

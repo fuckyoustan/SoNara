@@ -31,7 +31,7 @@
     <string name="local_media_empty_title">%1$s을(를) 찾을 수 없습니다</string>
     <string name="local_media_empty_body">이 기기에 저장된 동영상과 음악이 여기에 표시됩니다.</string>
     <string name="local_media_permission_title">권한이 필요합니다</string>
-    <string name="local_media_permission_body">Flow가 로컬 동영상과 음악을 찾아 재생할 수 있도록 미디어 접근 권한을 허용해 주세요.</string>
+    <string name="local_media_permission_body">SoNara가 로컬 동영상과 음악을 찾아 재생할 수 있도록 미디어 접근 권한을 허용해 주세요.</string>
     <string name="local_media_grant">접근 허용</string>
     <string name="library_settings_data_header"><![CDATA[설정 및 데이터]]></string>
     <string name="about">정보</string>
@@ -349,7 +349,7 @@
     <string name="deep_flow_duration_24h">24시간</string>
     <string name="settings_header_about">정보</string>
     <string name="settings_header_notifications">알림</string>
-    <string name="settings_item_notifications_subtitle">Flow에서 보낼 수 있는 알림을 설정합니다</string>
+    <string name="settings_item_notifications_subtitle">SoNara에서 보낼 수 있는 알림을 설정합니다</string>
     <string name="notif_settings_title">알림 환경설정</string>
     <string name="notif_type_new_videos">새 동영상</string>
     <string name="notif_type_new_videos_subtitle">구독 채널에 새 동영상이 업로드되면 알림을 보냅니다</string>
@@ -365,12 +365,12 @@
     <string name="notif_system_settings_subtitle">Android 설정에서 채널별 권한을 관리합니다</string>
     <string name="notif_check_interval_section_header">피드 확인 일정</string>
     <string name="notif_master_toggle">알림 사용</string>
-    <string name="notif_master_toggle_subtitle">알림 확인 및 전송을 위해 Flow가 백그라운드에서 실행되도록 허용합니다</string>
+    <string name="notif_master_toggle_subtitle">알림 확인 및 전송을 위해 SoNara가 백그라운드에서 실행되도록 허용합니다</string>
     <string name="notif_check_interval">새 동영상 확인 간격</string>
     <string name="notif_check_interval_subtitle_template">%s마다 확인</string>
     <string name="notif_check_interval_disabled">백그라운드 알림 확인이 사용 중지되었습니다</string>
     <string name="notif_check_interval_dialog_title">확인 간격</string>
-    <string name="notif_check_interval_dialog_body">Flow가 구독 채널의 새 동영상을 확인하는 간격입니다.</string>
+    <string name="notif_check_interval_dialog_body">SoNara가 구독 채널의 새 동영상을 확인하는 간격입니다.</string>
     <string name="notif_interval_15m">15분</string>
     <string name="notif_interval_30m">30분</string>
     <string name="notif_interval_1h">1시간</string>
@@ -409,9 +409,9 @@
     <string name="appearance_system_dark_theme">다크 모드 테마</string>
     <string name="app_icon_picker_warning">알림: 아이콘 전환에는 Android 시스템 기능이 사용되므로 홈 화면의 앱 바로가기가 잠시 사라질 수 있습니다. 필요하면 런처를 길게 눌러 다시 추가하세요.</string>
     <string name="app_icon_apply_toast">아이콘이 업데이트되었습니다. 런처가 새로고침됩니다</string>
-    <string name="icon_name_flow_red">Flow 레드</string>
-    <string name="icon_name_flow_light">Flow 라이트</string>
-    <string name="icon_name_flow_play">Flow 플레이</string>
+    <string name="icon_name_flow_red">SoNara 레드</string>
+    <string name="icon_name_flow_light">SoNara 라이트</string>
+    <string name="icon_name_flow_play">SoNara 플레이</string>
     <string name="icon_name_amoled">AMOLED 다크</string>
     <string name="icon_name_monochrome">모노크롬</string>
     <string name="icon_name_ghost">고스트</string>
@@ -485,8 +485,6 @@
     <string name="theme_name_pure_light">퓨어 라이트</string>
     <string name="theme_name_cream_paper">크림 페이퍼</string>
     <string name="theme_desc_cream_paper">따뜻하고 포근함</string>
-    <string name="theme_name_classic_dark">Flow 클래식</string>
-    <string name="theme_desc_classic_dark">YouTube 빨간색 포인트가 있는 Flow의 원래 팔레트</string>
     <string name="theme_name_true_black">트루 블랙</string>
     <string name="theme_name_monochrome">모노크롬</string>
     <string name="theme_desc_monochrome">선명한 순수 흑백</string>
@@ -774,7 +772,7 @@
     <string name="action_save">저장</string>
     <string name="action_share">공유</string>
     <string name="action_subscribe">구독</string>
-    <string name="your_interests_desc">선택한 주제는 Flow가 더 나은 콘텐츠를 추천하는 데 도움이 됩니다. 아래 주제를 탭하여 추가하거나 삭제하세요.</string>
+    <string name="your_interests_desc">선택한 주제는 SoNara가 더 나은 콘텐츠를 추천하는 데 도움이 됩니다. 아래 주제를 탭하여 추가하거나 삭제하세요.</string>
     <string name="hidden_content_desc">이 주제가 포함된 동영상은 추천에 표시되지 않습니다. 동영상의 “관심 없음” 버튼을 사용할 수도 있습니다.</string>
     <string name="block_topic_title">주제 차단</string>
     <string name="block_topic_placeholder">예: 메이크업, 포트나이트, ASMR</string>
@@ -835,10 +833,10 @@
     <string name="period_three_months">3개월</string>
     <string name="period_six_months">6개월</string>
     <string name="period_one_year">1년</string>
-    <string name="import_flow_backup_success">Flow 백업을 가져왔습니다</string>
-    <string name="import_flow_backup_failed_template">Flow 백업을 가져오지 못했습니다: %1$s</string>
-    <string name="import_flow_backup_item_title">Flow 백업 가져오기</string>
-    <string name="import_flow_backup_desc">Flow 백업 파일에서 기록, 설정 및 구독을 복원합니다.</string>
+    <string name="import_flow_backup_success">SoNara 백업을 가져왔습니다</string>
+    <string name="import_flow_backup_failed_template">SoNara 백업을 가져오지 못했습니다: %1$s</string>
+    <string name="import_flow_backup_item_title">SoNara 백업 가져오기</string>
+    <string name="import_flow_backup_desc">SoNara 백업 파일에서 기록, 설정 및 구독을 복원합니다.</string>
     <string name="import_from_newpipe">NewPipe에서 가져오기</string>
     <string name="import_from_newpipe_desc">NewPipe 내보내기 파일(JSON)에서 구독을 가져옵니다.</string>
     <string name="import_from_libretube">LibreTube에서 가져오기</string>
@@ -898,8 +896,8 @@
     <string name="support_donations_title">후원 및 기부</string>
     <string name="support_flow_dev_title">SoNara 개발 후원</string>
     <string name="thank_you_support_message">후원해 주셔서 감사합니다! ❤️</string>
-    <string name="donation_prompt_title">Flow를 잘 사용하고 계신가요?</string>
-    <string name="donation_prompt_message">Flow는 무료 오픈 소스이며 광고와 추적기 없이 만들어졌습니다. 기기에서 유용하게 사용하고 있다면 개발 후원을 고려해 주세요. 프로젝트를 계속 유지하는 데 정말 큰 도움이 됩니다.</string>
+    <string name="donation_prompt_title">SoNara를 잘 사용하고 계신가요?</string>
+    <string name="donation_prompt_message">SoNara는 무료 오픈 소스이며 광고와 추적기 없이 만들어졌습니다. 기기에서 유용하게 사용하고 있다면 개발 후원을 고려해 주세요. 프로젝트를 계속 유지하는 데 정말 큰 도움이 됩니다.</string>
     <string name="donation_prompt_support">개발 후원</string>
     <string name="donation_prompt_later">나중에</string>
     <string name="donation_prompt_never">다시 표시하지 않음</string>
@@ -910,7 +908,7 @@
     <string name="newpipe_extractor_subtitle">핵심 추출 라이브러리</string>
     <string name="about_license">라이선스</string>
     <string name="about_changelog">변경 기록</string>
-    <string name="whats_new_in_flow">Flow의 새로운 기능</string>
+    <string name="whats_new_in_flow">SoNara의 새로운 기능</string>
     <string name="about_device_info">기기 정보</string>
     <string name="loading_ellipsis">불러오는 중...</string>
     <string name="no_changelog_found_message">변경 기록을 찾을 수 없습니다.</string>
@@ -969,7 +967,7 @@
     <string name="persona_initiate_title">입문자</string>
     <string name="persona_initiate_description">이제 막 시작했습니다. 아직 프로필이 형성되는 중입니다.</string>
     <string name="persona_audiophile_title">오디오 애호가</string>
-    <string name="persona_audiophile_description">Flow를 주로 음악에 사용합니다. 분위기가 가장 중요합니다.</string>
+    <string name="persona_audiophile_description">SoNara를 주로 음악에 사용합니다. 분위기가 가장 중요합니다.</string>
     <string name="persona_livewire_title">라이브 마니아</string>
     <string name="persona_livewire_description">실시간 방송과 최초 공개의 생생한 에너지를 좋아합니다.</string>
     <string name="persona_night_owl_title">올빼미족</string>
@@ -1130,7 +1128,7 @@
     <string name="check_for_updates">업데이트 확인</string>
     <string name="check_for_updates_subtitle">탭하여 최신 버전을 확인하세요</string>
     <string name="checking_for_updates">업데이트를 확인하는 중…</string>
-    <string name="flow_is_up_to_date">Flow가 최신 버전입니다!</string>
+    <string name="flow_is_up_to_date">SoNara가 최신 버전입니다!</string>
     <string name="update_check_failed">업데이트를 확인할 수 없습니다. 연결 상태를 확인하세요.</string>
     <string name="export_engine_data">엔진 프로필 내보내기</string>
     <string name="export_engine_data_subtitle">AI 성향 및 학습 데이터를 백업합니다</string>
@@ -1179,7 +1177,7 @@
     <string name="sync_qr_scan_on_target_sending">데이터를 보낼 기기에서 이 코드를 스캔하세요</string>
     <string name="sync_qr_scan_on_target_receiving">데이터를 받을 기기에서 이 코드를 스캔하세요</string>
     <string name="sync_confirmation_code">확인 코드: %1$s</string>
-    <string name="sync_qr_network_note">두 기기가 같은 Wi-Fi 또는 한 기기의 핫스팟에 연결되어 있어야 합니다. 방화벽에서 Flow를 허용해야 할 수 있습니다.</string>
+    <string name="sync_qr_network_note">두 기기가 같은 Wi-Fi 또는 한 기기의 핫스팟에 연결되어 있어야 합니다. 방화벽에서 SoNara를 허용해야 할 수 있습니다.</string>
     <string name="sync_sas_title">코드가 일치하나요?</string>
     <string name="sync_sas_body">계속하기 전에 양쪽 기기의 6자리 코드가 같은지 확인하세요.</string>
     <string name="sync_sas_differ">일치하지 않음</string>
@@ -1201,7 +1199,7 @@
     <string name="sync_error_peer_also_receive">다른 기기도 받기로 설정되어 있습니다. 다른 기기를 보내기로 설정한 뒤 다시 스캔하세요.</string>
     <string name="sync_error_qr_expired">이 QR 코드는 만료되었습니다. 다른 기기에서 새 코드를 표시하세요.</string>
     <string name="sync_error_qr_wrong_version">다른 기기의 앱 버전과 호환되지 않습니다.</string>
-    <string name="sync_error_qr_not_flow">Flow 동기화 코드가 아닌 것 같습니다.</string>
+    <string name="sync_error_qr_not_flow">SoNara 동기화 코드가 아닌 것 같습니다.</string>
     <string name="sync_error_qr_bad_address">동기화 코드에 올바른 네트워크 주소가 없습니다.</string>
     <string name="auto_backup_subtitle">폴더에 자동 백업 일정을 설정합니다</string>
     <string name="auto_backup_schedule_section">일정</string>
@@ -1357,7 +1355,7 @@
     <string name="player_appearance_volume_boost_subtitle">끄면 음량 밀기 제스처가 시스템 최대 음량에서 멈춥니다. 오디오를 더 크게 들으려면 켜세요.</string>
     <string name="shorts_playback_speed">재생 속도</string>
     <string name="export_watch_history_title">시청 기록</string>
-    <string name="export_watch_history_desc">YouTube 기록 JSON으로 내보냅니다(LibreTube 및 Flow에서 가져오기 가능)</string>
+    <string name="export_watch_history_desc">YouTube 기록 JSON으로 내보냅니다(LibreTube 및 SoNara에서 가져오기 가능)</string>
     <string name="history_export_failed">시청 기록을 내보내지 못했습니다</string>
     <string name="history_delete_shorts">기록에서 Shorts 삭제</string>
     <string name="history_delete_shorts_title">Shorts를 삭제할까요?</string>
@@ -1369,16 +1367,16 @@
     <string name="processing">처리 중…</string>
     <string name="recognition_error">인식 실패</string>
     <string name="try_again">다시 시도</string>
-    <string name="search_in_flow">Flow에서 검색</string>
+    <string name="search_in_flow">SoNara에서 검색</string>
     <string name="recognition_search_history">인식한 노래 검색</string>
     <string name="recognition_history_empty">인식한 노래가 여기에 표시됩니다</string>
     <string name="recognition_clear_history">기록을 지울까요?</string>
     <string name="recognition_clear_history_body">인식한 모든 노래가 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</string>
     <string name="close_popup_player">팝업 플레이어 닫기</string>
     <string name="widget_now_playing_label">현재 재생 중</string>
-    <string name="widget_now_playing_description">Flow에서 재생 중인 음악을 제어합니다</string>
+    <string name="widget_now_playing_description">SoNara에서 재생 중인 음악을 제어합니다</string>
     <string name="widget_quick_actions_label">빠른 작업</string>
-    <string name="widget_quick_actions_description">Flow를 검색하고 다운로드, 기록 또는 음악 인식으로 바로 이동합니다</string>
+    <string name="widget_quick_actions_description">SoNara를 검색하고 다운로드, 기록 또는 음악 인식으로 바로 이동합니다</string>
     <string name="widget_recognize_label">음악 인식</string>
     <string name="widget_recognize_description">주변에서 재생 중인 노래를 한 번의 탭으로 식별합니다</string>
     <string name="widget_turntable_label">턴테이블</string>
@@ -1581,8 +1579,8 @@
     <string name="lyrics_display_header">표시하다</string>
     <string name="audio_bitrate_kbps_template">%1$dkbps</string>
     <string name="check_out_short_template">다음 짧은 내용을 확인하세요: %1$s\nhttps://youtube.com/shorts/%2$s</string>
-    <string name="link_not_supported">Flow는 이런 종류의 링크를 열 수 없습니다</string>
-    <string name="music_service_disabled">음악을 재생할 수 없습니다. 이 기기에서는 Flow의 음악 서비스가 꺼져 있습니다.</string>
+    <string name="link_not_supported">SoNara는 이런 종류의 링크를 열 수 없습니다</string>
+    <string name="music_service_disabled">음악을 재생할 수 없습니다. 이 기기에서는 SoNara의 음악 서비스가 꺼져 있습니다.</string>
     <string name="quick_action_go_to">이동</string>
     <string name="quick_action_artists">아티스트</string>
     <string name="quick_action_failed">작동하지 않았습니다. 다시 시도해 보세요.</string>
@@ -1769,7 +1767,7 @@
     <string name="notif_type_shorts">Shorts</string>
     <string name="notif_type_shorts_subtitle">구독의 새 동영상 알림에 Shorts 포함</string>
     <string name="notif_background_restricted_title">신원조사가 제한됩니다</string>
-    <string name="notif_background_restricted_subtitle">Android는 Flow가 닫혀 있는 동안 검사를 차단합니다. 백그라운드 활동을 허용하려면 탭하세요.</string>
+    <string name="notif_background_restricted_subtitle">Android는 SoNara가 닫혀 있는 동안 검사를 차단합니다. 백그라운드 활동을 허용하려면 탭하세요.</string>
     <string name="notif_check_interval_off_new_videos">새 동영상이 꺼져 있으면 꺼짐</string>
     <string name="icon_name_expressive_scallop">가리비</string>
     <string name="icon_name_expressive_segmented">세그먼트 F</string>
@@ -1901,8 +1899,8 @@
     <string name="proxy_settings_vpn_paused">프록시가 일시중지되었습니다.</string>
     <string name="proxy_settings_vpn_paused_subtitle">VPN이 켜져 있으므로 트래픽이 직접 연결됩니다.</string>
     <string name="pip_listen_in_background">백그라운드에서 듣기</string>
-    <string name="player_settings_keep_playing_after_swipe">Flow를 닫은 후 계속 재생</string>
-    <string name="player_settings_keep_playing_after_swipe_subtitle">최근 앱에서 Flow를 스와이프하면 계속 재생됩니다.</string>
+    <string name="player_settings_keep_playing_after_swipe">SoNara를 닫은 후 계속 재생</string>
+    <string name="player_settings_keep_playing_after_swipe_subtitle">최근 앱에서 SoNara를 스와이프하면 계속 재생됩니다.</string>
     <string name="player_settings_shorts_pip">Shorts PIP(Picture-in-Picture)</string>
     <string name="player_settings_shorts_pip_subtitle">떠날 때 Short를 플로팅 창에 보관하세요</string>
     <string name="player_settings_shorts_continue_into_feed">추천 계속하기</string>
@@ -1929,7 +1927,7 @@
     <string name="dearrow_random_frame_subtitle">아무것도 제출되지 않은 경우 동영상의 프레임을 표시합니다.</string>
     <string name="player_settings_subtitle_language">선호하는 자막 언어</string>
     <string name="player_settings_subtitle_language_dialog_title">자막 언어</string>
-    <string name="player_settings_subtitle_language_dialog_body">가능한 경우 캡션이 이 언어로 열립니다. 그렇지 않으면 Flow가 기존 트랙을 변환합니다.</string>
+    <string name="player_settings_subtitle_language_dialog_body">가능한 경우 캡션이 이 언어로 열립니다. 그렇지 않으면 SoNara가 기존 트랙을 변환합니다.</string>
     <string name="player_settings_subtitle_language_none">특혜 없음</string>
     <string name="player_settings_subtitle_language_none_desc">동영상이 제공하는 첫 번째 캡션 트랙을 사용하세요.</string>
     <string name="player_settings_auto_enable_subtitles">자동으로 캡션 켜기</string>
@@ -1981,7 +1979,7 @@
     <string name="cache_videos_size_title">비디오 캐시 크기</string>
     <string name="cache_songs_size_title">노래 캐시 크기</string>
     <string name="cache_artwork_size_title">작품 캐시 크기</string>
-    <string name="cache_size_applies_on_restart">다음에 Flow가 시작될 때 적용됩니다.</string>
+    <string name="cache_size_applies_on_restart">다음에 SoNara가 시작될 때 적용됩니다.</string>
     <string name="cd_short_watched">시청함</string>
     <string name="shorts_linked_video">관련 영상</string>
     <plurals name="selected_count_template">
@@ -2050,7 +2048,7 @@
     <string name="concurrent_downloads_summary">동시에 다운로드되는 파일 수</string>
     <string name="download_location_not_writable">거기에는 저장할 수 없습니다. %1$s 사용</string>
     <string name="about_reddit">레딧</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="about_notices">오픈소스 공지</string>
     <string name="about_notices_summary">다른 프로젝트의 단어 목록 및 코드</string>
     <string name="about_license_name">GNU GPL v3</string>
@@ -2076,7 +2074,7 @@
     <string name="onboarding_step_interests">이해</string>
     <string name="onboarding_step_channels">채널</string>
     <string name="onboarding_step_import">수입</string>
-    <string name="onboarding_import_source_flow">Flow 백업</string>
+    <string name="onboarding_import_source_flow">SoNara 백업</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">여기의 모든 것은 선택 사항입니다. 설정에는 동일한 가져오기가 있습니다.</string>
     <string name="onboarding_import_done">수입됨</string>
@@ -2091,7 +2089,7 @@
     <plurals name="onboarding_pick_more">
         <item quantity="other">%d개 더 선택</item>
     </plurals>
-    <string name="onboarding_welcome_title">Flow를 당신의 것으로 만드세요</string>
+    <string name="onboarding_welcome_title">SoNara를 당신의 것으로 만드세요</string>
     <string name="onboarding_welcome_subtitle">당신이 좋아하는 것에 관한 비디오와 음악. 설정에는 몇 분 정도 걸립니다.</string>
     <string name="onboarding_alerts_title">업로드를 놓치지 마세요</string>
     <string name="onboarding_alerts_subtitle">채널에 게시물이 게시되면 미리 알아두세요.</string>
@@ -2158,7 +2156,7 @@
     <string name="settings_resume_from_headphones_title">헤드폰에서 이력서</string>
     <string name="settings_resume_from_headphones_summary">헤드폰의 재생 버튼을 누르면 마지막 노래가 다시 시작됩니다.</string>
     <string name="playback_background_restricted_title">백그라운드 활동이 제한됩니다.</string>
-    <string name="playback_background_restricted_subtitle">휴대폰을 스와이프하면 Flow가 중지될 수 있습니다. 허용하려면 탭하세요.</string>
+    <string name="playback_background_restricted_subtitle">휴대폰을 스와이프하면 SoNara가 중지될 수 있습니다. 허용하려면 탭하세요.</string>
     <string name="music_watch_video_desc">비디오 플레이어에서 뮤직 비디오를 엽니다.</string>
     <string name="player_appearance_animated_artwork_title">애니메이션 작품</string>
     <string name="player_appearance_animated_artwork_subtitle">앨범에 모션 아트워크가 있는 경우 해당 앨범의 모션 아트워크 반복</string>
@@ -2254,7 +2252,7 @@
     <string name="eq_bass_boost">베이스 부스트</string>
     <string name="eq_edit">이퀄라이저 편집</string>
     <string name="eq_system">시스템 이퀄라이저</string>
-    <string name="eq_system_desc">Flow의 자체 이퀄라이저에 추가</string>
+    <string name="eq_system_desc">SoNara의 자체 이퀄라이저에 추가</string>
     <string name="eq_graph_description">응답 곡선, %1$d 대역. 변경하려면 점을 드래그하세요.</string>
     <string name="eq_graph_hint">밴드를 추가하려면 곡선을 탭하세요.</string>
     <string name="eq_name">이름</string>
@@ -2301,7 +2299,7 @@
     <string name="download_size_estimate">~%1$s</string>
     <string name="download_ask_every_time_title">매번 물어보세요</string>
     <string name="download_ask_every_time_summary">꺼져 있으면 다운로드에서 다운로드 품질을 사용합니다.</string>
-    <string name="share_download_with_flow">Flow로 다운로드</string>
+    <string name="share_download_with_flow">SoNara로 다운로드</string>
     <string name="share_download_not_a_video">공유 링크에서는 비디오만 다운로드할 수 있습니다.</string>
     <string name="downloads_storage_card_title">스토리지 요약</string>
     <string name="downloads_storage_card_summary">다운로드 상단에 사용된 공간과 여유 공간 표시</string>
@@ -2341,7 +2339,7 @@
     <string name="subtitle_timing_step_template">%1$s</string>
     <string name="download_subtitle_file">자막 파일</string>
     <string name="download_subtitle_file_subtitle">메뉴 없이 다운로드한 동영상 옆에 자막 언어로 캡션을 저장하세요.</string>
-    <string name="subtitle_add_file_failed">Flow는 해당 파일을 자막으로 읽을 수 없습니다</string>
+    <string name="subtitle_add_file_failed">SoNara는 해당 파일을 자막으로 읽을 수 없습니다</string>
     <string name="subtitle_fullscreen_position_template">전체 화면에서의 위치: %1$d</string>
     <string name="subtitle_fullscreen_landscape">풍경</string>
     <string name="subtitle_fullscreen_vertical">수직의</string>
@@ -2395,7 +2393,7 @@
     <string name="linked_where_server_body">나만의 서버: 실시간 업데이트 및 가장 빠른 동기화. 주소와 관리자 토큰이 필요합니다.</string>
     <string name="linked_where_webdav">WebDAV 폴더</string>
     <string name="linked_where_webdav_body">Nextcloud 또는 다른 WebDAV 서버. 폴더의 주소, 사용자 이름 및 비밀번호가 필요합니다.</string>
-    <string name="linked_webdav_body">Flow에만 빈 폴더를 사용하세요. 로그인 정보는 이 기기의 보안 저장소에만 보관되며, 연결한 기기로 전달됩니다.</string>
+    <string name="linked_webdav_body">SoNara에만 빈 폴더를 사용하세요. 로그인 정보는 이 기기의 보안 저장소에만 보관되며, 연결한 기기로 전달됩니다.</string>
     <string name="linked_webdav_url">폴더 주소</string>
     <string name="linked_webdav_url_hint">https://cloud.example.org/remote.php/dav/files/you/flow-sync/</string>
     <string name="linked_webdav_user">사용자 이름</string>
@@ -2530,7 +2528,7 @@
     <string name="linked_profile_add_body">이 기기의 새 프로필이 동기화됩니다.</string>
     <string name="linked_profile_add">추가하다</string>
     <string name="linked_profile_limit">이 기기에는 이미 %1$d 프로필이 있습니다.</string>
-    <string name="linked_profile_switch_body">사용 중인 프로필만 동기화를 시작할 수 있으므로 Flow가 먼저 해당 프로필에서 다시 시작됩니다. 그런 다음 거기에서 동기화를 켜십시오.</string>
+    <string name="linked_profile_switch_body">사용 중인 프로필만 동기화를 시작할 수 있으므로 SoNara가 먼저 해당 프로필에서 다시 시작됩니다. 그런 다음 거기에서 동기화를 켜십시오.</string>
     <string name="linked_profile_switch">동기화로 전환</string>
     <string name="sync_default_only_title">동기화하려면 %1$s로 전환하세요.</string>
     <string name="sync_collection_subscription_groups">구독 그룹</string>
@@ -2545,10 +2543,10 @@
     <string name="sync_connect">연결하다</string>
     <string name="sync_qr_advertised_address">이 장치: %1$s</string>
     <string name="sync_verification_after_connect">연결 후 두 장치에 동일한 코드가 표시되는지 확인하세요.</string>
-    <string name="sync_error_qr_not_local">이 코드는 로컬 네트워크 외부를 가리키므로 Flow는 해당 네트워크에 연결되지 않습니다. 자신의 기기에 표시된 코드만 사용하세요.</string>
+    <string name="sync_error_qr_not_local">이 코드는 로컬 네트워크 외부를 가리키므로 SoNara는 해당 네트워크에 연결되지 않습니다. 자신의 기기에 표시된 코드만 사용하세요.</string>
     <string name="sync_error_no_peer">코드가 만료되기 전에 연결된 장치가 없습니다. 두 기기가 모두 동일한 Wi-Fi에 연결되어 있는지 확인한 후 다시 시도해 보세요.</string>
     <string name="sync_error_unreachable">다른 기기에 연결할 수 없습니다. 두 장치가 모두 동일한 Wi-Fi에 있는지, VPN이나 방화벽이 연결을 차단하고 있지 않은지 확인하세요.</string>
-    <string name="sync_error_timeout">다른 장치가 응답을 멈췄습니다. 두 장치 모두에서 Flow를 열어두고 다시 시도하십시오.</string>
+    <string name="sync_error_timeout">다른 장치가 응답을 멈췄습니다. 두 장치 모두에서 SoNara를 열어두고 다시 시도하십시오.</string>
     <string name="sync_error_peer_closed">다른 장치가 연결을 종료했습니다. 메시지를 확인한 후 다시 시도하세요.</string>
     <string name="sync_error_corrupted">도중에 데이터가 손상되었습니다. 다시 시도해 보세요.</string>
     <string name="sync_error_apply_failed">데이터가 도착했지만 저장할 수 없습니다. 이 기기에는 변경된 사항이 없습니다.</string>
@@ -2556,7 +2554,7 @@
     <string name="sync_error_code_not_confirmed">인증 코드가 확인되지 않아 아무것도 전송되지 않았습니다.</string>
     <string name="sync_error_code_rejected">다른 기기에서 인증 코드를 확인하지 않아 아무것도 전송되지 않았습니다.</string>
     <string name="sync_error_declined">병합이 거부되었습니다. 아무것도 전송되지 않았습니다.</string>
-    <string name="sync_error_protocol">두 장치가 동기화 단계에 동의하지 못했습니다. 두 장치 모두에서 Flow를 업데이트하고 다시 시도하십시오.</string>
+    <string name="sync_error_protocol">두 장치가 동기화 단계에 동의하지 못했습니다. 두 장치 모두에서 SoNara를 업데이트하고 다시 시도하십시오.</string>
     <string name="sync_error_peer">다른 기기에서 문제를 보고했습니다: %1$s</string>
     <string name="sync_step_title_pair">장치 페어링</string>
     <string name="sync_step_title_scan">QR 코드 스캔</string>
@@ -2577,8 +2575,8 @@
     <string name="sync_collection_likes_body">동영상과 음악에 좋아요와 싫어요 표시를 했습니다.</string>
     <string name="sync_collection_subscriptions_body">당신이 팔로우하는 채널.</string>
     <string name="sync_collection_settings_body">재생, 모양 및 다운로드 기본 설정.</string>
-    <string name="sync_collection_recommendation_profile_body">Flow가 당신이 시청하는 것에 대해 배운 것.</string>
-    <string name="sync_collection_music_profile_body">당신이 듣는 것에 대해 Flow가 배운 것.</string>
+    <string name="sync_collection_recommendation_profile_body">SoNara가 당신이 시청하는 것에 대해 배운 것.</string>
+    <string name="sync_collection_music_profile_body">당신이 듣는 것에 대해 SoNara가 배운 것.</string>
     <string name="sync_waiting_for_peer">다른 기기가 연결되기를 기다리는 중…</string>
     <string name="sync_cancel_session">동기화 취소</string>
     <string name="sync_expires_label">QR 코드가 만료됩니다</string>
@@ -2617,7 +2615,7 @@
     <string name="diagnostics_report_subject">SoNara 진단 보고서</string>
     <string name="diagnostics_reset_session">YouTube 세션 재설정</string>
     <string name="diagnostics_reset_session_confirm_title">YouTube 세션을 재설정하시겠습니까?</string>
-    <string name="diagnostics_reset_session_confirm_body">Flow는 새로운 재생 ID를 구축합니다. 동영상이 1분 후에 중지되거나 재생되지 않는 경우 이 방법을 시도해 보세요.\n\n1~2분 정도 재생이 어려울 수 있습니다. 저장된 데이터는 영향을 받지 않습니다.</string>
+    <string name="diagnostics_reset_session_confirm_body">SoNara는 새로운 재생 ID를 구축합니다. 동영상이 1분 후에 중지되거나 재생되지 않는 경우 이 방법을 시도해 보세요.\n\n1~2분 정도 재생이 어려울 수 있습니다. 저장된 데이터는 영향을 받지 않습니다.</string>
     <string name="diagnostics_reset_session_done">YouTube 세션 재설정. 동영상을 다시 열어 다시 시도해 보세요.</string>
     <string name="diagnostics_profiles_section">프로필(디버그)</string>
     <string name="diagnostics_profiles_footer">디버그 빌드에만 해당됩니다. 전환하면 앱이 다시 시작됩니다.</string>
@@ -2684,7 +2682,7 @@
     <string name="profiles_copy_subscriptions">구독</string>
     <string name="profiles_copy_subscriptions_summary">채널 및 채널 그룹</string>
     <string name="profiles_copy_recommendations">권장 사항</string>
-    <string name="profiles_copy_recommendations_summary">Flow가 당신의 취향에 대해 알아낸 것</string>
+    <string name="profiles_copy_recommendations_summary">SoNara가 당신의 취향에 대해 알아낸 것</string>
     <string name="profiles_create_and_switch">생성 및 전환</string>
     <string name="profiles_create">프로필 만들기</string>
     <string name="profiles_save">구하다</string>
@@ -2723,14 +2721,14 @@
     <string name="discord_presence_account">Discord 계정</string>
     <string name="discord_presence_privacy_section">개인정보 보호 및 계정 위험</string>
     <string name="discord_presence_privacy_title">개인정보</string>
-    <string name="discord_presence_privacy_body">Flow는 귀하가 플레이하는 게임의 제목, 제작자, 삽화 및 진행 상황을 공유합니다. 기본적으로 꺼져 있습니다. 귀하의 Discord 토큰은 암호화되어 절대 기록되지 않습니다.</string>
+    <string name="discord_presence_privacy_body">SoNara는 귀하가 플레이하는 게임의 제목, 제작자, 삽화 및 진행 상황을 공유합니다. 기본적으로 꺼져 있습니다. 귀하의 Discord 토큰은 암호화되어 절대 기록되지 않습니다.</string>
     <string name="discord_presence_gateway_warning">공식 로그인 대신 Discord 토큰으로 로그인합니다. 이는 Discord의 서비스 약관을 위반하며 귀하의 계정이 제한되거나 금지될 수 있습니다.</string>
     <string name="discord_presence_risk_dialog_title">Discord 계정 위험을 수락하시겠습니까?</string>
-    <string name="discord_presence_risk_dialog_body">연결하면 Flow에 Discord 토큰이 제공됩니다. 이 장치에서는 암호화된 상태로 유지되며 Discord로만 전송됩니다. 이 방법은 Discord의 서비스 약관을 위반하므로 귀하의 계정이 제한되거나 금지될 수 있습니다.</string>
+    <string name="discord_presence_risk_dialog_body">연결하면 SoNara에 Discord 토큰이 제공됩니다. 이 장치에서는 암호화된 상태로 유지되며 Discord로만 전송됩니다. 이 방법은 Discord의 서비스 약관을 위반하므로 귀하의 계정이 제한되거나 금지될 수 있습니다.</string>
     <string name="discord_presence_risk_accept">이해합니다. 연결하세요.</string>
     <string name="discord_error_not_initialized">Discord Rich Presence가 초기화되지 않았습니다.</string>
     <string name="discord_error_enable_before_connect">계정을 연결하기 전에 Discord Rich Presence를 활성화하세요.</string>
-    <string name="discord_error_open_flow">Discord를 연결하기 전에 Flow를 엽니다.</string>
+    <string name="discord_error_open_flow">Discord를 연결하기 전에 SoNara를 엽니다.</string>
     <string name="discord_error_connection_in_progress">Discord 연결이 이미 진행 중입니다.</string>
     <string name="discord_error_login_timeout">Discord 로그인 시간이 초과되었습니다.</string>
     <string name="discord_error_login_cancelled">Discord 연결이 취소되었습니다.</string>
@@ -2744,7 +2742,7 @@
     <string name="discord_error_heartbeat_unacknowledged">Discord Gateway 하트비트가 인식되지 않았습니다.</string>
     <string name="discord_error_heartbeat_failed">Discord Gateway 하트비트가 실패했습니다.</string>
     <string name="discord_account_fallback">Discord 사용자</string>
-    <string name="discord_presence_playing_fallback">Flow에서 재생 중</string>
+    <string name="discord_presence_playing_fallback">SoNara에서 재생 중</string>
     <string name="discord_presence_by_creator">작성자: %1$s</string>
     <string name="settings_item_interface_mode">인터페이스 모드</string>
     <string name="settings_item_interface_mode_subtitle">자동, 모바일 또는 TV 레이아웃 선택</string>
@@ -2823,12 +2821,12 @@
     <string name="widget_week_title">지난 7일</string>
     <string name="widget_week_top_artist">이번 달 최고 아티스트</string>
     <string name="settings_widgets_title">위젯</string>
-    <string name="settings_widgets_summary">홈 화면에 Flow를 넣으세요</string>
+    <string name="settings_widgets_summary">홈 화면에 SoNara를 넣으세요</string>
     <string name="settings_widgets_add_header">홈 화면에 추가</string>
     <string name="settings_widgets_footer">하나를 탭하여 배치하거나 홈 화면을 길게 누르세요.</string>
     <string name="settings_widgets_unsupported">런처는 앱용 위젯을 추가할 수 없습니다. 추가하려면 홈 화면을 길게 누르세요.</string>
     <string name="settings_keywords_widgets">홈 화면, 런처, 위젯, 지금 재생 중, 턴테이블</string>
-    <string name="crash_title">Flow가 예기치 않게 종료되었습니다.</string>
+    <string name="crash_title">SoNara가 예기치 않게 종료되었습니다.</string>
     <string name="crash_subtitle">이 보고서는 공유할 때까지 장치에 유지됩니다.</string>
     <string name="crash_summary_error">오류</string>
     <string name="crash_summary_message">메시지</string>
@@ -2883,7 +2881,7 @@
     <string name="update_action_allow">설치 허용</string>
     <string name="update_action_install">업데이트 설치</string>
     <string name="update_action_installing">설치 중</string>
-    <string name="update_permission_notice">Flow가 업데이트를 설치하도록 허용합니다. Android는 이것을 한 번 요청합니다.</string>
+    <string name="update_permission_notice">SoNara가 업데이트를 설치하도록 허용합니다. Android는 이것을 한 번 요청합니다.</string>
     <string name="update_failed_network">다운로드가 중지되었습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="update_failed_storage">업데이트할 공간이 부족합니다.</string>
     <string name="update_failed_checksum">파일이 릴리스와 일치하지 않아 삭제되었습니다. 다시 시도해 보세요.</string>
@@ -2919,7 +2917,7 @@
         <item quantity="other">%1$d개 파일 숨김</item>
     </plurals>
     <string name="local_manage">관리하다</string>
-    <string name="local_partial_access_title">Flow는 선택한 동영상만 볼 수 있습니다.</string>
+    <string name="local_partial_access_title">SoNara는 선택한 동영상만 볼 수 있습니다.</string>
     <string name="local_partial_access_body">나머지 동영상을 보려면 모든 동영상에 대한 액세스를 허용하세요.</string>
     <string name="local_open_settings">설정 열기</string>
     <string name="local_permission_denied_body">여기서 볼 수 있도록 앱 설정에서 비디오 및 음악에 대한 액세스를 허용하세요.</string>
@@ -2973,7 +2971,7 @@
     <string name="downloads_sort_largest">가장 큰</string>
     <string name="downloads_sort_title">제목</string>
     <string name="downloads_sort_channel">채널</string>
-    <string name="downloads_storage_used">Flow의 %1$s</string>
+    <string name="downloads_storage_used">SoNara의 %1$s</string>
     <string name="downloads_storage_free">%1$s 무료</string>
     <string name="downloads_storage_videos">비디오 %1$s</string>
     <string name="downloads_storage_music">음악 %1$s</string>
@@ -3163,14 +3161,14 @@
     <string name="settings_section_watched">시청한 동영상</string>
     <string name="settings_section_sharing">공유</string>
     <string name="settings_section_links">모래밭</string>
-    <string name="content_settings_open_links_title">Flow에서 YouTube 링크 열기</string>
+    <string name="content_settings_open_links_title">SoNara에서 YouTube 링크 열기</string>
     <string name="content_settings_open_links_subtitle">여기에서 열리는 링크를 선택하세요.</string>
     <string name="content_settings_open_links_all">모든 YouTube 주소에 대해 켜짐</string>
     <string name="content_settings_open_links_some">%2$d개 주소 중 %1$d개에 대해 켜짐</string>
     <string name="content_settings_open_links_off">끄다. 링크가 다른 앱에서 열립니다</string>
     <string name="content_settings_open_links_system_asks">Android가 어떤 앱을 사용할지 묻습니다.</string>
     <string name="content_settings_shared_links_title">공유 링크</string>
-    <string name="content_settings_shared_links_subtitle">Flow에 공유된 비디오의 기능</string>
+    <string name="content_settings_shared_links_subtitle">SoNara에 공유된 비디오의 기능</string>
     <string name="content_settings_shared_links_dialog_body">다른 앱에서 탭한 링크는 항상 재생됩니다.</string>
     <string name="content_settings_shared_links_play">바로 플레이하세요</string>
     <string name="content_settings_shared_links_ask_while_playing">재생되는 동안 물어보세요</string>
@@ -3193,7 +3191,7 @@
     <string name="settings_backup_tab_auto">오토매틱</string>
     <string name="settings_backup_full">전체 백업</string>
     <string name="settings_backup_individual">개별 수출</string>
-    <string name="settings_backup_restore_flow">Flow에서 복원</string>
+    <string name="settings_backup_restore_flow">SoNara에서 복원</string>
     <string name="settings_backup_source_youtube">YouTube 및 Google 테이크아웃</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -3253,7 +3251,7 @@
     <string name="settings_changelog_all_releases">GitHub의 모든 릴리스</string>
     <string name="settings_changelog_expand">변경사항 표시</string>
     <string name="settings_changelog_collapse">변경사항 숨기기</string>
-    <string name="settings_creator_role">Flow의 제작자이자 개발자</string>
+    <string name="settings_creator_role">SoNara의 제작자이자 개발자</string>
     <string name="device_info_section_device">장치</string>
     <string name="device_info_section_system">체계</string>
     <string name="device_info_section_display">표시하다</string>
@@ -3335,9 +3333,9 @@
     <string name="settings_custom_theme_in_use">사용 중</string>
     <string name="settings_custom_theme_export_failed">테마를 저장할 수 없습니다.</string>
     <string name="taste_title">당신의 취향</string>
-    <string name="taste_summary">Flow가 귀하를 보는 방식과 귀하의 피드를 구성하는 요소</string>
+    <string name="taste_summary">SoNara가 귀하를 보는 방식과 귀하의 피드를 구성하는 요소</string>
     <string name="taste_keywords">페르소나, 프로필, 알고리즘, 추천, 관심사, 뇌, 엔진, 제어 센터</string>
-    <string name="taste_card_hint">Flow가 당신을 어떻게 보는지 확인하세요</string>
+    <string name="taste_card_hint">SoNara가 당신을 어떻게 보는지 확인하세요</string>
     <string name="taste_card_loading">프로필 읽기</string>
     <string name="taste_shape_header">맛 모양</string>
     <string name="taste_shape_description">하루 중 이 시간에 시청하는 콘텐츠와 비교한 프로필</string>
@@ -3380,15 +3378,15 @@
     <string name="taste_export_music">음악 프로필 내보내기</string>
     <string name="taste_import_music">음악 프로필 가져오기</string>
     <string name="taste_reset_music">음악 프로필 재설정</string>
-    <string name="taste_reset_video_body">Flow는 동영상과 검색을 통해 배운 내용을 잊어버립니다. 기록, 좋아요, 재생목록 및 숨겨진 항목은 유지되며 홈에서는 계속 사용됩니다.</string>
+    <string name="taste_reset_video_body">SoNara는 동영상과 검색을 통해 배운 내용을 잊어버립니다. 기록, 좋아요, 재생목록 및 숨겨진 항목은 유지되며 홈에서는 계속 사용됩니다.</string>
     <string name="taste_reset_music_title">음악 프로필을 재설정하시겠습니까?</string>
-    <string name="taste_reset_music_body">Flow가 음악에서 배운 내용을 지우고 0부터 다시 시작합니다. 요약은 그대로 유지됩니다.</string>
+    <string name="taste_reset_music_body">SoNara가 음악에서 배운 내용을 지우고 0부터 다시 시작합니다. 요약은 그대로 유지됩니다.</string>
     <string name="taste_trait_now">이제 %1$s</string>
     <string name="taste_reset_done">프로필 재설정</string>
     <string name="diagnostics_engine_header">엔진 세부정보</string>
     <string name="diagnostics_engine_queries_none">아직 없음</string>
     <string name="taste_starter_searches">초보 검색</string>
-    <string name="taste_starter_searches_detail">%1$s. Flow가 사용자가 시청하는 내용을 학습할 때까지 사용됩니다.</string>
+    <string name="taste_starter_searches_detail">%1$s. SoNara가 사용자가 시청하는 내용을 학습할 때까지 사용됩니다.</string>
     <string name="recap_title">SoNara 요약</string>
     <string name="recap_summary">매달 보고 들은 것</string>
     <string name="recap_keywords">래핑됨, 통계, 통계, 요약, 올해 리뷰, 시청 시간, 청취 시간, 가장 많이 시청한 항목, 인기 아티스트</string>
@@ -3398,7 +3396,7 @@
     <string name="recap_source_all">모든 것</string>
     <string name="recap_source_video">비디오</string>
     <string name="recap_source_music">음악</string>
-    <string name="recap_total_time">Flow의 시간</string>
+    <string name="recap_total_time">SoNara의 시간</string>
     <string name="recap_delta_up">%1$s 이전보다 더 많아졌습니다.</string>
     <string name="recap_delta_down">%1$s 이전보다 적음</string>
     <string name="recap_delta_same">예전이랑 거의 비슷함</string>
@@ -3468,7 +3466,7 @@
         <item quantity="other">%d개의 동영상</item>
     </plurals>
     <string name="recap_empty_title">요약이 지금 시작됩니다</string>
-    <string name="recap_empty_body">Flow는 이 장치에서만 이러한 통계를 유지합니다. 잠시 동안 보고 들으면 채워집니다.</string>
+    <string name="recap_empty_body">SoNara는 이 장치에서만 이러한 통계를 유지합니다. 잠시 동안 보고 들으면 채워집니다.</string>
     <string name="recap_period_empty">이 기간 동안 기록된 내용이 없습니다.</string>
     <string name="recap_insights_title">눈에 띄는 것은</string>
     <string name="recap_insight_night_owl">올빼미</string>
@@ -3489,7 +3487,7 @@
     <string name="recap_ready_body">보고 들은 내용을 확인하고 원하는 경우 공유하세요.</string>
     <string name="recap_ready_open">열려 있는</string>
     <string name="recap_ready_dismiss">지금은 아님</string>
-    <string name="recap_story_intro">Flow의 %1$s</string>
+    <string name="recap_story_intro">SoNara의 %1$s</string>
     <plurals name="recap_story_intro_body">
         <item quantity="other">%d일에 걸쳐 분산됨</item>
     </plurals>
@@ -3509,12 +3507,12 @@
     <string name="recap_story_sponsor">SponsorBlock가 돌려준 시간</string>
     <string name="recap_story_share">공유하다</string>
     <string name="recap_story_share_title">요약을 공유하세요</string>
-    <string name="recap_story_share_text">Flow의 내 %1$s: %2$s</string>
+    <string name="recap_story_share_text">SoNara의 내 %1$s: %2$s</string>
     <string name="recap_story_close">닫다</string>
     <string name="recap_story_next">다음</string>
     <string name="recap_story_previous">이전의</string>
     <string name="recap_story_page">%2$d페이지 중 %1$d페이지</string>
-    <string name="recap_story_made_with">Flow로 제작</string>
+    <string name="recap_story_made_with">SoNara로 제작</string>
     <string name="recap_story_pause">정지시키다</string>
     <string name="recap_story_play">놀다</string>
     <string name="recap_summary_top_channel">인기 채널</string>
@@ -3528,7 +3526,7 @@
     <string name="playlist_export_failed">재생목록을 저장할 수 없습니다.</string>
     <string name="playlist_share_failed">재생목록을 공유할 수 없습니다.</string>
     <string name="playlist_import_not_a_playlist">이 파일은 SoNara 재생 목록이 아닙니다.</string>
-    <string name="playlist_import_too_new">이 재생목록에는 최신 버전의 Flow가 필요합니다.</string>
+    <string name="playlist_import_too_new">이 재생목록에는 최신 버전의 SoNara가 필요합니다.</string>
     <string name="playlist_import_empty">이 재생목록에는 가져올 동영상이 없습니다.</string>
     <string name="playlist_import_unreadable">이 파일을 읽을 수 없습니다.</string>
     <plurals name="playlist_imported">
@@ -3719,7 +3717,7 @@
     <string name="scrobbling_import">최고의 아티스트 가져오기</string>
     <string name="scrobbling_import_summary">가장 많이 연주한 아티스트를 즐겨찾기에 추가합니다.</string>
     <string name="scrobbling_import_offer_title">%1$s로 음악을 만드시겠습니까?</string>
-    <string name="scrobbling_import_offer_body">Flow는 지난해 가장 많이 플레이한 아티스트 20명을 좋아하는 아티스트에 추가합니다. 나중에 제거할 수 있습니다.</string>
+    <string name="scrobbling_import_offer_body">SoNara는 지난해 가장 많이 플레이한 아티스트 20명을 좋아하는 아티스트에 추가합니다. 나중에 제거할 수 있습니다.</string>
     <string name="scrobbling_import_action">수입</string>
     <string name="scrobbling_import_later">지금은 아님</string>
     <plurals name="scrobbling_import_done">

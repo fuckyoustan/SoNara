@@ -10,3 +10,4 @@
 - Library opens with your Google account card, and the music player cover has larger rounded corners
 - Settings opens with your Google account card that leads to Integrations, and the engine section is named SoNara Engine
 - Support & Donations now links to PayPal and SociaBuzz and shows a QRIS code in place of the crypto wallets
+- Visible names in settings, backups, notifications, recaps and icon choices say SoNara instead of Flow, and unused texts were removed

@@ -979,9 +979,9 @@
     <!-- App Icon Picker -->
     <string name="app_icon_picker_warning">La modification de l\'icône peut retirer temporairement SoNara de votre écran d\'accueil. Ajoutez-la de nouveau depuis le tiroir d\'applications si nécessaire.</string>
     <string name="app_icon_apply_toast">Icône mise à jour - votre lanceur va s\'actualiser</string>
-    <string name="icon_name_flow_red">Flow Rouge</string>
-    <string name="icon_name_flow_light">Flow Clair</string>
-    <string name="icon_name_flow_play">Flow Play</string>
+    <string name="icon_name_flow_red">SoNara Rouge</string>
+    <string name="icon_name_flow_light">SoNara Clair</string>
+    <string name="icon_name_flow_play">SoNara Play</string>
     <string name="icon_name_amoled">Sombre AMOLED</string>
     <string name="icon_name_monochrome">Monochrome</string>
     <string name="icon_name_ghost">Fantôme</string>
@@ -1182,8 +1182,6 @@
     <string name="theme_name_pure_light">Clair pur</string>
     <string name="theme_name_cream_paper">Papier crème</string>
     <string name="theme_desc_cream_paper">Des tons papier chauds pour une lecture confortable en journée.</string>
-    <string name="theme_name_classic_dark">Flow par défaut</string>
-    <string name="theme_desc_classic_dark">La palette d\'origine de SoNara avec l\'accent rouge YouTube.</string>
     <string name="theme_name_true_black">Noir absolu</string>
     <string name="theme_name_monochrome">Monochrome</string>
     <string name="theme_desc_monochrome">Une palette neutre sans distraction avec une clarté maximale.</string>
@@ -1904,10 +1902,10 @@
     <string name="period_six_months">6 mois</string>
     <string name="period_one_year">1 an</string>
     <!-- Import Data Screen -->
-    <string name="import_flow_backup_success">Sauvegarde Flow importée avec succès</string>
-    <string name="import_flow_backup_failed_template">Échec de l\'importation de la sauvegarde Flow : %1$s</string>
-    <string name="import_flow_backup_item_title">Importer une sauvegarde Flow</string>
-    <string name="import_flow_backup_desc">Restaurez votre historique, vos paramètres et vos abonnements à partir d\'un fichier de sauvegarde Flow.</string>
+    <string name="import_flow_backup_success">Sauvegarde SoNara importée avec succès</string>
+    <string name="import_flow_backup_failed_template">Échec de l\'importation de la sauvegarde SoNara : %1$s</string>
+    <string name="import_flow_backup_item_title">Importer une sauvegarde SoNara</string>
+    <string name="import_flow_backup_desc">Restaurez votre historique, vos paramètres et vos abonnements à partir d\'un fichier de sauvegarde SoNara.</string>
     <string name="import_from_newpipe">Importer depuis NewPipe</string>
     <string name="import_from_newpipe_desc">Importer les abonnements depuis un fichier d\'exportation NewPipe (JSON).</string>
     <string name="import_from_libretube">Importer depuis LibreTube</string>
@@ -2045,10 +2043,10 @@
     <string name="about_creator">Créateur</string>
     <string name="about_website">Site web</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Code source et signalements</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_credit">Là où l\'extraction YouTube de Flow a débuté</string>
+    <string name="newpipe_extractor_credit">Là où l\'extraction YouTube de SoNara a débuté</string>
     <string name="about_license">Licence</string>
     <string name="about_notices">Mentions open source</string>
     <string name="about_notices_summary">Listes de mots et code issus d\'autres projets</string>
@@ -2124,7 +2122,7 @@
     <string name="onboarding_step_interests">Centres d\'intérêt</string>
     <string name="onboarding_step_channels">Chaînes</string>
     <string name="onboarding_step_import">Importer</string>
-    <string name="onboarding_import_source_flow">Sauvegarde Flow</string>
+    <string name="onboarding_import_source_flow">Sauvegarde SoNara</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Tout ici est facultatif. Les paramètres proposent les mêmes importations.</string>
     <string name="onboarding_import_done">Importé</string>
@@ -3001,7 +2999,7 @@
     <string name="sync_error_peer_also_receive">L\'autre appareil est également réglé sur Recevoir. Passez-le sur Envoyer, puis réessayez.</string>
     <string name="sync_error_qr_expired">Ce code a expiré. Demandez à l\'autre appareil d\'en générer un nouveau. Si les codes expirent aussitôt, vérifiez que la date et l\'heure sont correctes sur les deux appareils.</string>
     <string name="sync_error_qr_wrong_version">Version de l\'application incompatible sur l\'autre appareil.</string>
-    <string name="sync_error_qr_not_flow">Cela ne semble pas être des données de connexion Flow valides.</string>
+    <string name="sync_error_qr_not_flow">Cela ne semble pas être des données de connexion SoNara valides.</string>
     <string name="sync_error_qr_bad_address">Il manque une adresse réseau valide dans les données de connexion.</string>
     <string name="sync_error_qr_not_local">Ce code pointe en dehors de votre réseau local ; SoNara ne s\'y connectera donc pas. Utilisez uniquement les codes affichés par vos propres appareils.</string>
     <string name="sync_error_no_peer">Aucun appareil ne s\'est connecté avant l\'expiration du code. Vérifiez que les deux appareils sont sur le même réseau Wi-Fi, puis réessayez.</string>
@@ -4232,7 +4230,7 @@
     <string name="settings_backup_tab_auto">Automatique</string>
     <string name="settings_backup_full">Sauvegarde complète</string>
     <string name="settings_backup_individual">Exportations individuelles</string>
-    <string name="settings_backup_restore_flow">Restaurer depuis Flow</string>
+    <string name="settings_backup_restore_flow">Restaurer depuis SoNara</string>
     <string name="settings_backup_source_youtube">YouTube et Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

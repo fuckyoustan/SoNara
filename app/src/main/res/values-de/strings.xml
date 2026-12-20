@@ -237,7 +237,7 @@
     <string name="peace_and_quiet">Ruhe und Frieden</string>
     <string name="notifications_empty_body">Jetzt bist du auf dem neuesten Stand! Neue Updates aus deinen Abonnements werden hier angezeigt.</string>
     <string name="settings_title">Einstellungen</string>
-    <string name="settings_flow_engine_header">Flow Engine</string>
+    <string name="settings_flow_engine_header">SoNara Engine</string>
     <string name="deep_flow_mode_title">Deep-SoNara-Modus</string>
     <string name="deep_flow_mode_subtitle">Lernen unterbrechen – während du stöberst</string>
     <string name="deep_flow_expires_in">Läuft in %s ab</string>
@@ -317,7 +317,7 @@
     <string name="mini_player_size">Mini-Player-Größe</string>
     <string name="app_icon_picker_warning">Achtung: Beim Wechseln der Symbole wird ein Android-Systemmechanismus verwendet, der die App-Verknüpfung möglicherweise kurzzeitig von deinem Startbildschirm entfernt. Halte den Launcher bei Bedarf lange gedrückt, um sie wieder hinzuzufügen.</string>
     <string name="app_icon_apply_toast">Symbol aktualisiert - Ihr Launcher wird neu geladen</string>
-    <string name="icon_name_flow_red">Flow Rot</string>
+    <string name="icon_name_flow_red">SoNara Rot</string>
     <string name="icon_name_amoled">AMOLED Dunkel</string>
     <string name="icon_name_monochrome">Monochrom</string>
     <string name="icon_name_ghost">Geist</string>
@@ -340,8 +340,6 @@
     <string name="theme_name_pure_light">Reines Licht</string>
     <string name="theme_name_cream_paper">Cremepapier</string>
     <string name="theme_desc_cream_paper">Warme Papiertöne für gemütliches tägliches Lesen.</string>
-    <string name="theme_name_classic_dark">Flow Standard</string>
-    <string name="theme_desc_classic_dark">Die ursprüngliche SoNara Farbpalette mit dem YouTube Rot.</string>
     <string name="theme_name_true_black">Echtes Schwarz</string>
     <string name="theme_name_monochrome">Monochrom</string>
     <string name="theme_desc_monochrome">Eine neutrale, ablenkungsfreie Palette mit maximaler Klarheit.</string>
@@ -474,7 +472,7 @@
     <string name="categories_switch_to_list">Zur Listenansicht wechseln</string>
     <string name="category_all">Alle</string>
     <string name="category_trending">Im Trend</string>
-    <string name="icon_name_flow_light">Flow hell</string>
+    <string name="icon_name_flow_light">SoNara hell</string>
     <string name="lyrics_provider_lyrics_plus">LyricsPlus</string>
     <string name="content_settings_subs_show_shorts_subtitle">„Shorts“ im Abonnement-Feed anzeigen</string>
     <string name="content_settings_subs_show_live_title">Live-Streams im Abonnement</string>
@@ -766,10 +764,10 @@
     <string name="shorts_player_ui_impressive">Beeindruckend</string>
     <string name="shorts_saved">Short gespeichert</string>
     <string name="shorts_unsaved">Short, nicht gespeichert</string>
-    <string name="import_flow_backup_success">Flow-Backup erfolgreich importiert</string>
-    <string name="import_flow_backup_failed_template">Der Import des Flow-Backups ist fehlgeschlagen: %1$s</string>
-    <string name="import_flow_backup_item_title">Flow-Backup importieren</string>
-    <string name="import_flow_backup_desc">Stellen Sie Ihren Verlauf, Ihre Einstellungen und Ihre Abonnements aus einer Flow-Backup wieder her.</string>
+    <string name="import_flow_backup_success">SoNara-Backup erfolgreich importiert</string>
+    <string name="import_flow_backup_failed_template">Der Import des SoNara-Backups ist fehlgeschlagen: %1$s</string>
+    <string name="import_flow_backup_item_title">SoNara-Backup importieren</string>
+    <string name="import_flow_backup_desc">Stellen Sie Ihren Verlauf, Ihre Einstellungen und Ihre Abonnements aus einer SoNara-Backup wieder her.</string>
     <string name="import_from_newpipe">Aus NewPipe importieren</string>
     <string name="player_settings_display">Anzeige</string>
     <string name="sleep_timer_stops_in">Schaltet sich nach</string>
@@ -1084,7 +1082,7 @@
     <string name="donation_prompt_message">SoNara ist kostenlos, Open Source und ohne Werbung oder Tracker entwickelt. Wenn die App sich einen Platz auf Ihrem Gerät verdient hat, denken Sie bitte darüber nach, die Entwicklung zu unterstützen – das trägt wirklich dazu bei, das Projekt am Leben zu erhalten.</string>
     <string name="about_creator">Entwickler</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Quellcode &amp; Probleme</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="about_license_name">GNU GPL v3</string>
@@ -1242,7 +1240,7 @@
     <string name="diagnostics_clear_crashes">Absturzberichte löschen</string>
     <string name="diagnostics_clear_confirm_title">Absturzberichte löschen?</string>
     <string name="diagnostics_clear_confirm_body">Alle gespeicherten Absturzberichte werden endgültig gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
-    <string name="tv_settings_flow_engine">Flow Engine</string>
+    <string name="tv_settings_flow_engine">SoNara Engine</string>
     <string name="newpipe_extractor_subtitle">Kern-Extraktionsbibliothek</string>
     <string name="onboarding_step_interests">Interessen</string>
     <plurals name="subscriptions_refresh_progress_template">
@@ -1258,7 +1256,7 @@
     <string name="import_master_backup_title">Master Backup importieren</string>
     <string name="import_master_backup_desc">App-Daten als auch das Engine-Profil aus einer einzigen Master-Backup Datei wiederherstellen</string>
     <string name="import_master_backup_success">Master Backup erfolgreich wiederhergestellt</string>
-    <string name="import_engine_data">Flow Engine Daten importieren</string>
+    <string name="import_engine_data">SoNara Engine Daten importieren</string>
     <string name="import_engine_data_desc">Stellen Sie Ihr KI-Persönlichkeitsprofil aus einer Backup Datei wieder her</string>
     <string name="sync_devices_subtitle">Bibliothek, Verlauf und Profil über lokales WLAN synchronisieren</string>
     <string name="sync_send_option_body">Kopieren Sie die Bibliothek dieses Geräts auf ein anderes Gerät.</string>
@@ -1449,7 +1447,7 @@
         <item quantity="one">%1$d Stunde</item>
         <item quantity="other">%1$d Stunden</item>
     </plurals>
-    <string name="icon_name_flow_play">Flow Play</string>
+    <string name="icon_name_flow_play">SoNara Play</string>
     <string name="player_appearance_haptics_title">Vibration</string>
     <string name="player_appearance_gesture_overlay_subtitle">Wie Lautstärke und Helligkeit gezeigt werden, während du wischst</string>
     <string name="gesture_overlay_style_vertical">Vertikal</string>
@@ -1623,7 +1621,7 @@
         <item quantity="other">%1$d Videos entfernen?</item>
     </plurals>
     <string name="onboarding_channels_results_header">Kanäle</string>
-    <string name="onboarding_import_source_flow">Flow Backup</string>
+    <string name="onboarding_import_source_flow">SoNara Backup</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_done">Importiert</string>
     <string name="onboarding_progress">Schritt %1$d von %2$d</string>
@@ -2415,7 +2413,7 @@
     <string name="sync_error_peer_also_send">Das andere Gerät ist ebenfalls auf Senden eingestellt. Stellen Sie es auf „Empfangen“ und versuchen Sie es erneut.</string>
     <string name="sync_error_peer_also_receive">Das andere Gerät ist ebenfalls auf Empfang eingestellt. Stellen Sie es auf „Senden“ und versuchen Sie es erneut.</string>
     <string name="sync_error_qr_expired">Dieser Code ist abgelaufen. Bitten Sie das andere Gerät, ein neues Gerät zu erstellen. Wenn Codes immer wieder sofort ablaufen, überprüfen Sie, ob Datum und Uhrzeit auf beiden Geräten korrekt sind.</string>
-    <string name="sync_error_qr_not_flow">Das sieht nicht nach gültigen Flow-Verbindungsdaten aus.</string>
+    <string name="sync_error_qr_not_flow">Das sieht nicht nach gültigen SoNara-Verbindungsdaten aus.</string>
     <string name="sync_error_qr_bad_address">Den Verbindungsdaten fehlt eine gültige Netzwerkadresse.</string>
     <string name="sync_error_qr_not_local">Dieser Code verweist außerhalb Ihres lokalen Netzwerks, sodass SoNara keine Verbindung zu diesem herstellen kann. Verwenden Sie nur Codes, die von Ihren eigenen Geräten angezeigt werden.</string>
     <string name="sync_error_no_peer">Kein Gerät verbunden, bevor der Code abgelaufen ist. Überprüfen Sie, ob beide Geräte mit demselben WLAN verbunden sind, und versuchen Sie es dann erneut.</string>
@@ -3270,7 +3268,7 @@
     <string name="settings_backup_tab_auto">Automatisch</string>
     <string name="settings_backup_full">Vollständige Sicherung</string>
     <string name="settings_backup_individual">Einzelne Exporte</string>
-    <string name="settings_backup_restore_flow">Wiederherstellung von Flow</string>
+    <string name="settings_backup_restore_flow">Wiederherstellung von SoNara</string>
     <string name="settings_backup_source_youtube">YouTube und Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

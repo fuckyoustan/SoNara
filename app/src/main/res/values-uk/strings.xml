@@ -164,7 +164,7 @@
     <string name="time_today">Сьогодні</string>
     <string name="time_yesterday">Вчора</string>
     <string name="time_earlier">Раніше</string>
-    <string name="icon_name_flow_red">Червоний Flow</string>
+    <string name="icon_name_flow_red">Червоний SoNara</string>
     <string name="icon_name_amoled">Темний AMOLED</string>
     <string name="icon_name_monochrome">Монохром</string>
     <string name="icon_name_ghost">Привид</string>
@@ -337,8 +337,6 @@
     <string name="theme_name_pure_light">Чисте світло</string>
     <string name="theme_name_cream_paper">Кремовий папір</string>
     <string name="theme_desc_cream_paper">Теплі паперові відтінки для затишного читання вдень.</string>
-    <string name="theme_name_classic_dark">Типова Flow</string>
-    <string name="theme_desc_classic_dark">Оригінальна палітра SoNara з червоним акцентом YouTube.</string>
     <string name="theme_name_true_black">Справжня чорна</string>
     <string name="theme_name_monochrome">Монохром</string>
     <string name="theme_desc_monochrome">Нейтральна палітра без відволікальних елементів і з максимальною чіткістю.</string>
@@ -638,10 +636,10 @@
     <string name="period_three_months">3 місяці</string>
     <string name="period_six_months">6 місяців</string>
     <string name="period_one_year">1 рік</string>
-    <string name="import_flow_backup_success">Резервна копію Flow успішно імпортована</string>
-    <string name="import_flow_backup_failed_template">Не вдалось імпортувтаи резервну копію Flow: %1$s</string>
-    <string name="import_flow_backup_item_title">Імпортувати резервну копію Flow</string>
-    <string name="import_flow_backup_desc">Відновіть історію, налаштування та підписки з файлу резервної копії Flow.</string>
+    <string name="import_flow_backup_success">Резервна копію SoNara успішно імпортована</string>
+    <string name="import_flow_backup_failed_template">Не вдалось імпортувтаи резервну копію SoNara: %1$s</string>
+    <string name="import_flow_backup_item_title">Імпортувати резервну копію SoNara</string>
+    <string name="import_flow_backup_desc">Відновіть історію, налаштування та підписки з файлу резервної копії SoNara.</string>
     <string name="import_from_newpipe">Імпорт з NewPipe</string>
     <string name="import_from_newpipe_desc">Імпортувати підписки з файлу експорту NewPipe (JSON).</string>
     <string name="import_from_libretube">Імпорт з LibreTube</string>
@@ -887,7 +885,7 @@
     <string name="show_channel_shorts">Показати Shorts з цього каналу</string>
     <string name="appearance_system_light_theme">Світла тема</string>
     <string name="appearance_system_dark_theme">Темна тема</string>
-    <string name="icon_name_flow_light">Світлий Flow</string>
+    <string name="icon_name_flow_light">Світлий SoNara</string>
     <string name="icon_name_material_sky">Material Sky</string>
     <string name="icon_name_material_mint">Material Mint</string>
     <string name="player_adaptive_size_subtitle">Збільшити відеопрогравач для вертикальних відео. Якщо вимкнути цей параметр, формат залишиться 16:9.</string>
@@ -1163,7 +1161,7 @@
     <string name="content_settings_share_without_text_subtitle">Поділіться лише посиланням на відео, без повідомлення «Подивись це відео»</string>
     <string name="deep_flow_save_history_title">Зберегти в історію переглядів</string>
     <string name="deep_flow_save_history_subtitle">Зберігати історію переглядів без рекомендацій на основі навчання</string>
-    <string name="icon_name_flow_play">Flow Play</string>
+    <string name="icon_name_flow_play">SoNara Play</string>
     <string name="player_appearance_controls_while_loading_title">Керування під час завантаження</string>
     <string name="player_appearance_controls_while_loading_subtitle">Показувати елементи керування до завершення завантаження відео</string>
     <string name="player_settings_autoplay_countdown_title">Затримка автовідтворення</string>
@@ -1260,7 +1258,7 @@
     <string name="sync_error_peer_also_receive">Інший пристрій також налаштовано на отримання. Переведіть його в режим надсилання та спробуйте знову.</string>
     <string name="sync_error_qr_expired">Термін дії цього коду минув. Попросіть інший пристрій створити новий код. Якщо термін дії кодів постійно закінчується майже одразу, перевірте, чи правильно встановлено дату й час на обох пристроях.</string>
     <string name="sync_error_qr_wrong_version">Версія програми на іншому пристрої несумісна.</string>
-    <string name="sync_error_qr_not_flow">Це не схоже на коректні дані з’єднання Flow.</string>
+    <string name="sync_error_qr_not_flow">Це не схоже на коректні дані з’єднання SoNara.</string>
     <string name="sync_error_qr_bad_address">У даних з\'єднання відсутня дійсна мережева адреса.</string>
     <string name="player_settings_overlay_comments">Кнопка коментарів</string>
     <string name="player_settings_overlay_comments_subtitle">Відкривати коментарі на бічній панелі на весь екран</string>
@@ -1460,7 +1458,7 @@
     <string name="tv_library_watch_later">Переглянути пізніше</string>
     <string name="tv_library_saved_shorts">Збережні Shorts</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="discord_error_enable_before_connect">Увімкніть Розширену активність у Discord перед прив’язуванням облікового запису.</string>
     <string name="discord_error_connection_in_progress">З’єднання з Discord уже встановлюється.</string>
@@ -1513,7 +1511,7 @@
     <string name="tv_music_no_lyrics">Текст не знацдео</string>
     <string name="tv_music_radio">Радіо</string>
     <string name="tv_settings_appearance">Вигляд</string>
-    <string name="tv_settings_flow_engine">Flow Engine</string>
+    <string name="tv_settings_flow_engine">SoNara Engine</string>
     <string name="tv_settings_sync">Синхронізувати пристрої</string>
     <string name="tv_guide_navigation_title">Навігація</string>
     <string name="tv_guide_playback_title">Відтворення</string>
@@ -2252,7 +2250,7 @@
     <string name="theme_desc_caffeine">Кавові відтінки, збалансовані вершками та еспресо.</string>
     <string name="theme_desc_claude">Теплі глиняні акценти на поверхнях, що нагадують папір.</string>
     <string name="onboarding_channels_results_header">Канали</string>
-    <string name="onboarding_import_source_flow">Резервна копія Flow</string>
+    <string name="onboarding_import_source_flow">Резервна копія SoNara</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Тут усе необов’язкове. У налаштуваннях такий самий список імпортів.</string>
     <string name="onboarding_import_done">Імпортовано</string>
@@ -2837,7 +2835,7 @@
     <string name="settings_backup_tab_auto">Автоматично</string>
     <string name="settings_backup_full">Повна резервна копія</string>
     <string name="settings_backup_individual">Індивідуальні експорти</string>
-    <string name="settings_backup_restore_flow">Відновити з Flow</string>
+    <string name="settings_backup_restore_flow">Відновити з SoNara</string>
     <string name="settings_backup_source_youtube">YouTube і Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

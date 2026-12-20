@@ -227,7 +227,7 @@
     <string name="peace_and_quiet">Mir i tišina</string>
     <string name="notifications_empty_body">Pregledali ste sve! Nova ažuriranja iz vaših pretplata pojavit će se ovdje.</string>
     <string name="settings_title">Postavke</string>
-    <string name="settings_flow_engine_header">Flow Engine</string>
+    <string name="settings_flow_engine_header">SoNara Engine</string>
     <string name="deep_flow_mode_title">Deep Flow Modus</string>
     <string name="deep_flow_mode_subtitle">Pauziraj učenje — pregledaj bez utjecaja na svoj profil</string>
     <string name="deep_flow_expires_in">Ističe za %s</string>
@@ -302,7 +302,7 @@
     <string name="appearance_customizer_save">Sačuvaj Temu</string>
     <string name="app_icon_picker_warning">⚠ Oprez: promjena ikona koristi mehanizam Android sistema koji može nakratko ukloniti prečac aplikacije s početnog ekrana. Dugo pritisnite launcher da ga vratite ako je potrebno.</string>
     <string name="app_icon_apply_toast">Ikona je ažurirana — vaš launcher će se osvježiti</string>
-    <string name="icon_name_flow_red">Flow Crvena</string>
+    <string name="icon_name_flow_red">SoNara Crvena</string>
     <string name="icon_name_amoled">AMOLED Tamna</string>
     <string name="icon_name_monochrome">Monochrome</string>
     <string name="icon_name_ghost">Duh</string>
@@ -735,8 +735,8 @@
     <string name="appearance_color_alpha">Opacity</string>
     <string name="appearance_system_light_theme">Tema za svjetlosni način rada</string>
     <string name="appearance_system_dark_theme">Tamna tema</string>
-    <string name="icon_name_flow_light">Flow Light</string>
-    <string name="icon_name_flow_play">Flow Igraj</string>
+    <string name="icon_name_flow_light">SoNara Light</string>
+    <string name="icon_name_flow_play">SoNara Igraj</string>
     <string name="icon_name_material_sky">Materijalno nebo</string>
     <string name="icon_name_material_mint">Materijal Mint</string>
     <string name="icon_name_expressive_scallop">Scallop</string>
@@ -851,8 +851,6 @@
     <string name="theme_name_pure_light">Pure Light</string>
     <string name="theme_name_cream_paper">Krem papir</string>
     <string name="theme_desc_cream_paper">Topli papirni tonovi za ugodno čitanje tokom dana.</string>
-    <string name="theme_name_classic_dark">Flow Zadano</string>
-    <string name="theme_desc_classic_dark">Originalna paleta SoNara sa YouTube crvenim akcentom.</string>
     <string name="theme_name_true_black">True Black</string>
     <string name="theme_name_monochrome">Monochrome</string>
     <string name="theme_desc_monochrome">Neutralna paleta bez ometanja s maksimalnom jasnoćom.</string>
@@ -1383,10 +1381,10 @@
     <string name="period_three_months">3 mjeseca</string>
     <string name="period_six_months">6 mjeseci</string>
     <string name="period_one_year">1 godina</string>
-    <string name="import_flow_backup_success">Sigurnosna kopija Flow je uspješno uvezena</string>
-    <string name="import_flow_backup_failed_template">Uvoz sigurnosne kopije Flow nije uspio: %1$s</string>
-    <string name="import_flow_backup_item_title">Uvezite sigurnosnu kopiju Flow</string>
-    <string name="import_flow_backup_desc">Vratite svoju historiju, postavke i pretplate iz datoteke sigurnosne kopije Flow.</string>
+    <string name="import_flow_backup_success">Sigurnosna kopija SoNara je uspješno uvezena</string>
+    <string name="import_flow_backup_failed_template">Uvoz sigurnosne kopije SoNara nije uspio: %1$s</string>
+    <string name="import_flow_backup_item_title">Uvezite sigurnosnu kopiju SoNara</string>
+    <string name="import_flow_backup_desc">Vratite svoju historiju, postavke i pretplate iz datoteke sigurnosne kopije SoNara.</string>
     <string name="import_from_newpipe">Uvoz iz NewPipe-a</string>
     <string name="import_from_newpipe_desc">Uvezite pretplate iz datoteke za izvoz NewPipe (JSON).</string>
     <string name="import_from_libretube">Uvoz iz LibreTube-a</string>
@@ -1512,7 +1510,7 @@
     <string name="about_creator">Kreator</string>
     <string name="about_website">Website</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Izvorni kod i problemi</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">Biblioteka ekstrakcije jezgra</string>
@@ -1589,7 +1587,7 @@
     <string name="onboarding_step_interests">Interesi</string>
     <string name="onboarding_step_channels">Kanali</string>
     <string name="onboarding_step_import">Uvoz</string>
-    <string name="onboarding_import_source_flow">Sigurnosna kopija Flow</string>
+    <string name="onboarding_import_source_flow">Sigurnosna kopija SoNara</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Ovdje je sve opciono. Postavke imaju isti uvoz.</string>
     <string name="onboarding_import_done">Uvezeno</string>
@@ -2321,7 +2319,7 @@
     <string name="sync_error_peer_also_receive">Drugi uređaj je također postavljen na Prijem. Postavite na Pošalji, a zatim pokušajte ponovo.</string>
     <string name="sync_error_qr_expired">Ovaj kod je istekao. Zamolite drugi uređaj da kreira novi. Ako kodovi i dalje ističu odmah, provjerite jesu li datum i vrijeme ispravni na oba uređaja.</string>
     <string name="sync_error_qr_wrong_version">Nekompatibilna verzija aplikacije na drugom uređaju.</string>
-    <string name="sync_error_qr_not_flow">To ne izgleda kao valjani Flow podaci o vezi.</string>
+    <string name="sync_error_qr_not_flow">To ne izgleda kao valjani SoNara podaci o vezi.</string>
     <string name="sync_error_qr_bad_address">Podacima o vezi nedostaje važeća mrežna adresa.</string>
     <string name="sync_error_qr_not_local">Ovaj kod pokazuje izvan vaše lokalne mreže, tako da se SoNara neće povezati na njega. Koristite samo kodove prikazane na vašim uređajima.</string>
     <string name="sync_error_no_peer">Nijedan uređaj nije povezan prije isteka koda. Provjerite jesu li oba uređaja na istoj Wi-Fi mreži, a zatim pokušajte ponovo.</string>
@@ -3317,7 +3315,7 @@
     <string name="settings_backup_tab_auto">Automatski</string>
     <string name="settings_backup_full">Potpuna sigurnosna kopija</string>
     <string name="settings_backup_individual">Individualni izvoz</string>
-    <string name="settings_backup_restore_flow">Vraćanje iz Flow</string>
+    <string name="settings_backup_restore_flow">Vraćanje iz SoNara</string>
     <string name="settings_backup_source_youtube">YouTube i Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -3517,7 +3515,7 @@
     <string name="diagnostics_engine_queries_none">Još nijedna</string>
     <string name="taste_starter_searches">Početne pretrage</string>
     <string name="taste_starter_searches_detail">%1$s. Koristi se dok SoNara ne nauči šta gledate.</string>
-    <string name="recap_title">Flow Recap</string>
+    <string name="recap_title">SoNara Recap</string>
     <string name="recap_summary">Ono što ste gledali i slušali, iz mjeseca u mjesec</string>
     <string name="recap_keywords">omotano, statistika, statistika, rezime, godina u pregledu, vrijeme gledanja, vrijeme slušanja, najgledaniji, vrhunski izvođači</string>
     <string name="recap_period_month">Mjesec</string>

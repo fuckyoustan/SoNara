@@ -269,7 +269,7 @@
     <string name="appearance_title">दिखावट</string>
     <string name="app_icon_picker_warning">⚠ ध्यान दें: आइकन बदलने पर Android सिस्टम तंत्र का उपयोग होता है जो होम स्क्रीन से ऐप शॉर्टकट को अस्थायी रूप से हटा सकता है। यदि आवश्यक हो तो इसे वापस जोड़ने के लिए लॉन्चर को लंबे समय तक दबाएँ।</string>
     <string name="app_icon_apply_toast">आइकन अपडेट किया गया — आपका लॉन्चर ताज़ा होगा</string>
-    <string name="icon_name_flow_red">Flow लाल</string>
+    <string name="icon_name_flow_red">SoNara लाल</string>
     <string name="icon_name_amoled">AMOLED गहरा</string>
     <string name="icon_name_monochrome">एकवर्णी</string>
     <string name="icon_name_ghost">प्रेत</string>
@@ -300,8 +300,6 @@
     <string name="theme_name_pure_light">शुद्ध हल्का</string>
     <string name="theme_name_cream_paper">क्रीम पेपर</string>
     <string name="theme_desc_cream_paper">गर्म और आरामदायक</string>
-    <string name="theme_name_classic_dark">Flow क्लासिक गहरा</string>
-    <string name="theme_desc_classic_dark">YouTube के लाल रंग के साथ SoNara का मूल पैलेट</string>
     <string name="theme_name_true_black">शाह काला</string>
     <string name="theme_name_deep_ocean">गहरा महासागर</string>
     <string name="theme_desc_deep_ocean">शांत गहराइयाँ</string>
@@ -530,10 +528,10 @@
     <string name="period_three_months">3 महीने</string>
     <string name="period_six_months">6 महीने</string>
     <string name="period_one_year">1 वर्ष</string>
-    <string name="import_flow_backup_success">Flow बैकअप सफलतापूर्वक आयात किया गया</string>
-    <string name="import_flow_backup_failed_template">Flow बैकअप आयात करने में विफल: %1$s</string>
-    <string name="import_flow_backup_item_title">Flow बैकअप आयात करें</string>
-    <string name="import_flow_backup_desc">Flow बैकअप फ़ाइल से अपना इतिहास, सेटिंग्स और सब्सक्रिप्शनस पुनर्स्थापित करें।</string>
+    <string name="import_flow_backup_success">SoNara बैकअप सफलतापूर्वक आयात किया गया</string>
+    <string name="import_flow_backup_failed_template">SoNara बैकअप आयात करने में विफल: %1$s</string>
+    <string name="import_flow_backup_item_title">SoNara बैकअप आयात करें</string>
+    <string name="import_flow_backup_desc">SoNara बैकअप फ़ाइल से अपना इतिहास, सेटिंग्स और सब्सक्रिप्शनस पुनर्स्थापित करें।</string>
     <string name="import_from_newpipe">NewPipe से आयात करें</string>
     <string name="import_from_newpipe_desc">NewPipe से एक्सपोर्ट की गई फ़ाइल (JSON) से सब्सक्रिप्शनें आयात करें।</string>
     <string name="import_from_libretube">LibreTube से आयात करें</string>
@@ -1211,8 +1209,8 @@
     <string name="appearance_color_alpha">अस्पष्टता</string>
     <string name="appearance_system_light_theme">लाइट मोड थीम</string>
     <string name="appearance_system_dark_theme">डार्क मोड थीम</string>
-    <string name="icon_name_flow_light">Flow लाइट</string>
-    <string name="icon_name_flow_play">Flow प्ले</string>
+    <string name="icon_name_flow_light">SoNara लाइट</string>
+    <string name="icon_name_flow_play">SoNara प्ले</string>
     <string name="icon_name_material_sky">भौतिक आकाश</string>
     <string name="icon_name_material_mint">सामग्री टकसाल</string>
     <string name="icon_name_expressive_scallop">घोंघा</string>
@@ -1687,7 +1685,7 @@
     <string name="donation_prompt_later">शायद बाद में</string>
     <string name="donation_prompt_never">दोबारा मत दिखाना</string>
     <string name="about_reddit">reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="about_notices">ओपन सोर्स नोटिस</string>
     <string name="about_notices_summary">अन्य परियोजनाओं से शब्द सूचियाँ और कोड</string>
     <string name="about_license_name">जीएनयू जीपीएल v3</string>
@@ -1734,7 +1732,7 @@
     <string name="onboarding_step_interests">रुचियाँ</string>
     <string name="onboarding_step_channels">चैनल</string>
     <string name="onboarding_step_import">आयात</string>
-    <string name="onboarding_import_source_flow">Flow बैकअप</string>
+    <string name="onboarding_import_source_flow">SoNara बैकअप</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">यहां सब कुछ वैकल्पिक है. सेटिंग्स में समान आयात हैं।</string>
     <string name="onboarding_import_done">आयातित</string>
@@ -2332,7 +2330,7 @@
     <string name="sync_error_peer_also_receive">अन्य डिवाइस भी प्राप्त करने के लिए सेट है। इसे भेजें पर सेट करें, फिर पुनः प्रयास करें।</string>
     <string name="sync_error_qr_expired">यह संहिता की समयसीमा समाप्त हो गई है। दूसरे डिवाइस से नया डिवाइस बनाने के लिए कहें। यदि कोड तुरंत समाप्त होते रहते हैं, तो जांच लें कि दोनों डिवाइस पर दिनांक और समय सही हैं।</string>
     <string name="sync_error_qr_wrong_version">अन्य डिवाइस पर असंगत ऐप संस्करण।</string>
-    <string name="sync_error_qr_not_flow">यह वैध Flow कनेक्शन डेटा जैसा नहीं दिखता है।</string>
+    <string name="sync_error_qr_not_flow">यह वैध SoNara कनेक्शन डेटा जैसा नहीं दिखता है।</string>
     <string name="sync_error_qr_bad_address">कनेक्शन डेटा में वैध नेटवर्क पता गुम है।</string>
     <string name="sync_error_qr_not_local">यह कोड आपके स्थानीय नेटवर्क से बाहर इंगित करता है, इसलिए SoNara इससे कनेक्ट नहीं होगा। केवल अपने डिवाइस द्वारा दिखाए गए कोड का उपयोग करें।</string>
     <string name="sync_error_no_peer">कोड समाप्त होने से पहले कोई डिवाइस कनेक्ट नहीं हुआ. जांचें कि दोनों डिवाइस एक ही वाई-फ़ाई पर हैं, फिर पुनः प्रयास करें।</string>
@@ -3255,7 +3253,7 @@
     <string name="settings_backup_tab_auto">स्वचालित</string>
     <string name="settings_backup_full">पूर्ण बैकअप</string>
     <string name="settings_backup_individual">व्यक्तिगत निर्यात</string>
-    <string name="settings_backup_restore_flow">Flow से पुनर्स्थापित करें</string>
+    <string name="settings_backup_restore_flow">SoNara से पुनर्स्थापित करें</string>
     <string name="settings_backup_source_youtube">YouTube और Google टेकआउट</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

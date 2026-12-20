@@ -706,9 +706,9 @@
     <string name="appearance_system_dark_theme">Asentel n waddal aberkan</string>
     <string name="app_icon_picker_warning">Ma tbeddel taẓuri, ad t-tesseḥḥbes SoNara seg uswir n uxxam-ik. Ɣer-as-tt-id seg usaru n uselmed ma yella ilaq.</string>
     <string name="app_icon_apply_toast">Tiwlafin igerrzen-d, ad d-yessnerked tasenduqt-ik.</string>
-    <string name="icon_name_flow_red">Flow azeggaɣ</string>
-    <string name="icon_name_flow_light">Flow Tafat</string>
-    <string name="icon_name_flow_play">Flow uraren</string>
+    <string name="icon_name_flow_red">SoNara azeggaɣ</string>
+    <string name="icon_name_flow_light">SoNara Tafat</string>
+    <string name="icon_name_flow_play">SoNara uraren</string>
     <string name="icon_name_amoled">AMOLED Aberkan</string>
     <string name="icon_name_monochrome">Sslam</string>
     <string name="icon_name_ghost">Afus</string>
@@ -844,8 +844,6 @@
     <string name="theme_name_pure_light">Tafat zeddigen</string>
     <string name="theme_name_cream_paper">Lkaɣeḍ n udem</string>
     <string name="theme_desc_cream_paper">Tifednin n lkaɣeḍ d taɣuṛi n wass.</string>
-    <string name="theme_name_classic_dark">Flow Amezwaru</string>
-    <string name="theme_desc_classic_dark">Taɣawsa n SoNara n zik s tmeslayt tazegzaɣt YouTube.</string>
     <string name="theme_name_true_black">Aberkan n tidet</string>
     <string name="theme_name_monochrome">Sslam</string>
     <string name="theme_desc_monochrome">Taɣawsa n uḥric, ur d-tettḥebbes ara, s tufat tameqqrant.</string>
@@ -1344,10 +1342,10 @@
     <string name="period_three_months">3 n wayyuren</string>
     <string name="period_six_months">6 n wayyuren</string>
     <string name="period_one_year">Aseggas</string>
-    <string name="import_flow_backup_success">Flow i d-yemlal s rrbeḥ.</string>
-    <string name="import_flow_backup_failed_template">Ur yewwi ara ad d-yeffeɣ tazmert n Flow: %1$s</string>
-    <string name="import_flow_backup_item_title">Ssufeɣ asfalli n Flow</string>
-    <string name="import_flow_backup_desc">Ssebba n umezruy, tiɣriwin, d tteswirin-ik seg usefru n uɣbalu n uɣbalu Flow.</string>
+    <string name="import_flow_backup_success">SoNara i d-yemlal s rrbeḥ.</string>
+    <string name="import_flow_backup_failed_template">Ur yewwi ara ad d-yeffeɣ tazmert n SoNara: %1$s</string>
+    <string name="import_flow_backup_item_title">Ssufeɣ asfalli n SoNara</string>
+    <string name="import_flow_backup_desc">Ssebba n umezruy, tiɣriwin, d tteswirin-ik seg usefru n uɣbalu n uɣbalu SoNara.</string>
     <string name="import_from_newpipe">Ɛedda-d seg NewPipe</string>
     <string name="import_from_newpipe_desc">Imfuɣen n tmeslayin seg usefru n usebtar n NewPipe (JSON).</string>
     <string name="import_from_libretube">Ɛeddi-d seg LibreTube</string>
@@ -1466,7 +1464,7 @@
     <string name="about_creator">Inesnulfuṛ</string>
     <string name="about_website">Asmel web</string>
     <string name="about_reddit">Rẓemt</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Aneɣmas n ufus d tegnit</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">Tamkarḍit tamezwarut n tegniḍt</string>
@@ -1540,7 +1538,7 @@
     <string name="onboarding_step_interests">Iɛǧeb-asen lḥal</string>
     <string name="onboarding_step_channels">Tiɣennanin</string>
     <string name="onboarding_step_import">Ewwet</string>
-    <string name="onboarding_import_source_flow">Flow</string>
+    <string name="onboarding_import_source_flow">SoNara</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">D ayen akk i yellan dagi i d-yeffɣen. Isebtaren i sɛan azday ɣer \"Tameẓla\"</string>
     <string name="onboarding_import_done">Iɛedda-d</string>
@@ -2264,7 +2262,7 @@
     <string name="sync_error_peer_also_receive">Taɣawsa-nniḍen tettwasseḥḥa daɣen ad d-tesselḥu. Sseɣreḍ-t ɣer Ssiweḍ, ternuḍ-t daɣen.</string>
     <string name="sync_error_qr_expired">Taɣnaḍt-a tesεedda. Ini-yas i uselkim-nniḍen ad d-yexdem yiwen n win i d-yeffɣen. Ma ttkemmilen ad tt-id-yeffɣen tikli, ttεeqqeḍ belli azday d lweqt d-yeṣfan deg sin n tkeṛṛust.</string>
     <string name="sync_error_qr_wrong_version">Ulac win i d-yewwin useggas deg yigenni nniḍen.</string>
-    <string name="sync_error_qr_not_flow">Mačči d iddaten n tlelli n Flow i yettbanen.</string>
+    <string name="sync_error_qr_not_flow">Mačči d iddaten n tlelli n SoNara i yettbanen.</string>
     <string name="sync_error_qr_bad_address">D iddan n tlelli i d-yeǧǧan asmel n tmeslayt.</string>
     <string name="sync_error_qr_not_local">Aɣric-a yettwaḥric ɣer beṛṛa n ubrid-ik, dɣa SoNara ur d-yettkel ara. Sseqdec kan tiferra i d-yettban s tkeṛṛust-ik.</string>
     <string name="sync_error_no_peer">Ulac amkan yettwaqqnen uqbel ad yekcem uḍris. Ttxil-k ad tεawḍeḍ ma llan snat n tkeṛṛayin s yiwen n Wi-Fi, dɣa ɛreḍ tikkelt nniḍen.</string>
@@ -3238,7 +3236,7 @@
     <string name="settings_backup_tab_auto">Iwwi-d iman-is</string>
     <string name="settings_backup_full">Asurif n lemεawna</string>
     <string name="settings_backup_individual">Amdan n umdan</string>
-    <string name="settings_backup_restore_flow">Rremt-d seg Flow</string>
+    <string name="settings_backup_restore_flow">Rremt-d seg SoNara</string>
     <string name="settings_backup_source_youtube">YouTube d Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

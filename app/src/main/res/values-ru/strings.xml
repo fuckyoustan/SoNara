@@ -271,7 +271,7 @@
     <string name="appearance_title">Внешний вид</string>
     <string name="app_icon_picker_warning">Изменение значка может на мгновение удалит SoNara с главного экрана. При необходимости добавьте его обратно из панели приложений.</string>
     <string name="app_icon_apply_toast">Иконка обновлена - рабочий стол обновится</string>
-    <string name="icon_name_flow_red">Flow Red</string>
+    <string name="icon_name_flow_red">SoNara Red</string>
     <string name="icon_name_amoled">AMOLED Dark</string>
     <string name="icon_name_monochrome">Монохром</string>
     <string name="icon_name_ghost">Призрак</string>
@@ -302,8 +302,6 @@
     <string name="theme_name_pure_light">Чистый светлый</string>
     <string name="theme_name_cream_paper">Кремовая бумага</string>
     <string name="theme_desc_cream_paper">Тёплые бумажные тона для уютного дневного чтения.</string>
-    <string name="theme_name_classic_dark">Flow по умолчанию</string>
-    <string name="theme_desc_classic_dark">Оригинальная палитра SoNara с красным акцентом в стиле YouTube.</string>
     <string name="theme_name_true_black">Глубокий черный</string>
     <string name="theme_name_deep_ocean">Глубины океана</string>
     <string name="theme_desc_deep_ocean">Спокойные глубины.</string>
@@ -568,7 +566,7 @@
     <string name="error_age_restricted">Контент с возрастными ограничениями</string>
     <string name="appearance_system_light_theme">Тема в светлом режиме</string>
     <string name="appearance_system_dark_theme">Тема в темном режиме</string>
-    <string name="icon_name_flow_light">Flow Light</string>
+    <string name="icon_name_flow_light">SoNara Light</string>
     <string name="icon_name_material_sky">Material Sky</string>
     <string name="icon_name_material_mint">Material Mint</string>
     <string name="player_appearance_brightness_gesture_title">Жест яркости</string>
@@ -808,10 +806,10 @@
     <string name="period_three_months">3 месяца</string>
     <string name="period_six_months">6 месяцев</string>
     <string name="period_one_year">1 год</string>
-    <string name="import_flow_backup_success">Резервная копия Flow импортирована</string>
-    <string name="import_flow_backup_failed_template">Ошибка импорта резервной копии Flow: %1$s</string>
-    <string name="import_flow_backup_item_title">Импорт резервной копии Flow</string>
-    <string name="import_flow_backup_desc">Восстановление истории, настроек и подписок из файла резервной копии Flow.</string>
+    <string name="import_flow_backup_success">Резервная копия SoNara импортирована</string>
+    <string name="import_flow_backup_failed_template">Ошибка импорта резервной копии SoNara: %1$s</string>
+    <string name="import_flow_backup_item_title">Импорт резервной копии SoNara</string>
+    <string name="import_flow_backup_desc">Восстановление истории, настроек и подписок из файла резервной копии SoNara.</string>
     <string name="import_from_newpipe">Импорт из NewPipe</string>
     <string name="import_from_newpipe_desc">Импорт подписок из файла экспорта NewPipe (JSON).</string>
     <string name="import_from_libretube">Импорт из LibreTube</string>
@@ -1188,7 +1186,7 @@
     <string name="download_no_compatible_audio">Нет совместимого аудиопотока – загрузка невозможна</string>
     <string name="subtitle_song_prefix">Трек • %1$s</string>
     <string name="recognition_search_history">Поиск распознанных треков</string>
-    <string name="sync_error_qr_not_flow">Это не похоже на корректные данные для подключения Flow.</string>
+    <string name="sync_error_qr_not_flow">Это не похоже на корректные данные для подключения SoNara.</string>
     <string name="appearance_variant_amoled">AMOLED</string>
     <string name="appearance_variant_title">Стилистика темы</string>
     <string name="appearance_variant_light">Светлая</string>
@@ -1198,7 +1196,7 @@
     <string name="appearance_color_saturation">Насыщенность</string>
     <string name="appearance_color_brightness">Яркость</string>
     <string name="appearance_color_alpha">Непрозрачность</string>
-    <string name="icon_name_flow_play">Flow Play</string>
+    <string name="icon_name_flow_play">SoNara Play</string>
     <string name="player_fullscreen_seekbar_width_value">%1$d dp</string>
     <string name="lyrics_provider_lyrics_plus">LyricsPlus</string>
     <string name="currently_blocked">В данный момент заблокировано</string>
@@ -1405,7 +1403,7 @@
     <string name="content_settings_hide_unplayable_subscriptions_title">Скрывать неподдерживаемые видео из подписок</string>
     <string name="content_settings_hide_unplayable_subscriptions_subtitle">Скрыть частные, удаленные и ограниченные видео, которые не воспроизводятся</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="equalizer">Эквалайзер</string>
     <string name="discord_presence_title">Статус в Discord</string>
@@ -2323,7 +2321,7 @@
     <string name="onboarding_step_interests">Интересное</string>
     <string name="onboarding_step_channels">Каналы</string>
     <string name="onboarding_step_import">Импорт</string>
-    <string name="onboarding_import_source_flow">Резервное копирование Flow</string>
+    <string name="onboarding_import_source_flow">Резервное копирование SoNara</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Здесь всё опционально. В настройках импорт осуществляется тем же способом.</string>
     <string name="onboarding_import_done">Импортировано</string>
@@ -3130,7 +3128,7 @@
     <string name="settings_backup_tab_export">Экспорт</string>
     <string name="settings_backup_tab_auto">Автоматически</string>
     <string name="settings_backup_tab_import">Импорт</string>
-    <string name="settings_backup_restore_flow">Восстановить из Flow</string>
+    <string name="settings_backup_restore_flow">Восстановить из SoNara</string>
     <string name="settings_backup_one_copy">Каждая резервная копия заменяет предыдущую в папке.</string>
     <string name="settings_backup_needs_folder">Сначала выберите папку</string>
     <string name="settings_keywords_backup">экспорт, импорт, восстановление, миграция, перенос, выгрузка данных, NewPipe, LibreTube, FreeTube</string>

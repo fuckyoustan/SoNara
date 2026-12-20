@@ -665,9 +665,9 @@
     <string name="appearance_system_dark_theme">黑暗模式主題</string>
     <string name="app_icon_picker_warning">更改圖示可能會喺主畫面移除 SoNara 一陣。如果需要，可以喺應用程式抽屜加返佢。</string>
     <string name="app_icon_apply_toast">圖示更新咗 - 你嘅啟動器會重新整理</string>
-    <string name="icon_name_flow_red">Flow 紅色</string>
-    <string name="icon_name_flow_light">Flow 光</string>
-    <string name="icon_name_flow_play">Flow 玩</string>
+    <string name="icon_name_flow_red">SoNara 紅色</string>
+    <string name="icon_name_flow_light">SoNara 光</string>
+    <string name="icon_name_flow_play">SoNara 玩</string>
     <string name="icon_name_amoled">AMOLED 深色</string>
     <string name="icon_name_monochrome">單色</string>
     <string name="icon_name_ghost">鬼魂</string>
@@ -802,8 +802,6 @@
     <string name="theme_name_pure_light">純光</string>
     <string name="theme_name_cream_paper">忌廉紙</string>
     <string name="theme_desc_cream_paper">溫暖嘅紙色調，適合舒適嘅日間閱讀。</string>
-    <string name="theme_name_classic_dark">Flow 預設</string>
-    <string name="theme_desc_classic_dark">原裝 SoNara 調色板，配上 YouTube 紅色點綴。</string>
     <string name="theme_name_true_black">真正嘅黑色</string>
     <string name="theme_name_monochrome">單色</string>
     <string name="theme_desc_monochrome">中性、冇分散注意力嘅調色板，清晰度最高。</string>
@@ -1312,10 +1310,10 @@
     <string name="period_three_months">3 個月</string>
     <string name="period_six_months">6 個月</string>
     <string name="period_one_year">1 年</string>
-    <string name="import_flow_backup_success">Flow 備份成功匯入</string>
-    <string name="import_flow_backup_failed_template">匯入唔到 Flow 備份： %1$s</string>
-    <string name="import_flow_backup_item_title">匯入 Flow 備份</string>
-    <string name="import_flow_backup_desc">喺 Flow 備份檔案還原你嘅記錄、設定同訂閱。</string>
+    <string name="import_flow_backup_success">SoNara 備份成功匯入</string>
+    <string name="import_flow_backup_failed_template">匯入唔到 SoNara 備份： %1$s</string>
+    <string name="import_flow_backup_item_title">匯入 SoNara 備份</string>
+    <string name="import_flow_backup_desc">喺 SoNara 備份檔案還原你嘅記錄、設定同訂閱。</string>
     <string name="import_from_newpipe">由 NewPipe 匯入</string>
     <string name="import_from_newpipe_desc">喺 NewPipe 匯出檔案（ JSON ）入面匯入訂閱。</string>
     <string name="import_from_libretube">從 LibreTube 匯入</string>
@@ -1427,7 +1425,7 @@
     <string name="about_creator">創造者</string>
     <string name="about_website">網站</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">源碼同問題</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">核心提取庫</string>
@@ -1498,7 +1496,7 @@
     <string name="onboarding_step_interests">興趣</string>
     <string name="onboarding_step_channels">頻道</string>
     <string name="onboarding_step_import">進口</string>
-    <string name="onboarding_import_source_flow">Flow 備份</string>
+    <string name="onboarding_import_source_flow">SoNara 備份</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">呢度所有嘢都係選擇性嘅。設定有相同嘅匯入。</string>
     <string name="onboarding_import_done">匯入咗</string>
@@ -2214,7 +2212,7 @@
     <string name="sync_error_peer_also_receive">另一部裝置亦都設定為接收。將佢設定為發送，然後試多一次。</string>
     <string name="sync_error_qr_expired">呢個代碼已經過期。叫另一部裝置建立新嘅代碼。如果代碼一直即刻過期，請檢查兩部裝置嘅日期同時間係咪正確。</string>
     <string name="sync_error_qr_wrong_version">另一部裝置上嘅應用程式版本唔兼容。</string>
-    <string name="sync_error_qr_not_flow">呢個唔似有效嘅 Flow 連線數據。</string>
+    <string name="sync_error_qr_not_flow">呢個唔似有效嘅 SoNara 連線數據。</string>
     <string name="sync_error_qr_bad_address">連線資料缺少有效嘅網絡地址。</string>
     <string name="sync_error_qr_not_local">呢個代碼指向你本地網絡以外，所以 SoNara 唔會連接佢。只可以用你自己裝置顯示嘅代碼。</string>
     <string name="sync_error_no_peer">喺代碼到期之前冇連接過任何裝置。請檢查兩部裝置係咪連緊同一個 Wi-Fi，然後再試一次。</string>
@@ -3166,7 +3164,7 @@
     <string name="settings_backup_tab_auto">自動</string>
     <string name="settings_backup_full">完整備份</string>
     <string name="settings_backup_individual">個別出口</string>
-    <string name="settings_backup_restore_flow">從 Flow 還原</string>
+    <string name="settings_backup_restore_flow">從 SoNara 還原</string>
     <string name="settings_backup_source_youtube">YouTube 同谷歌外賣</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

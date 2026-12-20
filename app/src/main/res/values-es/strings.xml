@@ -386,7 +386,7 @@
     <string name="settings_item_app_icon">Icono de aplicación</string>
     <string name="settings_item_app_icon_subtitle">Personaliza el icono de tu lanzador</string>
     <string name="settings_item_buffer_subtitle">Configurar el comportamiento del almacenamiento en búfer de vídeo</string>
-    <string name="icon_name_flow_red">Flow Rojo</string>
+    <string name="icon_name_flow_red">SoNara Rojo</string>
     <string name="icon_name_monochrome">Monocromo</string>
     <string name="icon_name_ghost">Fantasma</string>
     <string name="icon_name_dynamic">Material You</string>
@@ -414,8 +414,6 @@
     <string name="theme_name_pure_light">Luz Pura</string>
     <string name="theme_name_cream_paper">Papel Crema</string>
     <string name="theme_desc_cream_paper">Tono de papel cálido para una lectura diurna acogedora.</string>
-    <string name="theme_desc_classic_dark">Paleta original de SoNara con el tono rojo de YouTube.</string>
-    <string name="theme_name_classic_dark">Flow Predeterminado</string>
     <string name="theme_name_true_black">Negro Puro</string>
     <string name="theme_name_deep_ocean">Océano Profundo</string>
     <string name="theme_desc_deep_ocean">Azules serenos y calmados de aguas profundas.</string>
@@ -636,11 +634,11 @@
     <string name="period_one_week">1 semana</string>
     <string name="period_three_months">3 meses</string>
     <string name="period_one_year">1 año</string>
-    <string name="import_flow_backup_failed_template">No se pudo importar el respaldo de Flow: %1$s</string>
-    <string name="import_flow_backup_success">Respaldo de Flow importado correctamente</string>
+    <string name="import_flow_backup_failed_template">No se pudo importar el respaldo de SoNara: %1$s</string>
+    <string name="import_flow_backup_success">Respaldo de SoNara importado correctamente</string>
     <string name="period_six_months">6 meses</string>
-    <string name="import_flow_backup_item_title">Importar respaldo de Flow</string>
-    <string name="import_flow_backup_desc">Restaura tu historial, tus ajustes y tus suscripciones desde un archivo de respaldo de Flow.</string>
+    <string name="import_flow_backup_item_title">Importar respaldo de SoNara</string>
+    <string name="import_flow_backup_desc">Restaura tu historial, tus ajustes y tus suscripciones desde un archivo de respaldo de SoNara.</string>
     <string name="import_from_libretube">Importar desde LibreTube</string>
     <string name="import_from_libretube_desc">Importa suscripciones desde un archivo de respaldo de LibreTube (JSON).</string>
     <string name="import_from_newpipe_desc">Importe suscripciones desde un archivo de exportación NewPipe (JSON).</string>
@@ -1038,7 +1036,7 @@
     <string name="theme_name_material_you">Material You</string>
     <string name="appearance_system_dark_theme">Tema del modo oscuro</string>
     <string name="theme_desc_material_you">Colores extraídos del fondo de pantalla en Android 12 y posteriores.</string>
-    <string name="icon_name_flow_light">Flow Claro</string>
+    <string name="icon_name_flow_light">SoNara Claro</string>
     <string name="icon_name_material_sky">Material Sky</string>
     <string name="icon_name_material_mint">Material Mint</string>
     <string name="content_settings_subs_show_videos_title">Vídeos de suscripciones</string>
@@ -1192,7 +1190,7 @@
     <string name="appearance_color_hue">Tono</string>
     <string name="appearance_color_brightness">Brillo</string>
     <string name="appearance_color_alpha">Opacidad</string>
-    <string name="icon_name_flow_play">Flow Play</string>
+    <string name="icon_name_flow_play">SoNara Play</string>
     <string name="player_appearance_hide_music_artwork_title">Ocultar la portada del reproductor de música</string>
     <string name="player_appearance_hide_music_artwork_subtitle">Mostrar el icono de la aplicación con el color extraído de la portada</string>
     <string name="subscriptions_sort_label">Ordenar canales</string>
@@ -1332,7 +1330,7 @@
     <string name="sync_error_peer_also_receive">El otro dispositivo también está configurado para recibir. Cámbialo a «Enviar» e intenta de nuevo.</string>
     <string name="sync_error_qr_expired">El código ha caducado. Solicita al otro dispositivo que genere uno nuevo. Si los códigos siguen caducando al instante, comprueba que la fecha y la hora sean correctas en ambos dispositivos.</string>
     <string name="sync_error_qr_wrong_version">La versión de la aplicación en el otro dispositivo no es compatible.</string>
-    <string name="sync_error_qr_not_flow">Los datos de conexión de Flow no parecen válidos.</string>
+    <string name="sync_error_qr_not_flow">Los datos de conexión de SoNara no parecen válidos.</string>
     <string name="sync_error_qr_bad_address">Los datos de conexión no contienen una dirección de red válida.</string>
     <string name="player_settings_overlay_comments">Comentarios</string>
     <string name="player_settings_overlay_comments_subtitle">Abrir comentarios en un panel lateral en pantalla completa</string>
@@ -1510,7 +1508,7 @@
     <string name="download_failed_try_again">Error de descarga. Inténtalo de nuevo.</string>
     <string name="download_merging_audio_video">Combinando audio y video…</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="discord_presence_title">Discord Rich Presence</string>
     <string name="discord_presence_enable">Compartir actividad de reproducción</string>
@@ -2430,7 +2428,7 @@
     <string name="about_notices">Avisos sobre código abierto</string>
     <string name="about_notices_summary">Listas de palabras y código de otros proyectos</string>
     <string name="onboarding_channels_results_header">Canales</string>
-    <string name="onboarding_import_source_flow">Respaldo de Flow</string>
+    <string name="onboarding_import_source_flow">Respaldo de SoNara</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Todo esto es opcional. Ajustes tiene las mismas importaciones.</string>
     <string name="onboarding_import_done">Importado</string>
@@ -3587,7 +3585,7 @@
     <string name="settings_backup_tab_auto">Automático</string>
     <string name="settings_backup_full">Respaldo completo</string>
     <string name="settings_backup_individual">Exportaciones individuales</string>
-    <string name="settings_backup_restore_flow">Restaurar desde Flow</string>
+    <string name="settings_backup_restore_flow">Restaurar desde SoNara</string>
     <string name="settings_backup_source_youtube">YouTube y Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -4698,7 +4696,7 @@
     <string name="dearrow_thumbnails_only">Solo miniaturas de DeArrow</string>
     <string name="dearrow_thumbnails_only_subtitle">Nunca mostrar la miniatura original del creador</string>
     <string name="profiles_action_settings_description">Perfil: %1$s. Cambiar de perfil o abrir ajustes</string>
-    <string name="newpipe_extractor_credit">Donde empezó la extracción de YouTube de Flow</string>
+    <string name="newpipe_extractor_credit">Donde empezó la extracción de YouTube de SoNara</string>
     <string name="error_members_only">Vídeo exclusivo para miembros</string>
     <string name="error_members_only_hint">Únete a este canal en YouTube para verlo.</string>
     <string name="error_copyright_removed">Eliminado por derechos de autor</string>

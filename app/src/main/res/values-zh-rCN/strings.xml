@@ -385,9 +385,9 @@
     <string name="settings_item_app_language">应用程序语言</string>
     <string name="settings_item_app_language_subtitle">使用您的设备语言或手动选择一种语言</string>
     <string name="settings_item_buffer_subtitle">配置视频缓冲行为</string>
-    <string name="settings_item_about_flow">关于Flow</string>
+    <string name="settings_item_about_flow">关于SoNara</string>
     <string name="settings_item_support">支持与捐赠</string>
-    <string name="settings_item_support_subtitle">帮助支持Flow的发展</string>
+    <string name="settings_item_support_subtitle">帮助支持SoNara的发展</string>
     <string name="settings_region_dialog_title">选择地区</string>
     <string name="settings_language_dialog_title">选择应用程序语言</string>
     <string name="settings_language_system_default">系统默认</string>
@@ -409,9 +409,9 @@
     <string name="appearance_system_dark_theme">深色模式主题</string>
     <string name="app_icon_picker_warning">注意：切换图标使用 Android 系统机制，可能会暂时从主屏幕上删除应用程序快捷方式。如果需要，长按启动器可将其添加回来。</string>
     <string name="app_icon_apply_toast">图标已更新 - 您的启动器将刷新</string>
-    <string name="icon_name_flow_red">Flow 红色</string>
-    <string name="icon_name_flow_light">Flow Light</string>
-    <string name="icon_name_flow_play">Flow Play</string>
+    <string name="icon_name_flow_red">SoNara 红色</string>
+    <string name="icon_name_flow_light">SoNara Light</string>
+    <string name="icon_name_flow_play">SoNara Play</string>
     <string name="icon_name_amoled">AMOLED 深色</string>
     <string name="icon_name_monochrome">单色</string>
     <string name="icon_name_ghost">幽灵</string>
@@ -485,8 +485,6 @@
     <string name="theme_name_pure_light">纯净浅色</string>
     <string name="theme_name_cream_paper">奶油纸</string>
     <string name="theme_desc_cream_paper">温暖舒适</string>
-    <string name="theme_name_classic_dark">Flow 经典</string>
-    <string name="theme_desc_classic_dark">带有 YouTube 红色点缀的 SoNara 原始调色板</string>
     <string name="theme_name_true_black">纯黑</string>
     <string name="theme_name_monochrome">单色</string>
     <string name="theme_desc_monochrome">纯粹的黑白清晰度</string>
@@ -835,10 +833,10 @@
     <string name="period_three_months">3个月</string>
     <string name="period_six_months">6个月</string>
     <string name="period_one_year">1年</string>
-    <string name="import_flow_backup_success">Flow 备份导入成功</string>
-    <string name="import_flow_backup_failed_template">无法导入 Flow 备份：%1$s</string>
-    <string name="import_flow_backup_item_title">导入Flow备份</string>
-    <string name="import_flow_backup_desc">从 Flow 备份文件恢复您的历史记录、设置和订阅。</string>
+    <string name="import_flow_backup_success">SoNara 备份导入成功</string>
+    <string name="import_flow_backup_failed_template">无法导入 SoNara 备份：%1$s</string>
+    <string name="import_flow_backup_item_title">导入SoNara备份</string>
+    <string name="import_flow_backup_desc">从 SoNara 备份文件恢复您的历史记录、设置和订阅。</string>
     <string name="import_from_newpipe">从 NewPipe 导入</string>
     <string name="import_from_newpipe_desc">从 NewPipe 导出文件 (JSON) 导入订阅。</string>
     <string name="import_from_libretube">从 LibreTube 导入</string>
@@ -896,9 +894,9 @@
     <string name="location_manual_hint">/storage/emulated/0/…</string>
     <string name="location_manual_confirm">保存</string>
     <string name="support_donations_title">支持与捐赠</string>
-    <string name="support_flow_dev_title">支持Flow开发</string>
+    <string name="support_flow_dev_title">支持SoNara开发</string>
     <string name="thank_you_support_message">感谢您的支持！ ❤️</string>
-    <string name="donation_prompt_title">喜欢Flow吗？</string>
+    <string name="donation_prompt_title">喜欢SoNara吗？</string>
     <string name="donation_prompt_message">SoNara 是免费、开源的，并且没有广告或跟踪器。如果它在您的设备上赢得了一席之地，请考虑支持其开发 - 它确实有助于保持项目的活力。</string>
     <string name="donation_prompt_support">支持发展</string>
     <string name="donation_prompt_later">也许稍后</string>
@@ -1201,7 +1199,7 @@
     <string name="sync_error_peer_also_receive">另一个设备也设置为接收。将其设置为发送，然后再次扫描。</string>
     <string name="sync_error_qr_expired">此 QR 码已过期。请让另一台设备显示新代码。</string>
     <string name="sync_error_qr_wrong_version">其他设备上的应用程序版本不兼容。</string>
-    <string name="sync_error_qr_not_flow">这看起来不像 Flow 同步代码。</string>
+    <string name="sync_error_qr_not_flow">这看起来不像 SoNara 同步代码。</string>
     <string name="sync_error_qr_bad_address">同步代码缺少有效的网络地址。</string>
     <string name="auto_backup_subtitle">安排自动备份到文件夹</string>
     <string name="auto_backup_schedule_section">时间表</string>
@@ -1369,7 +1367,7 @@
     <string name="processing">正在处理…</string>
     <string name="recognition_error">识别失败</string>
     <string name="try_again">再试一次</string>
-    <string name="search_in_flow">搜索Flow</string>
+    <string name="search_in_flow">搜索SoNara</string>
     <string name="recognition_search_history">搜索已识别的歌曲</string>
     <string name="recognition_history_empty">已识别的歌曲将出现在此处</string>
     <string name="recognition_clear_history">清除历史记录？</string>
@@ -1407,12 +1405,12 @@
     <plurals name="subscriptions_failed_channels_title">
         <item quantity="other">%d 频道无法被加载</item>
     </plurals>
-    <string name="notif_background_restricted_subtitle">Android正在阻止Flow在关闭时检查新视频，因此只有在您打开应用时才会收到警报。点击以允许不受限制的后台活动。</string>
+    <string name="notif_background_restricted_subtitle">Android正在阻止SoNara在关闭时检查新视频，因此只有在您打开应用时才会收到警报。点击以允许不受限制的后台活动。</string>
     <string name="player_appearance_seek_gesture_title">进度调节手势</string>
     <string name="content_settings_hide_unplayable_subscriptions_subtitle">过滤出年龄限制，私人，仅限会员和已删除的视频后，他们无法播放</string>
     <string name="player_settings_subtitle_language">首选字幕语言</string>
     <string name="player_settings_subtitle_language_dialog_title">字幕语言</string>
-    <string name="player_settings_subtitle_language_dialog_body">如果可用，标题将以该语言打开。如果视频中没有轨道，Flow将使用YouTube对现有轨道的翻译。在播放期间拾取字幕也会更新此内容。</string>
+    <string name="player_settings_subtitle_language_dialog_body">如果可用，标题将以该语言打开。如果视频中没有轨道，SoNara将使用YouTube对现有轨道的翻译。在播放期间拾取字幕也会更新此内容。</string>
     <string name="player_settings_subtitle_language_none">无偏好</string>
     <string name="player_settings_subtitle_language_none_desc">使用视频提供的第一个字幕轨道</string>
     <string name="player_settings_auto_enable_subtitles">自动打开字幕</string>
@@ -2419,8 +2417,8 @@
     <string name="import_takeout_step_activity">点赞和搜索记录</string>
     <string name="import_takeout_music_library_name">YouTube Music 媒体库</string>
     <string name="import_yt_watch_later_desc">将 Google Takeout 导出的 YouTube CSV 文件直接导入「稍后观看」，文件名不限。</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
-    <string name="newpipe_extractor_credit">Flow 的 YouTube 内容提取功能由此起步</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
+    <string name="newpipe_extractor_credit">SoNara 的 YouTube 内容提取功能由此起步</string>
     <string name="about_notices">开源声明</string>
     <string name="about_notices_summary">来自其他项目的词表和代码</string>
     <string name="onboarding_channels_results_header">频道</string>
@@ -2433,7 +2431,7 @@
     <string name="onboarding_step_interests">兴趣</string>
     <string name="onboarding_step_channels">频道</string>
     <string name="onboarding_step_import">导入</string>
-    <string name="onboarding_import_source_flow">Flow 备份</string>
+    <string name="onboarding_import_source_flow">SoNara 备份</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">这里的操作均可跳过。你也可以稍后在设置中导入。</string>
     <string name="onboarding_import_done">已导入</string>
@@ -3660,7 +3658,7 @@
     <string name="settings_backup_tab_auto">自动</string>
     <string name="settings_backup_full">完整备份</string>
     <string name="settings_backup_individual">单独导出</string>
-    <string name="settings_backup_restore_flow">从 Flow 备份恢复</string>
+    <string name="settings_backup_restore_flow">从 SoNara 备份恢复</string>
     <string name="settings_backup_source_youtube">YouTube 和 Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

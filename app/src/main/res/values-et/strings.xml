@@ -705,9 +705,9 @@
     <string name="appearance_system_dark_theme">Tumeda režiimi teema</string>
     <string name="app_icon_picker_warning">Ikooni muutmine võib SoNara hetkeks teie avaekraanilt eemaldada. Vajadusel lisage see rakenduste sahtlist tagasi.</string>
     <string name="app_icon_apply_toast">Ikoon on värskendatud – teie käivitaja värskendatakse</string>
-    <string name="icon_name_flow_red">Flow Punane</string>
-    <string name="icon_name_flow_light">Flow tuli</string>
-    <string name="icon_name_flow_play">Flow Mängi</string>
+    <string name="icon_name_flow_red">SoNara Punane</string>
+    <string name="icon_name_flow_light">SoNara tuli</string>
+    <string name="icon_name_flow_play">SoNara Mängi</string>
     <string name="icon_name_amoled">AMOLED tume</string>
     <string name="icon_name_monochrome">Ühevärviline</string>
     <string name="icon_name_ghost">Kummitus</string>
@@ -843,8 +843,6 @@
     <string name="theme_name_pure_light">Puhas Valgus</string>
     <string name="theme_name_cream_paper">Kreemjas paber</string>
     <string name="theme_desc_cream_paper">Soojad paberitoonid mõnusaks päevaseks lugemiseks.</string>
-    <string name="theme_name_classic_dark">Flow Vaikimisi</string>
-    <string name="theme_desc_classic_dark">Algne SoNara palett punase aktsendiga YouTube.</string>
     <string name="theme_name_true_black">Tõeline must</string>
     <string name="theme_name_monochrome">Ühevärviline</string>
     <string name="theme_desc_monochrome">Neutraalne, häireteta palett maksimaalse selgusega.</string>
@@ -1363,10 +1361,10 @@
     <string name="period_three_months">3 kuud</string>
     <string name="period_six_months">6 kuud</string>
     <string name="period_one_year">1 aasta</string>
-    <string name="import_flow_backup_success">Flow varukoopia importimine õnnestus</string>
-    <string name="import_flow_backup_failed_template">Flow varukoopia importimine ebaõnnestus: %1$s</string>
-    <string name="import_flow_backup_item_title">Importige Flow varukoopia</string>
-    <string name="import_flow_backup_desc">Taastage oma ajalugu, seaded ja tellimused Flow varukoopiafailist.</string>
+    <string name="import_flow_backup_success">SoNara varukoopia importimine õnnestus</string>
+    <string name="import_flow_backup_failed_template">SoNara varukoopia importimine ebaõnnestus: %1$s</string>
+    <string name="import_flow_backup_item_title">Importige SoNara varukoopia</string>
+    <string name="import_flow_backup_desc">Taastage oma ajalugu, seaded ja tellimused SoNara varukoopiafailist.</string>
     <string name="import_from_newpipe">Import NewPipe\'ist</string>
     <string name="import_from_newpipe_desc">Importige tellimusi NewPipe\'i ekspordifailist (JSON).</string>
     <string name="import_from_libretube">Importige LibreTube\'ist</string>
@@ -1485,7 +1483,7 @@
     <string name="about_creator">Looja</string>
     <string name="about_website">Veebisait</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Lähtekood ja probleemid</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">Tuuma ekstraheerimise raamatukogu</string>
@@ -1559,7 +1557,7 @@
     <string name="onboarding_step_interests">Huvid</string>
     <string name="onboarding_step_channels">Kanalid</string>
     <string name="onboarding_step_import">Import</string>
-    <string name="onboarding_import_source_flow">Flow varukoopia</string>
+    <string name="onboarding_import_source_flow">SoNara varukoopia</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Kõik siin on valikuline. Seadetes on samad impordid.</string>
     <string name="onboarding_import_done">Imporditud</string>
@@ -2280,7 +2278,7 @@
     <string name="sync_error_peer_also_receive">Teine seade on samuti seatud vastuvõtmisele. Määrake valikuks Saada ja proovige uuesti.</string>
     <string name="sync_error_qr_expired">See kood on aegunud. Paluge teisel seadmel luua uus. Kui koodid aeguvad kohe, kontrollige, kas kuupäev ja kellaaeg on mõlemas seadmes õiged.</string>
     <string name="sync_error_qr_wrong_version">Teises seadmes ühildumatu rakenduse versioon.</string>
-    <string name="sync_error_qr_not_flow">See ei tundu kehtivate Flow ühenduse andmetena.</string>
+    <string name="sync_error_qr_not_flow">See ei tundu kehtivate SoNara ühenduse andmetena.</string>
     <string name="sync_error_qr_bad_address">Ühenduse andmetel puudub kehtiv võrguaadress.</string>
     <string name="sync_error_qr_not_local">See kood osutab väljapoole teie kohalikku võrku, nii et SoNara ei loo sellega ühendust. Kasutage ainult teie enda seadmete kuvatavaid koode.</string>
     <string name="sync_error_no_peer">Enne koodi aegumist pole seadet ühendatud. Kontrollige, kas mõlemad seadmed on samas WiFi-võrgus, seejärel proovige uuesti.</string>
@@ -3245,7 +3243,7 @@
     <string name="settings_backup_tab_auto">Automaatne</string>
     <string name="settings_backup_full">Täielik varukoopia</string>
     <string name="settings_backup_individual">Individuaalne eksport</string>
-    <string name="settings_backup_restore_flow">Taastamine Flow-st</string>
+    <string name="settings_backup_restore_flow">Taastamine SoNara-st</string>
     <string name="settings_backup_source_youtube">YouTube ja Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

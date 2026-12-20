@@ -685,9 +685,9 @@
     <string name="appearance_system_dark_theme">ਡਾਰਕ ਮੋਡ ਥੀਮ</string>
     <string name="app_icon_picker_warning">ਆਈਕਨ ਨੂੰ ਬਦਲਣ ਨਾਲ ਤੁਹਾਡੀ ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ SoNara ਨੂੰ ਇੱਕ ਪਲ ਲਈ ਹਟਾ ਦਿੱਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਜੇਕਰ ਲੋੜ ਹੋਵੇ ਤਾਂ ਇਸਨੂੰ ਐਪ ਦਰਾਜ਼ ਤੋਂ ਵਾਪਸ ਸ਼ਾਮਲ ਕਰੋ।</string>
     <string name="app_icon_apply_toast">ਆਈਕਨ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ - ਤੁਹਾਡਾ ਲਾਂਚਰ ਤਾਜ਼ਾ ਹੋ ਜਾਵੇਗਾ</string>
-    <string name="icon_name_flow_red">Flow ਲਾਲ</string>
-    <string name="icon_name_flow_light">Flow ਲਾਈਟ</string>
-    <string name="icon_name_flow_play">Flow ਪਲੇ</string>
+    <string name="icon_name_flow_red">SoNara ਲਾਲ</string>
+    <string name="icon_name_flow_light">SoNara ਲਾਈਟ</string>
+    <string name="icon_name_flow_play">SoNara ਪਲੇ</string>
     <string name="icon_name_amoled">AMOLED ਗੂੜ੍ਹਾ</string>
     <string name="icon_name_monochrome">ਮੋਨੋਕ੍ਰੋਮ</string>
     <string name="icon_name_ghost">ਭੂਤ</string>
@@ -823,8 +823,6 @@
     <string name="theme_name_pure_light">ਸ਼ੁੱਧ ਪ੍ਰਕਾਸ਼</string>
     <string name="theme_name_cream_paper">ਕਰੀਮ ਪੇਪਰ</string>
     <string name="theme_desc_cream_paper">ਦਿਨ ਵੇਲੇ ਆਰਾਮਦਾਇਕ ਪੜ੍ਹਨ ਲਈ ਗਰਮ ਪੇਪਰ ਟੋਨ।</string>
-    <string name="theme_name_classic_dark">Flow ਡਿਫੌਲਟ</string>
-    <string name="theme_desc_classic_dark">YouTube ਲਾਲ ਲਹਿਜ਼ੇ ਦੇ ਨਾਲ ਅਸਲੀ SoNara ਪੈਲੇਟ।</string>
     <string name="theme_name_true_black">ਸੱਚਾ ਕਾਲਾ</string>
     <string name="theme_name_monochrome">ਮੋਨੋਕ੍ਰੋਮ</string>
     <string name="theme_desc_monochrome">ਵੱਧ ਤੋਂ ਵੱਧ ਸਪਸ਼ਟਤਾ ਦੇ ਨਾਲ ਇੱਕ ਨਿਰਪੱਖ, ਭਟਕਣਾ-ਮੁਕਤ ਪੈਲੇਟ।</string>
@@ -1344,10 +1342,10 @@
     <string name="period_three_months">3 ਮਹੀਨੇ</string>
     <string name="period_six_months">6 ਮਹੀਨੇ</string>
     <string name="period_one_year">1 ਸਾਲ</string>
-    <string name="import_flow_backup_success">Flow ਬੈਕਅੱਪ ਸਫਲਤਾਪੂਰਵਕ ਆਯਾਤ ਕੀਤਾ ਗਿਆ</string>
-    <string name="import_flow_backup_failed_template">Flow ਬੈਕਅੱਪ ਆਯਾਤ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: %1$s</string>
-    <string name="import_flow_backup_item_title">Flow ਬੈਕਅੱਪ ਆਯਾਤ ਕਰੋ</string>
-    <string name="import_flow_backup_desc">ਇੱਕ Flow ਬੈਕਅੱਪ ਫਾਈਲ ਤੋਂ ਆਪਣੇ ਇਤਿਹਾਸ, ਸੈਟਿੰਗਾਂ ਅਤੇ ਗਾਹਕੀਆਂ ਨੂੰ ਰੀਸਟੋਰ ਕਰੋ।</string>
+    <string name="import_flow_backup_success">SoNara ਬੈਕਅੱਪ ਸਫਲਤਾਪੂਰਵਕ ਆਯਾਤ ਕੀਤਾ ਗਿਆ</string>
+    <string name="import_flow_backup_failed_template">SoNara ਬੈਕਅੱਪ ਆਯਾਤ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: %1$s</string>
+    <string name="import_flow_backup_item_title">SoNara ਬੈਕਅੱਪ ਆਯਾਤ ਕਰੋ</string>
+    <string name="import_flow_backup_desc">ਇੱਕ SoNara ਬੈਕਅੱਪ ਫਾਈਲ ਤੋਂ ਆਪਣੇ ਇਤਿਹਾਸ, ਸੈਟਿੰਗਾਂ ਅਤੇ ਗਾਹਕੀਆਂ ਨੂੰ ਰੀਸਟੋਰ ਕਰੋ।</string>
     <string name="import_from_newpipe">NewPipe ਤੋਂ ਆਯਾਤ ਕਰੋ</string>
     <string name="import_from_newpipe_desc">ਇੱਕ NewPipe ਨਿਰਯਾਤ ਫਾਈਲ (JSON) ਤੋਂ ਗਾਹਕੀ ਆਯਾਤ ਕਰੋ।</string>
     <string name="import_from_libretube">LibreTube ਤੋਂ ਆਯਾਤ ਕਰੋ</string>
@@ -1466,7 +1464,7 @@
     <string name="about_creator">ਸਿਰਜਣਹਾਰ</string>
     <string name="about_website">ਵੈੱਬਸਾਈਟ</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">ਸਰੋਤ ਕੋਡ ਅਤੇ ਮੁੱਦੇ</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">ਕੋਰ ਐਕਸਟਰੈਕਸ਼ਨ ਲਾਇਬ੍ਰੇਰੀ</string>
@@ -1540,7 +1538,7 @@
     <string name="onboarding_step_interests">ਰੁਚੀਆਂ</string>
     <string name="onboarding_step_channels">ਚੈਨਲ</string>
     <string name="onboarding_step_import">ਆਯਾਤ ਕਰੋ</string>
-    <string name="onboarding_import_source_flow">Flow ਬੈਕਅੱਪ</string>
+    <string name="onboarding_import_source_flow">SoNara ਬੈਕਅੱਪ</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">ਇੱਥੇ ਸਭ ਕੁਝ ਵਿਕਲਪਿਕ ਹੈ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇੱਕੋ ਜਿਹੇ ਆਯਾਤ ਹਨ।</string>
     <string name="onboarding_import_done">ਆਯਾਤ ਕੀਤਾ</string>
@@ -2264,7 +2262,7 @@
     <string name="sync_error_peer_also_receive">ਦੂਜੀ ਡਿਵਾਈਸ ਵੀ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਸੈੱਟ ਕੀਤੀ ਗਈ ਹੈ। ਇਸਨੂੰ ਭੇਜੋ \'ਤੇ ਸੈੱਟ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="sync_error_qr_expired">ਇਸ ਕੋਡ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ ਹੈ। ਦੂਜੀ ਡਿਵਾਈਸ ਨੂੰ ਨਵਾਂ ਬਣਾਉਣ ਲਈ ਕਹੋ। ਜੇਕਰ ਕੋਡਾਂ ਦੀ ਮਿਆਦ ਤੁਰੰਤ ਖਤਮ ਹੁੰਦੀ ਰਹਿੰਦੀ ਹੈ, ਤਾਂ ਜਾਂਚ ਕਰੋ ਕਿ ਮਿਤੀ ਅਤੇ ਸਮਾਂ ਦੋਵਾਂ ਡਿਵਾਈਸਾਂ \'ਤੇ ਸਹੀ ਹਨ।</string>
     <string name="sync_error_qr_wrong_version">ਹੋਰ ਡਿਵਾਈਸ \'ਤੇ ਅਸੰਗਤ ਐਪ ਸੰਸਕਰਣ।</string>
-    <string name="sync_error_qr_not_flow">ਇਹ ਵੈਧ Flow ਕਨੈਕਸ਼ਨ ਡੇਟਾ ਵਰਗਾ ਨਹੀਂ ਲੱਗਦਾ।</string>
+    <string name="sync_error_qr_not_flow">ਇਹ ਵੈਧ SoNara ਕਨੈਕਸ਼ਨ ਡੇਟਾ ਵਰਗਾ ਨਹੀਂ ਲੱਗਦਾ।</string>
     <string name="sync_error_qr_bad_address">ਕਨੈਕਸ਼ਨ ਡੇਟਾ ਵਿੱਚ ਇੱਕ ਵੈਧ ਨੈੱਟਵਰਕ ਪਤਾ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।</string>
     <string name="sync_error_qr_not_local">ਇਹ ਕੋਡ ਤੁਹਾਡੇ ਸਥਾਨਕ ਨੈੱਟਵਰਕ ਤੋਂ ਬਾਹਰ ਪੁਆਇੰਟ ਕਰਦਾ ਹੈ, ਇਸਲਈ SoNara ਇਸ ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਹੋਵੇਗਾ। ਸਿਰਫ਼ ਤੁਹਾਡੀਆਂ ਡਿਵਾਈਸਾਂ ਦੁਆਰਾ ਦਿਖਾਏ ਗਏ ਕੋਡਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ।</string>
     <string name="sync_error_no_peer">ਕੋਡ ਦੀ ਮਿਆਦ ਪੁੱਗਣ ਤੋਂ ਪਹਿਲਾਂ ਕੋਈ ਡਿਵਾਈਸ ਕਨੈਕਟ ਨਹੀਂ ਕੀਤੀ ਗਈ। ਜਾਂਚ ਕਰੋ ਕਿ ਦੋਵੇਂ ਡੀਵਾਈਸ ਇੱਕੋ ਵਾਈ-ਫਾਈ \'ਤੇ ਹਨ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
@@ -3237,7 +3235,7 @@
     <string name="settings_backup_tab_auto">ਆਟੋਮੈਟਿਕ</string>
     <string name="settings_backup_full">ਪੂਰਾ ਬੈਕਅੱਪ</string>
     <string name="settings_backup_individual">ਵਿਅਕਤੀਗਤ ਨਿਰਯਾਤ</string>
-    <string name="settings_backup_restore_flow">Flow ਤੋਂ ਰੀਸਟੋਰ ਕਰੋ</string>
+    <string name="settings_backup_restore_flow">SoNara ਤੋਂ ਰੀਸਟੋਰ ਕਰੋ</string>
     <string name="settings_backup_source_youtube">YouTube ਅਤੇ Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

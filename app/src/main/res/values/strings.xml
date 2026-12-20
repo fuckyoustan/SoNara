@@ -995,9 +995,9 @@
     <!-- App Icon Picker -->
     <string name="app_icon_picker_warning">Changing the icon may remove SoNara from your home screen for a moment. Add it back from the app drawer if needed.</string>
     <string name="app_icon_apply_toast">Icon updated - your launcher will refresh</string>
-    <string name="icon_name_flow_red">Flow Red</string>
-    <string name="icon_name_flow_light">Flow Light</string>
-    <string name="icon_name_flow_play">Flow Play</string>
+    <string name="icon_name_flow_red">SoNara Red</string>
+    <string name="icon_name_flow_light">SoNara Light</string>
+    <string name="icon_name_flow_play">SoNara Play</string>
     <string name="icon_name_amoled">AMOLED Dark</string>
     <string name="icon_name_monochrome">Monochrome</string>
     <string name="icon_name_ghost">Ghost</string>
@@ -1203,8 +1203,8 @@
     <string name="theme_desc_cream_paper">Warm paper tones for cosy daytime reading.</string>
     <string name="theme_name_sonara">SoNara</string>
     <string name="theme_desc_sonara">Warm coral on soft neutral surfaces. SoNara\'s own look.</string>
-    <string name="theme_name_classic_dark">Flow Default</string>
-    <string name="theme_desc_classic_dark">The Flow palette with the YouTube red accent.</string>
+    <string name="theme_name_classic_dark">Classic Red</string>
+    <string name="theme_desc_classic_dark">The classic palette with the YouTube red accent.</string>
     <string name="theme_name_true_black">True Black</string>
     <string name="theme_name_monochrome">Monochrome</string>
     <string name="theme_desc_monochrome">A neutral, distraction-free palette with maximum clarity.</string>
@@ -1932,10 +1932,10 @@
     <string name="period_six_months">6 months</string>
     <string name="period_one_year">1 year</string>
     <!-- Import Data Screen -->
-    <string name="import_flow_backup_success">Flow backup imported successfully</string>
-    <string name="import_flow_backup_failed_template">Failed to import Flow backup: %1$s</string>
-    <string name="import_flow_backup_item_title">Import Flow Backup</string>
-    <string name="import_flow_backup_desc">Restore your history, settings, and subscriptions from a Flow backup file.</string>
+    <string name="import_flow_backup_success">SoNara backup imported successfully</string>
+    <string name="import_flow_backup_failed_template">Failed to import SoNara backup: %1$s</string>
+    <string name="import_flow_backup_item_title">Import SoNara Backup</string>
+    <string name="import_flow_backup_desc">Restore your history, settings, and subscriptions from a SoNara backup file.</string>
     <string name="import_from_newpipe">Import from NewPipe</string>
     <string name="import_from_newpipe_desc">Import subscriptions from a NewPipe export file (JSON).</string>
     <string name="import_from_libretube">Import from LibreTube</string>
@@ -2103,7 +2103,7 @@
     <string name="about_telegram_subtitle">Channel SoNara</string>
     <string name="github_subtitle">Source code &amp; Issues</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_credit">Where Flow\'s YouTube extraction began</string>
+    <string name="newpipe_extractor_credit">Where SoNara\'s YouTube extraction began</string>
     <string name="about_license">License</string>
     <string name="about_notices">Open source notices</string>
     <string name="about_notices_summary">Word lists and code from other projects</string>
@@ -2176,7 +2176,7 @@
     <string name="onboarding_step_interests">Interests</string>
     <string name="onboarding_step_channels">Channels</string>
     <string name="onboarding_step_import">Import</string>
-    <string name="onboarding_import_source_flow">Flow backup</string>
+    <string name="onboarding_import_source_flow">SoNara backup</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Everything here is optional. Settings has the same imports.</string>
     <string name="onboarding_import_done">Imported</string>
@@ -2753,7 +2753,7 @@
     <string name="export_engine_data_subtitle">Back up your AI personality &amp; learning data</string>
     <string name="export_engine_success">Engine profile exported successfully</string>
     <string name="export_engine_failed">Failed to export engine profile</string>
-    <string name="import_engine_data">Import Flow Engine Data</string>
+    <string name="import_engine_data">Import SoNara Engine Data</string>
     <string name="import_engine_data_desc">Restore your AI personality profile from a backup file</string>
     <string name="import_engine_success">Engine profile restored successfully</string>
     <string name="import_engine_failed">Failed to import engine profile</string>
@@ -3086,7 +3086,7 @@
     <string name="sync_error_peer_also_receive">The other device is also set to Receive. Set it to Send, then try again.</string>
     <string name="sync_error_qr_expired">This code has expired. Ask the other device to create a fresh one. If codes keep expiring right away, check that the date and time are correct on both devices.</string>
     <string name="sync_error_qr_wrong_version">Incompatible app version on the other device.</string>
-    <string name="sync_error_qr_not_flow">That doesn\'t look like valid Flow connection data.</string>
+    <string name="sync_error_qr_not_flow">That doesn\'t look like valid SoNara connection data.</string>
     <string name="sync_error_qr_bad_address">The connection data is missing a valid network address.</string>
     <string name="sync_error_qr_not_local">This code points outside your local network, so SoNara won\'t connect to it. Only use codes shown by your own devices.</string>
     <string name="sync_error_no_peer">No device connected before the code expired. Check that both devices are on the same Wi-Fi, then try again.</string>
@@ -3287,7 +3287,7 @@
     <string name="settings_item_diagnostics">Diagnostics</string>
     <string name="settings_item_diagnostics_subtitle">View error logs and crash reports</string>
     <string name="diagnostics_title">Diagnostics</string>
-    <string name="diagnostics_report_subject">Flow Diagnostics Report</string>
+    <string name="diagnostics_report_subject">SoNara Diagnostics Report</string>
     <string name="diagnostics_tab_session">Session Logs</string>
     <string name="diagnostics_tab_crashes">Crash Reports</string>
     <string name="diagnostics_copy">Copy report</string>
@@ -3782,7 +3782,7 @@
     <string name="notification_downloading">Downloading: %1$s</string>
     <string name="notification_download_complete">Download complete</string>
     <string name="notification_download_failed">Download failed</string>
-    <string name="notification_channel_downloads_name">Flow Downloads</string>
+    <string name="notification_channel_downloads_name">SoNara Downloads</string>
     <!-- Download notification subtitle while paused; %1$s is the reason or a hint -->
     <string name="notification_download_paused">Paused — %1$s</string>
     <string name="notification_download_paused_hint">tap to resume</string>
@@ -4367,7 +4367,7 @@
     <string name="settings_backup_tab_auto">Automatic</string>
     <string name="settings_backup_full">Full backup</string>
     <string name="settings_backup_individual">Individual exports</string>
-    <string name="settings_backup_restore_flow">Restore from Flow</string>
+    <string name="settings_backup_restore_flow">Restore from SoNara</string>
     <string name="settings_backup_source_youtube">YouTube and Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -4592,7 +4592,7 @@
     <string name="taste_starter_searches">Starter searches</string>
     <string name="taste_starter_searches_detail">%1$s. Used until SoNara learns what you watch.</string>
     <!-- Flow Recap -->
-    <string name="recap_title">Flow Recap</string>
+    <string name="recap_title">SoNara Recap</string>
     <string name="recap_summary">What you watched and listened to, month by month</string>
     <string name="recap_keywords">wrapped, stats, statistics, recap, year in review, watch time, listening time, most watched, top artists</string>
     <string name="recap_period_month">Month</string>

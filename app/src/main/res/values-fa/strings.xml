@@ -684,9 +684,9 @@
     <string name="appearance_system_dark_theme">تم حالت تاریک</string>
     <string name="app_icon_picker_warning">تغییر نماد ممکن است SoNara را برای لحظه ای از صفحه اصلی شما حذف کند. در صورت نیاز آن را از کشوی برنامه برگردانید.</string>
     <string name="app_icon_apply_toast">نماد بهروزرسانی شد - راهانداز شما تازهسازی میشود</string>
-    <string name="icon_name_flow_red">Flow قرمز</string>
-    <string name="icon_name_flow_light">نور Flow</string>
-    <string name="icon_name_flow_play">Flow پخش کنید</string>
+    <string name="icon_name_flow_red">SoNara قرمز</string>
+    <string name="icon_name_flow_light">نور SoNara</string>
+    <string name="icon_name_flow_play">SoNara پخش کنید</string>
     <string name="icon_name_amoled">AMOLED Dark</string>
     <string name="icon_name_monochrome">تک رنگ</string>
     <string name="icon_name_ghost">شبح</string>
@@ -822,8 +822,6 @@
     <string name="theme_name_pure_light">نور خالص</string>
     <string name="theme_name_cream_paper">کاغذ کرم</string>
     <string name="theme_desc_cream_paper">رنگهای کاغذی گرم برای خواندن راحت در طول روز.</string>
-    <string name="theme_name_classic_dark">Flow پیش فرض</string>
-    <string name="theme_desc_classic_dark">پالت اصلی SoNara با لهجه قرمز YouTube.</string>
     <string name="theme_name_true_black">سیاه واقعی</string>
     <string name="theme_name_monochrome">تک رنگ</string>
     <string name="theme_desc_monochrome">پالت خنثی و بدون حواس پرتی با حداکثر وضوح.</string>
@@ -1343,10 +1341,10 @@
     <string name="period_three_months">3 ماه</string>
     <string name="period_six_months">6 ماه</string>
     <string name="period_one_year">1 سال</string>
-    <string name="import_flow_backup_success">نسخه پشتیبان Flow با موفقیت وارد شد</string>
-    <string name="import_flow_backup_failed_template">نسخه پشتیبان Flow وارد نشد: %1$s</string>
-    <string name="import_flow_backup_item_title">نسخه پشتیبان Flow را وارد کنید</string>
-    <string name="import_flow_backup_desc">سابقه، تنظیمات و اشتراکهای خود را از یک فایل پشتیبان Flow بازیابی کنید.</string>
+    <string name="import_flow_backup_success">نسخه پشتیبان SoNara با موفقیت وارد شد</string>
+    <string name="import_flow_backup_failed_template">نسخه پشتیبان SoNara وارد نشد: %1$s</string>
+    <string name="import_flow_backup_item_title">نسخه پشتیبان SoNara را وارد کنید</string>
+    <string name="import_flow_backup_desc">سابقه، تنظیمات و اشتراکهای خود را از یک فایل پشتیبان SoNara بازیابی کنید.</string>
     <string name="import_from_newpipe">واردات از NewPipe</string>
     <string name="import_from_newpipe_desc">اشتراکها را از یک فایل صادراتی NewPipe (JSON) وارد کنید.</string>
     <string name="import_from_libretube">واردات از LibreTube</string>
@@ -1465,7 +1463,7 @@
     <string name="about_creator">خالق</string>
     <string name="about_website">وب سایت</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">کد منبع و مسائل</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">کتابخانه استخراج هسته</string>
@@ -1539,7 +1537,7 @@
     <string name="onboarding_step_interests">علایق</string>
     <string name="onboarding_step_channels">کانالها</string>
     <string name="onboarding_step_import">واردات</string>
-    <string name="onboarding_import_source_flow">پشتیبان گیری Flow</string>
+    <string name="onboarding_import_source_flow">پشتیبان گیری SoNara</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">همه چیز در اینجا اختیاری است. تنظیمات همان واردات را دارد.</string>
     <string name="onboarding_import_done">وارداتی</string>
@@ -2263,7 +2261,7 @@
     <string name="sync_error_peer_also_receive">دستگاه دیگر نیز روی Receive تنظیم شده است. آن را روی Send تنظیم کنید، سپس دوباره امتحان کنید.</string>
     <string name="sync_error_qr_expired">این کد منقضی شده است. از دستگاه دیگر بخواهید یک دستگاه جدید ایجاد کند. اگر کدها بلافاصله منقضی میشوند، بررسی کنید که تاریخ و زمان در هر دو دستگاه صحیح باشد.</string>
     <string name="sync_error_qr_wrong_version">نسخه برنامه ناسازگار در دستگاه دیگر.</string>
-    <string name="sync_error_qr_not_flow">به نظر نمی رسد که دادههای اتصال Flow معتبر باشد.</string>
+    <string name="sync_error_qr_not_flow">به نظر نمی رسد که دادههای اتصال SoNara معتبر باشد.</string>
     <string name="sync_error_qr_bad_address">دادههای اتصال یک آدرس شبکه معتبر ندارند.</string>
     <string name="sync_error_qr_not_local">این کد خارج از شبکه محلی شما قرار دارد، بنابراین SoNara به آن متصل نمی شود. فقط از کدهای نشان داده شده توسط دستگاههای خود استفاده کنید.</string>
     <string name="sync_error_no_peer">هیچ دستگاهی قبل از منقضی شدن کد متصل نشده است. بررسی کنید که هر دو دستگاه از یک Wi-Fi استفاده کنند، سپس دوباره امتحان کنید.</string>
@@ -3237,7 +3235,7 @@
     <string name="settings_backup_tab_auto">خودکار</string>
     <string name="settings_backup_full">پشتیبان گیری کامل</string>
     <string name="settings_backup_individual">صادرات انفرادی</string>
-    <string name="settings_backup_restore_flow">بازیابی از Flow</string>
+    <string name="settings_backup_restore_flow">بازیابی از SoNara</string>
     <string name="settings_backup_source_youtube">YouTube و Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

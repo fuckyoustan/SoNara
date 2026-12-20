@@ -684,9 +684,9 @@
     <string name="appearance_system_dark_theme">Sötét mód téma</string>
     <string name="app_icon_picker_warning">Az ikon megváltoztatásával az SoNara egy pillanatra eltávolítható a kezdőképernyőről. Ha szükséges, adja vissza az alkalmazásfiókból.</string>
     <string name="app_icon_apply_toast">Ikon frissítve – az indító frissíteni fog</string>
-    <string name="icon_name_flow_red">Flow Piros</string>
-    <string name="icon_name_flow_light">Flow Fény</string>
-    <string name="icon_name_flow_play">Flow Lejátszás</string>
+    <string name="icon_name_flow_red">SoNara Piros</string>
+    <string name="icon_name_flow_light">SoNara Fény</string>
+    <string name="icon_name_flow_play">SoNara Lejátszás</string>
     <string name="icon_name_amoled">AMOLED sötét</string>
     <string name="icon_name_monochrome">Monokróm</string>
     <string name="icon_name_ghost">Szellem</string>
@@ -822,8 +822,6 @@
     <string name="theme_name_pure_light">Tiszta Fény</string>
     <string name="theme_name_cream_paper">Krémes papír</string>
     <string name="theme_desc_cream_paper">Meleg papírtónusok a kellemes nappali olvasáshoz.</string>
-    <string name="theme_name_classic_dark">Flow Alapértelmezés</string>
-    <string name="theme_desc_classic_dark">Az eredeti SoNara paletta YouTube vörös akcentussal.</string>
     <string name="theme_name_true_black">Igazi Fekete</string>
     <string name="theme_name_monochrome">Monokróm</string>
     <string name="theme_desc_monochrome">Semleges, zavarásmentes paletta maximális tisztasággal.</string>
@@ -1343,10 +1341,10 @@
     <string name="period_three_months">3 hónap</string>
     <string name="period_six_months">6 hónap</string>
     <string name="period_one_year">1 év</string>
-    <string name="import_flow_backup_success">Flow biztonsági másolat sikeresen importálva</string>
-    <string name="import_flow_backup_failed_template">Nem sikerült importálni az Flow biztonsági másolatot: %1$s</string>
-    <string name="import_flow_backup_item_title">Importálja az Flow biztonsági másolatot</string>
-    <string name="import_flow_backup_desc">Állítsa vissza előzményeit, beállításait és előfizetéseit egy Flow biztonsági mentési fájlból.</string>
+    <string name="import_flow_backup_success">SoNara biztonsági másolat sikeresen importálva</string>
+    <string name="import_flow_backup_failed_template">Nem sikerült importálni az SoNara biztonsági másolatot: %1$s</string>
+    <string name="import_flow_backup_item_title">Importálja az SoNara biztonsági másolatot</string>
+    <string name="import_flow_backup_desc">Állítsa vissza előzményeit, beállításait és előfizetéseit egy SoNara biztonsági mentési fájlból.</string>
     <string name="import_from_newpipe">Importálás a NewPipe-ból</string>
     <string name="import_from_newpipe_desc">Importálja az előfizetéseket egy NewPipe exportfájlból (JSON).</string>
     <string name="import_from_libretube">Importálás a LibreTube-ból</string>
@@ -1465,7 +1463,7 @@
     <string name="about_creator">Teremtő</string>
     <string name="about_website">Weboldal</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Forráskód és problémák</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">Magkivonat könyvtár</string>
@@ -1539,7 +1537,7 @@
     <string name="onboarding_step_interests">Érdeklődések</string>
     <string name="onboarding_step_channels">Csatornák</string>
     <string name="onboarding_step_import">Importálás</string>
-    <string name="onboarding_import_source_flow">Flow biztonsági mentés</string>
+    <string name="onboarding_import_source_flow">SoNara biztonsági mentés</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Itt minden nem kötelező. A beállítások ugyanazokat az importálásokat tartalmazzák.</string>
     <string name="onboarding_import_done">Importált</string>
@@ -2263,7 +2261,7 @@
     <string name="sync_error_peer_also_receive">A másik készülék is fogadásra van állítva. Állítsa a Küldés értékre, majd próbálja újra.</string>
     <string name="sync_error_qr_expired">Ez a kód lejárt. Kérje meg a másik eszközt, hogy hozzon létre egy újat. Ha a kódok azonnal lejárnak, ellenőrizze, hogy mindkét eszközön helyes-e a dátum és az idő.</string>
     <string name="sync_error_qr_wrong_version">Nem kompatibilis alkalmazásverzió a másik eszközön.</string>
-    <string name="sync_error_qr_not_flow">Ez nem érvényes Flow kapcsolati adatnak tűnik.</string>
+    <string name="sync_error_qr_not_flow">Ez nem érvényes SoNara kapcsolati adatnak tűnik.</string>
     <string name="sync_error_qr_bad_address">A kapcsolati adatokból hiányzik egy érvényes hálózati cím.</string>
     <string name="sync_error_qr_not_local">Ez a kód a helyi hálózaton kívülre mutat, így az SoNara nem csatlakozik hozzá. Csak a saját eszközei által megjelenített kódokat használja.</string>
     <string name="sync_error_no_peer">Nem csatlakozott eszköz a kód lejárta előtt. Ellenőrizze, hogy mindkét eszköz ugyanazon a Wi-Fi-hálózaton van-e, majd próbálja újra.</string>
@@ -3237,7 +3235,7 @@
     <string name="settings_backup_tab_auto">Automatikus</string>
     <string name="settings_backup_full">Teljes biztonsági mentés</string>
     <string name="settings_backup_individual">Egyedi export</string>
-    <string name="settings_backup_restore_flow">Visszaállítás Flow-ről</string>
+    <string name="settings_backup_restore_flow">Visszaállítás SoNara-ről</string>
     <string name="settings_backup_source_youtube">YouTube és a Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
