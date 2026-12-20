@@ -7,6 +7,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import io.github.aedev.flow.BuildConfig
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.account.GoogleProfile
 import io.github.aedev.flow.data.recommendation.FlowPersona
 import io.github.aedev.flow.ui.components.settings.SettingsDestination
 import io.github.aedev.flow.ui.components.settings.SettingsGroupScope
@@ -18,6 +19,7 @@ import io.github.aedev.flow.ui.components.shared.DeepFlowState
 import io.github.aedev.flow.ui.components.shared.FlowNavRow
 import io.github.aedev.flow.ui.components.shared.FlowSwitchRow
 import io.github.aedev.flow.ui.components.shared.deepFlowStatus
+import io.github.aedev.flow.ui.screens.library.LibraryAccountHeader
 import io.github.aedev.flow.ui.screens.settings.index.DestinationIndex
 import io.github.aedev.flow.ui.screens.settings.index.HomeIndex
 
@@ -30,6 +32,8 @@ internal data class SettingsHomeState(
     val updateCheckingLabel: String?,
     /** Attached to the [selected] page's row, so a host can return focus to it. */
     val selectedRowFocus: FocusRequester? = null,
+    /** The signed-in Google account, shown as a card above everything else; null hides it. */
+    val account: GoogleProfile? = null,
 )
 
 internal class SettingsHomeActions(
@@ -48,6 +52,15 @@ internal fun SettingsListScope.homeContent(
     state: SettingsHomeState,
     actions: SettingsHomeActions,
 ) {
+    state.account?.let { account ->
+        item("home.account") {
+            LibraryAccountHeader(
+                profile = account,
+                onClick = { actions.onOpen(SettingsTarget(SettingsDestination.INTEGRATIONS)) },
+            )
+        }
+    }
+
     item(HomeIndex.persona.key) {
         PersonaEntryCard(
             persona = state.persona,
