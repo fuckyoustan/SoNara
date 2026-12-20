@@ -7,3 +7,4 @@
 - SoNara has its own default palette in warm coral instead of YouTube red; choosing Flow Default or any other theme still works as before
 - Corners are rounder across cards, sheets and thumbnails, and titles use a slightly bolder type scale
 - The selected filter chip fills with the accent colour, and the comments preview on the watch page follows the theme corner radius
+- Library opens with your Google account card, and the music player cover has larger rounded corners

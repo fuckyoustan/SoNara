@@ -77,6 +77,7 @@ fun LibraryScreen(
     val isLibraryEmpty by viewModel.isLibraryEmpty.collectAsStateWithLifecycle()
     val recapReady by viewModel.recapReady.collectAsStateWithLifecycle()
     val notesCount by viewModel.notesCount.collectAsStateWithLifecycle()
+    val googleProfile by viewModel.googleProfile.collectAsStateWithLifecycle()
     val hiddenSections by viewModel.hiddenSections.collectAsStateWithLifecycle()
     val locale = LocalConfiguration.current.locales[0]
     val listState = rememberLazyListState()
@@ -112,6 +113,15 @@ fun LibraryScreen(
             contentPadding = PaddingValues(top = ListVerticalPadding, bottom = flowBottomContentPadding(ListVerticalPadding)),
             verticalArrangement = Arrangement.spacedBy(ShelfSpacing),
         ) {
+            googleProfile?.let { profile ->
+                item(key = "account", contentType = "account") {
+                    LibraryAccountHeader(
+                        profile = profile,
+                        onClick = onManageData,
+                        modifier = Modifier.padding(horizontal = RecapCardPadding),
+                    )
+                }
+            }
             item(key = "recap", contentType = "recap") {
                 RecapEntryCard(
                     readyLabel =
