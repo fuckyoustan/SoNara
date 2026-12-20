@@ -41,6 +41,7 @@ internal class PlaylistsGridActions(
     val onMusicDownload: (PlaylistInfo) -> Unit,
     val onMusicRename: (PlaylistInfo) -> Unit,
     val onMusicDelete: (PlaylistInfo) -> Unit,
+    val onMusicTogglePin: (PlaylistInfo) -> Unit,
 )
 
 @Composable
@@ -48,6 +49,7 @@ internal fun PlaylistsGrid(
     kind: MediaKind,
     playlists: List<PlaylistInfo>,
     ownedMusicIds: Set<String>,
+    pinnedMusicIds: Set<String>,
     compact: Boolean,
     actions: PlaylistsGridActions,
 ) {
@@ -81,9 +83,9 @@ internal fun PlaylistsGrid(
         ) {
             when {
                 playlists.isEmpty() -> emptyPlaylists(kind)
-                compact -> compactPlaylists(kind, playlists, ownedMusicIds, actions)
+                compact -> compactPlaylists(kind, playlists, ownedMusicIds, pinnedMusicIds, actions)
                 kind == MediaKind.Videos -> videoPlaylistCards(playlists, videoCards, partialRows, actions)
-                else -> musicPlaylistCards(playlists, ownedMusicIds, actions)
+                else -> musicPlaylistCards(playlists, ownedMusicIds, pinnedMusicIds, actions)
             }
         }
     }
@@ -113,6 +115,7 @@ private fun LazyGridScope.compactPlaylists(
     kind: MediaKind,
     playlists: List<PlaylistInfo>,
     ownedMusicIds: Set<String>,
+    pinnedMusicIds: Set<String>,
     actions: PlaylistsGridActions,
 ) {
     val isMusic = kind == MediaKind.Music
@@ -131,6 +134,8 @@ private fun LazyGridScope.compactPlaylists(
                     onDownload = if (isMusic && isOwned) ({ actions.onMusicDownload(playlist) }) else null,
                     onRename = if (isMusic && isOwned) ({ actions.onMusicRename(playlist) }) else null,
                     onDelete = { if (isMusic) actions.onMusicDelete(playlist) else actions.onVideoDelete(playlist) },
+                    isPinned = playlist.id in pinnedMusicIds,
+                    onTogglePin = if (isMusic) ({ actions.onMusicTogglePin(playlist) }) else null,
                 )
             },
         )
@@ -169,6 +174,7 @@ private fun LazyGridScope.videoPlaylistCards(
 private fun LazyGridScope.musicPlaylistCards(
     playlists: List<PlaylistInfo>,
     ownedMusicIds: Set<String>,
+    pinnedMusicIds: Set<String>,
     actions: PlaylistsGridActions,
 ) {
     items(
@@ -183,6 +189,8 @@ private fun LazyGridScope.musicPlaylistCards(
             onDownload = if (isOwned) ({ actions.onMusicDownload(playlist) }) else null,
             onRename = if (isOwned) ({ actions.onMusicRename(playlist) }) else null,
             onDelete = { actions.onMusicDelete(playlist) },
+            isPinned = playlist.id in pinnedMusicIds,
+            onTogglePin = { actions.onMusicTogglePin(playlist) },
         )
     }
 }

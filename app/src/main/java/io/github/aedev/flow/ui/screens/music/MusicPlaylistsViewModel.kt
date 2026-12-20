@@ -8,7 +8,10 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.local.PinnedSpeedDialItem
 import io.github.aedev.flow.data.local.PlaylistRepository
+import io.github.aedev.flow.data.local.SpeedDialPinKind
+import io.github.aedev.flow.data.local.SpeedDialPinsRepository
 import io.github.aedev.flow.data.local.dao.PlaylistDao
 import io.github.aedev.flow.data.local.dao.VideoDao
 import io.github.aedev.flow.data.local.entity.DownloadCollectionKind
@@ -31,6 +34,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -50,11 +54,35 @@ class MusicPlaylistsViewModel
         private val playlistDao: PlaylistDao,
         private val downloadQueuer: BackgroundDownloadQueuer,
         private val youTubeRepository: YouTubeRepository,
+        private val speedDialPins: SpeedDialPinsRepository,
     ) : ViewModel() {
         private val _uiState = MutableStateFlow(MusicPlaylistsUiState())
         val uiState: StateFlow<MusicPlaylistsUiState> = _uiState.asStateFlow()
 
         private val isEnrichingMusic = AtomicBoolean(false)
+
+        val pinnedPlaylistIds: StateFlow<Set<String>> =
+            speedDialPins.pinned
+                .map { items -> items.filter { it.kind == SpeedDialPinKind.PLAYLIST }.mapTo(HashSet()) { it.id } }
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
+        /** Pins [playlist] to the speed dial, or unpins it, and says which happened. */
+        fun togglePin(playlist: PlaylistInfo) {
+            viewModelScope.launch {
+                val pinned =
+                    speedDialPins.toggle(
+                        PinnedSpeedDialItem(
+                            id = playlist.id,
+                            title = playlist.name,
+                            subtitle = context.getString(R.string.tracks_count_template, playlist.videoCount),
+                            thumbnailUrl = playlist.thumbnailUrl.ifBlank { null },
+                            kind = SpeedDialPinKind.PLAYLIST,
+                        ),
+                    )
+                val message = if (pinned) R.string.speed_dial_pin_toast else R.string.speed_dial_unpin_toast
+                Toast.makeText(context, context.getString(message), Toast.LENGTH_SHORT).show()
+            }
+        }
 
         init {
             loadPlaylists()
