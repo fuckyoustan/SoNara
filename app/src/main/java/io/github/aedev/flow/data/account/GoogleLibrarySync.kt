@@ -16,12 +16,18 @@ import io.github.aedev.flow.ui.screens.music.collection.toStoredVideo
 import io.github.aedev.flow.ui.screens.music.convertSongToMusicTrack
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -77,12 +83,19 @@ class GoogleLibrarySync
             lock.withLock {
                 _syncing.value = true
                 try {
-                    var failed = false
-                    val playlistCount = step { syncPlaylists() }.also { if (it == null) failed = true } ?: 0
-                    val liked = step { syncLikedSongs() }.also { if (it == null) failed = true } ?: 0
-                    val later = step { syncWatchLater() }.also { if (it == null) failed = true } ?: 0
-                    val history = step { syncHistory() }.also { if (it == null) failed = true } ?: 0
-                    val subs = step { syncSubscriptions() }.also { if (it == null) failed = true } ?: 0
+                    // The five lists are independent requests, so they load side by side instead of one after another.
+                    val results =
+                        coroutineScope {
+                            listOf(
+                                async { step { syncPlaylists() } },
+                                async { step { syncLikedSongs() } },
+                                async { step { syncWatchLater() } },
+                                async { step { syncHistory() } },
+                                async { step { syncSubscriptions() } },
+                            ).awaitAll()
+                        }
+                    val failed = results.any { it == null }
+                    val (playlistCount, liked, later, history, subs) = results.map { it ?: 0 }
                     GoogleSyncReport(playlistCount, liked, later, history, subs, failed)
                 } finally {
                     _syncing.value = false
@@ -112,25 +125,21 @@ class GoogleLibrarySync
                 token = next.continuation
             }
             var added = 0
-            var filled = 0
+            val toFill = mutableListOf<String>()
             for (item in found.distinctBy { it.id }) {
                 if (item.id in BUILT_IN_LISTS) continue
                 // Without its videos stored the library lists the playlist as empty until it is opened once,
                 // so a playlist saved earlier but never filled is filled now too.
                 if (playlists.isExternalPlaylistSaved(item.id)) {
-                    if (filled < MAX_FILLED_PLAYLISTS && playlists.getPlaylistVideoIds(item.id).isEmpty()) {
-                        filled++
-                        fillPlaylist(item.id)
-                    }
+                    if (toFill.size < MAX_FILLED_PLAYLISTS && playlists.getPlaylistVideoIds(item.id).isEmpty()) toFill += item.id
                     continue
                 }
                 playlists.saveExternalMusicPlaylist(item.id, item.title, "", item.thumbnail.orEmpty())
                 added++
-                if (filled < MAX_FILLED_PLAYLISTS) {
-                    filled++
-                    fillPlaylist(item.id)
-                }
+                if (toFill.size < MAX_FILLED_PLAYLISTS) toFill += item.id
             }
+            val gate = Semaphore(FILL_PARALLELISM)
+            coroutineScope { toFill.forEach { id -> launch { gate.withPermit { fillPlaylist(id) } } } }
             return added
         }
 
@@ -286,6 +295,7 @@ class GoogleLibrarySync
             const val MAX_LIBRARY_PAGES = 20
             const val MAX_FILLED_PLAYLISTS = 150
             const val MAX_FILL_PAGES = 30
+            const val FILL_PARALLELISM = 4
             const val MAX_LIKED_SONGS = 1_000
 
             /** Lists the account has but the app builds itself from its own stores. */

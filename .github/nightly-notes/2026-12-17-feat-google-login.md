@@ -1,4 +1,5 @@
 ## Improved
+- Library sync loads playlists, liked songs, Watch later, history and subscriptions at the same time, and fills up to four playlists in parallel, so a sync takes roughly as long as its slowest list instead of the sum of all.
 - The profile menu in the header now offers Google sign-in, lists every saved Google account and adds another one, so switching accounts no longer needs a sign-out.
 - The music tab now keeps a fixed order like YouTube Music: speed dial, quick picks, listen again, then your shelves.
 - Flow frees its hidden web engines two minutes after you leave the app with nothing playing, which lowers background memory use. The next video rebuilds them on demand.
