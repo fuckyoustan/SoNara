@@ -130,8 +130,6 @@
     <string name="player_appearance_artwork_control_colors_subtitle">Színezd be a gombokat és a keresősávot a borítóról</string>
     <string name="player_appearance_follow_light_theme_title">Fény világos témában</string>
     <string name="player_appearance_follow_light_theme_subtitle">Az alkotás hátterei világosodnak</string>
-    <string name="player_appearance_sleep_timer_button_title">Elalváskapcsoló gomb</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">Mutassa meg a várólista gomb mellett</string>
     <string name="player_appearance_plain_control_colors_title">Szabályozza a színeket</string>
     <string name="player_appearance_plain_control_colors_monochrome">Fekete-fehér</string>
     <string name="player_appearance_plain_control_colors_app">App téma</string>
@@ -274,8 +272,6 @@
     <string name="duration">Időtartam</string>
     <string name="copied_to_clipboard">%1$s másolva</string>
     <string name="unknown">Ismeretlen</string>
-    <string name="subscriptions_video_section_title">Videó előfizetések</string>
-    <string name="subscriptions_music_section_title">Zenei előfizetések</string>
     <string name="subscriptions_quick_access_title">Gyors hozzáférés</string>
     <string name="subscriptions_music_chip_label">Zene</string>
     <string name="subscriptions_music_badge_cd">Zenei előfizetés</string>
@@ -410,7 +406,7 @@
     <string name="you">Te</string>
     <string name="empty_downloads">Még nincsenek letöltések</string>
     <string name="downloads_recover_title">Keressen letöltéseket egy korábbi telepítésből</string>
-    <string name="downloads_recover_body">Az SoNara a letöltéseket a Download/Flow és a Music/Flow mappába menti. A korábban telepített fájlok listájához engedélyezze a hozzáférést a videókhoz és a hangokhoz.</string>
+    <string name="downloads_recover_body">Az SoNara a letöltéseket a Download/SoNara és a Music/SoNara mappába menti. A korábban telepített fájlok listájához engedélyezze a hozzáférést a videókhoz és a hangokhoz.</string>
     <string name="downloads_recover_allow">Hozzáférés engedélyezése</string>
     <string name="downloads_recover_dismiss">Most nem</string>
     <plurals name="downloads_recovered_count">
@@ -1114,10 +1110,7 @@
     <string name="sb_category_filler">Töltőanyag / Érintő</string>
     <string name="sb_category_preview">Előnézet / Összefoglaló</string>
     <string name="sb_category_exclusive_access">Exkluzív hozzáférés</string>
-    <string name="sb_action_skip">Kihagyás</string>
     <string name="sb_action_mute">Néma</string>
-    <string name="sb_action_show_toast">Csak értesíteni</string>
-    <string name="sb_action_ignore">Figyelmen kívül hagyni</string>
     <string name="sb_submit_dialog_title">Szegmens elküldése</string>
     <string name="sb_submit_start_time">Kezdés időpontja</string>
     <string name="sb_submit_end_time">Vége</string>
@@ -1275,7 +1268,6 @@
         <item quantity="one">%1$d percenként</item>
         <item quantity="other">%1$d percenként</item>
     </plurals>
-    <string name="daily_average_label">Napi átlag</string>
     <string name="frequency_dialog_title">Frekvencia</string>
     <plurals name="every_minutes_template">
         <item quantity="one">%1$d percenként</item>
@@ -1441,7 +1433,7 @@
     <string name="concurrent_downloads_summary">Hány fájlt tölt le egyszerre</string>
     <string name="performance_optimization_note">A több egyszerre gyorsabb lehet, de több akkumulátort és hőt használ.</string>
     <string name="location_dialog_subtitle">Válassza ki, hogy a letöltött fájlokat hova mentse az eszközön.</string>
-    <string name="location_downloads_label">Letöltések / Flow</string>
+    <string name="location_downloads_label">Letöltések / SoNara</string>
     <string name="location_internal_app_label">Belső alkalmazástár</string>
     <string name="location_internal_app_desc">Privát a SoNara számára. Eltávolítva, ha eltávolítja.</string>
     <string name="location_custom_saf_label">Tallózás…</string>
@@ -1462,11 +1454,8 @@
     <string name="donation_prompt_never">Ne mutasd újra</string>
     <string name="about_creator">Teremtő</string>
     <string name="about_website">Weboldal</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Forráskód és problémák</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">Magkivonat könyvtár</string>
     <string name="about_license">Engedély</string>
     <string name="about_notices">Nyílt forráskódú megjegyzések</string>
     <string name="about_notices_summary">Szólisták és kódok más projektekből</string>
@@ -1634,7 +1623,6 @@
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="status_playing">Játék</string>
     <string name="label_explicit">Kifejezett</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="queue_position_template">%1$d / %2$d</string>
     <string name="chart_position_template">#%1$d</string>
     <string name="status_downloaded">Letöltve</string>
@@ -1919,7 +1907,6 @@
     <string name="download_sheet_all_languages">Minden nyelv</string>
     <string name="downloading_template">%1$s letöltése...</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">Tárhely-hozzáférés biztosítása a letöltések nyilvános mappákba való mentéséhez (opcionális)</string>
     <string name="download_status_queued">Sorban</string>
     <string name="download_status_paused">Szüneteltetve</string>
     <string name="download_status_failed">Sikertelen</string>
@@ -2018,9 +2005,7 @@
     <string name="import_master_backup_desc">Az alkalmazásadatok és a motorprofil visszaállítása egyetlen fő biztonsági mentési fájlból</string>
     <string name="import_master_backup_success">A fő biztonsági mentés sikeresen visszaállítva</string>
     <string name="sync_devices_title">Eszközök szinkronizálása</string>
-    <string name="linked_title">Kapcsolt eszközök</string>
     <string name="play_on_title">Játssz tovább</string>
-    <string name="play_on_subtitle">Válassza ki, hol játssza le</string>
     <string name="play_on_button">Játssz egy másik eszközön</string>
     <string name="play_on_playing_on">Lejátszás a következőn: %1$s</string>
     <string name="play_on_nothing">Semmi sem játszik le az eszközein</string>
@@ -2045,12 +2030,10 @@
     <string name="play_on_move_failed">Nem sikerült mozgatni a lejátszást</string>
     <string name="play_on_not_available">Nem elérhető</string>
     <string name="play_on_manage">Kapcsolt eszközök kezelése</string>
-    <string name="play_on_manage_summary">Nevezze át az eszközöket, és válassza ki, melyik játszhat itt</string>
     <string name="linked_consent_title">Lejátszás erről az eszközről</string>
     <string name="linked_consent_ask">Kérdezd meg minden alkalommal</string>
     <string name="linked_consent_allowed">Engedélyezett</string>
     <string name="linked_consent_declined">Nem engedélyezett</string>
-    <string name="linked_intro">Tartsa ezt az eszközt szinkronban más eszközeivel a saját SoNara szinkronizálási szerverén, egy WebDAV mappán vagy Wi-Fi hálózatán keresztül. Minden titkosítva van az eszközein; egyetlen szerver sem tudja elolvasni.</string>
     <string name="linked_create_title">Hozzon létre egy csoportot</string>
     <string name="linked_where_title">Hol kell szinkronizálni az eszközöket?</string>
     <string name="linked_restore_where_title">Hol van a csoport?</string>
@@ -2094,8 +2077,6 @@
     <string name="linked_restore">Visszaállítás</string>
     <string name="linked_back">Vissza</string>
     <string name="linked_scan_member_code">Olvassa be a kódot egy összekapcsolt eszközön</string>
-    <string name="linked_server">Szerver</string>
-    <string name="linked_last_sync">Ez az eszköz: %1$s szinkronizálva</string>
     <string name="linked_last_sync_never">Ez az eszköz még nem szinkronizált</string>
     <string name="linked_sync_now">Szinkronizálás most</string>
     <string name="linked_syncing">Szinkronizálás…</string>
@@ -2197,7 +2178,6 @@
     <string name="linked_profile_switch_body">Csak a használt profil kezdheti meg a szinkronizálást, ezért az SoNara először abban indul újra. Ezután kapcsolja be a szinkronizálást ott.</string>
     <string name="linked_profile_switch">Váltás szinkronizálásra</string>
     <string name="sync_default_only_title">A szinkronizáláshoz váltson a következőre: %1$s</string>
-    <string name="sync_devices_subtitle">Könyvtár, előzmények és profil szinkronizálása helyi Wi-Fi-n keresztül</string>
     <string name="sync_notification_title">Eszközök szinkronizálása</string>
     <string name="sync_notification_text">Könyvtár átvitele helyi Wi-Fi-n keresztül…</string>
     <string name="sync_notification_channel">Eszköz szinkronizálás</string>
@@ -2212,7 +2192,6 @@
     <string name="sync_collection_music_profile">Zenei ízlésprofil</string>
     <string name="sync_preparing">Felkészülés…</string>
     <string name="sync_connecting">Csatlakozás…</string>
-    <string name="sync_intro">Szinkronizálja könyvtárát, előzményeit, kedveléseit és beállításait egy másik eszközzel Wi-Fi-n keresztül. Semmi sem hagyja el a hálózatát.</string>
     <string name="sync_send_to_device">Küldje el egy eszközre</string>
     <string name="sync_receive_from_device">Fogadás eszközről</string>
     <string name="sync_show_qr_here">Mutasson itt egy QR-kódot</string>
@@ -2475,10 +2454,6 @@
     <string name="profiles_footer">A profilok elkülönítik a hírcsatornákat, az előzményeket és a beállításokat. Nincsenek zárva, így bárki, aki ezt az eszközt használja, válthat. A letöltések, a nyelv, a régió és a lejátszó vezérlői az összes profilra oszthatók.</string>
     <string name="profiles_in_use">Használatban</string>
     <string name="profiles_default_syncs">Szinkronizálja a többi eszközzel</string>
-    <string name="profiles_more">További lehetőségek a következőhöz: %1$s</string>
-    <string name="profiles_switch">Kapcsoló</string>
-    <string name="profiles_edit">Szerkesztés</string>
-    <string name="profiles_rename">Átnevezés</string>
     <string name="profiles_delete">Töröl</string>
     <string name="profiles_delete_title">Törli a következőt: %1$s?</string>
     <string name="profiles_delete_body">Előzményei, előfizetései, lejátszási listái, jegyzetei és ajánlásai eltávolítva erről az eszközről. A letöltések megmaradnak. Ezt nem lehet visszavonni.</string>
@@ -3269,7 +3244,6 @@
     <string name="settings_keywords_wellbeing">képernyőidő, digitális jóllét, alvás, lefekvés, szünet, nézési idő, használat</string>
     <string name="settings_sleep_window_summary">Alvó ablak: %1$s</string>
     <string name="settings_notification_permission_needed">Engedélyezze az értesítéseket, hogy emlékeztetőket kapjanak</string>
-    <string name="settings_watch_time_week_total">%1$s ezen a héten</string>
     <string name="settings_section_this_device">Ez a készülék</string>
     <string name="settings_section_report">Jelentés</string>
     <string name="settings_diagnostics_model">Modell</string>
@@ -3790,8 +3764,6 @@
     </plurals>
     <string name="scrobbling_import_none">Nincsenek új előadók, akiket hozzáadhatnának</string>
     <string name="scrobbling_import_failed">Nem sikerült elolvasni a legjobb előadókat</string>
-    <string name="music_home_lastfm_discover">Fedezze fel a Last.fm segítségével</string>
-    <string name="music_home_lastfm_discover_subtitle">A Last.fm hallgatói az Ön ismétléséből választották ki</string>
     <string name="keyboard_shortcuts_player">Játékos</string>
     <string name="keyboard_shortcut_play_pause">Lejátszás vagy szünet</string>
     <string name="keyboard_shortcut_seek_back">Vissza</string>

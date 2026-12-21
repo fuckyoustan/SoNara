@@ -54,7 +54,6 @@
     <string name="nav_explore">Snirem</string>
     <string name="nav_more">Ugar</string>
     <string name="categories_title">Taggayin</string>
-    <string name="category_all">Akk</string>
     <string name="category_live">Srid</string>
     <string name="sb_submit_category">Taggayt</string>
     <string name="section_channel">Abadu</string>
@@ -191,8 +190,6 @@
     <string name="player_appearance_artwork_control_colors_subtitle">Qqen tqeffalin-nni, ttnadi abar seg uballaḍ.</string>
     <string name="player_appearance_follow_light_theme_title">Tafat deg usentel tafat</string>
     <string name="player_appearance_follow_light_theme_subtitle">D tafat i d-yettuɣalen deg deffir n tɣawsiwin.</string>
-    <string name="player_appearance_sleep_timer_button_title">Taqeffalt n uɛessas n yiḍes</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">Ssenɛet-t-id ɣer tama n tqeffalt n teswiɛt</string>
     <string name="player_appearance_plain_control_colors_title">Tiwlafin n uḥdiq</string>
     <string name="player_appearance_plain_control_colors_monochrome">Aberkan d amellal</string>
     <string name="player_appearance_plain_control_colors_app">Asentel n uhil</string>
@@ -320,8 +317,6 @@
     <string name="file_size">Anagraw n yifuyla</string>
     <string name="duration">Ɣeṣbeṛ</string>
     <string name="copied_to_clipboard">%1$s</string>
-    <string name="subscriptions_video_section_title">Isugen n tvidyut</string>
-    <string name="subscriptions_music_section_title">Isugen n uẓawan</string>
     <string name="subscriptions_quick_access_title">Armi d arurad s tɣawla</string>
     <string name="subscriptions_music_chip_label">Aẓawan</string>
     <string name="subscriptions_music_badge_cd">Aɣennan n uẓawan</string>
@@ -447,7 +442,7 @@
     <string name="you">Kenwi</string>
     <string name="empty_downloads">Ulac iberdan mazal</string>
     <string name="downloads_recover_title">Af-d iberdanen seg yiwet n tmuɣli tamezwarut.</string>
-    <string name="downloads_recover_body">SoNara yettḥaz deg Download/Flow d Music/Flow. Akken ad d-tettaruḍ ifaylen i d-yettwasellek deg-sen usebter amezwaru, ḥellel ad d-teḍreḍ video d audio.</string>
+    <string name="downloads_recover_body">SoNara yettḥaz deg Download/SoNara d Music/SoNara. Akken ad d-tettaruḍ ifaylen i d-yettwasellek deg-sen usebter amezwaru, ḥellel ad d-teḍreḍ video d audio.</string>
     <string name="downloads_recover_allow">Eǧǧ ad d-tewweḍ ɣer deffir</string>
     <string name="downloads_recover_dismiss">Mačči tura.</string>
     <plurals name="downloads_recovered_count">
@@ -1131,10 +1126,7 @@
     <string name="sb_category_filler">Ameqqṛet / Tanzant</string>
     <string name="sb_category_preview">Azekka n umbeddi / Recap</string>
     <string name="sb_category_exclusive_access">Awi-d ɣer deffir.</string>
-    <string name="sb_action_skip">Ɛerrḍet</string>
     <string name="sb_action_mute">Susemt</string>
-    <string name="sb_action_show_toast">Ɛeggen-d kan</string>
-    <string name="sb_action_ignore">Anef-as</string>
     <string name="sb_submit_dialog_title">Ceyyeɛ tifrat</string>
     <string name="sb_submit_start_time">Wakud yebdu</string>
     <string name="sb_submit_end_time">Akud n taggara</string>
@@ -1276,7 +1268,6 @@
         <item quantity="one">Yal tallit n %1$d</item>
         <item quantity="other">Yal tallit n %1$d</item>
     </plurals>
-    <string name="daily_average_label">Asafag n wass n wass</string>
     <string name="frequency_dialog_title">Taswiɛt</string>
     <plurals name="every_minutes_template">
         <item quantity="one">Yal dqiqa %1$d</item>
@@ -1442,7 +1433,7 @@
     <string name="concurrent_downloads_summary">Acḥal n yifuyla i d-iṣuddren ɣef yiwet n tikkelt.</string>
     <string name="performance_optimization_note">Aṭas deg yiwet n teswiεt yezmer ad yili d azzar, maca yettunefk ugar n tbaṭri d usefru.</string>
     <string name="location_dialog_subtitle">Xdem anda ara ttwasellek usefruyen i d-yessersen deg uselkim-inek.</string>
-    <string name="location_downloads_label">Iberdanen / Flow</string>
+    <string name="location_downloads_label">Iberdanen / SoNara</string>
     <string name="location_internal_app_label">Ibeddi n yiswiyen n daxel</string>
     <string name="location_internal_app_desc">Wissen ma yella deg SoNara. Kkes-d ma yella tebɣiḍ ad d-taseḍ.</string>
     <string name="location_custom_saf_label">Afus-d…</string>
@@ -1463,11 +1454,8 @@
     <string name="donation_prompt_never">Ur ttɛawademt ara tikkelt nniḍen.</string>
     <string name="about_creator">Inesnulfuṛ</string>
     <string name="about_website">Asmel web</string>
-    <string name="about_reddit">Rẓemt</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Aneɣmas n ufus d tegnit</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">Tamkarḍit tamezwarut n tegniḍt</string>
     <string name="about_license">Tutlayt</string>
     <string name="about_notices">Iceyyeɛ n ufus yeldin</string>
     <string name="about_notices_summary">Awal yettalin-d d unẓaḍ seg yisenfaren nniḍen</string>
@@ -1635,7 +1623,6 @@
     <string name="year_artist_template">%1$s - %2$s</string>
     <string name="status_playing">Yetturar</string>
     <string name="label_explicit">Aẓelluy</string>
-    <string name="duration_with_dot_template">Ɣef %1$s</string>
     <string name="queue_position_template">%1$d ɣef %2$d</string>
     <string name="chart_position_template">%1$d</string>
     <string name="status_downloaded">Iɣellet</string>
@@ -1920,7 +1907,6 @@
     <string name="download_sheet_all_languages">tutlayin akk</string>
     <string name="downloading_template">Ad d-yaɣen %1$s...</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">Asebtar n usemmam n usemmum i usemmam i tmeslayin deg tdukliyin i d-yettwassen (ifel)</string>
     <string name="download_status_queued">Ɛeddan-d</string>
     <string name="download_status_paused">Ḥedd</string>
     <string name="download_status_failed">Ur yeεǧib ara</string>
@@ -2019,9 +2005,7 @@
     <string name="import_master_backup_desc">Ssebba n uselmed n useɣref d uselmed deg uselmed seg uselmed amaynut</string>
     <string name="import_master_backup_success">Aselkim n uselmad i d-yettuɣalen s rrbeḥ.</string>
     <string name="sync_devices_title">Ssenɛet ibennuḍen</string>
-    <string name="linked_title">Igenniyen i yettwaɣen</string>
     <string name="play_on_title">Urar ar</string>
-    <string name="play_on_subtitle">Fren anida i yetturar</string>
     <string name="play_on_button">Urar ɣef yigenni nniḍen</string>
     <string name="play_on_playing_on">Yetturar ɣef %1$s</string>
     <string name="play_on_nothing">Ulac d acu i yetturar deg yibennuḍen-ik.</string>
@@ -2046,12 +2030,10 @@
     <string name="play_on_move_failed">Ur yelli ara yezmer ad yembiwel tifrat</string>
     <string name="play_on_not_available">Ulac tilin</string>
     <string name="play_on_manage">Ḥerreṣ ibenkden iwalan</string>
-    <string name="play_on_manage_summary">Ssiwel-d ibenkyen, fernen anwa ara yurar da.</string>
     <string name="linked_consent_title">Urar-d seg yigenni-a</string>
     <string name="linked_consent_ask">Steqsi yal tikkelt</string>
     <string name="linked_consent_allowed">Yettwaɛeggen</string>
     <string name="linked_consent_declined">Ur yettaǧǧa ara</string>
-    <string name="linked_intro">Ssawḍ-d amseddukli-ya d imsisyen-ik nniḍen s uselkim n usemmed n usemmel n usemmesdukli-inek SoNara, d amḍal n WebDAV, neɣ s uẓar n Wi-Fi-inek. Ayen akk yettwaferru deg uceṭṭiḍen-nwen; ulac yiwen n uselkim ara t-id-yerr.</string>
     <string name="linked_create_title">Snulfa-d tarbaɛt</string>
     <string name="linked_where_title">Anida i ilaq ad d-tessinekneḍ imuḍan-ik ?</string>
     <string name="linked_restore_where_title">Anda-tt ugraw-nni?</string>
@@ -2095,8 +2077,6 @@
     <string name="linked_restore">Iɛiwdem-d</string>
     <string name="linked_back">Uɣaleḍ ɣer deffir</string>
     <string name="linked_scan_member_code">Ssineḍ akud-nni deg yiwet n tegnatin iwalan</string>
-    <string name="linked_server">Ansawal</string>
-    <string name="linked_last_sync">Ibenk-a: %1$s</string>
     <string name="linked_last_sync_never">Mazal ur d-yusi ara yigenni-a.</string>
     <string name="linked_sync_now">Ssiɣen tura</string>
     <string name="linked_syncing">Tessneɛtemt…</string>
@@ -2198,7 +2178,6 @@
     <string name="linked_profile_switch_body">D amaru-nni i yettwasseqdacen kan i yezmer ad yebdu ad yettwasseqdec, dɣa SoNara ad d-yeqqel d amezwaru deg-s. Dɣa sserseḍ-d tmeslayt-nni.</string>
     <string name="linked_profile_switch">Beddleɣ ɣer usenken</string>
     <string name="sync_default_only_title">Uɣal ɣer %1$s akken ad yessinin</string>
-    <string name="sync_devices_subtitle">Ssiɣneɣ tamkarḍit, amezruy d ufaylu ɣef Wi-Fi</string>
     <string name="sync_notification_title">Isenken-d ibennuḍen</string>
     <string name="sync_notification_text">Ad d-tafeḍ takerḍiwt-ik ɣef Wi-Fi…</string>
     <string name="sync_notification_channel">Asenkenti n yigenni</string>
@@ -2213,7 +2192,6 @@
     <string name="sync_collection_music_profile">Afaylu n uẓawan n tezmilt</string>
     <string name="sync_preparing">Heggant-d…</string>
     <string name="sync_connecting">Yettqeṣṣiṛ…</string>
-    <string name="sync_intro">Ssimkin tasdawit-ik, amezruy-ik, iḥemmlen-ik d iseddin-ik akked uselkim nniḍen s Wi-Fi. Ulac ayen i d-yeǧǧan taɣult-ik.</string>
     <string name="sync_send_to_device">Ceyyeɛ i yigenni</string>
     <string name="sync_receive_from_device">Ṭṭfemt-d seg yigenni</string>
     <string name="sync_show_qr_here">Ssenɛet-d akadem n QR da.</string>
@@ -2476,10 +2454,6 @@
     <string name="profiles_footer">Imsura ttḥerzen isefra, amezruy d tneṣfiwin. Ur tt-ssekren ara, ihi yal yiwen i yettxeddmen amkan-a yezmer ad yerfed. Isebtaren i sɛan azday ɣer \"Tameẓla n uselmed\"</string>
     <string name="profiles_in_use">Di sseqdac</string>
     <string name="profiles_default_syncs">Qeblen-d d yisebbaḍen-ik nniḍen</string>
-    <string name="profiles_more">Ugar n yifranen i %1$s</string>
-    <string name="profiles_switch">Beddlem</string>
-    <string name="profiles_edit">Beddlen</string>
-    <string name="profiles_rename">Isemma i yiman-is</string>
     <string name="profiles_delete">Kkes</string>
     <string name="profiles_delete_title">Kkes %1$s?</string>
     <string name="profiles_delete_body">Tekkes-it amezruy, teldit, isekkilen, isefra d tcehhiwin-is seg uselkim-a. Ad qqimen isefra. Ur yezmir ad yettwaḥseb.</string>
@@ -3270,7 +3244,6 @@
     <string name="settings_keywords_wellbeing">Tazwara n uselmed, talwit n tlelli, yiḍes, talwit, talwit</string>
     <string name="settings_sleep_window_summary">Ṭṭaq n yiḍes: %1$s</string>
     <string name="settings_notification_permission_needed">Eǧǧ isefkayen ad d-awin ssmektiyen.</string>
-    <string name="settings_watch_time_week_total">%1$s imalas-a</string>
     <string name="settings_section_this_device">Ibenk-a</string>
     <string name="settings_section_report">Rran-d</string>
     <string name="settings_diagnostics_model">Ɛemmlen</string>
@@ -3791,8 +3764,6 @@
     </plurals>
     <string name="scrobbling_import_none">Ulac anaẓuren imaynuten ara yernu</string>
     <string name="scrobbling_import_failed">Ur yelli ara yezmer ad iɣer anaẓuren-ik ameqran.</string>
-    <string name="music_home_lastfm_discover">Ufi d Last.fm</string>
-    <string name="music_home_lastfm_discover_subtitle">Last.fm i tt-id-yefkan ssmeḥsisen-ik mi ara d-tɛawdeḍ.</string>
     <string name="keyboard_shortcuts_player">Amyurar</string>
     <string name="keyboard_shortcut_play_pause">Urar neɣ ḥebs</string>
     <string name="keyboard_shortcut_seek_back">Uɣaleḍ ɣer deffir</string>

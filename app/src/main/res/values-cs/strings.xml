@@ -177,8 +177,6 @@
     <string name="player_appearance_artwork_control_colors_subtitle">Zabarvujte tlačítka a vyhledávací lištu z krytu</string>
     <string name="player_appearance_follow_light_theme_title">Světlo ve světle téma</string>
     <string name="player_appearance_follow_light_theme_subtitle">Umělecká pozadí se rozsvítí</string>
-    <string name="player_appearance_sleep_timer_button_title">Tlačítko časovače spánku</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">Zobrazte jej vedle tlačítka fronty</string>
     <string name="player_appearance_plain_control_colors_title">Ovládejte barvy</string>
     <string name="player_appearance_plain_control_colors_monochrome">Černobílý</string>
     <string name="player_appearance_plain_control_colors_app">Téma aplikace</string>
@@ -286,8 +284,6 @@
     <string name="duration">Trvání</string>
     <string name="copied_to_clipboard">Zkopírováno %1$s</string>
     <string name="unknown">Neznámý</string>
-    <string name="subscriptions_video_section_title">Předplatné videí</string>
-    <string name="subscriptions_music_section_title">Předplatné hudby</string>
     <string name="subscriptions_quick_access_title">Rychlý přístup</string>
     <string name="subscriptions_music_chip_label">Hudba</string>
     <string name="subscriptions_music_badge_cd">Předplatné hudby</string>
@@ -438,7 +434,7 @@
     <string name="you">Vy</string>
     <string name="empty_downloads">Zatím žádné stahování</string>
     <string name="downloads_recover_title">Najděte soubory ke stažení z dřívější instalace</string>
-    <string name="downloads_recover_body">SoNara ukládá stažené soubory do Download/Flow a Music/Flow. Chcete-li zobrazit seznam souborů z dřívější instalace, které tam byly uloženy, povolte přístup k videím a zvuku.</string>
+    <string name="downloads_recover_body">SoNara ukládá stažené soubory do Download/SoNara a Music/SoNara. Chcete-li zobrazit seznam souborů z dřívější instalace, které tam byly uloženy, povolte přístup k videím a zvuku.</string>
     <string name="downloads_recover_allow">Povolit přístup</string>
     <string name="downloads_recover_dismiss">Teď ne</string>
     <plurals name="downloads_recovered_count">
@@ -671,26 +667,11 @@
     <string name="content_settings_live_chat_enabled_subtitle">Zobrazit chat v živých přenosech</string>
     <string name="player_settings_normalize_volume_summary">Snižte hlasitá videa na úroveň YouTube</string>
     <string name="player_settings_ambient_mode_subtitle">Jemná záře barev videa kolem něj</string>
-    <string name="sb_action_skip">Přeskočit</string>
-    <string name="sb_action_show_toast">Pouze upozornit</string>
-    <string name="sb_action_ignore">Ignorovat</string>
-    <string name="daily_average_label">Denní průměr</string>
-    <string name="newpipe_extractor_subtitle">Knihovna pro extrakci jádra</string>
     <string name="eq_settings_keywords">Ekvalizér, ekvalizér, basy, výšky, autoekv., předzesilovač, zvuk</string>
-    <string name="download_storage_access_prompt">Udělte přístup k úložišti pro ukládání stažených souborů do veřejných složek (volitelné)</string>
-    <string name="linked_title">Propojená zařízení</string>
-    <string name="play_on_subtitle">Vyberte si, kde se bude hrát</string>
-    <string name="play_on_manage_summary">Přejmenujte zařízení a vyberte, která zde mohou hrát</string>
-    <string name="linked_intro">Udržujte toto zařízení v synchronizaci s ostatními zařízeními prostřednictvím vašeho vlastního synchronizačního serveru SoNara, složky WebDAV nebo vaší sítě Wi-Fi. Vše je na vašich zařízeních šifrováno; žádný server to nemůže přečíst.</string>
     <string name="linked_join_request">%1$s se chce připojit</string>
     <string name="linked_join_notification_text">%1$s požádáni o připojení k vašim propojeným zařízením. Chcete-li přijmout nebo odmítnout, otevřete Propojená zařízení.</string>
-    <string name="linked_server">Server</string>
-    <string name="linked_last_sync">Toto zařízení: synchronizováno %1$s</string>
     <string name="linked_remove_body">Okamžitě přestane přijímat cokoli nového. To, co už má, na něm zůstane.</string>
     <string name="linked_error_declined">Ověřovací kódy nebyly potvrzeny.</string>
-    <string name="sync_devices_subtitle">Synchronizujte knihovnu, historii a profil přes místní Wi-Fi</string>
-    <string name="sync_intro">Synchronizujte svou knihovnu, historii, lajky a nastavení s jiným zařízením přes Wi-Fi. Nic neopustí vaši síť.</string>
     <string name="error_bot_wall_network_hint">Zkuste jinou síť, například mobilní data.</string>
     <string name="settings_keywords_wellbeing">čas na obrazovce, digitální rovnováha, spánek, večerka, přestávka, doba sledování, využití</string>
-    <string name="settings_watch_time_week_total">%1$s tento týden</string>
 </resources>

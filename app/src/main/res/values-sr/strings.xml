@@ -91,8 +91,6 @@
     <string name="cd_delete_download">Обриши %1$s</string>
     <string name="save_to">Сачувај...</string>
     <string name="watch_later">Гледај касније</string>
-    <string name="playlist_private">Приватно</string>
-    <string name="playlist_public">Јавно</string>
     <string name="create_new_playlist">Прави нову плејлисту</string>
     <string name="playlist_name">Име</string>
     <string name="playlist_description_optional">Опис (опционо)</string>
@@ -125,8 +123,6 @@
     <string name="quality">Квалитет</string>
     <string name="duration">Трајање</string>
     <string name="copied_to_clipboard">%1$s копиран</string>
-    <string name="subscriptions_video_section_title">Претплате видеа</string>
-    <string name="subscriptions_music_section_title">Претплате музике</string>
     <string name="subscriptions_quick_access_title">Брзи приступ</string>
     <string name="subscriptions_music_chip_label">Музика</string>
     <string name="subscriptions_music_badge_cd">Претплате музике</string>
@@ -139,26 +135,11 @@
     <string name="content_settings_live_chat_enabled_subtitle">Прикажи ћаскање на стримовима уживо</string>
     <string name="player_settings_normalize_volume_summary">Смањите гласне видео снимке на ниво YouTube</string>
     <string name="player_settings_ambient_mode_subtitle">Меки сјај боја видеа око њега</string>
-    <string name="sb_action_skip">Скип</string>
-    <string name="sb_action_show_toast">Само обавести</string>
-    <string name="sb_action_ignore">Игнорирај</string>
-    <string name="daily_average_label">Дневни просек</string>
-    <string name="newpipe_extractor_subtitle">Библиотека екстракције језгра</string>
     <string name="eq_settings_keywords">еквилајзер, еквилајзер, бас, високи тонови, аутоеквилајзер, претпојачало, звук</string>
-    <string name="download_storage_access_prompt">Одобрите приступ складишту за чување преузимања у јавним фасциклама (опционално)</string>
-    <string name="linked_title">Повезани уређаји</string>
-    <string name="play_on_subtitle">Изаберите где се игра</string>
-    <string name="play_on_manage_summary">Преименујте уређаје и изаберите који могу да играју овде</string>
-    <string name="linked_intro">Одржавајте синхронизацију овог уређаја са вашим другим уређајима преко сопственог сервера за синхронизацију SoNara, ВебДАВ фасцикле или ваше Ви-Фи мреже. Све је шифровано на вашим уређајима; ниједан сервер не може да га прочита.</string>
     <string name="linked_join_request">%1$s жели да се придружи</string>
     <string name="linked_join_notification_text">%1$s је затражио да се придружи вашим повезаним уређајима. Отворите Повезани уређаји да бисте прихватили или одбили.</string>
-    <string name="linked_server">Сервер</string>
-    <string name="linked_last_sync">Овај уређај: синхронизован %1$s</string>
     <string name="linked_remove_body">Одмах престаје да прима било шта ново. Оно што већ има остаје на њему.</string>
     <string name="linked_error_declined">Верификациони кодови нису потврђени.</string>
-    <string name="sync_devices_subtitle">Синхронизујте библиотеку, историју и профил преко локалне Ви-Фи мреже</string>
-    <string name="sync_intro">Синхронизујте своју библиотеку, историју, свиђања и подешавања са другим уређајем преко Ви-Фи мреже. Ништа не напушта вашу мрежу.</string>
     <string name="error_bot_wall_network_hint">Покушајте са другом мрежом, као што су мобилни подаци.</string>
     <string name="settings_keywords_wellbeing">време испред екрана, дигитално благостање, сан, време за спавање, пауза, време гледања, употреба</string>
-    <string name="settings_watch_time_week_total">%1$s ове недеље</string>
 </resources>

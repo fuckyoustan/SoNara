@@ -126,8 +126,6 @@
     <string name="player_appearance_artwork_control_colors_subtitle">將掣調色，然後喺封面上面搵條</string>
     <string name="player_appearance_follow_light_theme_title">光中光主題</string>
     <string name="player_appearance_follow_light_theme_subtitle">藝術品背景變亮</string>
-    <string name="player_appearance_sleep_timer_button_title">睡眠計時器掣</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">喺排隊掣旁邊顯示</string>
     <string name="player_appearance_plain_control_colors_title">控制顏色</string>
     <string name="player_appearance_plain_control_colors_monochrome">黑白</string>
     <string name="player_appearance_plain_control_colors_app">應用程式主題</string>
@@ -268,8 +266,6 @@
     <string name="duration">期間</string>
     <string name="copied_to_clipboard">複製咗 %1$s</string>
     <string name="unknown">不明</string>
-    <string name="subscriptions_video_section_title">影片訂閱</string>
-    <string name="subscriptions_music_section_title">音樂訂閱</string>
     <string name="subscriptions_quick_access_title">快速存取</string>
     <string name="subscriptions_music_chip_label">音樂</string>
     <string name="subscriptions_music_badge_cd">音樂訂閱</string>
@@ -396,7 +392,7 @@
     <string name="you">你</string>
     <string name="empty_downloads">仲未有下載</string>
     <string name="downloads_recover_title">搵較早安裝嘅下載內容</string>
-    <string name="downloads_recover_body">SoNara 將下載儲存喺Download/Flow 同Music/Flow 。如果要列出早期安裝儲存喺嗰度嘅檔案，請允許存取影片同音訊。</string>
+    <string name="downloads_recover_body">SoNara 將下載儲存喺Download/SoNara 同Music/SoNara 。如果要列出早期安裝儲存喺嗰度嘅檔案，請允許存取影片同音訊。</string>
     <string name="downloads_recover_allow">允許存取</string>
     <string name="downloads_recover_dismiss">而家唔得</string>
     <plurals name="downloads_recovered_count">
@@ -1091,10 +1087,7 @@
     <string name="sb_category_filler">填充器 / 正切</string>
     <string name="sb_category_preview">預覽/總結</string>
     <string name="sb_category_exclusive_access">獨家存取權</string>
-    <string name="sb_action_skip">跳過</string>
     <string name="sb_action_mute">靜音</string>
-    <string name="sb_action_show_toast">只係通知</string>
-    <string name="sb_action_ignore">忽略</string>
     <string name="sb_submit_dialog_title">提交段</string>
     <string name="sb_submit_start_time">開始時間</string>
     <string name="sb_submit_end_time">結束時間</string>
@@ -1249,7 +1242,6 @@
     <plurals name="every_min_template">
         <item quantity="other">每 %1$d分鐘</item>
     </plurals>
-    <string name="daily_average_label">每日平均值</string>
     <string name="frequency_dialog_title">頻率</string>
     <plurals name="every_minutes_template">
         <item quantity="other">每 %1$d分鐘</item>
@@ -1403,7 +1395,7 @@
     <string name="concurrent_downloads_summary">同時下載幾多個檔案</string>
     <string name="performance_optimization_note">一次過多啲可以快啲，但係會用多啲電量同熱量。</string>
     <string name="location_dialog_subtitle">揀下載咗嘅檔案儲存喺裝置上面嘅位置。</string>
-    <string name="location_downloads_label">Download/Flow</string>
+    <string name="location_downloads_label">Download/SoNara</string>
     <string name="location_internal_app_label">內部應用程式儲存空間</string>
     <string name="location_internal_app_desc">私人到 SoNara 。如果你卸載，就會移除。</string>
     <string name="location_custom_saf_label">瀏覽 …</string>
@@ -1424,11 +1416,8 @@
     <string name="donation_prompt_never">唔好再顯示</string>
     <string name="about_creator">創造者</string>
     <string name="about_website">網站</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">源碼同問題</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">核心提取庫</string>
     <string name="about_license">牌照</string>
     <string name="about_notices">開源通知</string>
     <string name="about_notices_summary">其他項目嘅字列表同代碼</string>
@@ -1588,7 +1577,6 @@
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="status_playing">玩緊</string>
     <string name="label_explicit">明確</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="queue_position_template">%1$d / %2$d</string>
     <string name="chart_position_template"># %1$d</string>
     <string name="status_downloaded">下載咗</string>
@@ -1872,7 +1860,6 @@
     <string name="download_sheet_all_languages">所有語言</string>
     <string name="downloading_template">下載緊 %1$s …</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">授予儲存空間存取權，將下載內容儲存喺公開資料夾（可選）</string>
     <string name="download_status_queued">排隊喇</string>
     <string name="download_status_paused">暫停咗</string>
     <string name="download_status_failed">失敗咗</string>
@@ -1970,9 +1957,7 @@
     <string name="import_master_backup_desc">喺單一主備份檔案還原應用程式資料同引擎設定檔</string>
     <string name="import_master_backup_success">主備份成功還原</string>
     <string name="sync_devices_title">同步裝置</string>
-    <string name="linked_title">連結咗嘅裝置</string>
     <string name="play_on_title">繼續玩</string>
-    <string name="play_on_subtitle">揀佢喺邊度播放</string>
     <string name="play_on_button">喺另一部裝置上面玩</string>
     <string name="play_on_playing_on">玩緊 %1$s</string>
     <string name="play_on_nothing">你啲裝置上面冇嘢播放緊</string>
@@ -1997,12 +1982,10 @@
     <string name="play_on_move_failed">移動唔到播放</string>
     <string name="play_on_not_available">唔可以用</string>
     <string name="play_on_manage">管理連結咗嘅裝置</string>
-    <string name="play_on_manage_summary">重新命名裝置，然後喺呢度揀邊啲可以玩</string>
     <string name="linked_consent_title">喺呢部裝置播放</string>
     <string name="linked_consent_ask">每次都要問</string>
     <string name="linked_consent_allowed">可以嘅</string>
     <string name="linked_consent_declined">唔准</string>
-    <string name="linked_intro">透過你自己嘅 SoNara 同步伺服器、 WebDAV 資料夾或者你嘅 Wi-Fi 網絡，將呢部裝置同你嘅其他裝置保持同步。所有嘢都會喺你嘅裝置上面加密；冇伺服器可以讀取佢。</string>
     <string name="linked_create_title">建立一個群組</string>
     <string name="linked_where_title">你啲裝置應該喺邊度同步？</string>
     <string name="linked_restore_where_title">嗰個群組喺邊？</string>
@@ -2046,8 +2029,6 @@
     <string name="linked_restore">修復</string>
     <string name="linked_back">返回</string>
     <string name="linked_scan_member_code">喺連結咗嘅裝置上面掃描代碼</string>
-    <string name="linked_server">伺服器</string>
-    <string name="linked_last_sync">呢部裝置：同步咗 %1$s</string>
     <string name="linked_last_sync_never">呢部裝置仲未同步</string>
     <string name="linked_sync_now">而家同步</string>
     <string name="linked_syncing">同步緊 …</string>
@@ -2148,7 +2129,6 @@
     <string name="linked_profile_switch_body">只有用緊嘅設定檔先可以開始同步，所以 SoNara 先喺入面重新啟動。然後喺嗰度開同步。</string>
     <string name="linked_profile_switch">切換去同步</string>
     <string name="sync_default_only_title">切換去 %1$s 嚟同步</string>
-    <string name="sync_devices_subtitle">透過本地 Wi-Fi 同步圖書館、記錄同個人檔案</string>
     <string name="sync_notification_title">同步緊裝置</string>
     <string name="sync_notification_text">透過本地 Wi-Fi 轉移你嘅圖書館⋯</string>
     <string name="sync_notification_channel">裝置同步</string>
@@ -2163,7 +2143,6 @@
     <string name="sync_collection_music_profile">音樂品味概況</string>
     <string name="sync_preparing">準備緊 …</string>
     <string name="sync_connecting">連接緊⋯</string>
-    <string name="sync_intro">透過 Wi-Fi 將你嘅媒體庫、記錄、讚好同設定同另一部裝置同步。冇嘢離開你嘅網絡。</string>
     <string name="sync_send_to_device">傳送去裝置</string>
     <string name="sync_receive_from_device">喺裝置接收</string>
     <string name="sync_show_qr_here">喺呢度顯示一個二維碼</string>
@@ -2424,10 +2403,6 @@
     <string name="profiles_footer">個人檔案會將資訊提供、記錄同設定分開。佢哋冇鎖定，所以任何用緊呢部裝置嘅人都可以切換。所有個人檔案都會共用下載、語言、地區同播放器控制項。</string>
     <string name="profiles_in_use">用緊</string>
     <string name="profiles_default_syncs">同你其他裝置同步</string>
-    <string name="profiles_more">%1$s 有更多選擇</string>
-    <string name="profiles_switch">切換</string>
-    <string name="profiles_edit">修改</string>
-    <string name="profiles_rename">重命名</string>
     <string name="profiles_delete">刪除</string>
     <string name="profiles_delete_title">刪除 %1$s ？</string>
     <string name="profiles_delete_body">佢嘅記錄、訂閱、播放清單、筆記同推薦都會喺呢部裝置度移除。下載量留低。呢個係復原唔到嘅。</string>
@@ -3198,7 +3173,6 @@
     <string name="settings_keywords_wellbeing">螢幕時間、數碼健康、睡眠、瞓覺時間、休息時間、觀看時間、使用情況</string>
     <string name="settings_sleep_window_summary">睡眠窗口： %1$s</string>
     <string name="settings_notification_permission_needed">允許通知嚟獲得提醒</string>
-    <string name="settings_watch_time_week_total">呢個星期 %1$s</string>
     <string name="settings_section_this_device">呢部裝置</string>
     <string name="settings_section_report">報告</string>
     <string name="settings_diagnostics_model">模型</string>
@@ -3698,8 +3672,6 @@
     </plurals>
     <string name="scrobbling_import_none">冇新藝人要加</string>
     <string name="scrobbling_import_failed">讀唔到你啲頂級藝人</string>
-    <string name="music_home_lastfm_discover">用 Last.fm 發掘</string>
-    <string name="music_home_lastfm_discover_subtitle">由 Last.fm 聽眾喺你嘅重複播放中挑選</string>
     <string name="keyboard_shortcuts_player">玩家</string>
     <string name="keyboard_shortcut_play_pause">播放或者暫停</string>
     <string name="keyboard_shortcut_seek_back">返回</string>

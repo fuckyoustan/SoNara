@@ -86,8 +86,6 @@
     <string name="cd_delete_download">Apagar %1$s</string>
     <string name="save_to">Guardar em...</string>
     <string name="watch_later">Assistir mais tarde</string>
-    <string name="playlist_private">Privado</string>
-    <string name="playlist_public">Público</string>
     <string name="create_new_playlist">Criar Playlist</string>
     <string name="playlist_name">Nome</string>
     <string name="playlist_description_optional">Descrição (opcional)</string>
@@ -173,11 +171,8 @@
     <string name="date_this_month">Este mês</string>
     <string name="date_this_year">Este ano</string>
     <string name="duration_any">Qualquer duração</string>
-    <string name="duration_under_4">Menos que 4 minutos</string>
-    <string name="duration_4_20">4-20 minutos</string>
     <string name="duration_over_20">Mais que 20 minutos</string>
     <string name="sort_relevance">Relevância</string>
-    <string name="sort_upload_date">Data de upload</string>
     <string name="sort_view_count">Contagem de visualizações</string>
     <string name="channel_banner">Banner do canal</string>
     <string name="channel_avatar">Avatar do canal</string>
@@ -261,7 +256,6 @@
     <string name="refresh_lyrics">Atualizar letras</string>
     <string name="playing">Reproduzindo</string>
     <string name="content_settings_share_without_text_title">Compartilhar links sem texto</string>
-    <string name="top_bar_clear_search">Limpar pesquisa</string>
     <plurals name="subscriptions_refresh_progress_template">
         <item quantity="one">Atualizando %1$d de %2$d canal</item>
         <item quantity="many">Atualizando %1$d de %2$d canais</item>
@@ -357,12 +351,10 @@
         <item quantity="other">Ver %1$d respostas</item>
     </plurals>
     <string name="load_more_replies">Ver mais respostas</string>
-    <string name="tap_to_close">Toque para fechar</string>
     <string name="nav_shorts">Shorts</string>
     <string name="desc_see_more">Ver mais</string>
     <string name="desc_see_less">Ver menos</string>
     <string name="title_copied">Título copiado</string>
-    <string name="in_this_video">Neste vídeo</string>
     <string name="sb_skip_segment">Pular %1$s</string>
     <string name="playback_header">Reprodução</string>
     <string name="radio_source_template">Rádio • %1$s</string>
@@ -380,7 +372,6 @@
     <string name="you">Você</string>
     <string name="play_all">Reproduzir tudo</string>
     <string name="search_voice_prompt">Fale para pesquisar…</string>
-    <string name="shared_video">Vídeo Compartilhado</string>
     <string name="search_failed">Pesquisa falhou</string>
     <string name="load_failed">Carregamento falhou</string>
     <string name="import_success_count">Importado: %1$d %2$s</string>
@@ -454,8 +445,6 @@
     <string name="player_appearance_artwork_control_colors_subtitle">Pinte os botões e a barra de pesquisa da capa</string>
     <string name="player_appearance_follow_light_theme_title">Tema claro em claro</string>
     <string name="player_appearance_follow_light_theme_subtitle">Os fundos das obras de arte acendem a luz</string>
-    <string name="player_appearance_sleep_timer_button_title">Botão do temporizador</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">Mostre-o ao lado do botão da fila</string>
     <string name="player_appearance_plain_control_colors_title">Controlar cores</string>
     <string name="player_appearance_plain_control_colors_monochrome">Preto e branco</string>
     <string name="player_appearance_plain_control_colors_app">Tema da aplicação</string>
@@ -474,8 +463,6 @@
     <string name="description_premiered">Estreou</string>
     <string name="description_streamed">Transmitido</string>
     <string name="live_in_prefix">Ao vivo %1$s</string>
-    <string name="subscriptions_video_section_title">Assinaturas de vídeo</string>
-    <string name="subscriptions_music_section_title">Assinaturas de música</string>
     <string name="subscriptions_music_badge_cd">Assinatura de música</string>
     <string name="no_subscriptions_found">Nenhuma assinatura encontrada</string>
     <string name="filter_timed">Cronometrado</string>
@@ -538,7 +525,7 @@
     <string name="metadata_separator">·</string>
     <string name="list_separator_dot">" \" · \" "</string>
     <string name="downloads_recover_title">Encontre os downloads de uma instalação anterior</string>
-    <string name="downloads_recover_body">SoNara guarda os downloads em Download/Flow e Music/Flow. Para listar os ficheiros de uma instalação anterior guardada aí, permita o acesso a vídeos e áudio.</string>
+    <string name="downloads_recover_body">SoNara guarda os downloads em Download/SoNara e Music/SoNara. Para listar os ficheiros de uma instalação anterior guardada aí, permita o acesso a vídeos e áudio.</string>
     <string name="downloads_recover_allow">Permitir o acesso</string>
     <string name="downloads_recover_dismiss">Agora não</string>
     <plurals name="downloads_recovered_count">
@@ -1150,10 +1137,7 @@
     <string name="sb_category_filler">Preenchimento / Tangente</string>
     <string name="sb_category_preview">Visualização/Recapitulação</string>
     <string name="sb_category_exclusive_access">Acesso Exclusivo</string>
-    <string name="sb_action_skip">Ignorar</string>
     <string name="sb_action_mute">Mudo</string>
-    <string name="sb_action_show_toast">Notificar apenas</string>
-    <string name="sb_action_ignore">Ignorar</string>
     <string name="sb_submit_dialog_title">Enviar segmento</string>
     <string name="sb_submit_start_time">Hora de início</string>
     <string name="sb_submit_end_time">Hora de término</string>
@@ -1314,7 +1298,6 @@
         <item quantity="many">A cada %1$d minutos</item>
         <item quantity="other">A cada %1$d minutos</item>
     </plurals>
-    <string name="daily_average_label">Média Diária</string>
     <string name="frequency_dialog_title">Frequência</string>
     <plurals name="every_minutes_template">
         <item quantity="one">A cada %1$d minuto</item>
@@ -1492,7 +1475,7 @@
     <string name="concurrent_downloads_summary">Quantos ficheiros são descarregados ao mesmo tempo</string>
     <string name="performance_optimization_note">Mais do que uma vez pode ser mais rápido, mas consome mais bateria e calor.</string>
     <string name="location_dialog_subtitle">Escolha onde os ficheiros descarregados serão guardados no seu dispositivo.</string>
-    <string name="location_downloads_label">Downloads/Flow</string>
+    <string name="location_downloads_label">Downloads/SoNara</string>
     <string name="location_internal_app_label">Armazenamento interno de aplicações</string>
     <string name="location_internal_app_desc">Privado para SoNara. Removido se desinstalar.</string>
     <string name="location_custom_saf_label">Navegar…</string>
@@ -1513,11 +1496,8 @@
     <string name="donation_prompt_never">Não mostre novamente</string>
     <string name="about_creator">Criador</string>
     <string name="about_website">Site</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Código-fonte e problemas</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">Biblioteca de extração principal</string>
     <string name="about_license">Licença</string>
     <string name="about_notices">Avisos de código aberto</string>
     <string name="about_notices_summary">Listas de palavras e códigos de outros projetos</string>
@@ -1693,7 +1673,6 @@
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="status_playing">Brincar</string>
     <string name="label_explicit">Explícito</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="queue_position_template">%1$d / %2$d</string>
     <string name="chart_position_template">#%1$d</string>
     <string name="status_downloaded">Baixado</string>
@@ -1978,7 +1957,6 @@
     <string name="download_sheet_all_languages">Todos os idiomas</string>
     <string name="downloading_template">A descarregar %1$s...</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">Conceda acesso de armazenamento para guardar downloads em pastas públicas (opcional)</string>
     <string name="download_status_queued">Na fila</string>
     <string name="download_status_paused">Pausado</string>
     <string name="download_status_failed">Falhou</string>
@@ -2078,9 +2056,7 @@
     <string name="import_master_backup_desc">Restaure os dados da aplicação e o perfil do motor a partir de um único ficheiro mestre de cópia de segurança</string>
     <string name="import_master_backup_success">Backup mestre restaurado com sucesso</string>
     <string name="sync_devices_title">Sincronizar dispositivos</string>
-    <string name="linked_title">Dispositivos vinculados</string>
     <string name="play_on_title">Continue a jogar</string>
-    <string name="play_on_subtitle">Escolha onde jogar</string>
     <string name="play_on_button">Jogue noutro dispositivo</string>
     <string name="play_on_playing_on">A jogar em %1$s</string>
     <string name="play_on_nothing">Nada está a ser reproduzido nos seus dispositivos</string>
@@ -2105,12 +2081,10 @@
     <string name="play_on_move_failed">Não foi possível mover a reprodução</string>
     <string name="play_on_not_available">Não disponível</string>
     <string name="play_on_manage">Gerir dispositivos vinculados</string>
-    <string name="play_on_manage_summary">Renomeie os dispositivos e escolha quais podem ser reproduzidos aqui</string>
     <string name="linked_consent_title">A reprodução deste dispositivo</string>
     <string name="linked_consent_ask">Pergunte sempre</string>
     <string name="linked_consent_allowed">Permitido</string>
     <string name="linked_consent_declined">Não permitido</string>
-    <string name="linked_intro">Mantenha este dispositivo sincronizado com os seus outros dispositivos através do seu próprio servidor de sincronização SoNara, de uma pasta WebDAV ou da sua rede Wi-Fi. Tudo é encriptado nos seus dispositivos; nenhum servidor o pode ler.</string>
     <string name="linked_create_title">Crie um grupo</string>
     <string name="linked_where_title">Onde devem os seus dispositivos ser sincronizados?</string>
     <string name="linked_restore_where_title">Onde está o grupo?</string>
@@ -2154,8 +2128,6 @@
     <string name="linked_restore">Restaurar</string>
     <string name="linked_back">Costas</string>
     <string name="linked_scan_member_code">Digitalize o código num dispositivo vinculado</string>
-    <string name="linked_server">Servidor</string>
-    <string name="linked_last_sync">Este dispositivo: sincronizado %1$s</string>
     <string name="linked_last_sync_never">Este dispositivo ainda não foi sincronizado</string>
     <string name="linked_sync_now">Sincronize agora</string>
     <string name="linked_syncing">Sincronizando…</string>
@@ -2258,7 +2230,6 @@
     <string name="linked_profile_switch_body">Apenas o perfil em utilização pode iniciar a sincronização, pelo que SoNara é reiniciado nele primeiro. Em seguida, ative a sincronização aí.</string>
     <string name="linked_profile_switch">Mudar para sincronizar</string>
     <string name="sync_default_only_title">Mude para %1$s para sincronizar</string>
-    <string name="sync_devices_subtitle">Sincronizar biblioteca, histórico e perfil por Wi-Fi local</string>
     <string name="sync_notification_title">Sincronizando dispositivos</string>
     <string name="sync_notification_text">Transferir a sua biblioteca por Wi-Fi local…</string>
     <string name="sync_notification_channel">Sincronização de dispositivos</string>
@@ -2273,7 +2244,6 @@
     <string name="sync_collection_music_profile">Perfil de gosto musical</string>
     <string name="sync_preparing">Preparando…</string>
     <string name="sync_connecting">Conectando…</string>
-    <string name="sync_intro">Sincronize a sua biblioteca, histórico, gostos e definições com outro dispositivo por Wi-Fi. Nada sai da sua rede.</string>
     <string name="sync_send_to_device">Enviar para um dispositivo</string>
     <string name="sync_receive_from_device">Receber de um dispositivo</string>
     <string name="sync_show_qr_here">Mostre aqui um código QR</string>
@@ -2536,10 +2506,6 @@
     <string name="profiles_footer">Os perfis mantêm os feeds, o histórico e as definições separados. Não estão bloqueados, pelo que qualquer pessoa que utilize este dispositivo pode trocá-los. Os downloads, o idioma, a região e os controlos do leitor são partilhados por todos os perfis.</string>
     <string name="profiles_in_use">Em uso</string>
     <string name="profiles_default_syncs">Sincroniza com os seus outros dispositivos</string>
-    <string name="profiles_more">Mais opções para %1$s</string>
-    <string name="profiles_switch">Interruptor</string>
-    <string name="profiles_edit">Editar</string>
-    <string name="profiles_rename">Renomear</string>
     <string name="profiles_delete">Eliminar</string>
     <string name="profiles_delete_title">Apagar %1$s?</string>
     <string name="profiles_delete_body">O seu histórico, subscrições, playlists, notas e recomendações são removidos deste dispositivo. Os downloads mantêm-se. Isso não pode ser desfeito.</string>
@@ -3349,7 +3315,6 @@
     <string name="settings_keywords_wellbeing">tempo de utilização, bem-estar digital, sono, hora de dormir, intervalo, tempo de visualização, utilização</string>
     <string name="settings_sleep_window_summary">Janela de suspensão: %1$s</string>
     <string name="settings_notification_permission_needed">Permitir notificações para receber lembretes</string>
-    <string name="settings_watch_time_week_total">%1$s esta semana</string>
     <string name="settings_section_this_device">Este dispositivo</string>
     <string name="settings_section_report">Relatório</string>
     <string name="settings_diagnostics_model">Modelo</string>
@@ -3891,8 +3856,6 @@
     </plurals>
     <string name="scrobbling_import_none">Sem novo artista para adicionar</string>
     <string name="scrobbling_import_failed">Não foi possível ler os seus principais artistas</string>
-    <string name="music_home_lastfm_discover">Descubra com o Last.fm</string>
-    <string name="music_home_lastfm_discover_subtitle">Escolhido pelos ouvintes da Last.fm na sua repetição</string>
     <string name="keyboard_shortcuts_player">Jogador</string>
     <string name="keyboard_shortcut_play_pause">Reproduzir ou pausar</string>
     <string name="keyboard_shortcut_seek_back">Costas</string>

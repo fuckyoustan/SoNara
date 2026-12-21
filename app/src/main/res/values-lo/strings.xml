@@ -114,8 +114,6 @@
     <string name="player_appearance_artwork_control_colors_subtitle">ທາສີໃສ່ປຸ່ມຕ່າງໆ ແລະຊອກຫາແຖບຈາກຝາປິດ</string>
     <string name="player_appearance_follow_light_theme_title">ແສງສະຫວ່າງໃນຫົວຂໍ້ແສງສະຫວ່າງ</string>
     <string name="player_appearance_follow_light_theme_subtitle">ພື້ນຫຼັງງານສິລະປະປ່ຽນເປັນແສງສະຫວ່າງ</string>
-    <string name="player_appearance_sleep_timer_button_title">ປຸ່ມຕັ້ງເວລານອນ</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">ສະແດງມັນຖັດຈາກປຸ່ມຄິວ</string>
     <string name="player_appearance_plain_control_colors_title">ຄວບຄຸມສີ</string>
     <string name="player_appearance_plain_control_colors_monochrome">ສີດໍາແລະສີຂາວ</string>
     <string name="player_appearance_plain_control_colors_app">ຫົວຂໍ້ແອັບ</string>
@@ -253,8 +251,6 @@
     <string name="duration">ໄລຍະເວລາ</string>
     <string name="copied_to_clipboard">ສຳເນົາ %1$s</string>
     <string name="unknown">ບໍ່ຮູ້ຈັກ</string>
-    <string name="subscriptions_video_section_title">ການສະໝັກຮັບຊົມວິດີໂອ</string>
-    <string name="subscriptions_music_section_title">ການສະໝັກຮັບຊົມເພງ</string>
     <string name="subscriptions_quick_access_title">ເຂົ້າເຖິງດ່ວນ</string>
     <string name="subscriptions_music_chip_label">ດົນຕີ</string>
     <string name="subscriptions_music_badge_cd">ການສະໝັກຮັບຊົມເພງ</string>
@@ -369,7 +365,7 @@
     <string name="you">ເຈົ້າ</string>
     <string name="empty_downloads">ບໍ່ມີການດາວໂຫຼດເທື່ອ</string>
     <string name="downloads_recover_title">ຊອກຫາການດາວໂຫຼດຈາກການຕິດຕັ້ງກ່ອນໜ້ານີ້</string>
-    <string name="downloads_recover_body">SoNara ບັນທຶກການດາວໂຫຼດໃນDownload/Flow ແລະMusic/Flow. ເພື່ອລາຍຊື່ໄຟລ໌ທີ່ຕິດຕັ້ງໄວ້ກ່ອນໜ້ານັ້ນ, ອະນຸຍາດໃຫ້ເຂົ້າເຖິງວິດີໂອ ແລະສຽງ.</string>
+    <string name="downloads_recover_body">SoNara ບັນທຶກການດາວໂຫຼດໃນDownload/SoNara ແລະMusic/SoNara. ເພື່ອລາຍຊື່ໄຟລ໌ທີ່ຕິດຕັ້ງໄວ້ກ່ອນໜ້ານັ້ນ, ອະນຸຍາດໃຫ້ເຂົ້າເຖິງວິດີໂອ ແລະສຽງ.</string>
     <string name="downloads_recover_allow">ອະນຸຍາດໃຫ້ເຂົ້າເຖິງ</string>
     <string name="downloads_recover_dismiss">ບໍ່ແມ່ນດຽວນີ້</string>
     <string name="downloads_recovered_none">ບໍ່ພົບການດາວໂຫຼດຈາກການຕິດຕັ້ງກ່ອນໜ້ານີ້</string>
@@ -1037,10 +1033,7 @@
     <string name="sb_category_filler">Filler / Tangent</string>
     <string name="sb_category_preview">ເບິ່ງຕົວຢ່າງ / Recap</string>
     <string name="sb_category_exclusive_access">ການເຂົ້າເຖິງສະເພາະ</string>
-    <string name="sb_action_skip">ຂ້າມ</string>
     <string name="sb_action_mute">ປິດສຽງ</string>
-    <string name="sb_action_show_toast">ແຈ້ງເຕືອນເທົ່ານັ້ນ</string>
-    <string name="sb_action_ignore">ບໍ່ສົນໃຈ</string>
     <string name="sb_submit_dialog_title">ສົ່ງພາກສ່ວນ</string>
     <string name="sb_submit_start_time">ເວລາເລີ່ມຕົ້ນ</string>
     <string name="sb_submit_end_time">ເວລາສິ້ນສຸດ</string>
@@ -1186,7 +1179,6 @@
     <string name="tools_to_manage_time">ເຄື່ອງມືໃນການຄຸ້ມຄອງເວລາຂອງທ່ານ</string>
     <string name="bedtime_notification_note">ການແຈ້ງເຕືອນຈະຖືກສົ່ງໃນເວລາເລີ່ມຕົ້ນ.</string>
     <string name="reminder_frequency">ຄວາມຖີ່ຂອງການແຈ້ງເຕືອນ</string>
-    <string name="daily_average_label">ສະເລ່ຍປະຈໍາວັນ</string>
     <string name="frequency_dialog_title">ຄວາມຖີ່</string>
     <string name="no_watch_data">ບໍ່ມີຂໍ້ມູນໂມງເທື່ອ</string>
     <string name="bedtime_reminder_title">ເຕືອນເວລານອນ</string>
@@ -1307,7 +1299,7 @@
     <string name="concurrent_downloads_summary">ດາວໂຫລດໄຟລ໌ຫຼາຍປານໃດໃນເວລາດຽວກັນ</string>
     <string name="performance_optimization_note">ຫຼາຍຂຶ້ນໃນຄັ້ງດຽວສາມາດໄວຂຶ້ນໄດ້ ແຕ່ໃຊ້ແບັດເຕີຣີ ແລະຄວາມຮ້ອນຫຼາຍຂຶ້ນ.</string>
     <string name="location_dialog_subtitle">ເລືອກບ່ອນທີ່ໄຟລ໌ທີ່ດາວໂຫລດຖືກບັນທຶກໄວ້ໃນອຸປະກອນຂອງທ່ານ.</string>
-    <string name="location_downloads_label">ດາວໂຫຼດ / Flow</string>
+    <string name="location_downloads_label">ດາວໂຫຼດ / SoNara</string>
     <string name="location_internal_app_label">ບ່ອນຈັດເກັບຂໍ້ມູນແອັບພາຍໃນ</string>
     <string name="location_internal_app_desc">ສ່ວນຕົວກັບ SoNara. ເອົາອອກຖ້າທ່ານຖອນການຕິດຕັ້ງ.</string>
     <string name="location_custom_saf_label">ຊອກຫາ…</string>
@@ -1328,11 +1320,8 @@
     <string name="donation_prompt_never">ຢ່າສະແດງອີກ</string>
     <string name="about_creator">ຜູ້ສ້າງ</string>
     <string name="about_website">ເວັບໄຊທ໌</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">ລະຫັດແຫຼ່ງ &amp; ບັນຫາ</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">ຫໍສະຫມຸດສະກັດຫຼັກ</string>
     <string name="about_license">ໃບອະນຸຍາດ</string>
     <string name="about_notices">ປະກາດແຫຼ່ງເປີດ</string>
     <string name="about_notices_summary">ລາຍຊື່ຄໍາແລະລະຫັດຈາກໂຄງການອື່ນໆ</string>
@@ -1471,7 +1460,6 @@
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="status_playing">ຫຼີ້ນ</string>
     <string name="label_explicit">ຈະແຈ້ງ</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="queue_position_template">%1$d / %2$d</string>
     <string name="chart_position_template">#%1$d</string>
     <string name="status_downloaded">ດາວໂຫຼດແລ້ວ</string>
@@ -1752,7 +1740,6 @@
     <string name="download_sheet_all_languages">ພາສາທັງໝົດ</string>
     <string name="downloading_template">ກຳລັງດາວໂຫຼດ %1$s...</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">ໃຫ້ການເຂົ້າເຖິງບ່ອນຈັດເກັບຂໍ້ມູນເພື່ອບັນທຶກການດາວໂຫຼດຢູ່ໃນໂຟນເດີສາທາລະນະ (ທາງເລືອກ)</string>
     <string name="download_status_queued">ຄິວ</string>
     <string name="download_status_paused">ຢຸດຊົ່ວຄາວ</string>
     <string name="download_status_failed">ລົ້ມເຫລວ</string>
@@ -1847,9 +1834,7 @@
     <string name="import_master_backup_desc">ກູ້ຄືນທັງຂໍ້ມູນແອັບ ແລະ ໂປຣໄຟລ໌ເຄື່ອງຈັກຈາກໄຟລ໌ສຳຮອງຕົ້ນສະບັບອັນດຽວ</string>
     <string name="import_master_backup_success">ກູ້ຂໍ້ມູນຕົ້ນສະບັບຄືນມາສຳເລັດແລ້ວ</string>
     <string name="sync_devices_title">Sync ອຸປະກອນ</string>
-    <string name="linked_title">ອຸປະກອນທີ່ເຊື່ອມຕໍ່</string>
     <string name="play_on_title">ຫຼິ້ນສຸດ</string>
-    <string name="play_on_subtitle">ເລືອກບ່ອນທີ່ມັນຫຼິ້ນ</string>
     <string name="play_on_button">ຫຼິ້ນຢູ່ໃນອຸປະກອນອື່ນ</string>
     <string name="play_on_playing_on">ກຳລັງຫຼິ້ນຢູ່ %1$s</string>
     <string name="play_on_nothing">ບໍ່ມີຫຍັງກຳລັງຫຼິ້ນຢູ່ໃນອຸປະກອນຂອງທ່ານ</string>
@@ -1874,12 +1859,10 @@
     <string name="play_on_move_failed">ບໍ່ສາມາດຍ້າຍການຫຼິ້ນຄືນໄດ້</string>
     <string name="play_on_not_available">ບໍ່ມີໃຫ້</string>
     <string name="play_on_manage">ຈັດການອຸປະກອນທີ່ເຊື່ອມຕໍ່</string>
-    <string name="play_on_manage_summary">ປ່ຽນຊື່ອຸປະກອນ ແລະເລືອກທີ່ສາມາດຫຼິ້ນໄດ້ທີ່ນີ້</string>
     <string name="linked_consent_title">ການຫຼິ້ນຄືນຈາກອຸປະກອນນີ້</string>
     <string name="linked_consent_ask">ຖາມແຕ່ລະຄັ້ງ</string>
     <string name="linked_consent_allowed">ອະນຸຍາດ</string>
     <string name="linked_consent_declined">ບໍ່ອະນຸຍາດ</string>
-    <string name="linked_intro">ຮັກສາອຸປະກອນນີ້ໃຫ້ຢູ່ໃນການຊິງຄ໌ກັບອຸປະກອນອື່ນຂອງທ່ານຜ່ານເຊີບເວີການຊິງຄ໌ SoNara ຂອງທ່ານເອງ, ໂຟນເດີ WebDAV, ຫຼືເຄືອຂ່າຍ Wi-Fi ຂອງທ່ານ. ທຸກສິ່ງທຸກຢ່າງຖືກເຂົ້າລະຫັດຢູ່ໃນອຸປະກອນຂອງທ່ານ; ບໍ່ມີເຄື່ອງແມ່ຂ່າຍໃດສາມາດອ່ານມັນໄດ້.</string>
     <string name="linked_create_title">ສ້າງກຸ່ມ</string>
     <string name="linked_where_title">ອຸປະກອນຂອງທ່ານຄວນຊິ້ງຢູ່ໃສ?</string>
     <string name="linked_restore_where_title">ກຸ່ມຢູ່ໃສ?</string>
@@ -1923,8 +1906,6 @@
     <string name="linked_restore">ຟື້ນຟູ</string>
     <string name="linked_back">ກັບຄືນໄປບ່ອນ</string>
     <string name="linked_scan_member_code">ສະແກນລະຫັດໃນອຸປະກອນທີ່ເຊື່ອມຕໍ່</string>
-    <string name="linked_server">ເຊີບເວີ</string>
-    <string name="linked_last_sync">ອຸປະກອນນີ້: ຊິງຄ໌ %1$s</string>
     <string name="linked_last_sync_never">ອຸປະກອນນີ້ຍັງບໍ່ໄດ້ຊິ້ງເທື່ອ</string>
     <string name="linked_sync_now">ຊິ້ງຂໍ້ມູນດຽວນີ້</string>
     <string name="linked_syncing">ກຳລັງຊິ້ງຂໍ້ມູນ…</string>
@@ -2022,7 +2003,6 @@
     <string name="linked_profile_switch_body">ມີພຽງໂປຣໄຟລ໌ທີ່ນຳໃຊ້ຢູ່ສາມາດເລີ່ມການຊິງຄ໌ໄດ້, ສະນັ້ນ SoNara ຣີສະຕາດໃນມັນກ່ອນ. ຈາກນັ້ນເປີດການຊິງຄ໌ຢູ່ທີ່ນັ້ນ.</string>
     <string name="linked_profile_switch">ສະຫຼັບໄປຊິ້ງ</string>
     <string name="sync_default_only_title">ປ່ຽນເປັນ %1$s ເພື່ອຊິງຄ໌</string>
-    <string name="sync_devices_subtitle">Sync ຫ້ອງສະໝຸດ, ປະຫວັດ ແລະໂປຣໄຟລ໌ຜ່ານ Wi-Fi ທ້ອງຖິ່ນ</string>
     <string name="sync_notification_title">ການຊິງຄ໌ອຸປະກອນ</string>
     <string name="sync_notification_text">ກຳລັງໂອນຍ້າຍຫ້ອງສະໝຸດຂອງທ່ານຜ່ານ Wi-Fi ທ້ອງຖິ່ນ…</string>
     <string name="sync_notification_channel">ຊິ້ງຂໍ້ມູນອຸປະກອນ</string>
@@ -2037,7 +2017,6 @@
     <string name="sync_collection_music_profile">ໂປຣໄຟລ໌ລົດຊາດດົນຕີ</string>
     <string name="sync_preparing">ກຳລັງກະກຽມ…</string>
     <string name="sync_connecting">ກຳລັງເຊື່ອມຕໍ່…</string>
-    <string name="sync_intro">ຊິ້ງຂໍ້ມູນຫ້ອງສະໝຸດ, ປະຫວັດ, ຄວາມມັກ ແລະການຕັ້ງຄ່າຂອງທ່ານກັບອຸປະກອນອື່ນຜ່ານ Wi-Fi. ບໍ່ມີຫຍັງອອກຈາກເຄືອຂ່າຍຂອງເຈົ້າ.</string>
     <string name="sync_send_to_device">ສົ່ງໄປຫາອຸປະກອນ</string>
     <string name="sync_receive_from_device">ຮັບຈາກອຸປະກອນ</string>
     <string name="sync_show_qr_here">ສະແດງລະຫັດ QR ທີ່ນີ້</string>
@@ -2292,10 +2271,6 @@
     <string name="profiles_footer">ໂປຣໄຟລ໌ຮັກສາຟີດ, ປະຫວັດ ແລະການຕັ້ງຄ່າຕ່າງກັນ. ພວກມັນບໍ່ໄດ້ຖືກລັອກ, ດັ່ງນັ້ນທຸກຄົນທີ່ໃຊ້ອຸປະກອນນີ້ສາມາດປ່ຽນໄດ້. ການດາວໂຫຼດ, ພາສາ, ພາກພື້ນ ແລະການຄວບຄຸມຜູ້ນແມ່ນແບ່ງປັນໂດຍໂປຣໄຟລ໌ທັງໝົດ.</string>
     <string name="profiles_in_use">ໃຊ້ຢູ່</string>
     <string name="profiles_default_syncs">Syncs ກັບອຸປະກອນອື່ນຂອງທ່ານ</string>
-    <string name="profiles_more">ຕົວເລືອກເພີ່ມເຕີມສຳລັບ %1$s</string>
-    <string name="profiles_switch">ສະຫຼັບ</string>
-    <string name="profiles_edit">ແກ້ໄຂ</string>
-    <string name="profiles_rename">ປ່ຽນຊື່</string>
     <string name="profiles_delete">ລຶບ</string>
     <string name="profiles_delete_title">ລຶບ %1$s ບໍ?</string>
     <string name="profiles_delete_body">ປະຫວັດ, ການສະໝັກຮັບຊົມ, ລາຍການຫຼິ້ນ, ບັນທຶກ ແລະ ການແນະນຳຂອງມັນຖືກລຶບອອກຈາກອຸປະກອນນີ້. ການດາວໂຫຼດຢູ່. ອັນນີ້ບໍ່ສາມາດຍົກເລີກໄດ້.</string>
@@ -3021,7 +2996,6 @@
     <string name="settings_keywords_wellbeing">ເວລາໜ້າຈໍ, ສະຫວັດດີການດີຈີຕອນ, ການນອນ, ເວລານອນ, ເວລາພັກຜ່ອນ, ເວລາເບິ່ງ, ການນໍາໃຊ້</string>
     <string name="settings_sleep_window_summary">ໜ້າຈໍນອນ: %1$s</string>
     <string name="settings_notification_permission_needed">ອະນຸຍາດໃຫ້ການແຈ້ງເຕືອນເພື່ອຮັບການແຈ້ງເຕືອນ</string>
-    <string name="settings_watch_time_week_total">%1$s ໃນອາທິດນີ້</string>
     <string name="settings_section_this_device">ອຸປະກອນນີ້</string>
     <string name="settings_section_report">ລາຍງານ</string>
     <string name="settings_diagnostics_model">ຕົວແບບ</string>
@@ -3467,8 +3441,6 @@
     <string name="scrobbling_import_later">ບໍ່ແມ່ນດຽວນີ້</string>
     <string name="scrobbling_import_none">ບໍ່ມີສິນລະປິນໃຫມ່ທີ່ຈະເພີ່ມ</string>
     <string name="scrobbling_import_failed">ບໍ່ສາມາດອ່ານສິນລະປິນຍອດນິຍົມຂອງທ່ານໄດ້</string>
-    <string name="music_home_lastfm_discover">ຄົ້ນພົບກັບ Last.fm</string>
-    <string name="music_home_lastfm_discover_subtitle">ເລືອກໂດຍຜູ້ຟັງ Last.fm ຈາກການເຮັດຊ້ຳຂອງທ່ານ</string>
     <string name="keyboard_shortcuts_player">ຜູ້ນ</string>
     <string name="keyboard_shortcut_play_pause">ຫຼິ້ນ ຫຼືຢຸດຊົ່ວຄາວ</string>
     <string name="keyboard_shortcut_seek_back">ກັບຄືນໄປບ່ອນ</string>

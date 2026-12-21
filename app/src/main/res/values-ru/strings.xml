@@ -101,8 +101,6 @@
     <string name="cd_delete_download">Удалить %1$s</string>
     <string name="save_to">Сохранить в...</string>
     <string name="watch_later">Смотреть позже</string>
-    <string name="playlist_private">Ограниченный доступ</string>
-    <string name="playlist_public">Публичный</string>
     <string name="create_new_playlist">Создать новый плейлист</string>
     <string name="playlist_name">Название</string>
     <string name="playlist_description_optional">Описание (опционально)</string>
@@ -200,13 +198,9 @@
     <string name="date_this_month">В этом месяце</string>
     <string name="date_this_year">В этом году</string>
     <string name="duration_any">Любая длительность</string>
-    <string name="duration_under_4">Менее 4 мин</string>
-    <string name="duration_4_20">4–20 мин</string>
     <string name="duration_over_20">Более 20 мин</string>
     <string name="sort_relevance">По релевантности</string>
-    <string name="sort_upload_date">По дате загрузки</string>
     <string name="sort_view_count">По числу просмотров</string>
-    <string name="sort_rating">По рейтингу</string>
     <string name="channel_banner">Баннер канала</string>
     <string name="channel_avatar">Аватар канала</string>
     <string name="subscribe">Подписаться</string>
@@ -280,8 +274,6 @@
     <string name="player_appearance_style_title">Стиль прогресс-бара музыки</string>
     <string name="player_appearance_style_subtitle">Выберите визуальный стиль полосы прокрутки</string>
     <string name="style_default">Динамический</string>
-    <string name="style_metrolist">Толстый</string>
-    <string name="style_metrolist_slim">По умолчанию</string>
     <string name="style_squiggly">Волнистый</string>
     <string name="style_slim">Ультратонкий</string>
     <string name="player_appearance_gestures_header">Жесты</string>
@@ -351,9 +343,6 @@
     <string name="categories_title">Категории</string>
     <string name="categories_switch_to_grid">Переключить на сетку</string>
     <string name="categories_switch_to_list">Переключить на список</string>
-    <string name="category_all">Все</string>
-    <string name="category_trending">В тренде</string>
-    <string name="category_movies">Фильмы</string>
     <string name="category_live">Трансляции</string>
     <string name="settings_continue_watching_title">Полка «Продолжить просмотр»</string>
     <string name="settings_continue_watching_subtitle">Показывать полку с недосмотренными видео на главном экране.</string>
@@ -367,8 +356,6 @@
     <string name="player_settings_autoplay_subtitle">Воспроизвести предложенное видео, когда ничего не стоит в очереди</string>
     <string name="player_settings_skip_silence">Пропускать тишину</string>
     <string name="player_settings_skip_silence_subtitle">Пропускать части без звука</string>
-    <string name="player_settings_stable_voice">Стабильный голос</string>
-    <string name="player_settings_stable_voice_subtitle">Нормализовать громкость звука для стабильного воспроизведения</string>
     <string name="loop_video">Зациклить видео</string>
     <string name="player_settings_sponsorblock">SponsorBlock</string>
     <string name="player_settings_sponsorblock_subtitle">Пропускать спонсорские сегменты</string>
@@ -396,10 +383,7 @@
     <string name="sb_category_filler">Филлер / Лишнее</string>
     <string name="sb_category_preview">Превью / Повтор</string>
     <string name="sb_category_exclusive_access">Эксклюзивный доступ</string>
-    <string name="sb_action_skip">Пропустить</string>
     <string name="sb_action_mute">Выключить звук</string>
-    <string name="sb_action_show_toast">Только уведомить</string>
-    <string name="sb_action_ignore">Игнорировать</string>
     <string name="sb_submit_dialog_title">Отправить сегмент</string>
     <string name="sb_submit_start_time">Начало</string>
     <string name="sb_submit_end_time">Конец</string>
@@ -424,7 +408,6 @@
     <string name="player_settings_audio_original">Оригинал (родной)</string>
     <string name="player_settings_audio_original_desc">Использовать родную аудиодорожку видео</string>
     <string name="player_settings_double_tap_seek">Время перемотки двойным нажатием</string>
-    <string name="player_settings_double_tap_seek_subtitle_template">%d сек при двойном нажатии</string>
     <string name="player_settings_double_tap_seek_dialog_title">Время перемотки</string>
     <string name="player_settings_double_tap_seek_dialog_body">Насколько далеко прыгает двойное нажатие в любую сторону.</string>
     <string name="video_quality_title">Качество видео</string>
@@ -454,7 +437,6 @@
     <string name="back">Назад</string>
     <string name="btn_close">Закрыть</string>
     <string name="error_short_load">Произошла ошибка</string>
-    <string name="share_short_template">Посмотрите этот Short: https://youtu.be/%1$s</string>
     <string name="cd_liked">Нравится</string>
     <string name="player_settings_remember_speed">Запоминать скорость воспроизведения</string>
     <string name="player_settings_remember_speed_subtitle">Применять последнюю использованную скорость к видео</string>
@@ -468,13 +450,9 @@
     <string name="player_settings_speed_slider_subtitle">Использовать ползунок для точной настройки скорости</string>
     <string name="speed_slider_decrease">Уменьшить скорость</string>
     <string name="speed_slider_increase">Увеличить скорость</string>
-    <string name="content_settings_hide_watched_title">Скрыть просмотренные видео</string>
-    <string name="content_settings_hide_watched_subtitle">Отфильтровать видео, которые вы уже отсмотрели, из своей домашней ленты и страницы подписок</string>
     <string name="content_settings_disable_shorts_player_title">Отключить Shorts-плеер</string>
     <string name="content_settings_disable_shorts_player_subtitle">Воспроизведение Shorts в обычном видеоплеере</string>
     <string name="categories_region_picker_desc">Сменить регион (текущий: %1$s)</string>
-    <string name="content_settings_explore_region_picker_subtitle">Показать значок глобуса на верхней панели экрана, чтобы мгновенно изменить регион.</string>
-    <string name="content_settings_explore_region_picker_title">Быстрый выбор региона</string>
     <string name="pinned_comment">Закрепленный комментарий</string>
     <string name="pinned_by_creator">Закреплено автором</string>
     <string name="cache_size_desc">Кэшированные песни также воспроизводятся в автономном режиме. Применяется после перезагрузки.</string>
@@ -505,7 +483,6 @@
     <string name="content_settings_show_app_logo_subtitle">Показывать логотип SoNara на верхней панели главной страницы.</string>
     <string name="player_settings_shorts_background_play">Фоновое воспроизведение Shorts</string>
     <string name="player_settings_shorts_background_play_subtitle">Продолжать воспроизведение Shorts, когда приложение свернуто</string>
-    <string name="tap_to_close">Коснитесь, чтобы закрыть</string>
     <string name="load_more_replies">Показать еще ответы</string>
     <string name="group_all">Все</string>
     <string name="no_groups_yet">Пока нет групп. Создайте группу, чтобы настроить фильтр ленты.</string>
@@ -515,7 +492,6 @@
     <string name="resume">Возобновить</string>
     <string name="filter_oldest">Старые</string>
     <string name="title_copied">Заголовок скопирован в буфер обмена</string>
-    <string name="in_this_video">В этом видео</string>
     <string name="manage_groups">Управлять группами</string>
     <string name="new_group">Новая группа</string>
     <string name="edit_group">Редактировать группу</string>
@@ -575,8 +551,6 @@
     <string name="player_appearance_volume_gesture_subtitle">В полноэкранном режиме проведите пальцем по правому краю, чтобы отрегулировать громкость</string>
     <string name="player_adaptive_size_title">Адаптивный размер проигрывателя</string>
     <string name="player_adaptive_size_subtitle">Расширьте плеер для более высоких видео. Выкл. сохраняет соотношение 16:9.</string>
-    <string name="player_show_title_title">Показать название видео</string>
-    <string name="player_show_title_subtitle">Отображать название видео под верхней панелью в полноэкранном режиме</string>
     <string name="theme_name_material_you">Material You</string>
     <string name="theme_desc_material_you">Цвета, подобранные на основе ваших обоев — в Android 12 и более новых версиях.</string>
     <string name="theme_name_monochrome">Монохром</string>
@@ -666,8 +640,6 @@
     <string name="error_http_forbidden">Доступ отказан (403)</string>
     <string name="error_not_available">Видео недоступен</string>
     <string name="error_not_available_hint">Возможно, это видео удалено, скрыто автором или заблокировано YouTube.</string>
-    <string name="subscriptions_video_section_title">Видео</string>
-    <string name="subscriptions_music_section_title">Музыка</string>
     <string name="upcoming_video_reminder_action">Напомнить</string>
     <string name="subscriptions_quick_access_title">Быстрый доступ</string>
     <string name="subscriptions_music_chip_label">Музыка</string>
@@ -750,7 +722,6 @@
     <string name="auto_backup_subtitle">Настройте автоматическое резервное копирование в папку</string>
     <string name="sync_notification_title">Синхронизация устройств</string>
     <string name="sync_devices_title">Синхронизация устройств</string>
-    <string name="sync_devices_subtitle">Синхронизация библиотеки, истории и профиля по локальной сети Wi-Fi</string>
     <string name="settings_item_diagnostics">Диагностика</string>
     <string name="diagnostics_title">Диагностика</string>
     <string name="settings_item_diagnostics_subtitle">Просмотр журнала ошибок и отчетов о сбоях</string>
@@ -839,8 +810,6 @@
     <string name="add_description_placeholder">Добавить описание...</string>
     <string name="edit_playlist_action">Редактировать плейлист</string>
     <string name="delete_playlist_action">Удалить плейлист</string>
-    <string name="make_public_action">Сделать публичным</string>
-    <string name="make_private_action">Ограничить доступ</string>
     <string name="remove_from_playlist_action">Удалить из плейлиста</string>
     <string name="playlist_empty_title">Плейлист пуст</string>
     <string name="playlist_empty_desc">Добавляйте видео прямо из плеера,\nчтобы собрать свой плейлист</string>
@@ -894,7 +863,6 @@
     <string name="sync_collection_recommendation_profile">Профиль рекомендаций</string>
     <string name="sync_preparing">Подготовка…</string>
     <string name="sync_connecting">Подключение…</string>
-    <string name="sync_intro">Синхронизируйте свою библиотеку, историю, отметки «Нравится» и настройки с другим устройством через Wi-Fi. Ничто не покидает вашу сеть.</string>
     <string name="sync_send_to_device">Отправить на устройство</string>
     <string name="sync_show_qr_here">Показать QR код здесь</string>
     <string name="sync_send_scan_hint">Отправьте на устройство без камеры, на котором отображается код получения.</string>
@@ -908,7 +876,6 @@
     <string name="sync_continue">Продолжить</string>
     <string name="sync_qr_scan_on_target_sending">Отсканируйте это на принимающем устройстве</string>
     <string name="sync_qr_scan_on_target_receiving">Отсканируйте это на отправляющем устройстве</string>
-    <string name="sync_confirmation_code">Код подтверждения: %1$s</string>
     <string name="sync_qr_network_note">Оба устройства должны быть подключены к одной сети Wi-Fi или точке доступа.</string>
     <string name="sync_sas_title">Совпадают ли проверочные коды?</string>
     <string name="sync_sas_body">Убедитесь, что на обоих устройствах отображается один и тот же 6-значный код.</string>
@@ -1083,7 +1050,7 @@
     <string name="music_download_location_label">Место загрузки музыки</string>
     <string name="default_download_codec_auto_subtitle">Использует ваш последний выбор или кодек текущего видео</string>
     <string name="download_over_wifi_only">Загрузка только по Wi-Fi</string>
-    <string name="location_downloads_label">Загрузки / Flow</string>
+    <string name="location_downloads_label">Загрузки / SoNara</string>
     <string name="location_internal_app_label">Внутреннее хранилище приложения</string>
     <string name="location_custom_saf_label">Просмотр…</string>
     <string name="location_internal_app_desc">Доступно только в приложении – файлы могут быть удалены при удалении приложения.</string>
@@ -1097,7 +1064,6 @@
     <string name="section_top_albums">Лучшие альбомы</string>
     <string name="subtitle_community_playlists">Плейлисты сообщества</string>
     <string name="label_tempo_pitch">Скорость и высота тона</string>
-    <string name="template_speed">Скорость: %1$d%%</string>
     <string name="template_pitch">Высота тона: %1$d</string>
     <string name="merge_playlist_dialog_title">Добавить все треки в…</string>
     <string name="merge_playlist_no_playlists">Плейлистов пока нет. Создайте первый плейлист!</string>
@@ -1205,7 +1171,6 @@
     <string name="select_videos">Выбор</string>
     <string name="tools_to_manage_time">Инструменты для контроля времени</string>
     <string name="bedtime_notification_note">Во время запуска будет отправлено уведомление.</string>
-    <string name="daily_average_label">Среднесуточное значение</string>
     <string name="frequency_dialog_title">Частота</string>
     <string name="bedtime_reminder_title">Напоминание о сне</string>
     <string name="bedtime_reminder_subtitle">Получайте уведомления, когда придет время спать</string>
@@ -1217,7 +1182,6 @@
     <string name="donation_prompt_title">Нравится SoNara?</string>
     <string name="about_creator">Автор</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">Основная библиотека парсинга</string>
     <string name="about_license">Лицензия</string>
     <string name="about_changelog">Список изменений</string>
     <string name="whats_new_in_flow">Что нового в SoNara</string>
@@ -1233,7 +1197,6 @@
     <string name="onboarding_import_subtitle">Переносите свои подписки и историю из других приложений. Это опционально.</string>
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="label_explicit">Explicit</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="title_create_playlist">Создать плейлист</string>
     <string name="title_add_to_playlist">Добавить в плейлист</string>
     <string name="section_listen_again">Послушать еще раз</string>
@@ -1328,7 +1291,6 @@
     <string name="recognition_error">Не удалось распознать</string>
     <string name="search_in_flow">Поиск в SoNara</string>
     <string name="close_popup_player">Закрыть всплывающий плеер</string>
-    <string name="channel_sort_latest">Новые</string>
     <string name="search_filter_all">Все</string>
     <string name="search_toggle_view_mode">Вид результатов поиска</string>
     <string name="content_settings_home_reselect_refresh_title">Обновлять вкладку «Главная» при повторном нажатии</string>
@@ -1394,7 +1356,6 @@
     <string name="widget_like">Нравится</string>
     <string name="widget_no_recent">Здесь появятся просмотренные видео</string>
     <string name="widget_no_downloads">Здесь появятся ваши загрузки</string>
-    <string name="playlist_visibility_metadata">%1$s • %2$s</string>
     <string name="playlist_filter_owned">Создано</string>
     <string name="playlist_creation_menu_open">Создать плейлист</string>
     <string name="playlist_creation_menu_close">Закрыть меню создания плейлиста</string>
@@ -1402,8 +1363,6 @@
     <string name="content_settings_restored_music_mini_player_subtitle">Покажите свой последний музыкальный сеанс после его восстановления</string>
     <string name="content_settings_hide_unplayable_subscriptions_title">Скрывать неподдерживаемые видео из подписок</string>
     <string name="content_settings_hide_unplayable_subscriptions_subtitle">Скрыть частные, удаленные и ограниченные видео, которые не воспроизводятся</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="equalizer">Эквалайзер</string>
     <string name="discord_presence_title">Статус в Discord</string>
@@ -1458,65 +1417,9 @@
     <string name="interface_mode_mobile_summary">Всегда использовать мобильный интерфейс</string>
     <string name="interface_mode_tv">ТВ</string>
     <string name="interface_mode_tv_summary">Всегда использовать ТВ-интерфейс, адаптированный для пульта</string>
-    <string name="tv_home_title">Главная</string>
-    <string name="tv_continue_watching">Продолжить просмотр</string>
-    <string name="tv_home_recommended">Рекомендации</string>
-    <string name="tv_error_loading">Не удалось загрузить контент</string>
-    <string name="tv_no_recommendations">Рекомендаций пока нет</string>
-    <string name="tv_subscriptions_title">Подписки</string>
-    <string name="tv_no_subscriptions">Видео из подписок пока нет</string>
-    <string name="tv_search_hint">Поиск видео</string>
-    <string name="tv_search_empty">Поиск видео для просмотра</string>
-    <string name="tv_search_no_results">Видео не найдены</string>
-    <string name="tv_library_history">История</string>
-    <string name="tv_library_liked">Понравившиеся видео</string>
-    <string name="tv_library_playlists">Плейлисты</string>
-    <string name="tv_library_empty">Библиотека пуста</string>
-    <string name="tv_player_rewind">Назад на 10 секунд</string>
-    <string name="tv_player_fast_forward">Вперед на 10 секунд</string>
-    <string name="tv_player_close">Закрыть плеер</string>
-    <string name="tv_subscriptions_empty">Видео из подписок пока нет</string>
-    <string name="tv_search_prompt">Поиск видео</string>
-    <string name="tv_search_action">Поиск</string>
-    <string name="tv_library_likes">Понравившиеся видео</string>
-    <string name="tv_library_watch_later">Смотреть позже</string>
-    <string name="tv_music_empty">Музыкальных рекомендаций пока нет</string>
-    <string name="tv_music_charts">Чарты</string>
-    <string name="tv_player_settings">Настройки плеера</string>
     <string name="tv_player_queue">Очередь</string>
-    <string name="tv_player_play_now">Воспроизвести сейчас</string>
-    <string name="tv_player_skip_segment">Пропустить %1$s</string>
-    <string name="tv_player_chapters">Главы</string>
-    <string name="tv_more_replies">Еще ответы</string>
-    <string name="tv_keyboard_space">Пробел</string>
-    <string name="tv_keyboard_delete">Удалить</string>
-    <string name="tv_keyboard_clear">Очистить</string>
-    <string name="tv_keyboard_voice">Голосовой поиск</string>
-    <string name="tv_filter_all">Все</string>
-    <string name="tv_filter_videos">Видео</string>
-    <string name="tv_filter_channels">Каналы</string>
-    <string name="tv_filter_playlists">Плейлисты</string>
-    <string name="tv_filter_artists">Исполнители</string>
-    <string name="tv_filter_live">Трансляции</string>
-    <string name="tv_channel_videos">Видео</string>
-    <string name="tv_subscriptions_all">Все каналы</string>
-    <plurals name="tv_playlist_video_count">
-        <item quantity="one">%1$d видео</item>
-        <item quantity="few">%1$d видео</item>
-        <item quantity="many">%1$d видео</item>
-        <item quantity="other">%1$d видео</item>
-    </plurals>
-    <string name="tv_music_lyrics">Текст песни</string>
-    <string name="tv_music_expand">Развернуть плеер</string>
-    <string name="tv_music_no_lyrics">Текст песни не найден</string>
-    <string name="tv_music_radio">Радио</string>
-    <string name="tv_settings_appearance">Внешний вид</string>
-    <string name="tv_settings_flow_engine">Движок SoNara</string>
-    <string name="tv_settings_sync">Синхронизация устройств</string>
-    <string name="tv_sync_qr_session_active">Код действителен, пока открыт этот экран.</string>
     <string name="tv_remote_guide_title">Справка по пульту и клавиатуре</string>
     <string name="tv_remote_guide_subtitle">Краткое руководство по управлению SoNara с пульта</string>
-    <string name="tv_remote_guide_back">Вернуться к настройкам</string>
     <string name="tv_guide_navigation_title">Навигация</string>
     <string name="tv_guide_search_title">Поиск и обзор</string>
     <string name="tv_guide_playback_title">Воспроизведение</string>
@@ -1527,15 +1430,6 @@
     <string name="tv_guide_left_edge">Нажимайте влево до упора для вызова боковой панели.</string>
     <string name="tv_guide_key_rail">Боковая панель</string>
     <string name="tv_guide_rail">Используйте «Вверх» и «Вниз» для выбора раздела, «ОК» для открытия и «Вправо» для возврата к контенту.</string>
-    <string name="tv_settings_wifi_quality">Качество по умолчанию (Wi‑Fi)</string>
-    <string name="tv_settings_cellular_quality">Качество по умолчанию (мобильная сеть)</string>
-    <string name="tv_settings_codec">Предпочитаемый кодек</string>
-    <string name="tv_theme_mode_title">Тема</string>
-    <string name="tv_theme_variant_title">Режим</string>
-    <string name="tv_theme_variant_light">Светлый</string>
-    <string name="tv_theme_variant_dark">Темный</string>
-    <string name="tv_theme_variant_amoled">AMOLED</string>
-    <string name="tv_about_version">Версия %1$s</string>
     <string name="ui_open_in_youtube">Открыть в YouTube</string>
     <string name="ui_playback_error">Ошибка воспроизведения</string>
     <string name="ui_replay">Повтор</string>
@@ -1607,7 +1501,6 @@
     <string name="notification_channel_music_playback">Воспроизведение музыки</string>
     <string name="notification_channel_general">Общие</string>
     <string name="notification_channel_reminders">Напоминания</string>
-    <string name="tv_guide_key_edit">Настройка кнопок</string>
     <string name="tv_guide_key_voice">Микрофон</string>
     <string name="notification_channel_updates">Обновления приложения</string>
     <string name="notification_channel_imports">Импорт данных</string>
@@ -1645,7 +1538,6 @@
     <string name="imported_from_google_takeout">Импортировано из Google Архиватора</string>
     <string name="fallback_unknown_artist">Неизвестный исполнитель</string>
     <string name="notification_channel_downloads">Загрузки</string>
-    <string name="tv_guide_key_right">Вправо</string>
     <string name="tv_guide_key_left_right">Влево / Вправо</string>
     <string name="tv_guide_key_hold">Удержание</string>
     <string name="tv_guide_key_up">Вверх</string>
@@ -1654,11 +1546,7 @@
     <string name="tv_guide_dpad">Перемещение выделения по строкам, спискам, кнопкам и меню.</string>
     <string name="tv_guide_ok">Открыть выделенный элемент, выбрать параметр или подтвердить действие.</string>
     <string name="tv_guide_back">Закрыть активную панель, вернуться на предыдущий экран или на Главную перед выходом.</string>
-    <string name="tv_guide_search_keyboard">Перемещаться по экранной клавиатуре и фильтрам.</string>
-    <string name="tv_guide_search_type">Ввести выделенную букву, активировать фильтр, поисковую подсказку или результат.</string>
-    <string name="tv_guide_search_edit">Использовать кнопки «Пробел», «Стереть» и «Очистить» внизу клавиатуры для редактирования запроса.</string>
     <string name="tv_guide_search_voice">Включить голосовой поиск, если ТВ поддерживает микрофона.</string>
-    <string name="tv_guide_search_results">Перемещаться от клавиатуры к фильтрам и результатам; переходить между разделами кнопками «Вверх» и «Вниз».</string>
     <string name="tv_guide_player_toggle">Воспроизведение или пауза и отображение кнопок управления.</string>
     <string name="tv_guide_player_seek">Перемотка назад или вперед; полоса прогресса показывает выбранную позицию.</string>
     <string name="tv_guide_player_hold">Удерживать «Влево» или «Вправо» для ускорения перемотки и отпустить для подтверждения.</string>
@@ -1669,7 +1557,6 @@
     <string name="fallback_more_results">Показать еще</string>
     <string name="ui_instrumental">И Н С Т Р У М Е Н Т А Л</string>
     <string name="remove_from_queue">Удалить из очереди</string>
-    <string name="remove_from_queue_confirmation">Вы уверены, что хотите удалить это видео из очереди?</string>
     <string name="reorder_queue_item">Изменение порядка в очереди</string>
     <string name="notif_background_restricted_title">Фоновые проверки ограничены</string>
     <string name="notif_background_restricted_subtitle">Android блокирует проверки, пока SoNara закрыт. Нажмите, чтобы разрешить фоновую активность.</string>
@@ -1746,7 +1633,6 @@
     <string name="sync_expires_seconds">%1$d сек</string>
     <string name="sync_done_stats_summary">Добавлено: %1$d · Обновлено: %2$d · Пропущено: %3$d</string>
     <string name="sync_scanning_hint">Разместите QR-код другого устройства внутри рамки.</string>
-    <string name="top_bar_clear_search">Очистить поиск</string>
     <plurals name="subscriptions_refresh_progress_template">
         <item quantity="one">Обновлено %1$d из %2$d канала</item>
         <item quantity="few">Обновлено %1$d из %2$d каналов</item>
@@ -1925,7 +1811,6 @@
     <string name="lyrics_keep_screen_on">Не выключать экран</string>
     <string name="lyrics_keep_screen_on_summary">При проигрывании трека со включенным текстом</string>
     <string name="player_appearance_artwork_control_colors_subtitle">Придайте кнопкам и полосе прокрутки оттенок, взятый с обложки</string>
-    <string name="player_appearance_sleep_timer_button_title">Кнопка, таймера сна</string>
     <string name="link_not_supported">SoNara не может открыть ссылку такого типа</string>
     <string name="filter_timed">По времени</string>
     <string name="verified">Подтверждено</string>
@@ -2015,7 +1900,6 @@
     <string name="lyrics_show_romanization">Транслитерация</string>
     <string name="player_appearance_follow_light_theme_title">Светлый цвет в светлой теме</string>
     <string name="player_appearance_follow_light_theme_subtitle">Фоны изображений становятся светлыми</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">Показать это рядом с кнопкой добавления в очередь</string>
     <string name="player_appearance_plain_control_colors_monochrome">Чёрно и белое</string>
     <string name="player_appearance_plain_control_colors_app">Тема приложения</string>
     <string name="lyrics_source_local_file">Файл с текстом песни</string>
@@ -2034,7 +1918,7 @@
     <string name="comment_hearted_by_creator">Сердечко от автора</string>
     <string name="comments_with_count_template">Комментарии · %1$s</string>
     <string name="you">Вы</string>
-    <string name="downloads_recover_body">SoNara сохраняет загруженные файлы в папках Download/Flow и Music/Flow. Чтобы увидеть файлы, сохранённые там при предыдущей установке, предоставьте доступ к видео и аудио.</string>
+    <string name="downloads_recover_body">SoNara сохраняет загруженные файлы в папках Download/SoNara и Music/SoNara. Чтобы увидеть файлы, сохранённые там при предыдущей установке, предоставьте доступ к видео и аудио.</string>
     <string name="search_filter_group_type">Тип</string>
     <string name="search_filter_group_duration">Продолжительность</string>
     <string name="search_filter_group_upload_date">Дата загрузки</string>
@@ -2499,7 +2383,6 @@
     <string name="audio_format_unknown">Аудио</string>
     <string name="download_size_estimate">~%1$s</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">Предоставьте доступ к хранилищу, чтобы сохранять загруженные файлы в общедоступные папки (необязательно)</string>
     <string name="download_progress_percent">%1$d%%</string>
     <string name="download_status_paused_template">%1$d%% • %2$s</string>
     <string name="removed_from_history">Вычеркнут из истории</string>
@@ -3218,7 +3101,6 @@
     <string name="device_info_hdr">HDR</string>
     <string name="settings_notification_permission_needed">Разрешите отправку уведомлений, чтобы получать напоминания</string>
     <string name="device_info_android_value">%1$s (SDK %2$d)</string>
-    <string name="settings_watch_time_week_total">%1$s на этой неделе</string>
     <string name="device_info_build_type">Тип сборки</string>
     <string name="settings_section_this_device">Это устройство</string>
     <string name="settings_custom_theme_export">Экспорт в файл</string>
@@ -3583,7 +3465,6 @@
     <string name="select_songs">Выберите песни</string>
     <string name="music_sort_artist">Артист</string>
     <string name="home_theme_nonprofits">Некоммерческие организации</string>
-    <string name="music_home_lastfm_discover_subtitle">Выбрано слушателями Last.fm на основе того, что вы часто слушаете</string>
     <string name="settings_auto_download_likes_title">Скачать понравившиеся песни</string>
     <string name="music_sort_recently_liked">Недавно понравилось</string>
     <string name="home_chip_all">Все</string>
@@ -3601,7 +3482,6 @@
     <string name="home_origin_channel_memory">С канала, который вы часто смотрите</string>
     <string name="library_music_playlists">Музыкальные плейлисты</string>
     <string name="auto_download_queued">Сохранение для работы офлайн</string>
-    <string name="music_home_lastfm_discover">Открывайте новое вместе с Last.fm</string>
     <string name="home_theme_comedy">Комедия</string>
     <string name="music_kind_album">Альбом</string>
     <string name="music_kind_saved">Сохранено в вашу библиотеку</string>

@@ -93,7 +93,6 @@
     <string name="unsubscribed_from">已移除訂閱 %s</string>
     <string name="unsubscribe">移除訂閱</string>
     <string name="share_video">分享影片</string>
-    <string name="share_short_template">看一下這短片：https://youtu.be/%1$s</string>
     <string name="cd_liked">已喜歡</string>
     <string name="cd_pause">暫停</string>
     <string name="check_out_video_template">看一下這影片：%1$s\nhttps://youtube.com/watch?v=%2$s</string>
@@ -119,8 +118,6 @@
     <string name="cd_delete_download">刪除 %1$s</string>
     <string name="save_to">儲存至……</string>
     <string name="watch_later">稍後觀看</string>
-    <string name="playlist_private">私人</string>
-    <string name="playlist_public">公開</string>
     <string name="create_new_playlist">建立新播放清單</string>
     <string name="playlist_name">名稱</string>
     <string name="playlist_description_optional">描述（可選）</string>
@@ -132,7 +129,6 @@
     <string name="i_like_this">我想要更多類似的</string>
     <string name="i_like_this_toast">收到！你會看到更多類似內容。</string>
     <string name="go_to_channel">前往頻道</string>
-    <string name="top_bar_clear_search">清除搜尋</string>
     <string name="subscriptions_sort_label">頻道排序</string>
     <string name="subscriptions_sort_default">預設</string>
     <string name="subscriptions_sort_name">名稱（A–Z）</string>
@@ -216,8 +212,6 @@
     <string name="duration">時長</string>
     <string name="copied_to_clipboard">已複製 %1$s</string>
     <string name="unknown">未知</string>
-    <string name="subscriptions_video_section_title">影片訂閱</string>
-    <string name="subscriptions_music_section_title">音樂訂閱</string>
     <string name="subscriptions_quick_access_title">快速存取</string>
     <string name="subscriptions_music_chip_label">音樂</string>
     <string name="subscriptions_music_badge_cd">音樂訂閱</string>
@@ -244,7 +238,6 @@
     <string name="load_more_replies">顯示更多回覆</string>
     <string name="pinned_comment">置頂留言</string>
     <string name="pinned_by_creator">由創作者置頂</string>
-    <string name="tap_to_close">點選以關閉</string>
     <string name="nav_home">首頁</string>
     <string name="nav_shorts">Shorts</string>
     <string name="nav_music">音樂</string>
@@ -258,7 +251,6 @@
     <string name="description_copied">說明已複製到剪貼簿</string>
     <string name="title_copied">標題已複製到剪貼簿</string>
     <string name="tags">標籤</string>
-    <string name="in_this_video">在這部影片中</string>
     <string name="sb_manual_skip">略過</string>
     <string name="sb_skip_segment">略過 %1$s</string>
     <string name="ago">前</string>
@@ -302,7 +294,6 @@
     <string name="search_hint">搜尋</string>
     <string name="search_videos_channels_placeholder">搜尋影片、頻道...</string>
     <string name="search_voice_prompt">說話以搜尋…</string>
-    <string name="shared_video">分享的影片</string>
     <string name="search_failed">搜尋失敗</string>
     <string name="settings_item_about_flow">關於 SoNara</string>
     <string name="settings_item_support">支援與捐款</string>
@@ -402,13 +393,10 @@
     </plurals>
     <string name="discord_presence_ready">已連結並準備就緒</string>
     <string name="notification_channel_downloads_name">SoNara 下載內容</string>
-    <string name="player_settings_stable_voice_subtitle">將音量標準化，讓播放音量保持一致</string>
     <string name="default_download_codec_label">預設下載編碼格式</string>
     <string name="notification_channel_music_playback_description">音樂播放控制項</string>
-    <string name="tv_subscriptions_empty">目前尚無訂閱影片</string>
     <string name="theme_desc_monochrome">中性且不易分心的配色，提供最清晰的視覺效果。</string>
     <string name="sb_category_outro">片尾／結尾畫面</string>
-    <string name="category_all">全部</string>
     <string name="player_settings_dearrow_subtitle">將標題黨標題和縮圖替換為社群提供的版本</string>
     <string name="update_check_failed">無法檢查更新。請檢查你的網路連線。</string>
     <string name="files_access_denied_subtitle">點選以允許存取，讓每次下載都能列出</string>
@@ -453,13 +441,9 @@
     <string name="date_this_month">本月</string>
     <string name="date_this_year">今年</string>
     <string name="duration_any">不限影片長度</string>
-    <string name="duration_under_4">少於4分鐘</string>
-    <string name="duration_4_20">4-20分鐘</string>
     <string name="duration_over_20">超過 20 分鐘</string>
     <string name="sort_relevance">相關性</string>
-    <string name="sort_upload_date">上傳日期</string>
     <string name="sort_view_count">觀看次數</string>
-    <string name="sort_rating">評分</string>
     <string name="channel_banner">頻道橫幅</string>
     <string name="channel_avatar">頻道頭像</string>
     <string name="subscribe">訂閱</string>
@@ -577,7 +561,6 @@
     <string name="sync_continue">繼續</string>
     <string name="sync_sas_body">請確認兩部裝置顯示相同的 6 位數代碼。</string>
     <string name="sync_verification_after_connect">連線後，請確認兩部裝置顯示相同的代碼。</string>
-    <string name="tv_continue_watching">繼續觀看</string>
     <string name="import_running_background">你可以離開此畫面，匯入作業會繼續執行。</string>
     <string name="player_settings_video_codec_dialog_body">SoNara 優先選用的編解碼器。你仍可從畫質選單中選擇任何編解碼器。H.264 在大多數裝置上播放最流暢。AV1 和 VP9 消耗較少數據，但需要更多電力。</string>
     <string name="cache_size_desc">快取的歌曲也可離線播放。重新啟動後生效。</string>
@@ -585,7 +568,6 @@
     <string name="master_backup_subtitle">將應用程式資料、影片引擎和音樂引擎整合在一個檔案中</string>
     <string name="export_app_data_desc">匯出你的訂閱內容、觀看記錄、播放清單和設定</string>
     <string name="error_no_internet_hint">請檢查 Wi-Fi 或行動數據連線，然後再試一次。</string>
-    <string name="content_settings_explore_region_picker_subtitle">在「探索」頁面的頂端列顯示地球圖示，以便立即變更熱門內容地區。</string>
     <string name="settings_categories_nav_tab_subtitle">在導覽列中新增「發燒影片與分類」分頁</string>
     <string name="persona_explorer_title">探索者</string>
     <string name="persona_explorer_description">混沌之美，萬象交融。</string>
@@ -634,7 +616,6 @@
     <string name="player_settings_auto_pip_subtitle">離開應用程式時切換至子母畫面</string>
     <string name="player_appearance_volume_boost_title">允許額外提高音量</string>
     <string name="player_appearance_volume_boost_subtitle">允許透過滑動調整音量，超過系統音量上限</string>
-    <string name="tv_player_chapters">章節</string>
     <string name="tv_guide_player_media">播放、暫停、上一個、下一個、倒轉、快轉和字幕按鍵可直接使用。</string>
     <string name="content_settings_notes_title">個人備註</string>
     <string name="content_settings_notes_subtitle">在頻道和影片上保留私人備註</string>
@@ -686,7 +667,6 @@
     <string name="content_settings_disable_shorts_player_subtitle">在一般影片播放器中播放 Shorts</string>
     <string name="content_settings_shorts_player_prompt_title">Shorts 播放器建議</string>
     <string name="content_settings_shorts_player_prompt_subtitle">將 2 分鐘以下的影片以 Shorts 開啟前先詢問</string>
-    <string name="content_settings_explore_region_picker_title">探索頁面的快速地區選擇器</string>
     <string name="content_settings_comments_enabled_title">留言</string>
     <string name="content_settings_comments_enabled_subtitle">在影片下方顯示留言</string>
     <string name="content_settings_comments_preview_title">留言預覽</string>
@@ -719,7 +699,6 @@
     <string name="error_paid_content">付費／租借內容</string>
     <string name="error_paid_content_hint">這部影片需要在平台上購買或租借。</string>
     <string name="error_yt_music_premium">YouTube Music Premium 內容</string>
-    <string name="tv_error_loading">無法載入內容</string>
     <string name="tv_guide_left_edge">從內容邊界向左移動，以開啟導覽列。</string>
     <string name="tv_guide_rail">使用向上鍵和向下鍵選擇目的地，按下「確定」開啟，按向右鍵返回內容。</string>
     <string name="error_failed_to_load_content">內容載入失敗</string>
@@ -871,7 +850,6 @@
     <string name="categories_title">分類</string>
     <string name="categories_switch_to_grid">切換至網格檢視</string>
     <string name="categories_switch_to_list">切換至清單檢視</string>
-    <string name="category_movies">電影</string>
     <string name="category_live">直播</string>
     <string name="category_news">新聞</string>
     <string name="category_sports">體育</string>
@@ -934,7 +912,6 @@
     <string name="player_settings_speed_slider_title">速度滑桿模式</string>
     <string name="speed_slider_increase">提高播放速度</string>
     <string name="playback_speed_multiplier_precise">%1$.2f×</string>
-    <string name="player_settings_stable_voice">標準化音量</string>
     <string name="player_settings_display">顯示</string>
     <string name="player_settings_ambient_mode">環境模式</string>
     <string name="player_settings_ambient_mode_subtitle">以影片色彩填滿黑邊</string>
@@ -965,10 +942,7 @@
     <string name="sb_category_filler">填充內容/離題內容</string>
     <string name="sb_category_preview">預告/回顧</string>
     <string name="sb_category_exclusive_access">專屬內容</string>
-    <string name="sb_action_skip">跳過</string>
     <string name="sb_action_mute">靜音</string>
-    <string name="sb_action_show_toast">僅通知</string>
-    <string name="sb_action_ignore">忽略</string>
     <string name="sb_submit_dialog_title">提交片段</string>
     <string name="sb_submit_start_time">開始時間</string>
     <string name="sb_submit_end_time">結束時間</string>
@@ -1071,7 +1045,6 @@
     <plurals name="every_min_template">
         <item quantity="other">每 %1$d 分鐘</item>
     </plurals>
-    <string name="daily_average_label">每日平均使用時間</string>
     <string name="frequency_dialog_title">頻率</string>
     <plurals name="every_minutes_template">
         <item quantity="other">每 %1$d 分鐘</item>
@@ -1106,8 +1079,6 @@
     <string name="shorts_quality_warning">較高畫質會使用更多流量。</string>
     <string name="history_delete_shorts_body">這會從你的觀看記錄中移除所有 Shorts。其他影片會保留。</string>
     <string name="dlna_no_devices">找不到此網路上的 DLNA/UPnP 播放裝置。\n\n請確認你的電視或媒體播放器（VLC、Kodi 等）已連線至同一個 Wi-Fi 網路，並已啟用媒體播放裝置模式。</string>
-    <string name="sync_intro">透過 Wi-Fi，將你的媒體庫、觀看記錄、按讚內容和設定與另一部裝置同步。所有資料都不會離開你的網路。</string>
-    <string name="sync_devices_subtitle">透過本機 Wi-Fi 同步媒體庫、觀看記錄和個人檔案</string>
     <string name="sync_notification_title">同步裝置</string>
     <string name="sync_notification_text">正在透過本機 Wi-Fi 傳輸你的媒體庫…</string>
     <string name="sync_notification_channel">裝置同步</string>
@@ -1163,7 +1134,7 @@
     <string name="copy_channel_name">複製頻道名稱</string>
     <string name="channel_name_clip_label">頻道名稱</string>
     <string name="downloads_recover_title">尋找先前安裝版本的下載內容</string>
-    <string name="downloads_recover_body">SoNara 會將下載內容儲存在 Download/Flow 和 Music/Flow。若要列出先前安裝版本儲存在這些資料夾中的檔案，請允許存取影片和音訊。</string>
+    <string name="downloads_recover_body">SoNara 會將下載內容儲存在 Download/SoNara 和 Music/SoNara。若要列出先前安裝版本儲存在這些資料夾中的檔案，請允許存取影片和音訊。</string>
     <string name="downloads_recover_allow">允許存取</string>
     <string name="downloads_recover_dismiss">暫不</string>
     <plurals name="downloads_recovered_count">
@@ -1570,7 +1541,7 @@
     <string name="concurrent_downloads_summary">同時下載的檔案數量</string>
     <string name="performance_optimization_note">同時進行的數量越多，速度可能越快，但會消耗更多電量並產生更多熱量。</string>
     <string name="location_dialog_subtitle">選擇下載的檔案在裝置上的儲存位置。</string>
-    <string name="location_downloads_label">Downloads / Flow</string>
+    <string name="location_downloads_label">Downloads / SoNara</string>
     <string name="location_internal_app_label">應用程式內部儲存空間</string>
     <string name="location_internal_app_desc">僅限 SoNara 存取，解除安裝時會一併移除。</string>
     <string name="location_custom_saf_label">瀏覽…</string>
@@ -1590,11 +1561,8 @@
     <string name="donation_prompt_never">不再顯示</string>
     <string name="about_creator">開發者</string>
     <string name="about_website">網站</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">原始碼與問題回報</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">核心擷取函式庫</string>
     <string name="about_license">授權條款</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="about_changelog">更新日誌</string>
@@ -1717,7 +1685,6 @@
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="status_playing">播放中</string>
     <string name="label_explicit">限制級</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="queue_position_template">%1$d / %2$d</string>
     <string name="chart_position_template">#%1$d</string>
     <string name="status_downloaded">已下載</string>
@@ -1810,7 +1777,6 @@
     <string name="audio_settings_title">音訊設定</string>
     <string name="label_tempo_pitch">速度與音調</string>
     <string name="action_reset">重設</string>
-    <string name="template_speed">速度：%1$d%%</string>
     <string name="template_pitch">音調：%1$d 個半音</string>
     <string name="equalizer">等化器</string>
     <string name="eq_preset_flat">平坦</string>
@@ -1963,7 +1929,6 @@
     <string name="download_menu_style_compact">精簡</string>
     <string name="downloading_template">正在下載 %1$s…</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">授予儲存空間存取權，即可將下載內容存到公用資料夾（選用）</string>
     <string name="download_status_queued">已排入佇列</string>
     <string name="download_status_paused">已暫停</string>
     <string name="download_status_failed">失敗</string>
@@ -2316,58 +2281,9 @@
     <string name="discord_error_heartbeat_failed">Discord Gateway 心跳失敗。</string>
     <string name="discord_presence_playing_fallback">正在 SoNara 中播放</string>
     <string name="discord_presence_by_creator">作者：%1$s</string>
-    <string name="tv_home_title">首頁</string>
-    <string name="tv_home_recommended">推薦</string>
-    <string name="tv_no_recommendations">目前沒有推薦內容</string>
-    <string name="tv_subscriptions_title">訂閱內容</string>
-    <string name="tv_no_subscriptions">目前沒有訂閱影片</string>
-    <string name="tv_search_hint">搜尋影片</string>
-    <string name="tv_search_empty">搜尋想看的影片</string>
-    <string name="tv_search_no_results">找不到影片</string>
-    <string name="tv_library_history">記錄</string>
-    <string name="tv_library_liked">喜歡的影片</string>
-    <string name="tv_library_playlists">播放清單</string>
-    <string name="tv_library_empty">你的媒體庫是空的</string>
-    <string name="tv_player_rewind">倒轉 10 秒</string>
-    <string name="tv_player_fast_forward">快轉 10 秒</string>
-    <string name="tv_player_close">關閉播放器</string>
-    <string name="tv_search_prompt">搜尋影片</string>
-    <string name="tv_search_action">搜尋</string>
-    <string name="tv_library_likes">喜歡的影片</string>
-    <string name="tv_library_watch_later">稍後觀看</string>
-    <string name="tv_music_empty">目前沒有音樂推薦</string>
-    <string name="tv_music_charts">排行榜</string>
-    <string name="tv_player_settings">播放器設定</string>
     <string name="tv_player_queue">佇列</string>
-    <string name="tv_player_play_now">立即播放</string>
-    <string name="tv_player_skip_segment">略過 %1$s</string>
-    <string name="tv_more_replies">更多回覆</string>
-    <string name="tv_keyboard_space">空格</string>
-    <string name="tv_keyboard_delete">刪除</string>
-    <string name="tv_keyboard_clear">清除</string>
-    <string name="tv_keyboard_voice">語音搜尋</string>
-    <string name="tv_filter_all">全部</string>
-    <string name="tv_filter_videos">影片</string>
-    <string name="tv_filter_channels">頻道</string>
-    <string name="tv_filter_playlists">播放清單</string>
-    <string name="tv_filter_artists">藝人</string>
-    <string name="tv_filter_live">直播</string>
-    <string name="tv_channel_videos">影片</string>
-    <string name="tv_subscriptions_all">所有頻道</string>
-    <plurals name="tv_playlist_video_count">
-        <item quantity="other">%1$d 部影片</item>
-    </plurals>
-    <string name="tv_music_lyrics">歌詞</string>
-    <string name="tv_music_expand">開啟完整播放器</string>
-    <string name="tv_music_no_lyrics">找不到歌詞</string>
-    <string name="tv_music_radio">電台</string>
-    <string name="tv_settings_appearance">外觀</string>
-    <string name="tv_settings_flow_engine">SoNara 引擎</string>
-    <string name="tv_settings_sync">同步裝置</string>
-    <string name="tv_sync_qr_session_active">只要這個畫面保持開啟，此代碼就會持續有效。</string>
     <string name="tv_remote_guide_title">遙控器與按鍵指南</string>
     <string name="tv_remote_guide_subtitle">在沙發上操作 SoNara 的快速指南</string>
-    <string name="tv_remote_guide_back">返回設定</string>
     <string name="tv_guide_navigation_title">導覽</string>
     <string name="tv_guide_search_title">搜尋與瀏覽</string>
     <string name="tv_guide_playback_title">播放</string>
@@ -2376,9 +2292,7 @@
     <string name="tv_guide_key_back">返回</string>
     <string name="tv_guide_key_left_edge">左側邊緣</string>
     <string name="tv_guide_key_rail">側欄</string>
-    <string name="tv_guide_key_edit">編輯按鍵</string>
     <string name="tv_guide_key_voice">麥克風</string>
-    <string name="tv_guide_key_right">右</string>
     <string name="tv_guide_key_left_right">左／右</string>
     <string name="tv_guide_key_hold">長按</string>
     <string name="tv_guide_key_up">上</string>
@@ -2387,25 +2301,12 @@
     <string name="tv_guide_dpad">在各列、格狀排列、按鈕和選單之間移動焦點。</string>
     <string name="tv_guide_ok">開啟焦點所在的項目、選擇選項或確認操作。</string>
     <string name="tv_guide_back">關閉目前的面板、返回上一個畫面，或在離開前先回到首頁。</string>
-    <string name="tv_guide_search_keyboard">在螢幕鍵盤和篩選列之間移動。</string>
-    <string name="tv_guide_search_type">輸入焦點所在的字母，或啟用篩選條件、建議或搜尋結果。</string>
-    <string name="tv_guide_search_edit">使用鍵盤最下排的「空格」、「刪除」和「清除」來編輯搜尋內容。</string>
     <string name="tv_guide_search_voice">當電視具備支援的麥克風服務時，啟動語音搜尋。</string>
-    <string name="tv_guide_search_results">從鍵盤移到篩選條件和搜尋結果；在各區塊之間使用上、下鍵。</string>
     <string name="tv_guide_player_toggle">播放或暫停，並顯示播放控制項。</string>
     <string name="tv_guide_player_seek">向前或向後快轉；進度列會顯示待跳轉的位置。</string>
     <string name="tv_guide_player_up">顯示控制項，並將焦點移到「接下來播放」列。</string>
     <string name="tv_guide_player_down">顯示播放控制項，並將焦點移到播放/暫停。</string>
     <string name="tv_guide_player_back">先關閉面板或控制項；再按一次即可離開播放器。</string>
-    <string name="tv_settings_wifi_quality">預設畫質（Wi‑Fi）</string>
-    <string name="tv_settings_cellular_quality">預設畫質（行動網路）</string>
-    <string name="tv_settings_codec">偏好的編碼格式</string>
-    <string name="tv_theme_mode_title">主題</string>
-    <string name="tv_theme_variant_title">樣式</string>
-    <string name="tv_theme_variant_light">淺色</string>
-    <string name="tv_theme_variant_dark">深色</string>
-    <string name="tv_theme_variant_amoled">AMOLED</string>
-    <string name="tv_about_version">版本 %1$s</string>
     <string name="widget_now_playing_label">正在播放</string>
     <string name="widget_now_playing_description">控制 SoNara 中正在播放的音樂</string>
     <string name="widget_quick_actions_label">快速動作</string>
@@ -2916,7 +2817,6 @@
     <string name="settings_keywords_wellbeing">螢幕使用時間、數位福祉、睡眠、就寢時間、休息、觀看時間、使用量、每日限制、時間限制</string>
     <string name="settings_sleep_window_summary">睡眠時段：%1$s</string>
     <string name="settings_notification_permission_needed">允許通知以接收提醒</string>
-    <string name="settings_watch_time_week_total">本週 %1$s</string>
     <string name="settings_section_this_device">這個裝置</string>
     <string name="settings_section_report">回報</string>
     <string name="settings_diagnostics_model">型號</string>
@@ -3322,8 +3222,6 @@
     </plurals>
     <string name="scrobbling_import_none">沒有可新增的新藝人</string>
     <string name="scrobbling_import_failed">無法讀取你最常聽的藝人</string>
-    <string name="music_home_lastfm_discover">透過 Last.fm 探索</string>
-    <string name="music_home_lastfm_discover_subtitle">根據你重複播放的內容，由 Last.fm 聽眾挑選</string>
     <string name="notif_check_interval_off_new_videos">「新影片」關閉時停用</string>
     <string name="content_settings_live_chat_enabled_title">即時聊天</string>
     <string name="content_settings_live_chat_enabled_subtitle">在直播及其重播中顯示聊天室</string>
@@ -3402,8 +3300,6 @@
     <string name="lyrics_keep_screen_on_summary">顯示歌詞且音樂播放時</string>
     <string name="player_appearance_follow_light_theme_title">淺色主題時使用淺色</string>
     <string name="player_appearance_follow_light_theme_subtitle">封面圖的背景會變成淺色</string>
-    <string name="player_appearance_sleep_timer_button_title">睡眠計時器按鈕</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">顯示在佇列按鈕旁邊</string>
     <string name="search_filter_group_watched">觀看狀態</string>
     <string name="search_filter_recently_uploaded">最近上傳</string>
     <string name="search_filter_watch_any">不限</string>
@@ -3536,8 +3432,6 @@
         <item quantity="other">主備份已還原。下次開啟「%1$s」時會還原其內容。</item>
     </plurals>
     <string name="master_restore_too_many">此備份會使個人檔案超過 %1$d 個。請先刪除一個個人檔案，再試一次。</string>
-    <string name="linked_title">已連結的裝置</string>
-    <string name="linked_intro">透過你自己的 SoNara 同步伺服器、WebDAV 資料夾或 Wi-Fi 網路，讓這部裝置與其他裝置保持同步。所有內容都在你的裝置上加密，任何伺服器都無法讀取。</string>
     <string name="linked_create_title">建立群組</string>
     <string name="linked_create_lan_title">在此網路上建立群組</string>
     <string name="linked_create_lan_body">不需要伺服器：裝置連上同一個 Wi-Fi 時會彼此同步</string>
@@ -3564,8 +3458,6 @@
     <string name="linked_restore">還原</string>
     <string name="linked_back">返回</string>
     <string name="linked_scan_member_code">掃描已連結裝置上的代碼</string>
-    <string name="linked_server">伺服器</string>
-    <string name="linked_last_sync">此裝置：%1$s 同步</string>
     <string name="linked_last_sync_never">此裝置尚未同步</string>
     <string name="linked_sync_now">立即同步</string>
     <string name="linked_syncing">同步中…</string>
@@ -3596,8 +3488,6 @@
     <string name="linked_done_body">裝置已連結，並會讓彼此保持最新。</string>
     <string name="linked_done">完成</string>
     <string name="linked_forget">在這部裝置上解除此群組的連結</string>
-    <string name="linked_forget_title">要離開群組嗎？</string>
-    <string name="linked_forget_body">這部裝置將停止同步並忘記此群組。你的其他裝置不會受到影響；請也在那些裝置上移除這部裝置。</string>
     <string name="linked_removed_title">這部裝置已被移除</string>
     <string name="linked_removed_body">這部裝置已不在群組中，因此停止了同步。請在這部裝置上解除此群組的連結，才能重新連結。</string>
     <string name="linked_recovery_unsaved">你的復原字詞尚未確認。</string>
@@ -3663,10 +3553,6 @@
     <string name="profiles_footer">個人檔案會將動態、觀看記錄與設定分開，但不會上鎖，任何使用這部裝置的人都能切換。下載內容、語言、地區與播放器控制項由所有個人檔案共用。</string>
     <string name="profiles_in_use">使用中</string>
     <string name="profiles_default_syncs">與你的其他裝置同步</string>
-    <string name="profiles_more">「%1$s」的更多選項</string>
-    <string name="profiles_switch">切換</string>
-    <string name="profiles_edit">編輯</string>
-    <string name="profiles_rename">重新命名</string>
     <string name="profiles_delete">刪除</string>
     <string name="profiles_delete_title">要刪除「%1$s」嗎？</string>
     <string name="profiles_delete_body">其觀看記錄、訂閱內容、播放清單、筆記與推薦內容都會從這部裝置移除。下載內容會保留。此操作無法復原。</string>
@@ -3754,7 +3640,6 @@
     <string name="player_appearance_idle_progress_off">關閉</string>
     <string name="pip_listen_in_background">在背景聆聽</string>
     <string name="play_on_title">播放於</string>
-    <string name="play_on_subtitle">選擇要在哪裡播放</string>
     <string name="play_on_button">在其他裝置上播放</string>
     <string name="play_on_playing_on">正在 %1$s 上播放</string>
     <string name="play_on_nothing">你的裝置上沒有正在播放的內容</string>
@@ -3779,7 +3664,6 @@
     <string name="play_on_move_failed">無法轉移播放</string>
     <string name="play_on_not_available">無法使用</string>
     <string name="play_on_manage">管理已連結的裝置</string>
-    <string name="play_on_manage_summary">重新命名裝置，並選擇哪些裝置可以在這裡播放</string>
     <string name="linked_consent_title">來自這部裝置的播放</string>
     <string name="linked_consent_ask">每次詢問</string>
     <string name="linked_consent_allowed">已允許</string>
@@ -3855,7 +3739,6 @@
     <string name="cache_size_gb_value">%1$s GB</string>
     <string name="buffer_cache_size_link">快取大小</string>
     <string name="buffer_cache_size_link_summary">SoNara 在磁碟上保留多少影片和音樂</string>
-    <string name="linked_always_intro">你的裝置會透過自己的 SoNara 同步伺服器、WebDAV 資料夾或 Wi-Fi 網路隨時保持同步。所有內容皆經端對端加密，任何伺服器都無法讀取。</string>
     <string name="linked_login_change_title">變更此資料夾的密碼</string>
     <string name="linked_login_change_due">被你移除的裝置在密碼變更前仍可存取此資料夾。請在執行移除的那部裝置上進行。</string>
     <string name="linked_login_change_first">請先在此輸入新密碼，再到你的服務供應商處設定，讓你的其他裝置先收到。</string>
@@ -3882,7 +3765,6 @@
     <string name="linked_contest_removes">移除 %1$s</string>
     <string name="sync_devices_summary">讓媒體庫、記錄與個人檔案在你的裝置間保持同步，並採用端對端加密</string>
     <string name="sync_one_time_title">一次性傳輸</string>
-    <string name="sync_one_time_body">透過 Wi-Fi 將你的媒體庫、記錄、喜歡的內容和設定一次複製到另一部裝置。資料不會離開你的網路。</string>
     <string name="settings_highlight_new_title">標示新設定</string>
     <string name="settings_highlight_new_summary">在更新新增的設定旁顯示圓點</string>
     <string name="settings_highlight_new_days_title">圓點保留時間</string>
@@ -4293,7 +4175,7 @@
     <string name="settings_keywords_ai_list">AI、垃圾內容、生成、AiSList、篩選、封鎖</string>
     <string name="ai_list_status_count_now">%1$s 個頻道，剛剛更新</string>
     <string name="ai_list_source_title">清單來源</string>
-    <string name="ai_list_source_default">Flow</string>
+    <string name="ai_list_source_default">Nara</string>
     <string name="ai_list_source_dialog_body">使用其他發布此清單的伺服器，例如你自行架設的伺服器。網址留空即使用 SoNara 的伺服器。</string>
     <string name="ai_list_source_url_hint">伺服器網址</string>
     <string name="ai_list_source_key_hint">公開金鑰（選填）</string>
@@ -4876,7 +4758,7 @@
     <string name="sb_start_off_summary">可在播放器中為單一影片開啟</string>
     <string name="keyboard_shortcut_hold_faster">按住即可加速播放</string>
     <string name="player_frame_save">儲存畫面</string>
-    <string name="player_frame_saved">已將畫面儲存至 Pictures/Flow</string>
+    <string name="player_frame_saved">已將畫面儲存至 Pictures/SoNara</string>
     <string name="player_frame_save_failed">無法儲存畫面</string>
     <string name="player_frame_not_ready">尚無可擷取的畫面</string>
     <string name="player_settings_audio_bar_tap_title">點選音訊列時</string>

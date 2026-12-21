@@ -70,8 +70,6 @@
     <string name="action_delete">Kustuta</string>
     <string name="downloads_title">Allalaadimised</string>
     <string name="action_undo">Võta tegevus tagasi</string>
-    <string name="playlist_private">Privaatne</string>
-    <string name="playlist_public">Avalik</string>
     <string name="playlist_name">Nimi</string>
     <string name="create">Loo</string>
     <string name="views">Vaatamisi</string>
@@ -165,11 +163,9 @@
     <string name="load_more_replies">Laadi veel vastuseid</string>
     <string name="pinned_comment">Esiletõstetud kommentaar</string>
     <string name="pinned_by_creator">Esiletõstetud autori poolt</string>
-    <string name="tap_to_close">Sulgemiseks klõpsa</string>
     <string name="copy_description">Kopeeri kirjeldus</string>
     <string name="description_copied">Kirjeldus on kopeeritud lõikelauale</string>
     <string name="title_copied">Pealkiri on kopeeritud lõikelauale</string>
-    <string name="in_this_video">Selles videos</string>
     <string name="add_to_playlist">Lisa esitusloendisse</string>
     <string name="play_next">Esita järgmisena</string>
     <string name="play_next_desc">Lisa esitusjärjekorra algusesse</string>
@@ -213,13 +209,9 @@
     <string name="date_this_month">Sel kuul</string>
     <string name="date_this_year">Sel aastal</string>
     <string name="duration_any">Ükspuha mis kestusega</string>
-    <string name="duration_under_4">Alla 4 minuti</string>
-    <string name="duration_4_20">4-20 minutit</string>
     <string name="duration_over_20">Üle 20 minuti</string>
     <string name="sort_relevance">Olulisus</string>
-    <string name="sort_upload_date">Üleslaadimise kuupäev</string>
     <string name="sort_view_count">Vaatamiste arv</string>
-    <string name="sort_rating">Hinnang</string>
     <string name="channel_banner">Kanali päis</string>
     <string name="channel_avatar">Kanali tunnuspilt</string>
     <string name="subscribe">Telli</string>
@@ -346,8 +338,6 @@
     <string name="player_appearance_artwork_control_colors_subtitle">Toonige nupud ja otsimisriba kaanelt</string>
     <string name="player_appearance_follow_light_theme_title">Valgus valguses teema</string>
     <string name="player_appearance_follow_light_theme_subtitle">Kunstiteose taust muutub heledaks</string>
-    <string name="player_appearance_sleep_timer_button_title">Unetaimeri nupp</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">Kuva see järjekorra nupu kõrval</string>
     <string name="player_appearance_plain_control_colors_title">Kontrolli värve</string>
     <string name="player_appearance_plain_control_colors_monochrome">Must ja valge</string>
     <string name="player_appearance_plain_control_colors_app">Rakenduse teema</string>
@@ -405,8 +395,6 @@
     <string name="upcoming_video_reminder_action">Tuleta mulle meelde</string>
     <string name="upcoming_video_reminder_enabled">Meeldetuletus seatud</string>
     <string name="upcoming_video_reminder_badge">Meeldetuletus on lubatud</string>
-    <string name="subscriptions_video_section_title">Videotellimused</string>
-    <string name="subscriptions_music_section_title">Muusika tellimused</string>
     <string name="subscriptions_quick_access_title">Kiire juurdepääs</string>
     <string name="subscriptions_music_chip_label">Muusika</string>
     <string name="subscriptions_music_badge_cd">Muusika tellimus</string>
@@ -487,7 +475,7 @@
     <string name="player_time_separator">/</string>
     <string name="you">Sina</string>
     <string name="downloads_recover_title">Otsige allalaadimisi varasemast installist</string>
-    <string name="downloads_recover_body">SoNara salvestab allalaaditavad failid kaustadesse Download/Flow ja Music/Flow. Sinna varem installitud failide loetlemiseks lubage juurdepääs videotele ja helile.</string>
+    <string name="downloads_recover_body">SoNara salvestab allalaaditavad failid kaustadesse Download/SoNara ja Music/SoNara. Sinna varem installitud failide loetlemiseks lubage juurdepääs videotele ja helile.</string>
     <string name="downloads_recover_allow">Luba juurdepääs</string>
     <string name="downloads_recover_dismiss">Mitte praegu</string>
     <plurals name="downloads_recovered_count">
@@ -1134,10 +1122,7 @@
     <string name="sb_category_filler">Täiteaine / puutuja</string>
     <string name="sb_category_preview">Eelvaade / kokkuvõte</string>
     <string name="sb_category_exclusive_access">Eksklusiivne juurdepääs</string>
-    <string name="sb_action_skip">Jäta vahele</string>
     <string name="sb_action_mute">Vaigista</string>
-    <string name="sb_action_show_toast">Ainult teavitada</string>
-    <string name="sb_action_ignore">Ignoreeri</string>
     <string name="sb_submit_dialog_title">Esitage segment</string>
     <string name="sb_submit_start_time">Algusaeg</string>
     <string name="sb_submit_end_time">Lõpuaeg</string>
@@ -1295,7 +1280,6 @@
         <item quantity="one">Iga %1$d minuti järel</item>
         <item quantity="other">Iga %1$d minuti järel</item>
     </plurals>
-    <string name="daily_average_label">Päeva keskmine</string>
     <string name="frequency_dialog_title">Sagedus</string>
     <plurals name="every_minutes_template">
         <item quantity="one">Iga %1$d minuti järel</item>
@@ -1461,7 +1445,7 @@
     <string name="concurrent_downloads_summary">Kui palju faile korraga alla laaditakse</string>
     <string name="performance_optimization_note">Rohkem korraga võib olla kiirem, kuid kasutab rohkem akut ja soojust.</string>
     <string name="location_dialog_subtitle">Valige, kuhu allalaaditud failid teie seadmesse salvestatakse.</string>
-    <string name="location_downloads_label">Allalaadimised / Flow</string>
+    <string name="location_downloads_label">Allalaadimised / SoNara</string>
     <string name="location_internal_app_label">Rakenduste sisemine salvestusruum</string>
     <string name="location_internal_app_desc">Privaatne kasutajale SoNara. Eemaldatakse desinstallimisel.</string>
     <string name="location_custom_saf_label">Sirvi…</string>
@@ -1482,11 +1466,8 @@
     <string name="donation_prompt_never">Ära näita uuesti</string>
     <string name="about_creator">Looja</string>
     <string name="about_website">Veebisait</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Lähtekood ja probleemid</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">Tuuma ekstraheerimise raamatukogu</string>
     <string name="about_license">Litsents</string>
     <string name="about_notices">Avatud lähtekoodiga teated</string>
     <string name="about_notices_summary">Sõnaloendid ja kood teistest projektidest</string>
@@ -1654,7 +1635,6 @@
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="status_playing">Mängib</string>
     <string name="label_explicit">Selgesõnaline</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="queue_position_template">%1$d / %2$d</string>
     <string name="chart_position_template">#%1$d</string>
     <string name="status_downloaded">Alla laaditud</string>
@@ -1936,7 +1916,6 @@
     <string name="download_sheet_all_languages">Kõik keeled</string>
     <string name="downloading_template">%1$s allalaadimine...</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">Andke juurdepääs salvestusruumile, et salvestada allalaadimised avalikesse kaustadesse (valikuline)</string>
     <string name="download_status_queued">Järjekorras</string>
     <string name="download_status_paused">Peatatud</string>
     <string name="download_status_failed">Ebaõnnestunud</string>
@@ -2035,9 +2014,7 @@
     <string name="import_master_backup_desc">Taastage nii rakenduse andmed kui ka mootoriprofiil ühest põhivarukoopiafailist</string>
     <string name="import_master_backup_success">Põhivarukoopia taastamine õnnestus</string>
     <string name="sync_devices_title">Seadmete sünkroonimine</string>
-    <string name="linked_title">Lingitud seadmed</string>
     <string name="play_on_title">Mängi edasi</string>
-    <string name="play_on_subtitle">Valige, kus see mängib</string>
     <string name="play_on_button">Mängi teises seadmes</string>
     <string name="play_on_playing_on">Esitatakse seadmel %1$s</string>
     <string name="play_on_nothing">Teie seadmetes ei esitata midagi</string>
@@ -2062,12 +2039,10 @@
     <string name="play_on_move_failed">Taasesitust ei saanud liigutada</string>
     <string name="play_on_not_available">Ei ole saadaval</string>
     <string name="play_on_manage">Hallake lingitud seadmeid</string>
-    <string name="play_on_manage_summary">Nimetage seadmed ümber ja valige, millised saavad siin mängida</string>
     <string name="linked_consent_title">Taasesitus sellest seadmest</string>
     <string name="linked_consent_ask">Küsi iga kord</string>
     <string name="linked_consent_allowed">Lubatud</string>
     <string name="linked_consent_declined">Pole lubatud</string>
-    <string name="linked_intro">Hoidke seda seadet oma SoNara sünkroonimisserveri, WebDAV-kausta või WiFi-võrgu kaudu teiste seadmetega sünkroonituna. Kõik on teie seadmetes krüpteeritud; ükski server ei saa seda lugeda.</string>
     <string name="linked_create_title">Looge rühm</string>
     <string name="linked_where_title">Kuhu peaksid teie seadmed sünkroonima?</string>
     <string name="linked_restore_where_title">Kus on grupp?</string>
@@ -2111,8 +2086,6 @@
     <string name="linked_restore">Taasta</string>
     <string name="linked_back">Tagasi</string>
     <string name="linked_scan_member_code">Skannige kood lingitud seadmes</string>
-    <string name="linked_server">Server</string>
-    <string name="linked_last_sync">See seade: sünkroonitud %1$s</string>
     <string name="linked_last_sync_never">Seda seadet pole veel sünkroonitud</string>
     <string name="linked_sync_now">Sünkrooni kohe</string>
     <string name="linked_syncing">Sünkroonimine…</string>
@@ -2214,7 +2187,6 @@
     <string name="linked_profile_switch_body">Sünkroonimist saab alustada ainult kasutatav profiil, nii et SoNara taaskäivitub selles esmalt. Seejärel lülitage seal sünkroonimine sisse.</string>
     <string name="linked_profile_switch">Lülitu sünkroonimisele</string>
     <string name="sync_default_only_title">Sünkroonimiseks lülitage sisse %1$s</string>
-    <string name="sync_devices_subtitle">Sünkroonige raamatukogu, ajalugu ja profiil kohaliku WiFi kaudu</string>
     <string name="sync_notification_title">Seadmete sünkroonimine</string>
     <string name="sync_notification_text">Teie raamatukogu ülekandmine kohaliku WiFi kaudu…</string>
     <string name="sync_notification_channel">Seadme sünkroonimine</string>
@@ -2229,7 +2201,6 @@
     <string name="sync_collection_music_profile">Muusikamaitse profiil</string>
     <string name="sync_preparing">Ettevalmistus…</string>
     <string name="sync_connecting">Ühendamine…</string>
-    <string name="sync_intro">Sünkroonige oma kogu, ajalugu, meeldimised ja seaded WiFi kaudu teise seadmega. Teie võrgust ei lahku midagi.</string>
     <string name="sync_send_to_device">Saada seadmesse</string>
     <string name="sync_receive_from_device">Vastuvõtmine seadmest</string>
     <string name="sync_show_qr_here">Näidake siin QR-koodi</string>
@@ -2483,10 +2454,6 @@
     <string name="profiles_footer">Profiilid hoiavad kanalid, ajalugu ja seaded lahus. Need ei ole lukus, nii et igaüks, kes seda seadet kasutab, saab lülituda. Allalaadimisi, keelt, piirkonda ja mängija juhtelemente jagavad kõik profiilid.</string>
     <string name="profiles_in_use">Kasutuses</string>
     <string name="profiles_default_syncs">Sünkroonib teie teiste seadmetega</string>
-    <string name="profiles_more">Rohkem valikuid %1$s jaoks</string>
-    <string name="profiles_switch">Lüliti</string>
-    <string name="profiles_edit">Muuda</string>
-    <string name="profiles_rename">Nimeta ümber</string>
     <string name="profiles_delete">Kustuta</string>
     <string name="profiles_delete_title">Kas kustutada %1$s?</string>
     <string name="profiles_delete_body">Selle ajalugu, tellimused, esitusloendid, märkmed ja soovitused eemaldatakse sellest seadmest. Allalaadimised jäävad. Seda ei saa tagasi võtta.</string>
@@ -3277,7 +3244,6 @@
     <string name="settings_keywords_wellbeing">ekraaniaeg, digitaalne heaolu, uni, uneaeg, paus, vaatamisaeg, kasutus</string>
     <string name="settings_sleep_window_summary">Unerežiimi aken: %1$s</string>
     <string name="settings_notification_permission_needed">Luba märguannetel meeldetuletuste saamiseks</string>
-    <string name="settings_watch_time_week_total">%1$s sel nädalal</string>
     <string name="settings_section_this_device">See seade</string>
     <string name="settings_section_report">Teata</string>
     <string name="settings_diagnostics_model">Mudel</string>
@@ -3798,8 +3764,6 @@
     </plurals>
     <string name="scrobbling_import_none">Uusi esitajaid pole lisada</string>
     <string name="scrobbling_import_failed">Teie parimaid artiste ei õnnestunud lugeda</string>
-    <string name="music_home_lastfm_discover">Avasta Last.fm-iga</string>
-    <string name="music_home_lastfm_discover_subtitle">Valisid Last.fm-i kuulajad teie kordusrežiimis</string>
     <string name="keyboard_shortcuts_player">Mängija</string>
     <string name="keyboard_shortcut_play_pause">Esita või peata</string>
     <string name="keyboard_shortcut_seek_back">Tagasi</string>

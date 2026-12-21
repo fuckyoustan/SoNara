@@ -120,11 +120,9 @@
     <string name="download_deleted">İndirme silindi</string>
     <string name="cd_delete_download">%1$s adlı öğeyi sil</string>
     <string name="save_to">Buraya kaydet...</string>
-    <string name="playlist_private">Gizli</string>
     <string name="views">Görüntülemeler</string>
     <string name="empty_subscriptions_body">En son videolarını buradan görmek için kanallara abone olun</string>
     <string name="share_message_template">Şu parçaya göz at: %1$s - %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
-    <string name="playlist_public">Herkese açık</string>
     <string name="create_new_playlist">Yeni oynatma listesi oluştur</string>
     <string name="playlist_name">İsim</string>
     <string name="playlist_description_optional">Açıklama (isteğe bağlı)</string>
@@ -144,8 +142,6 @@
     <string name="upcoming_video_reminder_badge">Hatırlatıcı etkinleştirildi</string>
     <string name="copied_to_clipboard">%1$s kopyalandı</string>
     <string name="unknown">Bilinmiyor</string>
-    <string name="subscriptions_video_section_title">Video abonelikleri</string>
-    <string name="subscriptions_music_section_title">Müzik abonelikleri</string>
     <string name="subscriptions_quick_access_title">Hızlı erişim</string>
     <string name="subscriptions_music_chip_label">Müzik</string>
     <string name="subscriptions_music_badge_cd">Müzik aboneliği</string>
@@ -160,7 +156,6 @@
     <string name="hide_replies">Yanıtları gizle</string>
     <string name="load_more_replies">Daha fazla yanıt gör</string>
     <string name="pinned_comment">Sabitlenmiş yorum</string>
-    <string name="tap_to_close">Kapatmak için dokun</string>
     <string name="nav_home">Ana sayfa</string>
     <string name="nav_shorts">Shorts</string>
     <string name="nav_music">Müzik</string>
@@ -208,13 +203,9 @@
     <string name="date_this_year">Bu yıl</string>
     <string name="date_last_hour">Son 1 saat</string>
     <string name="duration_any">Tüm zamanlar</string>
-    <string name="duration_under_4">4 dakikadan kısa</string>
-    <string name="duration_4_20">4-20 dakika</string>
     <string name="duration_over_20">20 dakikadan fazla</string>
     <string name="sort_relevance">Alaka düzeyi</string>
-    <string name="sort_upload_date">Yüklenme tarihi</string>
     <string name="sort_view_count">Görüntülenme sayısı</string>
-    <string name="sort_rating">Derecelendirme</string>
     <string name="channel_banner">Kanal afişi</string>
     <string name="channel_avatar">Kanal avatarı</string>
     <string name="subscribe">Abone ol</string>
@@ -257,7 +248,6 @@
     <string name="mime_type">Mime Türü</string>
     <string name="status_upcoming">YAKINDA</string>
     <string name="tags">Etiketler</string>
-    <string name="in_this_video">Bu videoda</string>
     <string name="sb_manual_skip">Atla</string>
     <string name="ago">Önce</string>
     <string name="since">Beri</string>
@@ -355,7 +345,6 @@
     <string name="back">Geri</string>
     <string name="btn_close">Kapat</string>
     <string name="error_short_load">Bir hata oluştu</string>
-    <string name="share_short_template">Bu Shorts\'a bir göz at: https://youtu.be/%1$s</string>
     <string name="cd_liked">Beğenildi</string>
     <string name="cd_pause">Duraklat</string>
     <string name="cd_play">Oynat</string>
@@ -377,7 +366,6 @@
     <string name="tools_to_manage_time">Zaman yönetimi araçları</string>
     <string name="bedtime_notification_note">Başlangıç saatinde bildirim gönderilecek.</string>
     <string name="reminder_frequency">Hatırlatma sıklığı</string>
-    <string name="daily_average_label">Günlük Ortalama</string>
     <string name="frequency_dialog_title">Sıklık</string>
     <string name="no_watch_data">Henüz hiçbir şey izlenmedi</string>
     <string name="bedtime_reminder_title">Uyku Zamanı Hatırlatıcısı</string>
@@ -469,8 +457,6 @@
     <string name="player_background_style_gradient">Renk Paleti Geçişi</string>
     <string name="player_background_style_default">Varsayılan Zemin</string>
     <string name="style_default">Varsayılan (SoNara)</string>
-    <string name="style_metrolist">Metrolist (Kalın)</string>
-    <string name="style_metrolist_slim">Metrolist (İnce)</string>
     <string name="style_squiggly">Dalgalı</string>
     <string name="style_slim">Çok İnce</string>
     <string name="player_appearance_gestures_header">Ekran Hareketleri</string>
@@ -490,8 +476,6 @@
     <string name="player_nav_btn_subtitle">Mini oynatıcıda sonraki ve önceki video tuşlarını göster</string>
     <string name="player_adaptive_size_title">Uyarlanabilir Oynatıcı Boyutu</string>
     <string name="player_adaptive_size_subtitle">Oynatıcı yüksekliği için video formatını kullan. Sabit 16:9 için kapat.</string>
-    <string name="player_show_title_title">Video Başlığını Göster</string>
-    <string name="player_show_title_subtitle">Tam ekran modundayken video başlığını üstte göster</string>
     <string name="player_fullscreen_seekbar_width_title">Tam Ekran İlerleme Çubuğu Genişliği</string>
     <string name="player_fullscreen_seekbar_width_subtitle">Her iki tarafta %1$d dp boşluk</string>
     <string name="player_fullscreen_seekbar_width_full">Tam genişlik</string>
@@ -556,12 +540,8 @@
     <string name="content_settings_video_card_mark_watched_subtitle">Tam ve kompakt videolarda, hızlıca \\\"izlendi\\\" olarak işaretlemek için bir göz simgesi göster</string>
     <string name="content_settings_show_app_logo_title">Uygulama logosunu göster</string>
     <string name="content_settings_show_app_logo_subtitle">Ana ekranın üstünde SoNara logosunu göster</string>
-    <string name="content_settings_hide_watched_title">İzlenmiş Videoları Gizle</string>
-    <string name="content_settings_hide_watched_subtitle">Akışında ve aboneliklerinde daha önce izlediğin videoları filtrele</string>
     <string name="content_settings_disable_shorts_player_title">Shorts Oynatıcısını Devre Dışı Bırak</string>
     <string name="content_settings_disable_shorts_player_subtitle">Shorts dahil tüm videoları normal video oynatıcıda oynat</string>
-    <string name="content_settings_explore_region_picker_title">Keşfet\'te hızlı bölge seçici</string>
-    <string name="content_settings_explore_region_picker_subtitle">Gündem bölgesini anında değiştirmek için Keşfet ekranının üst çubuğunda bir dünya simgesi göster.</string>
     <string name="categories_region_picker_desc">Gündem bölgesini değiştir (şimdiki: %1$s)</string>
     <string name="content_settings_comments_enabled_title">Yorumlar</string>
     <string name="content_settings_comments_enabled_subtitle">Oynatma ekranında yorum bölümünü göster</string>
@@ -595,9 +575,6 @@
     <string name="categories_title">Kategoriler</string>
     <string name="categories_switch_to_grid">Izgara görünümüne geç</string>
     <string name="categories_switch_to_list">Liste görünümüne geç</string>
-    <string name="category_all">Tümü</string>
-    <string name="category_trending">Trendler</string>
-    <string name="category_movies">Filmler</string>
     <string name="category_live">Canlı</string>
     <string name="settings_continue_watching_title">İzlemeye devam et</string>
     <string name="settings_continue_watching_subtitle">Ana sayfada yarıda kalmış videolar için bir izlemeye devam et bölümü göster.</string>
@@ -649,8 +626,6 @@
     <string name="player_settings_speed_slider_subtitle">Oynatma hızını ayarlamak için bir kaydırıcı kullan</string>
     <string name="speed_slider_decrease">Hızı azalt</string>
     <string name="speed_slider_increase">Hızı artır</string>
-    <string name="player_settings_stable_voice">Sabit Ses</string>
-    <string name="player_settings_stable_voice_subtitle">Tutarlı bir oynatım için ses seviyesini normalleştir</string>
     <string name="loop_video">Videoyu döngüye al</string>
     <string name="player_settings_sponsorblock">SponsorBlock</string>
     <string name="player_settings_sponsorblock_subtitle">Sponsorlu bölümleri otomatik atla</string>
@@ -680,10 +655,7 @@
     <string name="sb_user_id_dialog_title">SponsorBlock Kullanıcı Kimliği</string>
     <string name="sb_category_preview">Önizleme / Özet</string>
     <string name="sb_category_exclusive_access">Özel Erişim</string>
-    <string name="sb_action_skip">Atla</string>
     <string name="sb_action_mute">Sessize al</string>
-    <string name="sb_action_show_toast">Yalnızca bildir</string>
-    <string name="sb_action_ignore">Yoksay</string>
     <string name="sb_submit_dialog_title">Bölümü Gönder</string>
     <string name="sb_submit_start_time">Başlangıç zamanı</string>
     <string name="sb_submit_end_time">Bitiş zamanı</string>
@@ -708,7 +680,6 @@
     <string name="player_settings_audio_original">Orijinal (Yerel)</string>
     <string name="player_settings_audio_original_desc">Videonun kendi ses kaydını kullanır</string>
     <string name="player_settings_double_tap_seek">Çift Dokunarak Atlama Süresi</string>
-    <string name="player_settings_double_tap_seek_subtitle_template">Yana çift dokunma başına %d saniye</string>
     <string name="player_settings_double_tap_seek_dialog_title">Çift Dokunarak Atlama Süresi</string>
     <string name="player_settings_double_tap_seek_dialog_body">Oynatıcının sol veya sağ tarafına çift dokunulduğunda kaç saniye atlanacağını seç.</string>
     <string name="music_quality_header">Müzik Ses Kalitesi</string>
@@ -765,7 +736,7 @@
     <string name="concurrent_threads_title">Eşzamanlı İş Parçacıkları</string>
     <string name="performance_optimization_note">Daha fazla iş parçacığı kullanmak hızı artırabilir ancak daha fazla pil tüketebilir ve cihazı ısıtabilir.</string>
     <string name="location_dialog_subtitle">İndirilen dosyaların cihazında nereye kaydedileceğini seç.</string>
-    <string name="location_downloads_label">İndirilenler / Flow</string>
+    <string name="location_downloads_label">İndirilenler / SoNara</string>
     <string name="location_internal_app_label">Dahili Uygulama Depolama Alanı</string>
     <string name="location_internal_app_desc">Uygulamaya özel — kaldırırsan dosyalar silinebilir.</string>
     <string name="location_custom_saf_label">Göz at…</string>
@@ -782,7 +753,6 @@
     <string name="about_website">Website</string>
     <string name="github_subtitle">Kaynak kodu &amp; sorunlar</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">Çekirdek çıkarma kütüphanesi</string>
     <string name="about_license">Lisans</string>
     <string name="about_changelog">Sürüm Notları</string>
     <string name="whats_new_in_flow">SoNara\'daki yenilikler</string>
@@ -801,8 +771,6 @@
     <string name="add_description_placeholder">Açıklama ekle...</string>
     <string name="edit_playlist_action">Oynatma Listesini Düzenle</string>
     <string name="delete_playlist_action">Oynatma Listesini Sil</string>
-    <string name="make_public_action">Herkese Açık Hale Getir</string>
-    <string name="make_private_action">Gizli Hale Getir</string>
     <string name="remove_from_playlist_action">Oynatma Listesinden Çıkar</string>
     <string name="playlist_empty_title">Bu oynatma listesi boş</string>
     <string name="playlist_empty_desc">Oynatıcıdan videolar ekleyerek\noynatma listeni oluştur</string>
@@ -845,7 +813,6 @@
     <string name="title_browse">Göz at</string>
     <string name="empty_browse_content">İçerik bulunamadı</string>
     <string name="year_artist_template">%1$s • %2$s</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="status_playing">Oynatılıyor</string>
     <string name="label_explicit">Sansürsüz</string>
     <string name="status_downloaded">İndirildi</string>
@@ -881,7 +848,6 @@
     <string name="audio_settings_title">Ses Ayarları</string>
     <string name="label_tempo_pitch">Tempo &amp; Ton</string>
     <string name="action_reset">Sıfırla</string>
-    <string name="template_speed">Hız: %1$d%%</string>
     <string name="template_pitch">Ton: %1$d Yarım Ton</string>
     <string name="now_playing">ŞİMDİ OYNATILIYOR</string>
     <string name="voice_search_prompt">Müzik aramak için konuş</string>
@@ -1177,10 +1143,8 @@
     <string name="playlist_creation_menu_close">Oynatma listesi oluşturma menüsünü kapat</string>
     <string name="playlist_video_added_template">%1$s eklendi</string>
     <string name="add_comment_placeholder">Yorum ekle...</string>
-    <string name="playlist_visibility_metadata">%1$s • %2$s</string>
     <string name="search_filter_all">Tümü</string>
     <string name="search_toggle_view_mode">Arama sonuçlarının görünümünü değiştir</string>
-    <string name="channel_sort_latest">En yeni</string>
     <string name="tab_posts">Gönderiler</string>
     <string name="community_posts_empty">Topluluk gönderisi bulunamadı</string>
     <string name="community_posts_load_failed">Topluluk gönderileri yüklenemedi</string>
@@ -1305,7 +1269,6 @@
     <string name="subtitle_bold_text">Kalın metin</string>
     <string name="subtitle_reset_default">Varsayılana sıfırla</string>
     <string name="sync_devices_title">Cihazları eşitle</string>
-    <string name="sync_devices_subtitle">Kitaplığı, geçmişi ve profili yerel Wi-Fi üzerinden eşitle</string>
     <string name="sync_notification_title">Cihazlar eşitleniyor</string>
     <string name="sync_notification_text">Kitaplığın yerel Wi-Fi üzerinden aktarılıyor…</string>
     <string name="sync_notification_channel">Cihaz eşitleme</string>
@@ -1317,7 +1280,6 @@
     <string name="sync_collection_recommendation_profile">Öneri profili</string>
     <string name="sync_preparing">Hazırlanıyor…</string>
     <string name="sync_connecting">Bağlanıyor…</string>
-    <string name="sync_intro">Kitaplığını, geçmişini, beğenilerini, ayarlarını ve öneri profilini yerel Wi-Fi üzerinden başka bir cihazla eşitle. Hiçbir veri ağının dışına çıkmaz.</string>
     <string name="sync_send_to_device">Bir cihaza gönder</string>
     <string name="sync_receive_from_device">Bir cihazdan al</string>
     <string name="sync_show_qr_here">QR kodunu burada göster</string>
@@ -1335,7 +1297,6 @@
     <string name="sync_continue">Devam et</string>
     <string name="sync_qr_scan_on_target_sending">Bunu veri göndereceğin cihazda tara</string>
     <string name="sync_qr_scan_on_target_receiving">Bunu veri alacağın cihazda tara</string>
-    <string name="sync_confirmation_code">Doğrulama kodu: %1$s</string>
     <string name="sync_qr_network_note">İki cihaz da aynı Wi-Fi ağına veya cihazlardan birinin erişim noktasına bağlı olmalıdır. Güvenlik duvarında SoNara\'a izin vermen gerekebilir.</string>
     <string name="sync_sas_title">Kodlar eşleşiyor mu?</string>
     <string name="sync_sas_body">Devam etmeden önce bu 6 haneli kodun iki cihazda da aynı olduğunu doğrula.</string>
@@ -1515,7 +1476,6 @@
     <string name="channel_groups_sheet_title">Kanal grupları</string>
     <string name="channel_groups_empty">Henüz grup yok</string>
     <string name="conjunction_and">ve</string>
-    <string name="music_home_lastfm_discover">last.fm ile keşfet</string>
     <string name="scrobbling_import_failed">En iyi sanatçılarınız okunamadı</string>
     <string name="scrobbling_import_none">Eklenecek yeni sanatçı yok</string>
     <string name="scrobbling_import_later">şu anda değil</string>
@@ -1671,8 +1631,6 @@
     <string name="player_appearance_artwork_control_colors_subtitle">Düğmeleri ve ilerleme çubuğunu kapak resmine göre renklendir</string>
     <string name="player_appearance_follow_light_theme_title">Açık temada açık renk</string>
     <string name="player_appearance_follow_light_theme_subtitle">Kapak resmi arka planları açık renge döner</string>
-    <string name="player_appearance_sleep_timer_button_title">Uyku zamanlayıcısı düğmesi</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">Sıra düğmesinin yanında göster</string>
     <string name="player_appearance_plain_control_colors_title">Denetim renkleri</string>
     <string name="player_appearance_plain_control_colors_monochrome">Siyah ve beyaz</string>
     <string name="player_appearance_plain_control_colors_app">Uygulama teması</string>
@@ -1756,7 +1714,7 @@
     <string name="player_time_separator">/</string>
     <string name="you">Siz</string>
     <string name="downloads_recover_title">Önceki bir yüklemeden kalan indirmeleri bul</string>
-    <string name="downloads_recover_body">SoNara indirmeleri Download/Flow ve Music/Flow konumlarına kaydeder. Önceki bir yüklemenin oraya kaydettiği dosyaları listelemek için video ve seslere erişim izni ver.</string>
+    <string name="downloads_recover_body">SoNara indirmeleri Download/SoNara ve Music/SoNara konumlarına kaydeder. Önceki bir yüklemenin oraya kaydettiği dosyaları listelemek için video ve seslere erişim izni ver.</string>
     <string name="downloads_recover_allow">Erişime izin ver</string>
     <string name="downloads_recover_dismiss">Şimdi değil</string>
     <plurals name="downloads_recovered_count">
@@ -2179,8 +2137,6 @@
     <string name="concurrent_downloads_title">Eşzamanlı indirmeler</string>
     <string name="concurrent_downloads_summary">Aynı anda kaç dosyanın indirileceği</string>
     <string name="download_location_not_writable">Oraya kaydedilemiyor. %1$s kullanılıyor</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="about_notices">Açık kaynak bildirimleri</string>
     <string name="about_notices_summary">Diğer projelerden kelime listeleri ve kodlar</string>
     <string name="about_license_name">GNU GPL v3</string>
@@ -2433,7 +2389,6 @@
     <string name="download_sheet_change_folder">Değiştir</string>
     <string name="download_sheet_all_languages">Tüm diller</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">İndirmeleri genel klasörlere kaydetmek için depolama erişimi ver (isteğe bağlı)</string>
     <string name="download_progress_percent">%1$d%%</string>
     <string name="download_status_paused_template">%1$d%% • %2$s</string>
     <string name="removed_from_history">Geçmişten kaldırıldı</string>
@@ -2601,10 +2556,6 @@
     <string name="profiles_footer">Profiller akışları, geçmişi ve ayarları ayrı tutar. Kilitli değillerdir, bu nedenle bu cihazı kullanan herkes profil değiştirebilir. İndirmeler, dil, bölge ve oynatıcı kontrolleri tüm profiller tarafından paylaşılır.</string>
     <string name="profiles_in_use">Kullanımda</string>
     <string name="profiles_default_syncs">Diğer cihazlarınla eşitlenir</string>
-    <string name="profiles_more">%1$s için daha fazla seçenek</string>
-    <string name="profiles_switch">Geçiş yap</string>
-    <string name="profiles_edit">Düzenle</string>
-    <string name="profiles_rename">Yeniden adlandır</string>
     <string name="profiles_delete">Sil</string>
     <string name="profiles_delete_title">%1$s silinsin mi?</string>
     <string name="profiles_delete_body">Geçmişi, abonelikleri, oynatma listeleri, notları ve önerileri bu cihazdan kaldırılır. İndirmeler kalır. Bu işlem geri alınamaz.</string>
@@ -3129,7 +3080,6 @@
     <string name="settings_keywords_wellbeing">ekran süresi, dijital denge, uyku, yatma vakti, mola, izleme süresi, kullanım</string>
     <string name="settings_sleep_window_summary">Uyku aralığı: %1$s</string>
     <string name="settings_notification_permission_needed">Hatırlatıcıları almak için bildirimlere izin ver</string>
-    <string name="settings_watch_time_week_total">Bu hafta %1$s</string>
     <string name="settings_section_this_device">Bu cihaz</string>
     <string name="settings_section_report">Rapor</string>
     <string name="settings_diagnostics_model">Model</string>
@@ -3635,7 +3585,6 @@
         <item quantity="one">Favorilerine %d sanatçı eklendi</item>
         <item quantity="other">Favorilerine %d sanatçı eklendi</item>
     </plurals>
-    <string name="music_home_lastfm_discover_subtitle">Tekrar tekrar dinlediklerinden Last.fm dinleyicileri tarafından seçildi</string>
     <string name="keyboard_shortcuts_player">Oynatıcı</string>
     <string name="keyboard_shortcut_play_pause">Oynat veya duraklat</string>
     <string name="keyboard_shortcut_seek_back">Geri</string>
@@ -3645,8 +3594,6 @@
     <string name="keyboard_shortcut_exit_fullscreen">Tam ekrandan çık</string>
     <string name="keyboard_shortcut_faster">Daha hızlı</string>
     <string name="keyboard_shortcut_slower">Daha yavaş</string>
-    <string name="linked_intro">Kendi SoNara eşitleme sunucun, bir WebDAV klasörü veya Wi-Fi ağın aracılığıyla bu cihazı diğer cihazlarınla eşitle. Her şey cihazlarında şifrelenir; hiçbir sunucu bunu okuyamaz.</string>
-    <string name="linked_title">Bağlı cihazlar</string>
     <string name="linked_create_title">Grup oluştur</string>
     <string name="linked_where_title">Cihazların nerede eşitlensin?</string>
     <string name="linked_restore_where_title">Grup nerede?</string>
@@ -3690,8 +3637,6 @@
     <string name="linked_restore">Geri yükle</string>
     <string name="linked_back">Geri</string>
     <string name="linked_scan_member_code">Bağlı bir cihazdaki kodu tara</string>
-    <string name="linked_server">Sunucu</string>
-    <string name="linked_last_sync">Bu cihaz: %1$s eşitlendi</string>
     <string name="linked_last_sync_never">Bu cihaz henüz eşitlenmedi</string>
     <string name="linked_sync_now">Şimdi eşitle</string>
     <string name="linked_syncing">Eşitleniyor…</string>
@@ -3774,7 +3719,6 @@
     <string name="linked_error_stopped">Diğer cihaz eşleştirmeyi durdurdu. Cihazda bir mesaj olup olmadığını kontrol et ve tekrar dene.</string>
     <string name="linked_error_busy">Sunucu meşgul. Bir dakika bekle ve tekrar dene.</string>
     <string name="play_on_title">Şurada oynat</string>
-    <string name="play_on_subtitle">Nerede oynatılacağını seç</string>
     <string name="play_on_button">Başka bir cihazda oynat</string>
     <string name="play_on_playing_on">%1$s üzerinde oynatılıyor</string>
     <string name="play_on_nothing">Cihazlarında hiçbir şey oynatılmıyor</string>
@@ -3799,12 +3743,10 @@
     <string name="play_on_move_failed">Oynatma aktarılamadı</string>
     <string name="play_on_not_available">Kullanılamıyor</string>
     <string name="play_on_manage">Bağlı cihazları yönet</string>
-    <string name="play_on_manage_summary">Cihazları yeniden adlandır ve hangilerinin burada oynatabileceğini seç</string>
     <string name="linked_consent_title">Bu cihazdan oynatma</string>
     <string name="linked_consent_ask">Her seferinde sor</string>
     <string name="linked_consent_allowed">İzin verildi</string>
     <string name="linked_consent_declined">İzin verilmedi</string>
-    <string name="linked_error_no_profile_synced">Cihaz eklemeden önce eşitlenecek bir profil seç.</string>
     <string name="linked_profiles">Profiller</string>
     <string name="linked_profiles_none">Bu cihazda eşitlenecek bir profil seç</string>
     <string name="linked_profile_local">Bu cihazda kalır</string>
@@ -4060,7 +4002,6 @@
     <string name="eq_spatial_low">Düşük</string>
     <string name="eq_spatial_medium">Orta</string>
     <string name="eq_spatial_high">Yüksek</string>
-    <string name="linked_always_intro">Kendi SoNara eşitleme sunucun, bir WebDAV klasörü veya Wi-Fi ağın aracılığıyla cihazların her zaman senkronize kalır. Her şey uçtan uca şifrelenir; hiçbir sunucu bunu okuyamaz.</string>
     <string name="linked_login_change_title">Bu klasörün parolasını değiştir</string>
     <string name="linked_login_change_due">Kaldırdığın bir cihaz, parolası değişene kadar bu klasöre erişmeye devam edebilir. Bu işlemi cihazı kaldırdığın cihaz üzerinden yap.</string>
     <string name="linked_login_change_first">Diğer cihazlarının önce alması için sağlayıcında ayarlamadan önce yeni parolayı buraya gir.</string>
@@ -4101,7 +4042,6 @@
     <string name="linked_contest_removes">%1$s cihazını kaldırır</string>
     <string name="sync_devices_summary">Kitaplığını, geçmişini ve profilini uçtan uca şifreli olarak cihazların arasında senkronize tut</string>
     <string name="sync_one_time_title">Tek seferlik aktarım</string>
-    <string name="sync_one_time_body">Kitaplığını, geçmişini, beğenilerini ve ayarlarını Wi-Fi üzerinden başka bir cihaza bir kez kopyala. Ağının dışına hiçbir şey çıkmaz.</string>
     <string name="player_chapter_number">Bölüm %1$d</string>
     <string name="more_videos">Daha fazla video</string>
     <string name="close_more_videos">Daha fazla videoyu kapat</string>
@@ -4489,7 +4429,7 @@
     <string name="translation_server_lingva">Lingva</string>
     <string name="ai_list_attribution_summary">CC BY-NC 4.0</string>
     <string name="ai_music_attribution_blocker_summary">MIT, © CennoxX</string>
-    <string name="ai_list_source_default">Flow</string>
+    <string name="ai_list_source_default">Nara</string>
     <string name="lyrics_repeat_count">(×%1$d)</string>
     <string name="load_error_offline_hint">Tekrar çevrimiçi olduğunuzda yeniden yüklenir</string>
     <string name="search_showing_results_for">%1$s için sonuçlar gösteriliyor</string>
@@ -4921,7 +4861,7 @@
     <string name="keyboard_shortcut_hold_faster">Daha hızlı oynatmak için basılı tutun</string>
     <string name="video_bar_closed">Video kapatıldı</string>
     <string name="player_frame_save">Kareyi kaydet</string>
-    <string name="player_frame_saved">Kare, Pictures/Flow klasörüne kaydedildi</string>
+    <string name="player_frame_saved">Kare, Pictures/SoNara klasörüne kaydedildi</string>
     <string name="player_frame_save_failed">Kare kaydedilemedi</string>
     <string name="player_frame_not_ready">Henüz yakalanacak bir kare yok</string>
     <string name="player_settings_audio_bar_tap_title">Ses çubuğuna dokunma</string>

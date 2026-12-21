@@ -11,3 +11,4 @@
 - Settings opens with your Google account card that leads to Integrations, and the engine section is named SoNara Engine
 - Support & Donations now links to PayPal and SociaBuzz and shows a QRIS code in place of the crypto wallets
 - Visible names in settings, backups, notifications, recaps and icon choices say SoNara instead of Flow, and unused texts were removed
+- New downloads and saved video frames go to a SoNara folder (earlier Flow folders are still found), and the AI channel list source is named Nara

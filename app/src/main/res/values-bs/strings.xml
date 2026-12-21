@@ -100,8 +100,6 @@
     <string name="cd_delete_download">Izbriši %1$s</string>
     <string name="save_to">Sačuvaj u…</string>
     <string name="watch_later">Gledaj kasnije</string>
-    <string name="playlist_private">Privatno</string>
-    <string name="playlist_public">Javno</string>
     <string name="create_new_playlist">Napravi novu listu za reprodukciju</string>
     <string name="playlist_name">Naziv</string>
     <string name="playlist_description_optional">Opis (opcionalno)</string>
@@ -199,13 +197,9 @@
     <string name="date_this_month">Ovog mjeseca</string>
     <string name="date_this_year">Ove godine</string>
     <string name="duration_any">Bilo koja dužina</string>
-    <string name="duration_under_4">Manje od 4 min</string>
-    <string name="duration_4_20">4-20 min</string>
     <string name="duration_over_20">Više od 20 min</string>
     <string name="sort_relevance">Relevantnost</string>
-    <string name="sort_upload_date">Datum otpremanja</string>
     <string name="sort_view_count">Broj pregleda</string>
-    <string name="sort_rating">Ocjena</string>
     <string name="channel_banner">Baner kanala</string>
     <string name="channel_avatar">Avatar kanala</string>
     <string name="subscribe">Pretplati se</string>
@@ -279,7 +273,6 @@
     <string name="settings_item_support_subtitle">Podržite razvoj SoNara-a</string>
     <string name="settings_region_dialog_title">Odaberite regiju</string>
     <string name="settings_export_success">Podaci uspješno izvezani</string>
-    <string name="tap_to_close">Dodirnite da zatvorite</string>
     <string name="group_all">Sve</string>
     <string name="manage_groups">Upravljanje grupama</string>
     <string name="new_group">Nova Grupa</string>
@@ -311,8 +304,6 @@
     <string name="player_appearance_style_title">Stil Muzičke Trake Napretka</string>
     <string name="player_appearance_style_subtitle">Odaberite vizualni stil trake za plejer</string>
     <string name="style_default">Podrazumijevano (SoNara)</string>
-    <string name="style_metrolist">Metrolist(Debela)</string>
-    <string name="style_metrolist_slim">Metrolist (Tanka)</string>
     <string name="style_squiggly">Krivudava</string>
     <string name="style_slim">Ultra Tanka</string>
     <string name="player_appearance_gestures_header">Gesti</string>
@@ -419,8 +410,6 @@
     <string name="player_appearance_artwork_control_colors_subtitle">Zatamnite dugmad i traku za traženje sa poklopca</string>
     <string name="player_appearance_follow_light_theme_title">Svetlo u svetloj temi</string>
     <string name="player_appearance_follow_light_theme_subtitle">Pozadine umjetnina postaju svijetle</string>
-    <string name="player_appearance_sleep_timer_button_title">Dugme tajmera za isključivanje</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">Prikažite ga pored dugmeta za red čekanja</string>
     <string name="player_appearance_plain_control_colors_title">Kontrolirajte boje</string>
     <string name="player_appearance_plain_control_colors_monochrome">Crno-bijelo</string>
     <string name="player_appearance_plain_control_colors_app">Tema aplikacije</string>
@@ -480,8 +469,6 @@
     <string name="upcoming_video_reminder_action">Podsjeti me</string>
     <string name="upcoming_video_reminder_enabled">Podsjetnik je postavljen</string>
     <string name="upcoming_video_reminder_badge">Podsjetnik je omogućen</string>
-    <string name="subscriptions_video_section_title">Video pretplate</string>
-    <string name="subscriptions_music_section_title">Pretplate na muziku</string>
     <string name="subscriptions_quick_access_title">Brzi pristup</string>
     <string name="subscriptions_music_chip_label">Muzika</string>
     <string name="subscriptions_music_badge_cd">Pretplata na muziku</string>
@@ -570,7 +557,7 @@
     <string name="player_time_separator">/</string>
     <string name="you">Vi</string>
     <string name="downloads_recover_title">Pronađite preuzimanja iz ranije instalacije</string>
-    <string name="downloads_recover_body">SoNara čuva preuzimanja u Download/Flow i Music/Flow. Da biste naveli datoteke koje su tamo sačuvane ranije instalacije, dozvolite pristup video zapisima i audio zapisima.</string>
+    <string name="downloads_recover_body">SoNara čuva preuzimanja u Download/SoNara i Music/SoNara. Da biste naveli datoteke koje su tamo sačuvane ranije instalacije, dozvolite pristup video zapisima i audio zapisima.</string>
     <string name="downloads_recover_allow">Dozvoli pristup</string>
     <string name="downloads_recover_dismiss">Ne sada</string>
     <plurals name="downloads_recovered_count">
@@ -1146,10 +1133,7 @@
     <string name="sb_category_filler">Punilo / Tangenta</string>
     <string name="sb_category_preview">Pregled / Recap</string>
     <string name="sb_category_exclusive_access">Ekskluzivni pristup</string>
-    <string name="sb_action_skip">Skip</string>
     <string name="sb_action_mute">Mute</string>
-    <string name="sb_action_show_toast">Samo obavijesti</string>
-    <string name="sb_action_ignore">Ignoriraj</string>
     <string name="sb_submit_dialog_title">Pošalji segment</string>
     <string name="sb_submit_start_time">Vrijeme početka</string>
     <string name="sb_submit_end_time">Vrijeme završetka</string>
@@ -1310,7 +1294,6 @@
         <item quantity="few">Svakih %1$d min</item>
         <item quantity="other">Svakih %1$d min</item>
     </plurals>
-    <string name="daily_average_label">Dnevni prosjek</string>
     <string name="frequency_dialog_title">Frekvencija</string>
     <plurals name="every_minutes_template">
         <item quantity="one">Svake %1$d minute</item>
@@ -1488,7 +1471,7 @@
     <string name="concurrent_downloads_summary">Koliko datoteka se preuzima u isto vrijeme</string>
     <string name="performance_optimization_note">Više odjednom može biti brže, ali troši više baterije i topline.</string>
     <string name="location_dialog_subtitle">Odaberite gdje se preuzimaju datoteke pohranjuju na vašem uređaju.</string>
-    <string name="location_downloads_label">Preuzimanja / Flow</string>
+    <string name="location_downloads_label">Preuzimanja / SoNara</string>
     <string name="location_internal_app_label">Interna pohrana aplikacija</string>
     <string name="location_internal_app_desc">Privatno za SoNara. Uklonjeno ako deinstalirate.</string>
     <string name="location_custom_saf_label">Pregledaj…</string>
@@ -1509,11 +1492,8 @@
     <string name="donation_prompt_never">Ne prikazuj ponovo</string>
     <string name="about_creator">Kreator</string>
     <string name="about_website">Website</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Izvorni kod i problemi</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">Biblioteka ekstrakcije jezgra</string>
     <string name="about_license">Licenca</string>
     <string name="about_notices">Obavještenja o otvorenom kodu</string>
     <string name="about_notices_summary">Word liste i kod iz drugih projekata</string>
@@ -1689,7 +1669,6 @@
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="status_playing">Igranje</string>
     <string name="label_explicit">Eksplicitno</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="queue_position_template">%1$d / %2$d</string>
     <string name="chart_position_template">#%1$d</string>
     <string name="status_downloaded">Preuzeto</string>
@@ -1975,7 +1954,6 @@
     <string name="download_sheet_all_languages">Svi jezici</string>
     <string name="downloading_template">Preuzimanje %1$s...</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">Odobrite pristup pohrani za spremanje preuzimanja u javne mape (opcionalno)</string>
     <string name="download_status_queued">U redu</string>
     <string name="download_status_paused">Pauzirano</string>
     <string name="download_status_failed">Nije uspjelo</string>
@@ -2075,9 +2053,7 @@
     <string name="import_master_backup_desc">Vratite podatke aplikacije i profil motora iz jedne glavne datoteke sigurnosne kopije</string>
     <string name="import_master_backup_success">Glavna sigurnosna kopija je uspješno vraćena</string>
     <string name="sync_devices_title">Sinhronizujte uređaje</string>
-    <string name="linked_title">Povezani uređaji</string>
     <string name="play_on_title">Igraj dalje</string>
-    <string name="play_on_subtitle">Odaberite gdje će se igrati</string>
     <string name="play_on_button">Igrajte na drugom uređaju</string>
     <string name="play_on_playing_on">Igra se na %1$s</string>
     <string name="play_on_nothing">Ništa se ne reproducira na vašim uređajima</string>
@@ -2102,12 +2078,10 @@
     <string name="play_on_move_failed">Nije moguće premjestiti reprodukciju</string>
     <string name="play_on_not_available">Nije dostupno</string>
     <string name="play_on_manage">Upravljajte povezanim uređajima</string>
-    <string name="play_on_manage_summary">Preimenujte uređaje i odaberite koji se ovdje mogu igrati</string>
     <string name="linked_consent_title">Reprodukcija sa ovog uređaja</string>
     <string name="linked_consent_ask">Pitaj svaki put</string>
     <string name="linked_consent_allowed">Dozvoljeno</string>
     <string name="linked_consent_declined">Nije dozvoljeno</string>
-    <string name="linked_intro">Održavajte sinhronizaciju ovog uređaja sa svojim drugim uređajima putem vašeg SoNara servera za sinhronizaciju, WebDAV foldera ili vaše Wi-Fi mreže. Sve je šifrirano na vašim uređajima; nijedan server to ne može pročitati.</string>
     <string name="linked_create_title">Kreirajte grupu</string>
     <string name="linked_where_title">Gdje bi se vaši uređaji trebali sinhronizirati?</string>
     <string name="linked_restore_where_title">Gdje je grupa?</string>
@@ -2151,8 +2125,6 @@
     <string name="linked_restore">Vrati</string>
     <string name="linked_back">Nazad</string>
     <string name="linked_scan_member_code">Skenirajte kod na povezanom uređaju</string>
-    <string name="linked_server">Server</string>
-    <string name="linked_last_sync">Ovaj uređaj: sinhronizovan %1$s</string>
     <string name="linked_last_sync_never">Ovaj uređaj još nije sinhroniziran</string>
     <string name="linked_sync_now">Sinhronizuj sada</string>
     <string name="linked_syncing">Sinhroniziranje…</string>
@@ -2255,7 +2227,6 @@
     <string name="linked_profile_switch_body">Samo profil koji se koristi može započeti sinhronizaciju, tako da se SoNara prvo ponovo pokreće u njemu. Zatim tamo uključite sinhronizaciju.</string>
     <string name="linked_profile_switch">Prebacite se na sinhronizaciju</string>
     <string name="sync_default_only_title">Prebacite se na %1$s za sinhronizaciju</string>
-    <string name="sync_devices_subtitle">Sinhronizirajte biblioteku, historiju i profil preko lokalne Wi-Fi mreže</string>
     <string name="sync_notification_title">Uređaji za sinhronizaciju</string>
     <string name="sync_notification_text">Prijenos vaše biblioteke putem lokalne Wi-Fi mreže…</string>
     <string name="sync_notification_channel">Sinhronizacija uređaja</string>
@@ -2270,7 +2241,6 @@
     <string name="sync_collection_music_profile">Profil muzičkog ukusa</string>
     <string name="sync_preparing">Priprema…</string>
     <string name="sync_connecting">Povezivanje…</string>
-    <string name="sync_intro">Sinhronizirajte svoju biblioteku, historiju, lajkove i postavke s drugim uređajem putem Wi-Fi mreže. Ništa ne napušta vašu mrežu.</string>
     <string name="sync_send_to_device">Pošalji na uređaj</string>
     <string name="sync_receive_from_device">Primite sa uređaja</string>
     <string name="sync_show_qr_here">Prikaži QR kod ovdje</string>
@@ -2535,10 +2505,6 @@
     <string name="profiles_footer">Profili razdvajaju feedove, historiju i postavke. Nisu zaključani, tako da svako ko koristi ovaj uređaj može se prebaciti. Preuzimanja, jezik, region i kontrole igrača dijele svi profili.</string>
     <string name="profiles_in_use">U upotrebi</string>
     <string name="profiles_default_syncs">Sinhronizira se s vašim drugim uređajima</string>
-    <string name="profiles_more">Više opcija za %1$s</string>
-    <string name="profiles_switch">Prekidač</string>
-    <string name="profiles_edit">Uredi</string>
-    <string name="profiles_rename">Preimenuj</string>
     <string name="profiles_delete">Izbriši</string>
     <string name="profiles_delete_title">Izbrisati %1$s?</string>
     <string name="profiles_delete_body">Njegova historija, pretplate, plejliste, bilješke i preporuke se uklanjaju s ovog uređaja. Preuzimanja ostaju. Ovo se ne može poništiti.</string>
@@ -3349,7 +3315,6 @@
     <string name="settings_keywords_wellbeing">vrijeme pred ekranom, digitalno blagostanje, san, vrijeme za spavanje, pauza, vrijeme gledanja, upotreba</string>
     <string name="settings_sleep_window_summary">Prozor mirovanja: %1$s</string>
     <string name="settings_notification_permission_needed">Dozvolite obavještenjima da dobijete podsjetnike</string>
-    <string name="settings_watch_time_week_total">%1$s ove sedmice</string>
     <string name="settings_section_this_device">Ovaj uređaj</string>
     <string name="settings_section_report">Izvještaj</string>
     <string name="settings_diagnostics_model">Model</string>
@@ -3891,8 +3856,6 @@
     </plurals>
     <string name="scrobbling_import_none">Nema novih izvođača za dodavanje</string>
     <string name="scrobbling_import_failed">Nije moguće pročitati vaše najbolje izvođače</string>
-    <string name="music_home_lastfm_discover">Otkrijte uz Last.fm</string>
-    <string name="music_home_lastfm_discover_subtitle">Odabrali slušaoci Last.fm-a sa vašeg ponavljanja</string>
     <string name="keyboard_shortcuts_player">Player</string>
     <string name="keyboard_shortcut_play_pause">Pusti ili pauziraj</string>
     <string name="keyboard_shortcut_seek_back">Nazad</string>

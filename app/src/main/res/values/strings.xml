@@ -682,7 +682,7 @@
     <string name="you">You</string>
     <string name="empty_downloads">No downloads yet</string>
     <string name="downloads_recover_title">Find downloads from an earlier install</string>
-    <string name="downloads_recover_body">SoNara saves downloads in Download/Flow and Music/Flow. To list the files an earlier install saved there, allow access to videos and audio.</string>
+    <string name="downloads_recover_body">SoNara saves downloads in Download/SoNara and Music/SoNara. To list the files an earlier install saved there (or in Download/Flow and Music/Flow), allow access to videos and audio.</string>
     <string name="downloads_recover_allow">Allow access</string>
     <string name="downloads_recover_dismiss">Not now</string>
     <string name="downloads_folder_lost_title">Choose your download folder again</string>
@@ -1046,7 +1046,7 @@
     <string name="paid_promotion_label">Includes paid promotion</string>
     <string name="stats_for_nerds">Stats for nerds</string>
     <string name="player_frame_save">Save frame</string>
-    <string name="player_frame_saved">Frame saved to Pictures/Flow</string>
+    <string name="player_frame_saved">Frame saved to Pictures/SoNara</string>
     <string name="player_frame_save_failed">Couldn\'t save the frame</string>
     <string name="player_frame_not_ready">No frame to capture yet</string>
     <string name="stats_copy">Copy</string>
@@ -2061,7 +2061,7 @@
     <string name="concurrent_downloads_summary">How many files download at the same time</string>
     <string name="performance_optimization_note">More at once can be faster but uses more battery and heat.</string>
     <string name="location_dialog_subtitle">Choose where downloaded files are saved on your device.</string>
-    <string name="location_downloads_label">Downloads / Flow</string>
+    <string name="location_downloads_label">Downloads / SoNara</string>
     <string name="location_internal_app_label">Internal App Storage</string>
     <string name="location_internal_app_desc">Private to SoNara. Removed if you uninstall.</string>
     <string name="location_custom_saf_label">Browse…</string>
@@ -5085,7 +5085,7 @@
     <string name="ai_music_attribution_blocker_title">Music list by Spotify AI Blocker</string>
     <string name="ai_music_attribution_blocker_summary">MIT, © CennoxX</string>
     <string name="ai_list_source_title">List source</string>
-    <string name="ai_list_source_default">Flow</string>
+    <string name="ai_list_source_default">Nara</string>
     <string name="ai_list_source_dialog_body">Use another server that publishes the list, such as one you host. Leave the URL empty to use SoNara\'s.</string>
     <string name="ai_list_source_url_hint">Server URL</string>
     <string name="ai_list_source_url_placeholder" translatable="false">https://</string>

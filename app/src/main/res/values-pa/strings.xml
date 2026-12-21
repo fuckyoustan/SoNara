@@ -131,8 +131,6 @@
     <string name="player_appearance_artwork_control_colors_subtitle">ਬਟਨਾਂ ਨੂੰ ਰੰਗੋ ਅਤੇ ਕਵਰ ਤੋਂ ਬਾਰ ਲੱਭੋ</string>
     <string name="player_appearance_follow_light_theme_title">ਲਾਈਟ ਇਨ ਲਾਈਟ ਥੀਮ</string>
     <string name="player_appearance_follow_light_theme_subtitle">ਕਲਾਕਾਰੀ ਦੀ ਪਿੱਠਭੂਮੀ ਰੋਸ਼ਨੀ ਬਦਲਦੀ ਹੈ</string>
-    <string name="player_appearance_sleep_timer_button_title">ਸਲੀਪ ਟਾਈਮਰ ਬਟਨ</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">ਇਸਨੂੰ ਕਤਾਰ ਬਟਨ ਦੇ ਅੱਗੇ ਦਿਖਾਓ</string>
     <string name="player_appearance_plain_control_colors_title">ਕੰਟਰੋਲ ਰੰਗ</string>
     <string name="player_appearance_plain_control_colors_monochrome">ਕਾਲਾ ਅਤੇ ਚਿੱਟਾ</string>
     <string name="player_appearance_plain_control_colors_app">ਐਪ ਥੀਮ</string>
@@ -275,8 +273,6 @@
     <string name="duration">ਮਿਆਦ</string>
     <string name="copied_to_clipboard">ਕਾਪੀ ਕੀਤਾ %1$s</string>
     <string name="unknown">ਅਗਿਆਤ</string>
-    <string name="subscriptions_video_section_title">ਵੀਡੀਓ ਗਾਹਕੀ</string>
-    <string name="subscriptions_music_section_title">ਸੰਗੀਤ ਗਾਹਕੀਆਂ</string>
     <string name="subscriptions_quick_access_title">ਤੁਰੰਤ ਪਹੁੰਚ</string>
     <string name="subscriptions_music_chip_label">ਸੰਗੀਤ</string>
     <string name="subscriptions_music_badge_cd">ਸੰਗੀਤ ਗਾਹਕੀ</string>
@@ -411,7 +407,7 @@
     <string name="you">ਤੁਹਾਨੂੰ</string>
     <string name="empty_downloads">ਅਜੇ ਤੱਕ ਕੋਈ ਡਾਊਨਲੋਡ ਨਹੀਂ</string>
     <string name="downloads_recover_title">ਪੁਰਾਣੇ ਇੰਸਟੌਲ ਤੋਂ ਡਾਊਨਲੋਡ ਲੱਭੋ</string>
-    <string name="downloads_recover_body">SoNara ਡਾਊਨਲੋਡਸ ਨੂੰ Download/Flow ਅਤੇ Music/Flow ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰਦਾ ਹੈ। ਫਾਈਲਾਂ ਨੂੰ ਸੂਚੀਬੱਧ ਕਰਨ ਲਈ ਇੱਕ ਪਹਿਲਾਂ ਦੀ ਸਥਾਪਨਾ ਉੱਥੇ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ ਹੈ, ਵੀਡੀਓ ਅਤੇ ਆਡੀਓ ਤੱਕ ਪਹੁੰਚ ਦੀ ਆਗਿਆ ਦਿਓ।</string>
+    <string name="downloads_recover_body">SoNara ਡਾਊਨਲੋਡਸ ਨੂੰ Download/SoNara ਅਤੇ Music/SoNara ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰਦਾ ਹੈ। ਫਾਈਲਾਂ ਨੂੰ ਸੂਚੀਬੱਧ ਕਰਨ ਲਈ ਇੱਕ ਪਹਿਲਾਂ ਦੀ ਸਥਾਪਨਾ ਉੱਥੇ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ ਹੈ, ਵੀਡੀਓ ਅਤੇ ਆਡੀਓ ਤੱਕ ਪਹੁੰਚ ਦੀ ਆਗਿਆ ਦਿਓ।</string>
     <string name="downloads_recover_allow">ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="downloads_recover_dismiss">ਹਾਲੇ ਨਹੀਂ</string>
     <plurals name="downloads_recovered_count">
@@ -1115,10 +1111,7 @@
     <string name="sb_category_filler">ਫਿਲਰ / ਟੈਂਜੈਂਟ</string>
     <string name="sb_category_preview">ਪੂਰਵਦਰਸ਼ਨ / ਰੀਕੈਪ</string>
     <string name="sb_category_exclusive_access">ਵਿਸ਼ੇਸ਼ ਪਹੁੰਚ</string>
-    <string name="sb_action_skip">ਛੱਡੋ</string>
     <string name="sb_action_mute">ਚੁੱਪ</string>
-    <string name="sb_action_show_toast">ਸਿਰਫ ਸੂਚਿਤ ਕਰੋ</string>
-    <string name="sb_action_ignore">ਅਣਡਿੱਠ ਕਰੋ</string>
     <string name="sb_submit_dialog_title">ਖੰਡ ਸਪੁਰਦ ਕਰੋ</string>
     <string name="sb_submit_start_time">ਸ਼ੁਰੂਆਤੀ ਸਮਾਂ</string>
     <string name="sb_submit_end_time">ਸਮਾਪਤੀ ਸਮਾਂ</string>
@@ -1276,7 +1269,6 @@
         <item quantity="one">ਹਰ %1$d ਮਿੰਟ</item>
         <item quantity="other">ਹਰ %1$d ਮਿੰਟ</item>
     </plurals>
-    <string name="daily_average_label">ਰੋਜ਼ਾਨਾ ਔਸਤ</string>
     <string name="frequency_dialog_title">ਬਾਰੰਬਾਰਤਾ</string>
     <plurals name="every_minutes_template">
         <item quantity="one">ਹਰ %1$d ਮਿੰਟ</item>
@@ -1442,7 +1434,7 @@
     <string name="concurrent_downloads_summary">ਇੱਕੋ ਸਮੇਂ ਕਿੰਨੀਆਂ ਫਾਈਲਾਂ ਡਾਊਨਲੋਡ ਹੁੰਦੀਆਂ ਹਨ</string>
     <string name="performance_optimization_note">ਇੱਕ ਵਾਰ ਵਿੱਚ ਹੋਰ ਤੇਜ਼ ਹੋ ਸਕਦਾ ਹੈ ਪਰ ਜ਼ਿਆਦਾ ਬੈਟਰੀ ਅਤੇ ਗਰਮੀ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ।</string>
     <string name="location_dialog_subtitle">ਚੁਣੋ ਕਿ ਡਾਊਨਲੋਡ ਕੀਤੀਆਂ ਫ਼ਾਈਲਾਂ ਤੁਹਾਡੀ ਡੀਵਾਈਸ \'ਤੇ ਕਿੱਥੇ ਰੱਖਿਅਤ ਕੀਤੀਆਂ ਜਾਣ।</string>
-    <string name="location_downloads_label">ਡਾਊਨਲੋਡਸ / Flow</string>
+    <string name="location_downloads_label">ਡਾਊਨਲੋਡਸ / SoNara</string>
     <string name="location_internal_app_label">ਅੰਦਰੂਨੀ ਐਪ ਸਟੋਰੇਜ</string>
     <string name="location_internal_app_desc">SoNara ਲਈ ਨਿੱਜੀ। ਜੇਕਰ ਤੁਸੀਂ ਅਣਇੰਸਟੌਲ ਕਰਦੇ ਹੋ ਤਾਂ ਹਟਾ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।</string>
     <string name="location_custom_saf_label">ਬ੍ਰਾਊਜ਼ ਕਰੋ…</string>
@@ -1463,11 +1455,8 @@
     <string name="donation_prompt_never">ਦੁਬਾਰਾ ਨਾ ਦਿਖਾਓ</string>
     <string name="about_creator">ਸਿਰਜਣਹਾਰ</string>
     <string name="about_website">ਵੈੱਬਸਾਈਟ</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">ਸਰੋਤ ਕੋਡ ਅਤੇ ਮੁੱਦੇ</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">ਕੋਰ ਐਕਸਟਰੈਕਸ਼ਨ ਲਾਇਬ੍ਰੇਰੀ</string>
     <string name="about_license">ਲਾਇਸੰਸ</string>
     <string name="about_notices">ਓਪਨ ਸੋਰਸ ਨੋਟਿਸ</string>
     <string name="about_notices_summary">ਹੋਰ ਪ੍ਰੋਜੈਕਟਾਂ ਤੋਂ ਸ਼ਬਦ ਸੂਚੀਆਂ ਅਤੇ ਕੋਡ</string>
@@ -1635,7 +1624,6 @@
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="status_playing">ਖੇਡ ਰਿਹਾ ਹੈ</string>
     <string name="label_explicit">ਸਪਸ਼ਟ</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="queue_position_template">%1$d / %2$d</string>
     <string name="chart_position_template">#%1$d</string>
     <string name="status_downloaded">ਡਾਊਨਲੋਡ ਕੀਤਾ</string>
@@ -1920,7 +1908,6 @@
     <string name="download_sheet_all_languages">ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ</string>
     <string name="downloading_template">%1$s ਨੂੰ ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">ਜਨਤਕ ਫੋਲਡਰਾਂ ਵਿੱਚ ਡਾਊਨਲੋਡਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰਨ ਲਈ ਸਟੋਰੇਜ ਪਹੁੰਚ ਦਿਓ (ਵਿਕਲਪਿਕ)</string>
     <string name="download_status_queued">ਕਤਾਰਬੱਧ</string>
     <string name="download_status_paused">ਰੋਕਿਆ ਗਿਆ</string>
     <string name="download_status_failed">ਅਸਫਲ ਰਿਹਾ</string>
@@ -2019,9 +2006,7 @@
     <string name="import_master_backup_desc">ਇੱਕ ਸਿੰਗਲ ਮਾਸਟਰ ਬੈਕਅੱਪ ਫਾਈਲ ਤੋਂ ਐਪ ਡੇਟਾ ਅਤੇ ਇੰਜਣ ਪ੍ਰੋਫਾਈਲ ਦੋਵਾਂ ਨੂੰ ਰੀਸਟੋਰ ਕਰੋ</string>
     <string name="import_master_backup_success">ਮਾਸਟਰ ਬੈਕਅੱਪ ਸਫਲਤਾਪੂਰਵਕ ਰੀਸਟੋਰ ਕੀਤਾ ਗਿਆ</string>
     <string name="sync_devices_title">ਡਿਵਾਈਸਾਂ ਨੂੰ ਸਿੰਕ ਕਰੋ</string>
-    <string name="linked_title">ਲਿੰਕ ਕੀਤੀਆਂ ਡਿਵਾਈਸਾਂ</string>
     <string name="play_on_title">\'ਤੇ ਚਲਾਓ</string>
-    <string name="play_on_subtitle">ਚੁਣੋ ਕਿ ਇਹ ਕਿੱਥੇ ਖੇਡਦਾ ਹੈ</string>
     <string name="play_on_button">ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ \'ਤੇ ਚਲਾਓ</string>
     <string name="play_on_playing_on">%1$s \'ਤੇ ਚੱਲ ਰਿਹਾ ਹੈ</string>
     <string name="play_on_nothing">ਤੁਹਾਡੀਆਂ ਡਿਵਾਈਸਾਂ \'ਤੇ ਕੁਝ ਵੀ ਨਹੀਂ ਚੱਲ ਰਿਹਾ ਹੈ</string>
@@ -2046,12 +2031,10 @@
     <string name="play_on_move_failed">ਪਲੇਬੈਕ ਨੂੰ ਮੂਵ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ</string>
     <string name="play_on_not_available">ਉਪਲਭਦ ਨਹੀ</string>
     <string name="play_on_manage">ਲਿੰਕ ਕੀਤੀਆਂ ਡਿਵਾਈਸਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</string>
-    <string name="play_on_manage_summary">ਡਿਵਾਈਸਾਂ ਦਾ ਨਾਮ ਬਦਲੋ ਅਤੇ ਚੁਣੋ ਜੋ ਇੱਥੇ ਚਲਾ ਸਕਦਾ ਹੈ</string>
     <string name="linked_consent_title">ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਪਲੇਬੈਕ</string>
     <string name="linked_consent_ask">ਹਰ ਵਾਰ ਪੁੱਛੋ</string>
     <string name="linked_consent_allowed">ਦੀ ਇਜਾਜ਼ਤ ਹੈ</string>
     <string name="linked_consent_declined">ਆਗਿਆ ਨਹੀਂ ਹੈ</string>
-    <string name="linked_intro">ਇਸ ਡਿਵਾਈਸ ਨੂੰ ਆਪਣੇ ਖੁਦ ਦੇ SoNara ਸਮਕਾਲੀ ਸਰਵਰ, ਇੱਕ WebDAV ਫੋਲਡਰ, ਜਾਂ ਆਪਣੇ Wi-Fi ਨੈਟਵਰਕ ਰਾਹੀਂ ਆਪਣੇ ਹੋਰ ਡਿਵਾਈਸਾਂ ਦੇ ਨਾਲ ਸਮਕਾਲੀ ਰੱਖੋ। ਤੁਹਾਡੀਆਂ ਡਿਵਾਈਸਾਂ \'ਤੇ ਸਭ ਕੁਝ ਏਨਕ੍ਰਿਪਟ ਕੀਤਾ ਗਿਆ ਹੈ; ਕੋਈ ਸਰਵਰ ਇਸਨੂੰ ਪੜ੍ਹ ਨਹੀਂ ਸਕਦਾ।</string>
     <string name="linked_create_title">ਇੱਕ ਸਮੂਹ ਬਣਾਓ</string>
     <string name="linked_where_title">ਤੁਹਾਡੀਆਂ ਡਿਵਾਈਸਾਂ ਨੂੰ ਕਿੱਥੇ ਸਿੰਕ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?</string>
     <string name="linked_restore_where_title">ਸਮੂਹ ਕਿੱਥੇ ਹੈ?</string>
@@ -2095,8 +2078,6 @@
     <string name="linked_restore">ਰੀਸਟੋਰ ਕਰੋ</string>
     <string name="linked_back">ਪਿੱਛੇ</string>
     <string name="linked_scan_member_code">ਲਿੰਕ ਕੀਤੇ ਡਿਵਾਈਸ \'ਤੇ ਕੋਡ ਨੂੰ ਸਕੈਨ ਕਰੋ</string>
-    <string name="linked_server">ਸਰਵਰ</string>
-    <string name="linked_last_sync">ਇਹ ਡਿਵਾਈਸ: ਸਿੰਕ ਕੀਤੀ %1$s</string>
     <string name="linked_last_sync_never">ਇਹ ਡਿਵਾਈਸ ਅਜੇ ਤੱਕ ਸਮਕਾਲੀਕਿਰਤ ਨਹੀਂ ਹੋਈ ਹੈ</string>
     <string name="linked_sync_now">ਹੁਣੇ ਸਿੰਕ ਕਰੋ</string>
     <string name="linked_syncing">ਸਿੰਕ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
@@ -2198,7 +2179,6 @@
     <string name="linked_profile_switch_body">ਸਿਰਫ਼ ਵਰਤੋਂ ਵਿੱਚ ਪ੍ਰੋਫਾਈਲ ਹੀ ਸਮਕਾਲੀਕਰਨ ਸ਼ੁਰੂ ਕਰ ਸਕਦਾ ਹੈ, ਇਸਲਈ SoNara ਪਹਿਲਾਂ ਇਸ ਵਿੱਚ ਮੁੜ-ਚਾਲੂ ਹੁੰਦਾ ਹੈ। ਫਿਰ ਉੱਥੇ ਸਮਕਾਲੀਕਰਨ ਚਾਲੂ ਕਰੋ।</string>
     <string name="linked_profile_switch">ਸਿੰਕ \'ਤੇ ਸਵਿਚ ਕਰੋ</string>
     <string name="sync_default_only_title">ਸਿੰਕ ਕਰਨ ਲਈ %1$s \'ਤੇ ਸਵਿਚ ਕਰੋ</string>
-    <string name="sync_devices_subtitle">ਸਥਾਨਕ ਵਾਈ-ਫਾਈ \'ਤੇ ਲਾਇਬ੍ਰੇਰੀ, ਇਤਿਹਾਸ ਅਤੇ ਪ੍ਰੋਫਾਈਲ ਨੂੰ ਸਿੰਕ ਕਰੋ</string>
     <string name="sync_notification_title">ਸਿੰਕਿੰਗ ਡਿਵਾਈਸਾਂ</string>
     <string name="sync_notification_text">ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ ਨੂੰ ਸਥਾਨਕ Wi-Fi \'ਤੇ ਟ੍ਰਾਂਸਫਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
     <string name="sync_notification_channel">ਡਿਵਾਈਸ ਸਮਕਾਲੀਕਰਨ</string>
@@ -2213,7 +2193,6 @@
     <string name="sync_collection_music_profile">ਸੰਗੀਤ ਸਵਾਦ ਪ੍ਰੋਫਾਈਲ</string>
     <string name="sync_preparing">ਤਿਆਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
     <string name="sync_connecting">ਕਨੈਕਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
-    <string name="sync_intro">ਆਪਣੀ ਲਾਇਬ੍ਰੇਰੀ, ਇਤਿਹਾਸ, ਪਸੰਦਾਂ ਅਤੇ ਸੈਟਿੰਗਾਂ ਨੂੰ Wi-Fi \'ਤੇ ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ ਨਾਲ ਸਿੰਕ ਕਰੋ। ਤੁਹਾਡੇ ਨੈੱਟਵਰਕ ਨੂੰ ਕੁਝ ਵੀ ਨਹੀਂ ਛੱਡਦਾ।</string>
     <string name="sync_send_to_device">ਕਿਸੇ ਡਿਵਾਈਸ \'ਤੇ ਭੇਜੋ</string>
     <string name="sync_receive_from_device">ਇੱਕ ਡਿਵਾਈਸ ਤੋਂ ਪ੍ਰਾਪਤ ਕਰੋ</string>
     <string name="sync_show_qr_here">ਇੱਥੇ ਇੱਕ QR ਕੋਡ ਦਿਖਾਓ</string>
@@ -2475,10 +2454,6 @@
     <string name="profiles_footer">ਪ੍ਰੋਫਾਈਲਾਂ ਫੀਡ, ਇਤਿਹਾਸ ਅਤੇ ਸੈਟਿੰਗਾਂ ਨੂੰ ਵੱਖ ਰੱਖਦੀਆਂ ਹਨ। ਉਹ ਲਾਕ ਨਹੀਂ ਹਨ, ਇਸਲਈ ਇਸ ਡਿਵਾਈਸ ਦੀ ਵਰਤੋਂ ਕਰਨ ਵਾਲਾ ਕੋਈ ਵੀ ਵਿਅਕਤੀ ਸਵਿਚ ਕਰ ਸਕਦਾ ਹੈ। ਡਾਊਨਲੋਡ, ਭਾਸ਼ਾ, ਖੇਤਰ ਅਤੇ ਪਲੇਅਰ ਨਿਯੰਤਰਣ ਸਾਰੇ ਪ੍ਰੋਫਾਈਲਾਂ ਦੁਆਰਾ ਸਾਂਝੇ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।</string>
     <string name="profiles_in_use">ਵਰਤੋਂ ਵਿੱਚ ਹੈ</string>
     <string name="profiles_default_syncs">ਤੁਹਾਡੀਆਂ ਹੋਰ ਡਿਵਾਈਸਾਂ ਨਾਲ ਸਿੰਕ ਕਰਦਾ ਹੈ</string>
-    <string name="profiles_more">%1$s ਲਈ ਹੋਰ ਵਿਕਲਪ</string>
-    <string name="profiles_switch">ਸਵਿੱਚ ਕਰੋ</string>
-    <string name="profiles_edit">ਸੰਪਾਦਿਤ ਕਰੋ</string>
-    <string name="profiles_rename">ਨਾਮ ਬਦਲੋ</string>
     <string name="profiles_delete">ਮਿਟਾਓ</string>
     <string name="profiles_delete_title">%1$s ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ?</string>
     <string name="profiles_delete_body">ਇਸਦਾ ਇਤਿਹਾਸ, ਗਾਹਕੀ, ਪਲੇਲਿਸਟਸ, ਨੋਟਸ ਅਤੇ ਸਿਫਾਰਿਸ਼ਾਂ ਨੂੰ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਡਾਊਨਲੋਡ ਰਹਿੰਦੇ ਹਨ। ਇਸ ਨੂੰ ਅਣਕੀਤਾ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</string>
@@ -3269,7 +3244,6 @@
     <string name="settings_keywords_wellbeing">ਸਕ੍ਰੀਨ ਸਮਾਂ, ਡਿਜੀਟਲ ਤੰਦਰੁਸਤੀ, ਨੀਂਦ, ਸੌਣ ਦਾ ਸਮਾਂ, ਬ੍ਰੇਕ, ਦੇਖਣ ਦਾ ਸਮਾਂ, ਵਰਤੋਂ</string>
     <string name="settings_sleep_window_summary">ਸਲੀਪ ਵਿੰਡੋ: %1$s</string>
     <string name="settings_notification_permission_needed">ਸੂਚਨਾਵਾਂ ਨੂੰ ਰੀਮਾਈਂਡਰ ਪ੍ਰਾਪਤ ਕਰਨ ਦਿਓ</string>
-    <string name="settings_watch_time_week_total">%1$s ਇਸ ਹਫ਼ਤੇ</string>
     <string name="settings_section_this_device">ਇਹ ਯੰਤਰ</string>
     <string name="settings_section_report">ਰਿਪੋਰਟ</string>
     <string name="settings_diagnostics_model">ਮਾਡਲ</string>
@@ -3790,8 +3764,6 @@
     </plurals>
     <string name="scrobbling_import_none">ਸ਼ਾਮਲ ਕਰਨ ਲਈ ਕੋਈ ਨਵੇਂ ਕਲਾਕਾਰ ਨਹੀਂ ਹਨ</string>
     <string name="scrobbling_import_failed">ਤੁਹਾਡੇ ਚੋਟੀ ਦੇ ਕਲਾਕਾਰਾਂ ਨੂੰ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
-    <string name="music_home_lastfm_discover">Last.fm ਨਾਲ ਖੋਜੋ</string>
-    <string name="music_home_lastfm_discover_subtitle">ਤੁਹਾਡੇ ਦੁਹਰਾਓ \'ਤੇ Last.fm ਸਰੋਤਿਆਂ ਦੁਆਰਾ ਚੁਣਿਆ ਗਿਆ</string>
     <string name="keyboard_shortcuts_player">ਖਿਡਾਰੀ</string>
     <string name="keyboard_shortcut_play_pause">ਚਲਾਓ ਜਾਂ ਰੋਕੋ</string>
     <string name="keyboard_shortcut_seek_back">ਪਿੱਛੇ</string>

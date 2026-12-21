@@ -130,8 +130,6 @@
     <string name="player_appearance_artwork_control_colors_subtitle">دکمهها را رنگ آمیزی کنید و نوار جستجو از روی جلد</string>
     <string name="player_appearance_follow_light_theme_title">موضوع نور در نور</string>
     <string name="player_appearance_follow_light_theme_subtitle">پس زمینه آثار هنری روشن می شود</string>
-    <string name="player_appearance_sleep_timer_button_title">دکمه تایمر خواب</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">آن را در کنار دکمه صف نشان دهید</string>
     <string name="player_appearance_plain_control_colors_title">رنگها را کنترل کنید</string>
     <string name="player_appearance_plain_control_colors_monochrome">سیاه و سفید</string>
     <string name="player_appearance_plain_control_colors_app">تم برنامه</string>
@@ -274,8 +272,6 @@
     <string name="duration">مدت زمان</string>
     <string name="copied_to_clipboard">%1$s کپی شد</string>
     <string name="unknown">ناشناس</string>
-    <string name="subscriptions_video_section_title">اشتراکهای ویدیویی</string>
-    <string name="subscriptions_music_section_title">اشتراکهای موسیقی</string>
     <string name="subscriptions_quick_access_title">دسترسی سریع</string>
     <string name="subscriptions_music_chip_label">موسیقی</string>
     <string name="subscriptions_music_badge_cd">اشتراک موسیقی</string>
@@ -410,7 +406,7 @@
     <string name="you">شما</string>
     <string name="empty_downloads">هنوز دانلود نشده است</string>
     <string name="downloads_recover_title">دانلودهای نصب قبلی را پیدا کنید</string>
-    <string name="downloads_recover_body">SoNara دانلودها را در Download/Flow و Music/Flow ذخیره می کند. برای فهرست کردن فایلهایی که نصب قبلی در آنجا ذخیره شدهاند، اجازه دسترسی به ویدیوها و صدا را بدهید.</string>
+    <string name="downloads_recover_body">SoNara دانلودها را در Download/SoNara و Music/SoNara ذخیره می کند. برای فهرست کردن فایلهایی که نصب قبلی در آنجا ذخیره شدهاند، اجازه دسترسی به ویدیوها و صدا را بدهید.</string>
     <string name="downloads_recover_allow">اجازه دسترسی</string>
     <string name="downloads_recover_dismiss">الان نه</string>
     <plurals name="downloads_recovered_count">
@@ -1114,10 +1110,7 @@
     <string name="sb_category_filler">پرکننده / مماس</string>
     <string name="sb_category_preview">پیش نمایش / خلاصه</string>
     <string name="sb_category_exclusive_access">دسترسی انحصاری</string>
-    <string name="sb_action_skip">پرش کنید</string>
     <string name="sb_action_mute">بی صدا</string>
-    <string name="sb_action_show_toast">فقط اطلاع رسانی کنید</string>
-    <string name="sb_action_ignore">نادیده گرفتن</string>
     <string name="sb_submit_dialog_title">ارسال بخش</string>
     <string name="sb_submit_start_time">زمان شروع</string>
     <string name="sb_submit_end_time">زمان پایان</string>
@@ -1275,7 +1268,6 @@
         <item quantity="one">هر %1$d دقیقه</item>
         <item quantity="other">هر %1$d دقیقه</item>
     </plurals>
-    <string name="daily_average_label">میانگین روزانه</string>
     <string name="frequency_dialog_title">فرکانس</string>
     <plurals name="every_minutes_template">
         <item quantity="one">هر %1$d دقیقه</item>
@@ -1441,7 +1433,7 @@
     <string name="concurrent_downloads_summary">چند فایل به طور همزمان دانلود می شود</string>
     <string name="performance_optimization_note">بیشتر در یک زمان می تواند سریعتر باشد اما باتری و گرمای بیشتری مصرف می کند.</string>
     <string name="location_dialog_subtitle">محل ذخیره فایلهای دانلود شده در دستگاه شما را انتخاب کنید.</string>
-    <string name="location_downloads_label">دانلودها / Flow</string>
+    <string name="location_downloads_label">دانلودها / SoNara</string>
     <string name="location_internal_app_label">حافظه داخلی برنامه</string>
     <string name="location_internal_app_desc">خصوصی به SoNara. در صورت حذف حذف می شود.</string>
     <string name="location_custom_saf_label">مرور…</string>
@@ -1462,11 +1454,8 @@
     <string name="donation_prompt_never">دیگر نشان نده</string>
     <string name="about_creator">خالق</string>
     <string name="about_website">وب سایت</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">کد منبع و مسائل</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">کتابخانه استخراج هسته</string>
     <string name="about_license">مجوز</string>
     <string name="about_notices">اطلاعیههای منبع باز</string>
     <string name="about_notices_summary">لیستهای کلمه و کد از پروژههای دیگر</string>
@@ -1634,7 +1623,6 @@
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="status_playing">در حال پخش</string>
     <string name="label_explicit">صریح</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="queue_position_template">%1$d / %2$d</string>
     <string name="chart_position_template">#%1$d</string>
     <string name="status_downloaded">دانلود شد</string>
@@ -1919,7 +1907,6 @@
     <string name="download_sheet_all_languages">همه زبانها</string>
     <string name="downloading_template">در حال دانلود %1$s...</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">اجازه دسترسی به فضای ذخیرهسازی برای ذخیره دانلودها در پوشههای عمومی (اختیاری)</string>
     <string name="download_status_queued">در صف</string>
     <string name="download_status_paused">مکث کرد</string>
     <string name="download_status_failed">شکست خورد</string>
@@ -2018,9 +2005,7 @@
     <string name="import_master_backup_desc">دادههای برنامه و مشخصات موتور را از یک فایل پشتیبان اصلی بازیابی کنید</string>
     <string name="import_master_backup_success">پشتیبان اصلی با موفقیت بازیابی شد</string>
     <string name="sync_devices_title">همگام سازی دستگاهها</string>
-    <string name="linked_title">دستگاههای مرتبط</string>
     <string name="play_on_title">پخش کنید</string>
-    <string name="play_on_subtitle">محل پخش آن را انتخاب کنید</string>
     <string name="play_on_button">در دستگاه دیگری بازی کنید</string>
     <string name="play_on_playing_on">در حال پخش در %1$s</string>
     <string name="play_on_nothing">هیچ چیزی در دستگاههای شما پخش نمی شود</string>
@@ -2045,12 +2030,10 @@
     <string name="play_on_move_failed">پخش پخش نشد</string>
     <string name="play_on_not_available">در دسترس نیست</string>
     <string name="play_on_manage">دستگاههای مرتبط را مدیریت کنید</string>
-    <string name="play_on_manage_summary">نام دستگاهها را تغییر دهید و انتخاب کنید کدامیک میتواند در اینجا پخش شود</string>
     <string name="linked_consent_title">پخش از این دستگاه</string>
     <string name="linked_consent_ask">هر بار بپرسید</string>
     <string name="linked_consent_allowed">مجاز است</string>
     <string name="linked_consent_declined">مجاز نیست</string>
-    <string name="linked_intro">این دستگاه را از طریق سرور همگام SoNara خود، پوشه WebDAV یا شبکه Wi-Fi خود با دستگاههای دیگر خود همگام کنید. همه چیز در دستگاههای شما رمزگذاری شده است. هیچ سروری نمی تواند آن را بخواند.</string>
     <string name="linked_create_title">یک گروه ایجاد کنید</string>
     <string name="linked_where_title">دستگاههای شما در کجا باید همگام شوند؟</string>
     <string name="linked_restore_where_title">گروه کجاست؟</string>
@@ -2094,8 +2077,6 @@
     <string name="linked_restore">بازیابی کنید</string>
     <string name="linked_back">برگشت</string>
     <string name="linked_scan_member_code">کد را در یک دستگاه مرتبط اسکن کنید</string>
-    <string name="linked_server">سرور</string>
-    <string name="linked_last_sync">این دستگاه: %1$s همگامسازی شده است</string>
     <string name="linked_last_sync_never">این دستگاه هنوز همگامسازی نشده است</string>
     <string name="linked_sync_now">اکنون همگام سازی کنید</string>
     <string name="linked_syncing">در حال همگام سازی…</string>
@@ -2197,7 +2178,6 @@
     <string name="linked_profile_switch_body">فقط نمایه در حال استفاده می تواند همگام سازی را شروع کند، بنابراین SoNara ابتدا در آن راه اندازی مجدد می شود. سپس همگام سازی را در آنجا روشن کنید.</string>
     <string name="linked_profile_switch">به همگام سازی بروید</string>
     <string name="sync_default_only_title">برای همگام سازی به %1$s بروید</string>
-    <string name="sync_devices_subtitle">کتابخانه، تاریخچه و نمایه را از طریق Wi-Fi محلی همگامسازی کنید</string>
     <string name="sync_notification_title">همگام سازی دستگاهها</string>
     <string name="sync_notification_text">در حال انتقال کتابخانه شما از طریق Wi-Fi محلی…</string>
     <string name="sync_notification_channel">همگام سازی دستگاه</string>
@@ -2212,7 +2192,6 @@
     <string name="sync_collection_music_profile">مشخصات سلیقه موسیقی</string>
     <string name="sync_preparing">در حال آماده سازی…</string>
     <string name="sync_connecting">در حال اتصال…</string>
-    <string name="sync_intro">کتابخانه، سابقه، لایکها و تنظیمات خود را با دستگاه دیگری از طریق Wi-Fi همگامسازی کنید. هیچ چیزی از شبکه شما خارج نمی شود.</string>
     <string name="sync_send_to_device">ارسال به دستگاه</string>
     <string name="sync_receive_from_device">از یک دستگاه دریافت کنید</string>
     <string name="sync_show_qr_here">یک کد QR در اینجا نشان دهید</string>
@@ -2475,10 +2454,6 @@
     <string name="profiles_footer">نمایهها فیدها، تاریخچه و تنظیمات را از هم جدا نگه می دارند. آنها قفل نیستند، بنابراین هر کسی که از این دستگاه استفاده می کند می تواند جابجا شود. دانلودها، زبان، منطقه و کنترلهای پخش کننده توسط همه نمایهها به اشتراک گذاشته می شود.</string>
     <string name="profiles_in_use">در حال استفاده</string>
     <string name="profiles_default_syncs">با دستگاههای دیگر شما همگام سازی می شود</string>
-    <string name="profiles_more">گزینههای بیشتر برای %1$s</string>
-    <string name="profiles_switch">سوئیچ</string>
-    <string name="profiles_edit">ویرایش کنید</string>
-    <string name="profiles_rename">تغییر نام دهید</string>
     <string name="profiles_delete">حذف کنید</string>
     <string name="profiles_delete_title">%1$s حذف شود؟</string>
     <string name="profiles_delete_body">سابقه، اشتراکها، فهرستهای پخش، یادداشتها و توصیههای آن از این دستگاه حذف میشوند. دانلودها باقی می مانند. این قابل واگرد نیست.</string>
@@ -3269,7 +3244,6 @@
     <string name="settings_keywords_wellbeing">زمان نمایش، رفاه دیجیتال، خواب، زمان خواب، استراحت، زمان تماشا، استفاده</string>
     <string name="settings_sleep_window_summary">پنجره خواب: %1$s</string>
     <string name="settings_notification_permission_needed">به اعلانها اجازه دهید یادآور شوند</string>
-    <string name="settings_watch_time_week_total">%1$s این هفته</string>
     <string name="settings_section_this_device">این دستگاه</string>
     <string name="settings_section_report">گزارش دهید</string>
     <string name="settings_diagnostics_model">مدل</string>
@@ -3790,8 +3764,6 @@
     </plurals>
     <string name="scrobbling_import_none">هنرمند جدیدی برای افزودن وجود ندارد</string>
     <string name="scrobbling_import_failed">نتوانستم هنرمندان برتر شما را بخوانم</string>
-    <string name="music_home_lastfm_discover">با Last.fm کشف کنید</string>
-    <string name="music_home_lastfm_discover_subtitle">انتخاب شده توسط شنوندگان Last.fm از تکرار شما</string>
     <string name="keyboard_shortcuts_player">بازیکن</string>
     <string name="keyboard_shortcut_play_pause">پخش یا مکث کنید</string>
     <string name="keyboard_shortcut_seek_back">برگشت</string>

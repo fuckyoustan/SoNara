@@ -191,8 +191,6 @@
     <string name="player_appearance_follow_light_theme_subtitle">Les arrière-plans des pochettes passent en clair</string>
     <string name="player_appearance_split_transport_title">Boutons accolés</string>
     <string name="player_appearance_split_transport_subtitle">Précédent et suivant sont alignés à plat contre lecture/pause</string>
-    <string name="player_appearance_sleep_timer_button_title">Bouton de minuterie de mise en veille</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">L\'afficher à côté du bouton de la file d\'attente</string>
     <string name="settings_section_music_mini_player">Mini-lecteur musical</string>
     <string name="player_appearance_mini_cover_title">Pochette du mini-lecteur</string>
     <string name="player_appearance_mini_cover_subtitle">Forme de la pochette dans le mini-lecteur</string>
@@ -659,7 +657,7 @@
     <string name="you">Vous</string>
     <string name="empty_downloads">Aucun téléchargement pour le moment</string>
     <string name="downloads_recover_title">Retrouver les téléchargements d\'une installation précédente</string>
-    <string name="downloads_recover_body">SoNara enregistre les téléchargements dans Download/Flow et Music/Flow. Pour lister les fichiers enregistrés lors d\'une installation précédente, autorisez l\'accès aux vidéos et à l\'audio.</string>
+    <string name="downloads_recover_body">SoNara enregistre les téléchargements dans Download/SoNara et Music/SoNara. Pour lister les fichiers enregistrés lors d\'une installation précédente, autorisez l\'accès aux vidéos et à l\'audio.</string>
     <string name="downloads_recover_allow">Autoriser l\'accès</string>
     <string name="downloads_recover_dismiss">Pas maintenant</string>
     <string name="downloads_folder_lost_title">Sélectionner à nouveau votre dossier de téléchargement</string>
@@ -2017,7 +2015,7 @@
     <string name="concurrent_downloads_summary">Nombre de fichiers téléchargés en même temps</string>
     <string name="performance_optimization_note">Un nombre plus élevé de téléchargements simultanés peut accélérer le transfert mais consomme davantage de batterie et produit plus de chaleur.</string>
     <string name="location_dialog_subtitle">Choisissez l\'emplacement d\'enregistrement des fichiers téléchargés sur votre appareil.</string>
-    <string name="location_downloads_label">Téléchargements / Flow</string>
+    <string name="location_downloads_label">Téléchargements / SoNara</string>
     <string name="location_internal_app_label">Stockage interne de l\'application</string>
     <string name="location_internal_app_desc">Privé à SoNara. Supprimé lors de la désinstallation.</string>
     <string name="location_custom_saf_label">Parcourir…</string>
@@ -2042,8 +2040,6 @@
     <!-- About Screen -->
     <string name="about_creator">Créateur</string>
     <string name="about_website">Site web</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Code source et signalements</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_credit">Là où l\'extraction YouTube de SoNara a débuté</string>
@@ -4305,11 +4301,6 @@
     <string name="diagnostics_snapshot_exported">Instantané exporté</string>
     <string name="diagnostics_snapshot_export_failed">Impossible d\'exporter l\'instantané</string>
     <string name="settings_keywords_diagnostics">journaux, plantage, rapport de bug, débogage, assistance, logcat</string>
-    <string name="donation_currency_bitcoin" translatable="false">Bitcoin</string>
-    <string name="donation_currency_ethereum" translatable="false">Ethereum</string>
-    <string name="donation_currency_solana" translatable="false">Solana</string>
-    <string name="donation_currency_usdt" translatable="false">USDT (TRC-20)</string>
-    <string name="donation_currency_monero" translatable="false">Monero</string>
     <string name="settings_keywords_about">version, licence, open source, github, reddit, contact, journal des modifications</string>
     <string name="settings_changelog_version">Version %1$s</string>
     <string name="settings_changelog_installed">Installée</string>
@@ -4885,8 +4876,6 @@
     <string name="scrobbling_webhook_name">Nom</string>
     <string name="scrobbling_webhook_url">URL</string>
     <string name="scrobbling_webhook_url_note">Une adresse http:// ou https://</string>
-    <string name="music_home_lastfm_discover">Découvrir avec Last.fm</string>
-    <string name="music_home_lastfm_discover_subtitle">Sélectionné par les auditeurs Last.fm à partir de vos morceaux en boucle</string>
     <string name="keyboard_shortcuts_player">Lecteur</string>
     <string name="keyboard_shortcut_play_pause">Lecture ou pause</string>
     <string name="keyboard_shortcut_seek_back">Reculer</string>
@@ -4954,7 +4943,7 @@
     <string name="ai_music_attribution_blocker_title">Liste musicale par Spotify AI Blocker</string>
     <string name="ai_music_attribution_blocker_summary">MIT, © CennoxX</string>
     <string name="ai_list_source_title">Source de la liste</string>
-    <string name="ai_list_source_default">Flow</string>
+    <string name="ai_list_source_default">Nara</string>
     <string name="ai_list_source_dialog_body">Utilisez un autre serveur publiant la liste, tel qu\'un serveur que vous hébergez. Laissez l\'URL vide pour utiliser celle de SoNara.</string>
     <string name="ai_list_source_url_hint">URL du serveur</string>
     <string name="ai_list_source_url_placeholder" translatable="false">https://</string>
@@ -5152,7 +5141,7 @@
     <string name="settings_keywords_discord_customize">présence marquée, statut, boutons, écouter, regarder, jouer</string>
     <string name="notification_new_video_upcoming_stream">Prochain live : %1$s</string>
     <string name="player_frame_save">Enregistrer l\'image</string>
-    <string name="player_frame_saved">Image enregistrée dans Images/Flow</string>
+    <string name="player_frame_saved">Image enregistrée dans Images/SoNara</string>
     <string name="player_frame_save_failed">Impossible d\'enregistrer l\'image</string>
     <string name="player_frame_not_ready">Pas encore d\'image à capturer</string>
     <string name="player_settings_audio_bar_tap_title">Appuyer sur la barre audio</string>

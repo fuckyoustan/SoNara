@@ -47,8 +47,6 @@
     <string name="cd_liked">高評価</string>
     <string name="action_like">高評価</string>
     <string name="player_action_dislike">低評価</string>
-    <string name="tv_library_liked">高く評価した動画</string>
-    <string name="tv_library_likes">高く評価した動画</string>
     <string name="widget_like">高評価</string>
     <string name="save">保存</string>
     <string name="saved">保存済み</string>
@@ -61,7 +59,6 @@
     <string name="filter_top">人気順</string>
     <string name="filter_popular">人気の動画</string>
     <string name="filter_oldest">古い順</string>
-    <string name="channel_sort_latest">新しい順</string>
     <string name="notif_interval_6h">6 時間 (デフォルト)</string>
     <string name="notif_interval_12h">12 時間</string>
     <string name="notif_interval_24h">24 時間</string>
@@ -77,22 +74,15 @@
     <string name="ago">前</string>
     <string name="continue_watching_title">続きを見る</string>
     <string name="player_mini_player_continue_watching_label">続きを見る</string>
-    <string name="tv_continue_watching">続きを見る</string>
     <string name="library_watch_later_label">後で見る</string>
     <string name="watch_later">後で見る</string>
-    <string name="tv_library_watch_later">後で見る</string>
     <string name="library_playlists_label">再生リスト</string>
     <string name="playlist_creation_menu_open">再生リストを作成</string>
     <string name="create_new_playlist">新しい再生リスト</string>
     <string name="playlist_name">タイトル</string>
     <string name="playlist_description_optional">説明 (オプション)</string>
     <string name="playlist">再生リスト</string>
-    <string name="playlist_visibility_metadata">%1$s • %2$s</string>
-    <string name="playlist_private">非公開</string>
     <string name="error_private_video">非公開動画</string>
-    <string name="playlist_public">公開</string>
-    <string name="make_public_action">公開する</string>
-    <string name="make_private_action">非公開にする</string>
     <string name="top_bar_subscriptions_title">登録チャンネル</string>
     <string name="view_all_button_label">すべて</string>
     <string name="no_subscriptions_yet">登録したチャンネルがありません</string>
@@ -103,7 +93,6 @@
     <string name="local_media_permission_title">権限がありません</string>
     <string name="library_settings_data_header"><![CDATA[設定とデータ]]></string>
     <string name="about">説明</string>
-    <string name="top_bar_clear_search">検索をクリア</string>
     <string name="home_refresh_feed">フィードを更新</string>
     <string name="subscriptions_search_placeholder">登録チャンネルを検索...</string>
     <string name="subscriptions_sort_label">チャンネルを並び替え</string>
@@ -296,8 +285,6 @@
     <string name="player_appearance_artwork_control_colors_subtitle">カバーのボタンとシークバーに色を付ける</string>
     <string name="player_appearance_follow_light_theme_title">ライトインライトテーマ</string>
     <string name="player_appearance_follow_light_theme_subtitle">アートワークの背景が光ります</string>
-    <string name="player_appearance_sleep_timer_button_title">スリープタイマーボタン</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">キューボタンの横に表示します</string>
     <string name="player_appearance_plain_control_colors_title">コントロールカラー</string>
     <string name="player_appearance_plain_control_colors_monochrome">黒と白</string>
     <string name="player_appearance_plain_control_colors_app">アプリのテーマ</string>
@@ -417,8 +404,6 @@
     <string name="duration">長さ</string>
     <string name="copied_to_clipboard">%1$s をコピーしました</string>
     <string name="unknown">未知</string>
-    <string name="subscriptions_video_section_title">動画の登録チャンネル</string>
-    <string name="subscriptions_music_section_title">音楽の登録チャンネル</string>
     <string name="subscriptions_music_chip_label">音楽</string>
     <string name="subscriptions_music_badge_cd">音楽の登録チャンネル</string>
     <string name="no_subscriptions_found">登録チャンネルが見つかりませんでした</string>
@@ -498,7 +483,7 @@
     <string name="you">あなた</string>
     <string name="empty_downloads">まだダウンロードはありません</string>
     <string name="downloads_recover_title">以前のインストールからのダウンロードを見つける</string>
-    <string name="downloads_recover_body">SoNara は、Download/Flow および Music/Flow にダウンロードを保存します。以前のインストールでそこに保存されたファイルを一覧表示するには、動画と音声へのアクセスを許可してください。</string>
+    <string name="downloads_recover_body">SoNara は、Download/SoNara および Music/SoNara にダウンロードを保存します。以前のインストールでそこに保存されたファイルを一覧表示するには、動画と音声へのアクセスを許可してください。</string>
     <string name="downloads_recover_allow">アクセスを許可する</string>
     <string name="downloads_recover_dismiss">今はしない</string>
     <string name="downloads_recovered_none">以前のインストールからのダウンロードが見つかりませんでした</string>
@@ -1130,10 +1115,7 @@
     <string name="sb_category_filler">余談 / 脱線</string>
     <string name="sb_category_preview">プレビュー / 総集編</string>
     <string name="sb_category_exclusive_access">排他的アクセス</string>
-    <string name="sb_action_skip">スキップ</string>
     <string name="sb_action_mute">ミュート</string>
-    <string name="sb_action_show_toast">通知のみ</string>
-    <string name="sb_action_ignore">無視する</string>
     <string name="sb_submit_dialog_title">セグメントを送信</string>
     <string name="sb_submit_start_time">開始時間</string>
     <string name="sb_submit_end_time">終了時刻</string>
@@ -1279,7 +1261,6 @@
     <plurals name="every_min_template">
         <item quantity="other">%1$d 分ごと</item>
     </plurals>
-    <string name="daily_average_label">日平均</string>
     <string name="frequency_dialog_title">頻度</string>
     <plurals name="every_minutes_template">
         <item quantity="other">%1$d 分ごと</item>
@@ -1418,7 +1399,7 @@
     <string name="concurrent_downloads_summary">同時にダウンロードできるファイルの数</string>
     <string name="performance_optimization_note">一度に多くの場合は高速になりますが、バッテリーと熱の消費量が多くなります。</string>
     <string name="location_dialog_subtitle">ダウンロードしたファイルをデバイスに保存する場所を選択します。</string>
-    <string name="location_downloads_label">ダウンロード / Flow</string>
+    <string name="location_downloads_label">ダウンロード / SoNara</string>
     <string name="location_internal_app_label">内部アプリストレージ</string>
     <string name="location_internal_app_desc">SoNara にプライベート。アンインストールすると削除されます。</string>
     <string name="location_custom_saf_label">ブラウズ…</string>
@@ -1439,11 +1420,8 @@
     <string name="donation_prompt_never">二度と表示しない</string>
     <string name="about_creator">クリエイター</string>
     <string name="about_website">ウェブサイト</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">ソースコードと問題点</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">コア抽出ライブラリ</string>
     <string name="about_license">ライセンス</string>
     <string name="about_notices">オープンソースの通知</string>
     <string name="about_notices_summary">他のプロジェクトの単語リストとコード</string>
@@ -1546,7 +1524,6 @@
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="status_playing">再生中</string>
     <string name="label_explicit">明示的な</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="queue_position_template">%1$d / %2$d</string>
     <string name="chart_position_template">#%1$d</string>
     <string name="title_create_playlist">再生リストの作成</string>
@@ -1816,7 +1793,6 @@
     <string name="download_sheet_all_languages">すべての言語</string>
     <string name="downloading_template">%1$s をダウンロードしています...</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">ダウンロードをパブリック フォルダーに保存するためのストレージ アクセスを許可します (オプション)</string>
     <string name="download_status_queued">キューに入れられました</string>
     <string name="download_status_paused">一時停止中</string>
     <string name="download_status_failed">失敗した</string>
@@ -1903,9 +1879,7 @@
     <string name="import_master_backup_desc">単一のマスター バックアップ ファイルからアプリ データとエンジン プロファイルの両方を復元します</string>
     <string name="import_master_backup_success">マスターバックアップが正常に復元されました</string>
     <string name="sync_devices_title">デバイスを同期する</string>
-    <string name="linked_title">リンクされたデバイス</string>
     <string name="play_on_title">プレイ中</string>
-    <string name="play_on_subtitle">再生場所を選択してください</string>
     <string name="play_on_button">別のデバイスで再生する</string>
     <string name="play_on_playing_on">%1$s でプレイ中</string>
     <string name="play_on_nothing">デバイスでは何も再生されていません</string>
@@ -1930,12 +1904,10 @@
     <string name="play_on_move_failed">再生を移動できませんでした</string>
     <string name="play_on_not_available">利用不可</string>
     <string name="play_on_manage">リンクされたデバイスを管理する</string>
-    <string name="play_on_manage_summary">デバイスの名前を変更し、ここで再生できるデバイスを選択します</string>
     <string name="linked_consent_title">この機器からの再生</string>
     <string name="linked_consent_ask">毎回尋ねる</string>
     <string name="linked_consent_allowed">許可された</string>
     <string name="linked_consent_declined">許可されていません</string>
-    <string name="linked_intro">独自の SoNara 同期サーバー、WebDAV フォルダー、または Wi-Fi ネットワークを通じて、このデバイスを他のデバイスと同期させます。デバイス上ではすべてが暗号化されます。どのサーバーもそれを読み取ることができません。</string>
     <string name="linked_create_title">グループを作成する</string>
     <string name="linked_where_title">デバイスはどこで同期する必要がありますか?</string>
     <string name="linked_restore_where_title">グループはどこですか？</string>
@@ -1979,8 +1951,6 @@
     <string name="linked_restore">復元する</string>
     <string name="linked_back">戻る</string>
     <string name="linked_scan_member_code">リンクされたデバイスでコードをスキャンします</string>
-    <string name="linked_server">サーバ</string>
-    <string name="linked_last_sync">このデバイス: %1$s を同期しました</string>
     <string name="linked_last_sync_never">このデバイスはまだ同期されていません</string>
     <string name="linked_sync_now">今すぐ同期する</string>
     <string name="linked_syncing">同期中…</string>
@@ -2078,7 +2048,6 @@
     <string name="linked_profile_switch_body">使用中のプロファイルのみが同期を開始できるため、最初に SoNara がそのプロファイルで再起動されます。次に、そこで同期をオンにします。</string>
     <string name="linked_profile_switch">同期に切り替える</string>
     <string name="sync_default_only_title">%1$s に切り替えて同期してください</string>
-    <string name="sync_devices_subtitle">ローカルWi-Fi経由でライブラリ、履歴、プロフィールを同期</string>
     <string name="sync_notification_title">デバイスを同期中</string>
     <string name="sync_notification_text">ローカル Wi-Fi 経由でライブラリを転送しています…</string>
     <string name="sync_notification_channel">デバイスの同期</string>
@@ -2093,7 +2062,6 @@
     <string name="sync_collection_music_profile">音楽の好みのプロファイル</string>
     <string name="sync_preparing">準備中…</string>
     <string name="sync_connecting">接続中…</string>
-    <string name="sync_intro">ライブラリ、履歴、いいね、設定を Wi-Fi 経由で別のデバイスと同期します。ネットワークからは何も出ません。</string>
     <string name="sync_send_to_device">デバイスに送信する</string>
     <string name="sync_receive_from_device">デバイスから受信する</string>
     <string name="sync_show_qr_here">ここにQRコードを表示します</string>
@@ -2348,10 +2316,6 @@
     <string name="profiles_footer">プロファイルにより、フィード、履歴、設定が区別されます。ロックされていないため、このデバイスを使用している人は誰でも切り替えることができます。ダウンロード、言語、地域、およびプレーヤーのコントロールは、すべてのプロファイルで共有されます。</string>
     <string name="profiles_in_use">使用中</string>
     <string name="profiles_default_syncs">他のデバイスと同期します</string>
-    <string name="profiles_more">%1$s のその他のオプション</string>
-    <string name="profiles_switch">スイッチ</string>
-    <string name="profiles_edit">編集</string>
-    <string name="profiles_rename">名前の変更</string>
     <string name="profiles_delete">消去</string>
     <string name="profiles_delete_title">%1$s を削除しますか?</string>
     <string name="profiles_delete_body">履歴、登録チャンネル、再生リスト、メモ、おすすめがこのデバイスから削除されます。ダウンロードはそのまま残ります。これを元に戻すことはできません。</string>
@@ -3068,7 +3032,6 @@
     <string name="settings_keywords_wellbeing">スクリーンタイム、デジタルウェルビーイング、睡眠、就寝時間、休憩、視聴時間、使用状況</string>
     <string name="settings_sleep_window_summary">睡眠時間枠: %1$s</string>
     <string name="settings_notification_permission_needed">通知によるリマインダーの取得を許可する</string>
-    <string name="settings_watch_time_week_total">今週の%1$s</string>
     <string name="settings_section_this_device">このデバイス</string>
     <string name="settings_section_report">報告</string>
     <string name="settings_diagnostics_model">モデル</string>
@@ -3505,8 +3468,6 @@
     <string name="scrobbling_import_later">今はしない</string>
     <string name="scrobbling_import_none">追加する新しいアーティストはありません</string>
     <string name="scrobbling_import_failed">トップアーティストを読み取れませんでした</string>
-    <string name="music_home_lastfm_discover">Last.fm で発見する</string>
-    <string name="music_home_lastfm_discover_subtitle">Last.fm リスナーがオンリピートから選んだもの</string>
     <string name="keyboard_shortcuts_player">プレーヤー</string>
     <string name="keyboard_shortcut_play_pause">再生または一時停止</string>
     <string name="keyboard_shortcut_seek_back">戻る</string>

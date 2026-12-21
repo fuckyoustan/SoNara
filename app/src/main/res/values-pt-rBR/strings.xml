@@ -95,8 +95,6 @@
     <string name="empty_offline_title">Off-line %1$s</string>
     <string name="save_to">Salvar em...</string>
     <string name="watch_later">Assistir mais tarde</string>
-    <string name="playlist_private">Privado</string>
-    <string name="playlist_public">Público</string>
     <string name="create_new_playlist">Criar nova playlist</string>
     <string name="playlist_name">Nome</string>
     <string name="playlist_description_optional">Descrição (opcional)</string>
@@ -182,11 +180,8 @@
     <string name="date_this_month">Este mês</string>
     <string name="date_this_year">Este ano</string>
     <string name="duration_any">Qualquer duração</string>
-    <string name="duration_under_4">Menos de 4 minutos</string>
-    <string name="duration_4_20">4-20 minutos</string>
     <string name="duration_over_20">Mais de 20 minutos</string>
     <string name="sort_relevance">Relevância</string>
-    <string name="sort_upload_date">Data de upload</string>
     <string name="sort_view_count">Contagem de visualizações</string>
     <string name="channel_banner">Banner do canal</string>
     <string name="channel_avatar">Avatar do canal</string>
@@ -280,12 +275,10 @@
     <string name="live_chat">Chat ao vivo</string>
     <string name="live_chat_connecting">Conectando ao chat ao vivo…</string>
     <string name="live_chat_empty">Aguardando mensagens…</string>
-    <string name="in_this_video">Neste vídeo</string>
     <string name="video_metadata_template">%1$s • %2$s • %3$s</string>
     <string name="video_metadata_short_template">%1$s • %2$s</string>
     <string name="upcoming_video_reminder_badge">Lembrete ativado</string>
     <string name="load_more_replies">Carregar mais respostas</string>
-    <string name="tap_to_close">Toque para fechar</string>
     <string name="title_copied">Título copiado para a área de transferência</string>
     <string name="playlist">Playlist</string>
     <string name="app_name_uppercase">SoNara</string>
@@ -324,8 +317,6 @@
     <string name="player_background_style_blur_gradient">Desfoque + Degradê</string>
     <string name="player_background_style_default">Superfície padrão</string>
     <string name="style_default">Expressivo</string>
-    <string name="style_metrolist">Espesso</string>
-    <string name="style_metrolist_slim">Fino</string>
     <string name="style_squiggly">Ondulado</string>
     <string name="style_slim">Ultra Fino</string>
     <string name="player_appearance_gestures_header">Gestos</string>
@@ -335,10 +326,8 @@
     <string name="mini_player_normal">Normal</string>
     <string name="skip_button_title">Exibir Botões de Pular</string>
     <string name="skip_button_subtitle">Exibe botões de retroceder/avançar 10s no mini player</string>
-    <string name="player_show_title_subtitle">Exibir o título do vídeo abaixo da barra superior no modo de tela cheia</string>
     <string name="player_appearance_controls_while_loading_title">Controles Durante o Carregamento</string>
     <string name="show_channel_shorts">Exibir Shorts deste canal</string>
-    <string name="player_show_title_title">Exibir Título do Vídeo</string>
     <string name="search_subscriptions">Pesquisar Inscrições</string>
     <string name="search_channels_hint">Pesquisar canais…</string>
     <string name="channel_search_close">Fechar pesquisa</string>
@@ -348,8 +337,6 @@
     <string name="settings_music_nav_tab_title">Aba Música na navegação</string>
     <string name="settings_search_nav_tab_title">Aba pesquisa na navegação</string>
     <string name="settings_categories_nav_tab_title">Aba Explorar na navegação</string>
-    <string name="player_settings_stable_voice">Voz Estável</string>
-    <string name="player_settings_stable_voice_subtitle">Normalizar o volume do áudio para uma reproduzir constantemente</string>
     <string name="buffer_profile_stable">Estável (Padrão)</string>
     <string name="diagnostics_tab_session">Logs de sessão</string>
     <string name="upcoming_video_reminder_action">Lembre-me</string>
@@ -358,7 +345,6 @@
     <string name="download_started_toast">Download iniciado…</string>
     <string name="download_error_toast">Erro de download:%1$s</string>
     <string name="hide_channel_shorts">Ocultar Shorts deste canal</string>
-    <string name="sort_rating">Classificação</string>
     <string name="peace_and_quiet">Paz e sossego</string>
     <string name="notif_master_toggle">Ativar notificações</string>
     <string name="notif_interval_3h">3 horas</string>
@@ -392,7 +378,6 @@
     <string name="content_settings_title_lines_2">2 linhas</string>
     <string name="content_settings_title_lines_3">3 linhas</string>
     <string name="content_settings_title_lines_unlimited">Sem limite</string>
-    <string name="content_settings_hide_watched_title">Ocultar Vídeos Assistidos</string>
     <string name="content_settings_watched_threshold_90">90% reproduzido</string>
     <string name="content_settings_watched_threshold_95">95% reproduzido</string>
     <string name="content_settings_watched_threshold_99">99% reproduzido</string>
@@ -405,9 +390,6 @@
     <string name="categories_title">Categorias</string>
     <string name="categories_switch_to_grid">Mudar para visualização em grade</string>
     <string name="categories_switch_to_list">Mudar para visualização em lista</string>
-    <string name="category_all">Tudo</string>
-    <string name="category_trending">Em alta</string>
-    <string name="category_movies">Filmes</string>
     <string name="category_live">Ao vivo</string>
     <string name="proxy_settings_enabled">Ativar Proxy</string>
     <string name="proxy_settings_host">Host</string>
@@ -429,7 +411,6 @@
     <string name="sb_category_selfpromo">Autopromoção</string>
     <string name="sb_category_interaction">Lembrete de interação</string>
     <string name="sb_category_exclusive_access">Acesso Exclusivo</string>
-    <string name="sb_action_skip">Pular</string>
     <string name="sb_action_mute">Silenciar</string>
     <string name="sb_submit_category">Categoria</string>
     <string name="section_algorithm">Algoritmo</string>
@@ -501,12 +482,9 @@
     <string name="upcoming_label">Próximos</string>
     <string name="upcoming_waiting_count">%1$s aguardando</string>
     <string name="upcoming_video_starts_in">Começa em</string>
-    <string name="subscriptions_video_section_title">Inscrições de vídeos</string>
-    <string name="subscriptions_music_section_title">Inscrições de músicas</string>
     <string name="subscriptions_music_badge_cd">Inscrição de música</string>
     <string name="add_comment_placeholder">Adicione um comentário...</string>
     <string name="sb_skip_segment">Pular %1$s</string>
-    <string name="playlist_visibility_metadata">%1$s • %2$s</string>
     <string name="group_all">Todos</string>
     <string name="manage_groups">Gerenciar Grupos</string>
     <string name="new_group">Novo Grupo</string>
@@ -515,7 +493,6 @@
     <string name="search_filter_all">Todos</string>
     <string name="search_toggle_view_mode">Alternar visualização dos resultados de pesquisa</string>
     <string name="date_any">Qualquer data</string>
-    <string name="channel_sort_latest">Mais recente</string>
     <string name="tab_posts">Postagens</string>
     <string name="community_posts_empty">Nenhuma postagem da comunidade encontrada</string>
     <string name="community_posts_load_failed">Não foi possível carregar as postagens da comunidade</string>
@@ -645,8 +622,6 @@
     <string name="content_settings_disable_shorts_player_subtitle">Reproduza todos os Shorts no reprodutor de vídeo padrão</string>
     <string name="content_settings_shorts_player_prompt_title">Sugestão de reprodutor para Shorts</string>
     <string name="content_settings_shorts_player_prompt_subtitle">Perguntar antes de abrir vídeos com menos de 2 minutos como Shorts</string>
-    <string name="content_settings_explore_region_picker_title">Seletor rápido de região no Explorar</string>
-    <string name="content_settings_explore_region_picker_subtitle">Exiba um ícone de globo na barra superior da tela Explorar para alterar instantaneamente a região do Em Alta.</string>
     <string name="categories_region_picker_desc">Alterar região do Em Alta (atual: %1$s)</string>
     <string name="settings_home_nav_tab_title">Aba inicial</string>
     <string name="settings_home_nav_tab_subtitle">Mostrar Início na barra de navegação</string>
@@ -745,8 +720,6 @@
     <string name="sb_category_music_offtopic">Segmento sem música</string>
     <string name="sb_category_filler">Enrolação/desvio</string>
     <string name="sb_category_preview">Prévia/Resumo</string>
-    <string name="sb_action_show_toast">Somente notificar</string>
-    <string name="sb_action_ignore">Ignorar</string>
     <string name="sb_submit_dialog_title">Enviar Segmento</string>
     <string name="sb_submit_start_time">Hora de início</string>
     <string name="sb_submit_end_time">Hora final</string>
@@ -768,7 +741,6 @@
     <string name="player_settings_video_codec_dialog_body">O primeiro codec que o SoNara pega. Você ainda pode escolher qualquer codec no seletor de qualidade. O H.264 é o mais compatível na maioria dos dispositivos. O AV1 e VP9 economizam dados, mas exigem mais processamento.</string>
     <string name="player_settings_video_codec_auto_desc">Deixar o aplicativo escolher (preferencialmente H.264)</string>
     <string name="player_settings_double_tap_seek">Duração da busca com toque duplo</string>
-    <string name="player_settings_double_tap_seek_subtitle_template">%ds por toque duplo lateral</string>
     <string name="player_settings_double_tap_seek_dialog_title">Tamanho do Deslocamento com Toque Duplo</string>
     <string name="player_settings_double_tap_seek_dialog_body">Quantos segundos um clique duplo em cada lado pula.</string>
     <string name="video_quality_title">Qualidade do Vídeo</string>
@@ -790,7 +762,6 @@
     <string name="back">Voltar</string>
     <string name="btn_close">Fechar</string>
     <string name="error_short_load">Ocorreu um erro</string>
-    <string name="share_short_template">Confira este short: https://youtu.be/%1$s</string>
     <string name="cd_play">Iniciar</string>
     <string name="cd_more_options">Mais opções</string>
     <string name="action_like">Curti</string>
@@ -813,7 +784,6 @@
     <string name="tools_to_manage_time">Ferramentas para gerenciar seu tempo</string>
     <string name="bedtime_notification_note">Uma notificação será enviada no horário de início.</string>
     <string name="reminder_frequency">Frequência de lembretes</string>
-    <string name="daily_average_label">Média diária</string>
     <string name="frequency_dialog_title">Frequência</string>
     <string name="no_watch_data">Ainda não há dados de visualização</string>
     <string name="bedtime_reminder_title">Lembrete da Hora de Dormir</string>
@@ -910,7 +880,7 @@
     <string name="concurrent_threads_title">Conexões por arquivo</string>
     <string name="performance_optimization_note">Mais downloads por vez pode ser mais rápido, mas consome mais bateria e aquece o dispositivo.</string>
     <string name="location_dialog_subtitle">Escolher onde os arquivos baixados serão salvos no seu dispositivo.</string>
-    <string name="location_downloads_label">Downloads / Flow</string>
+    <string name="location_downloads_label">Downloads / SoNara</string>
     <string name="location_internal_app_label">Armazenamento interno do aplicativo</string>
     <string name="location_internal_app_desc">Privado ao SoNara. Excluídos se você desinstalar.</string>
     <string name="location_custom_saf_label">Navegar…</string>
@@ -930,11 +900,8 @@
     <string name="donation_prompt_never">Não mostrar novamente</string>
     <string name="about_creator">Criador</string>
     <string name="about_website">Site</string>
-    <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/SoNara_Official</string>
     <string name="github_subtitle">Código-fonte &amp; problemas</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
-    <string name="newpipe_extractor_subtitle">Biblioteca de extração principal</string>
     <string name="about_license">Licença</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="about_changelog">Registro de alterações</string>
@@ -954,8 +921,6 @@
     <string name="add_description_placeholder">Adicione uma descrição...</string>
     <string name="edit_playlist_action">Editar playlist</string>
     <string name="delete_playlist_action">Excluir playlist</string>
-    <string name="make_public_action">Tornar público</string>
-    <string name="make_private_action">Tornar privado</string>
     <string name="remove_from_playlist_action">Remover da playlist</string>
     <string name="playlist_empty_title">Esta playlist está vazia</string>
     <string name="playlist_empty_desc">Adicionar vídeos ao reprodutor\npara construir sua playlist</string>
@@ -1028,7 +993,6 @@
     <string name="year_artist_template">%1$s • %2$s</string>
     <string name="status_playing">Reproduzindo</string>
     <string name="label_explicit">Explícito</string>
-    <string name="duration_with_dot_template">• %1$s</string>
     <string name="action_create">Criar</string>
     <string name="title_add_to_playlist">Adicionar à Playlist</string>
     <string name="empty_playlists_dialog">Ainda não há playlist. Crie uma para começar!</string>
@@ -1060,7 +1024,6 @@
     <string name="audio_settings_title">Configurações de Áudio</string>
     <string name="label_tempo_pitch">Tempo &amp; Tom</string>
     <string name="action_reset">Reiniciar</string>
-    <string name="template_speed">Velocidade: %1$d%%</string>
     <string name="template_pitch">Altura: %1$d Semitons</string>
     <string name="equalizer">Equalizador</string>
     <string name="now_playing">REPRODUZINDO AGORA</string>
@@ -1170,7 +1133,6 @@
     <string name="import_master_backup_desc">Restaurar dados do aplicativo e perfil do motor de um único arquivo de cópia principal</string>
     <string name="import_master_backup_success">Cópia principal restaurada com sucesso</string>
     <string name="sync_devices_title">Sincronizar dispositivos</string>
-    <string name="sync_devices_subtitle">Sincronizar biblioteca, histórico &amp; perfil pelo Wi-Fi local</string>
     <string name="sync_notification_title">Sincronizando dispositivos</string>
     <string name="sync_notification_text">Transferindo a sua biblioteca usando Wi-Fi local…</string>
     <string name="sync_notification_channel">Sincronização do dispositivo</string>
@@ -1182,7 +1144,6 @@
     <string name="sync_collection_recommendation_profile">Perfil de recomendação</string>
     <string name="sync_preparing">Preparando…</string>
     <string name="sync_connecting">Conectando…</string>
-    <string name="sync_intro">Sincronize sua biblioteca, histórico, curtidos e configurações com outro dispositivo pelo Wi-Fi. Nada sai da sua rede.</string>
     <string name="sync_send_to_device">Enviar para um dispositivo</string>
     <string name="sync_receive_from_device">Receber de um dispositivo</string>
     <string name="sync_show_qr_here">Mostrar um código QR aqui</string>
@@ -1190,7 +1151,6 @@
     <string name="sync_send_show_qr_hint">O outro dispositivo lê o código.</string>
     <string name="sync_send_scan_hint">Envie para um dispositivo sem câmera que esteja exibindo um código QR de recebimento.</string>
     <string name="reorder_queue_item">Reordenar item da fila</string>
-    <string name="remove_from_queue_confirmation">Tem certeza de que deseja remover este vídeo da fila?</string>
     <string name="sync_receive_scan_hint">Use isto se o outro dispositivo está mostrando um código QR de envio.</string>
     <string name="sync_receive_show_qr_hint">O remetente lê o código. Use isso se este dispositivo não tiver câmera.</string>
     <string name="sync_scan_prompt_receive_code">Aponte a câmera para o código QR de recebimento do outro dispositivo</string>
@@ -1202,7 +1162,6 @@
     <string name="sync_continue">Continuar</string>
     <string name="sync_qr_scan_on_target_sending">Ler o código com o dispositivo que você está enviando</string>
     <string name="sync_qr_scan_on_target_receiving">Leia o código no dispositivo que está recebendo</string>
-    <string name="sync_confirmation_code">Código de confirmação: %1$s</string>
     <string name="sync_qr_network_note">Ambos os dispositivos devem estar no mesmo Wi-Fi ou ponto de acesso.</string>
     <string name="sync_sas_title">Os códigos de verificação coincidem?</string>
     <string name="sync_sas_body">ssegure-se que ambos os dispositivos mostram o mesmo código de 6 dígitos.</string>
@@ -1476,70 +1435,16 @@
     <string name="interface_mode_automatic_summary">Layout TV em televisões e o layout móvel em outros lugares</string>
     <string name="interface_mode_mobile_summary">Use sempre a interface do telefone e do tablet</string>
     <string name="interface_mode_tv">TV</string>
-    <string name="tv_home_title">Início</string>
-    <string name="tv_continue_watching">Continue assistindo</string>
-    <string name="tv_home_recommended">Recomendado</string>
-    <string name="tv_error_loading">Não foi possível carregar conteúdo</string>
-    <string name="tv_no_recommendations">Nenhuma recomendação ainda</string>
-    <string name="tv_subscriptions_title">Inscrições</string>
-    <string name="tv_no_subscriptions">Nenhum vídeo das inscrições ainda</string>
-    <string name="tv_search_hint">Pesquisar vídeos</string>
-    <string name="tv_search_empty">Procurar por vídeos para assistir</string>
-    <string name="tv_search_no_results">Nenhum vídeo encontrado</string>
-    <string name="tv_library_history">Histórico</string>
-    <string name="tv_library_liked">Vídeos curtidos</string>
-    <string name="tv_library_playlists">Playlists</string>
-    <string name="tv_library_empty">Sua biblioteca está vazia</string>
-    <string name="tv_player_rewind">Retroceder 10 segundos</string>
-    <string name="tv_player_fast_forward">Avançar 10 segundas</string>
-    <string name="tv_player_close">Fechar reprodutor</string>
-    <string name="tv_subscriptions_empty">Nenhum vídeo das inscrições ainda</string>
-    <string name="tv_search_prompt">Procurar por vídeos</string>
-    <string name="tv_search_action">Pesquisar</string>
-    <string name="tv_library_likes">Vídeos curtidos</string>
-    <string name="tv_library_watch_later">Assistir mais tarde</string>
-    <string name="tv_music_empty">Nenhuma recomendação de música ainda</string>
-    <string name="tv_player_settings">Configurações de reprodução</string>
     <string name="tv_player_queue">Fila</string>
-    <string name="tv_player_play_now">Tocar agora</string>
-    <string name="tv_player_skip_segment">Pular %1$s</string>
-    <string name="tv_player_chapters">Capítulos</string>
-    <string name="tv_keyboard_space">Espaço</string>
-    <string name="tv_keyboard_delete">Apagar</string>
-    <string name="tv_keyboard_clear">Limpar</string>
-    <string name="tv_keyboard_voice">Pesquisa por voz</string>
-    <string name="tv_filter_all">Todos</string>
-    <string name="tv_filter_videos">Vídeos</string>
-    <string name="tv_filter_channels">Canais</string>
-    <string name="tv_filter_playlists">Playlists</string>
-    <string name="tv_filter_artists">Artistas</string>
-    <string name="tv_filter_live">Ao vivo</string>
-    <string name="tv_channel_videos">Vídeos</string>
-    <string name="tv_subscriptions_all">Todos os canais</string>
-    <plurals name="tv_playlist_video_count">
-        <item quantity="one">%1$d vídeo</item>
-        <item quantity="many">%1$d de vídeos</item>
-        <item quantity="other">%1$d vídeos</item>
-    </plurals>
-    <string name="tv_music_lyrics">Letras</string>
-    <string name="tv_music_no_lyrics">Nenhuma letra encontrada</string>
-    <string name="tv_music_radio">Rádio</string>
-    <string name="tv_settings_appearance">Aparência</string>
-    <string name="tv_settings_flow_engine">Motor do SoNara</string>
-    <string name="tv_settings_sync">Sincronizar dispositivos</string>
-    <string name="tv_sync_qr_session_active">Este código permanece ativo enquanto esta tela estiver aberta.</string>
     <string name="tv_remote_guide_title">Guia do teclado &amp; Controle Remoto</string>
     <string name="tv_remote_guide_subtitle">Uma forma rápida de navegar no SoNara do sofá</string>
-    <string name="tv_remote_guide_back">Voltar para configurações</string>
     <string name="tv_guide_navigation_title">Navegação</string>
     <string name="tv_guide_search_title">Pesquisar &amp; Navegar</string>
     <string name="tv_guide_playback_title">Reprodução</string>
     <string name="tv_guide_key_ok">OK</string>
     <string name="tv_guide_key_back">Voltar</string>
     <string name="tv_guide_key_left_edge">Borda esquerda</string>
-    <string name="tv_guide_key_edit">Editar chaves</string>
     <string name="tv_guide_key_voice">Microfone</string>
-    <string name="tv_guide_key_right">Direita</string>
     <string name="tv_guide_key_left_right">Esquerda / Direita</string>
     <string name="tv_guide_key_hold">Segure</string>
     <string name="tv_guide_key_up">Cima</string>
@@ -1551,25 +1456,13 @@
     <string name="tv_guide_left_edge">Mova-se para a esquerda apartir do limite de conteúdo para abrir o trilho de navegação.</string>
     <string name="tv_guide_key_dpad">Setas</string>
     <string name="tv_guide_rail">Use Cima e Baixo para escolher um destino, OK para abri-lo e Direita para retornar ao conteúdo.</string>
-    <string name="tv_guide_search_keyboard">Mova-se através do teclado na tela e linhas de filtro.</string>
-    <string name="tv_guide_search_type">Digite a letra focada ou ative um filtro, sugestão ou resultado.</string>
     <string name="tv_guide_search_voice">Inicie a pesquisa por voz quando a TV tiver um serviço de microfone suportado.</string>
-    <string name="tv_guide_search_results">Mova do teclado para filtros e resultados; use para Cima e Baixo entre as seções.</string>
     <string name="tv_guide_player_toggle">Play ou pause e revele os controles de transporte.</string>
     <string name="tv_guide_player_hold">Segure a Esquerda ou a Direita para acelerar a rolagem e, em seguida, solte para parar.</string>
     <string name="tv_guide_player_up">Mostre os controles e foque na linha de cima.</string>
     <string name="tv_guide_player_down">Mostre os controles de transporte e foque no Play/Pause.</string>
     <string name="tv_guide_player_media">As teclas Play, Pausar, Anterior, Próximo, Retroceder, Avançar e Legendas funcionam diretamente.</string>
     <string name="tv_guide_player_back">Feche um painel ou os controles primeiro; pressione novamente para deixar o reprodutor.</string>
-    <string name="tv_settings_wifi_quality">Qualidade padrão (Wi-Fi)</string>
-    <string name="tv_settings_cellular_quality">Qualidade padrão (dados móveis)</string>
-    <string name="tv_settings_codec">Codec preferido</string>
-    <string name="tv_theme_mode_title">Tema</string>
-    <string name="tv_theme_variant_title">Variações</string>
-    <string name="tv_theme_variant_light">Claro</string>
-    <string name="tv_theme_variant_dark">Escuro</string>
-    <string name="tv_theme_variant_amoled">AMOLED</string>
-    <string name="tv_about_version">Versão %1$s</string>
     <string name="ui_sync_lyrics">Sincronizar letras</string>
     <string name="ui_no_songs_found">Nenhuma música encontrada</string>
     <string name="ui_search_songs_to_add">Procurar músicas para adicionar…</string>
@@ -1601,7 +1494,6 @@
     <string name="toast_failed_to_add_track">Falha ao adicionar faixa</string>
     <string name="toast_saved_playlist_to_music_library">Playlist salva na sua biblioteca musical</string>
     <string name="toast_failed_to_save_playlist">Não foi possível salvar a playlist</string>
-    <string name="tv_guide_search_edit">Use Espaço, Excluir e Limpar na linha de teclado inferior para editar a pesquisa.</string>
     <string name="toast_removed_playlist_from_library">Playlist removida da biblioteca</string>
     <string name="toast_failed_to_merge_playlist">Não foi possível mesclar a playlist</string>
     <string name="notification_importing">Importando %1$s</string>
@@ -1679,7 +1571,6 @@
     <string name="remove_from_queue">Remover da fila</string>
     <string name="discovery_query_memory">Consultar memória</string>
     <string name="interface_mode_mobile">Móvel</string>
-    <string name="tv_music_charts">Gráficos</string>
     <string name="tv_guide_key_rail">Ferroviário</string>
     <string name="tv_guide_player_seek">Procure para trás ou para a frente; a barra de busca mostra a posição pendente.</string>
     <string name="channel_affinity_cooling">Congelando</string>
@@ -1688,8 +1579,6 @@
     <string name="discord_error_heartbeat_failed">Sinal de atividade do Discord Gateway falhou.</string>
     <string name="settings_item_interface_mode_subtitle">Escolha layout automático, móvel ou TV</string>
     <string name="interface_mode_tv_summary">Sempre use a interface remotamente amigável de televisão</string>
-    <string name="tv_more_replies">Mais respostas</string>
-    <string name="tv_music_expand">Abrir reprodutor completo</string>
     <string name="notification_video_live">Vídeo é ao vivo</string>
     <string name="player_appearance_seek_gesture_title">Gesto de Deslocamento</string>
     <string name="player_appearance_seek_gesture_subtitle">Deslize de um lado para o outro no vídeo para se deslocar pela barra de progresso</string>
@@ -1711,7 +1600,6 @@
         <item quantity="many">Remover %1$d pausados, falhados ou baixados parcialmente? Os downloads concluídos não serão alterados.</item>
         <item quantity="other">Remover %1$d pausados, falhados ou baixados parcialmente? Os downloads concluídos não serão alterados.</item>
     </plurals>
-    <string name="top_bar_clear_search">Limpar pesquisa</string>
     <plurals name="subscriptions_refresh_progress_template">
         <item quantity="one">Atualizando %1$d de %2$d canal</item>
         <item quantity="many">Atualizando %1$d de %2$d canais</item>
@@ -1748,7 +1636,6 @@
     <string name="import_success_count">Importado %1$d %2$s</string>
     <string name="load_failed">Não foi possível carregar</string>
     <string name="search_failed">Não foi possível pesquisar</string>
-    <string name="shared_video">Vídeo compartilhado</string>
     <string name="search_voice_prompt">Fale para pesquisar…</string>
     <string name="you">Você</string>
     <string name="player_time_separator">/</string>
@@ -2039,8 +1926,6 @@
     <string name="sync_scanning_hint">Mantenha o código QR do outro dispositivo dentro da moldura.</string>
     <string name="player_seek_seconds_forward">+%1$d</string>
     <string name="player_seek_seconds_back">-%1$d</string>
-    <string name="player_seek_chevron_forward">&gt;</string>
-    <string name="player_seek_chevron_back">&lt;</string>
     <plurals name="merge_playlist_success">
         <item quantity="one">Adicionada %1$d música a “%2$s”</item>
         <item quantity="many">Adicionadas %1$d músicas a “%2$s”</item>
@@ -2507,7 +2392,6 @@
     <string name="music_search_section_playlists">Playlists</string>
     <string name="music_search_section_episodes">Episódios</string>
     <string name="download_quality_hdr">HDR</string>
-    <string name="download_storage_access_prompt">Permitir acesso ao armazenamento para salvar downloads em pastas públicas (opcional)</string>
     <string name="widget_choose_playlist">Escolha uma playlist</string>
     <plurals name="export_newpipe_subs_skipped">
         <item quantity="one">Exportado, mas %1$d canal sem um ID de canal ficou de fora</item>
@@ -2655,7 +2539,7 @@
     <string name="mark_as_unwatched">Marcar como não assistido</string>
     <string name="mark_as_unwatched_toast">Marcado como não assistido</string>
     <string name="downloads_recover_title">Encontrar downloads de uma instalação anterior</string>
-    <string name="downloads_recover_body">SoNara salva downloads em Download/Flow e Music/Flow. Para listar os arquivos que uma instalação anterior salvou lá, permita o acesso a vídeos e áudio.</string>
+    <string name="downloads_recover_body">SoNara salva downloads em Download/SoNara e Music/SoNara. Para listar os arquivos que uma instalação anterior salvou lá, permita o acesso a vídeos e áudio.</string>
     <string name="downloads_recover_allow">Permitir acesso</string>
     <string name="downloads_recover_dismiss">Não agora</string>
     <plurals name="downloads_recovered_count">
@@ -2737,8 +2621,6 @@
     </plurals>
     <string name="sync_error_qr_not_local">Esse código leva para fora da sua rede local, então SoNara não se conecta a ela. Use apenas códigos mostrados por seus próprios dispositivos.</string>
     <string name="sync_error_no_peer">Nenhum dispositivo se conectou antes do código expirar. Verifique se ambos os dispositivos estão no mesmo Wi-Fi e tente novamente.</string>
-    <string name="music_home_lastfm_discover_subtitle">Selecionadas pelos ouvintes do Last.fm entre as suas músicas mais ouvidas</string>
-    <string name="music_home_lastfm_discover">Descubra com o Last.fm</string>
     <string name="scrobbling_import_failed">Não consegui ler sua lista de artistas mais populares</string>
     <string name="scrobbling_import_none">Não há novos artistas para adicionar</string>
     <string name="scrobbling_import_later">Nenhum agora</string>
@@ -3030,7 +2912,6 @@
     <string name="lyrics_keep_screen_on">Manter a tela ligada</string>
     <string name="lyrics_keep_screen_on_summary">Enquanto as letras estão a mostra e a música toca</string>
     <string name="lyrics_auto_romanize_japanese">Ainda não disponível em Japonês</string>
-    <string name="player_appearance_sleep_timer_button_subtitle">Mostrar próximo ao botão de fila</string>
     <string name="search_filter_group_watched">Assistido</string>
     <string name="search_filter_recently_uploaded">Enviado recentemente</string>
     <string name="search_filter_watch_any">Assistido ou não</string>
@@ -3148,7 +3029,6 @@
     <string name="device_info_section_system">Sistema</string>
     <string name="device_info_section_display">Tela</string>
     <string name="player_appearance_follow_light_theme_title">Luz no tema claro</string>
-    <string name="player_appearance_sleep_timer_button_title">Botão do temporizador de sono</string>
     <string name="search_watch_empty_unwatched">Não há vídeos não assistidos aqui</string>
     <string name="icon_name_expressive_segmented">F segmentado</string>
     <string name="queue_swipe_left">Deslize para a esquerda na fila</string>
@@ -3246,7 +3126,6 @@
     <string name="shared_link_play_now">Reproduzir agora</string>
     <string name="settings_segment_colour">Cor para %1$s</string>
     <string name="settings_backup_individual">Exportações individuais</string>
-    <string name="settings_watch_time_week_total">%1$s esta semana</string>
     <string name="settings_diagnostics_export_snapshot_summary">Contém títulos do seu histórico de visualização</string>
     <string name="device_info_section_app">Aplicativo</string>
     <string name="device_info_section_media">Decodificação de vídeo</string>
@@ -3755,10 +3634,6 @@
     <string name="profiles_footer">Perfis mantêm feeds, histórico e configurações separados. Eles não são trancados, então qualquer um neste dispositivo pode mudar entre eles. Downloads, idioma, região e controles do reprodutor são compartilhados entre todos os perfis.</string>
     <string name="profiles_in_use">Em uso</string>
     <string name="profiles_default_syncs">Sincroniza com seus outros dispositivos</string>
-    <string name="profiles_more">Mais opções para %1$s</string>
-    <string name="profiles_switch">Mudar</string>
-    <string name="profiles_edit">Editar</string>
-    <string name="profiles_rename">Renomear</string>
     <string name="profiles_delete">Excluir</string>
     <string name="profiles_delete_title">Excluir %1$s?</string>
     <string name="profiles_delete_body">Seu histórico, inscrições, playlists, notas e recomendações são removidas deste dispositivo. Downloads permanecem. Isto não pode ser desfeito.</string>
@@ -3810,9 +3685,7 @@
         <item quantity="many">Backup mestre restaurado. %1$s são restaurados na próxima vez que você abri-los.</item>
         <item quantity="other">Backup mestre restaurado. %1$s são restaurados na próxima vez que você abri-los.</item>
     </plurals>
-    <string name="linked_title">Dispositivos conectados</string>
     <string name="play_on_title">Tocar com</string>
-    <string name="play_on_subtitle">Escolha onde tocar</string>
     <string name="play_on_button">Tocar em outro dispositivo</string>
     <string name="play_on_playing_on">Tocando em %1$s</string>
     <string name="play_on_nothing">Nada está tocando nos seus dispositivos</string>
@@ -4708,7 +4581,7 @@
     <string name="channel_all_watched_title">Você já assistiu tudo aqui</string>
     <string name="notif_inbox_all">Todas as inscrições</string>
     <string name="player_frame_save">Salvar quadro</string>
-    <string name="player_frame_saved">Quadro salvo em Pictures/Flow</string>
+    <string name="player_frame_saved">Quadro salvo em Pictures/SoNara</string>
     <string name="player_frame_save_failed">Não foi possível salvar o quadro</string>
     <string name="player_frame_not_ready">Não há quadros para capturar ainda</string>
     <string name="settings_hashtags_above_title">Hashtags acima do título</string>
