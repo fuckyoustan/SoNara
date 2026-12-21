@@ -364,7 +364,7 @@ object YouTube {
 
     private suspend fun currentWebClient(): YouTubeClient = webClients.live(WEB)
 
-    internal suspend fun currentCommentClient(): YouTubeClient = currentWebClient()
+    private suspend fun currentCommentClient(): YouTubeClient = currentWebClient()
 
     private fun currentMusicClient(): YouTubeClient = webClients.current(WEB_REMIX)
 
