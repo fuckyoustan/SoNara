@@ -44,6 +44,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.account.GoogleAccountState
 import io.github.aedev.flow.data.profile.Profile
 import io.github.aedev.flow.data.profile.ProfileRegistry
 import io.github.aedev.flow.data.profile.displayName
@@ -58,6 +59,7 @@ import io.github.aedev.flow.ui.components.shared.FlowSegmentedGap
 import io.github.aedev.flow.ui.components.shared.flowRowGroupShape
 import io.github.aedev.flow.ui.components.shared.quickactions.QuickActionRow
 import io.github.aedev.flow.ui.components.shared.quickactions.QuickActionsGroup
+import io.github.aedev.flow.ui.screens.settings.integrations.GoogleLoginDialog
 import io.github.aedev.flow.ui.components.shared.quickactions.QuickActionsSheet
 
 private val TopBarAvatarSize = 32.dp
@@ -103,7 +105,9 @@ fun ProfileTopBarAction(
         )
 
     val activity = context as? ComponentActivity
-    val google = activity?.let { hiltViewModel<GoogleLoginViewModel>(it) }?.state?.collectAsStateWithLifecycle()?.value
+    val googleViewModel = activity?.let { hiltViewModel<GoogleLoginViewModel>(it) }
+    val google = googleViewModel?.state?.collectAsStateWithLifecycle()?.value
+    var showLogin by rememberSaveable { mutableStateOf(false) }
     val googlePhoto = google?.profile?.thumbnailUrl?.takeIf { google.signedIn && it.isNotBlank() }
 
     IconButton(onClick = { open = true }, modifier = Modifier.semantics { contentDescription = description }) {
@@ -129,6 +133,20 @@ fun ProfileTopBarAction(
             onManage = { onOpenSettingsPage(SettingsTarget(SettingsDestination.PROFILES)) },
             onDismiss = { open = false },
             onOpenSettings = onOpenSettings.takeIf { withSettings },
+            google = google,
+            onGoogleSignIn = { showLogin = true },
+            onGoogleSwitch = { googleViewModel?.switchTo(it) },
+            onGoogleAdd = { googleViewModel?.prepareAddAccount { showLogin = true } },
+        )
+    }
+
+    if (showLogin && googleViewModel != null) {
+        GoogleLoginDialog(
+            onSession = { session ->
+                showLogin = false
+                googleViewModel.signIn(session)
+            },
+            onDismiss = { showLogin = false },
         )
     }
 }
@@ -142,6 +160,10 @@ internal fun ProfileSwitchSheet(
     onManage: () -> Unit,
     onDismiss: () -> Unit,
     onOpenSettings: (() -> Unit)? = null,
+    google: GoogleAccountState? = null,
+    onGoogleSignIn: () -> Unit = {},
+    onGoogleSwitch: (String) -> Unit = {},
+    onGoogleAdd: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val atLimit = profiles.size >= ProfileRegistry.MAX_PROFILES
@@ -187,6 +209,24 @@ internal fun ProfileSwitchSheet(
                     },
                 ),
         )
+        if (google != null) {
+            Spacer(Modifier.height(GroupSpacing))
+            GoogleAccountGroup(
+                state = google,
+                onSignIn = {
+                    sheet.close()
+                    onGoogleSignIn()
+                },
+                onSwitch = {
+                    sheet.close()
+                    onGoogleSwitch(it)
+                },
+                onAdd = {
+                    sheet.close()
+                    onGoogleAdd()
+                },
+            )
+        }
         if (onOpenSettings != null) {
             Spacer(Modifier.height(GroupSpacing))
             QuickActionsGroup(

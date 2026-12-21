@@ -1,4 +1,5 @@
 ## Improved
+- The profile menu in the header now offers Google sign-in, lists every saved Google account and adds another one, so switching accounts no longer needs a sign-out.
 - The music tab now keeps a fixed order like YouTube Music: speed dial, quick picks, listen again, then your shelves.
 - Flow frees its hidden web engines two minutes after you leave the app with nothing playing, which lowers background memory use. The next video rebuilds them on demand.
 - The About screen describes Telegram as "Channel SoNara" and Website as "Kode sumber SoNara".

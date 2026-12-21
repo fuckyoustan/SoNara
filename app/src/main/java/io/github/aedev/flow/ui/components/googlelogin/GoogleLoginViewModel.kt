@@ -78,6 +78,26 @@ class GoogleLoginViewModel
             _report.value = librarySync.sync()
         }
 
+        /** Moves to another saved account, then pulls that account's library. */
+        fun switchTo(id: String) {
+            viewModelScope.launch {
+                manager.switchTo(id)
+                runSync()
+            }
+        }
+
+        /** Empties the WebView's sign-in so the login page offers a fresh account; [onReady] opens it. */
+        fun prepareAddAccount(onReady: () -> Unit) {
+            viewModelScope.launch {
+                manager.prepareAddAccount()
+                onReady()
+            }
+        }
+
+        fun removeAccount(id: String) {
+            viewModelScope.launch { manager.removeAccount(id) }
+        }
+
         fun signOut() {
             viewModelScope.launch { manager.signOut() }
         }

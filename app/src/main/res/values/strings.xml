@@ -3509,6 +3509,7 @@
     <string name="google_account_title">Google account</string>
     <string name="google_account_sign_in">Sign in with Google</string>
     <string name="google_account_sign_in_summary">Use your YouTube account for subscriptions, playlists and likes</string>
+    <string name="google_account_add">Add Google account</string>
     <string name="google_account_signed_in">Signed in</string>
     <string name="google_account_sign_out">Sign out</string>
     <string name="google_account_privacy_title">Your password stays with Google</string>
