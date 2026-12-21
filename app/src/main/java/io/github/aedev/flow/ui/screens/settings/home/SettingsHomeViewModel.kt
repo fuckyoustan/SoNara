@@ -10,8 +10,6 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.aedev.flow.BuildConfig
-import io.github.aedev.flow.data.account.GoogleAccountManager
-import io.github.aedev.flow.data.account.GoogleProfile
 import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.data.recommendation.FlowNeuroEngine
 import io.github.aedev.flow.data.recommendation.FlowPersona
@@ -24,8 +22,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -54,7 +50,6 @@ class SettingsHomeViewModel
         private val playerPreferences: PlayerPreferences,
         private val updates: UpdateRepository,
         private val savedState: SavedStateHandle,
-        googleAccountManager: GoogleAccountManager,
     ) : ViewModel() {
         /** The search text; kept here so it outlives the list pane while a result's page covers it. */
         var query by mutableStateOf(savedState.get<String>(KEY_QUERY).orEmpty())
@@ -77,13 +72,6 @@ class SettingsHomeViewModel
             }.combine(playerPreferences.deepFlowOnSearch) { state, onSearch ->
                 state.copy(showOnSearch = onSearch)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DeepFlowState())
-
-        /** The signed-in Google account, or null when nobody is signed in. */
-        val googleProfile: StateFlow<GoogleProfile?> =
-            googleAccountManager.state
-                .map { it.profile }
-                .distinctUntilChanged()
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), null)
 
         private val _persona = MutableStateFlow<FlowPersona?>(null)
         val persona: StateFlow<FlowPersona?> = _persona.asStateFlow()

@@ -5121,7 +5121,7 @@ class PlayerPreferences(
 
     val settingsInProfileMenu: Flow<Boolean> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.SETTINGS_IN_PROFILE_MENU] ?: false }
+            .map { preferences -> preferences[Keys.SETTINGS_IN_PROFILE_MENU] ?: true }
 
     suspend fun setSettingsInProfileMenu(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->

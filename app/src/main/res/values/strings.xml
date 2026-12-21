@@ -2081,6 +2081,10 @@
     <string name="support_sonara_sociabuzz">Support SoNara on SociaBuzz</string>
     <string name="donations_qris" translatable="false">QRIS</string>
     <string name="donations_qris_description">QRIS code for donating to SoNara</string>
+    <string name="donations_qris_owner" translatable="false">a.n. fuckyoustan</string>
+    <string name="donations_qris_download">Download QR code</string>
+    <string name="donations_qris_saved">QR code saved to Pictures/SoNara</string>
+    <string name="donations_qris_save_failed">Could not save the QR code</string>
     <string name="thank_you_support_message">Thank you for your support! ❤️</string>
     <!-- One-time support prompt -->
     <string name="donation_prompt_title">Enjoying SoNara?</string>
@@ -2098,7 +2102,7 @@
     <string name="about_original_creator_name" translatable="false">A-EDev</string>
     <string name="about_original_creator_role">Creator of Flow</string>
     <string name="about_website">Website</string>
-    <string name="about_website_address">Kode sumber SoNara</string>
+    <string name="about_website_address">appsonara.vercel.app</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_telegram_subtitle">Channel SoNara</string>
     <string name="github_subtitle">Source code &amp; Issues</string>

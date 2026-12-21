@@ -7,8 +7,9 @@
 - SoNara has its own default palette in warm coral instead of YouTube red; choosing Flow Default or any other theme still works as before
 - Corners are rounder across cards, sheets and thumbnails, and titles use a slightly bolder type scale
 - The selected filter chip fills with the accent colour, and the comments preview on the watch page follows the theme corner radius
-- Library opens with your Google account card, and the music player cover has larger rounded corners
-- Settings opens with your Google account card that leads to Integrations, and the engine section is named SoNara Engine
+- The music player cover has larger rounded corners
+- The engine section in settings is named SoNara Engine
 - Support & Donations now links to PayPal and SociaBuzz and shows a QRIS code in place of the crypto wallets
 - Visible names in settings, backups, notifications, recaps and icon choices say SoNara instead of Flow, and unused texts were removed
 - New downloads and saved video frames go to a SoNara folder (earlier Flow folders are still found), and the AI channel list source is named Nara
+- The donation page shows only the QRIS code with the owner name and a button to save it, Settings in the profile menu is on by default, and the website link opens appsonara.vercel.app

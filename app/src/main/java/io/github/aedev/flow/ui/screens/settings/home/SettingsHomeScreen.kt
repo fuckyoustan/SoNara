@@ -57,7 +57,6 @@ internal fun SettingsHomeScreen(
     val context = LocalContext.current
     val deepFlow by viewModel.deepFlow.collectAsStateWithLifecycle()
     val persona by viewModel.persona.collectAsStateWithLifecycle()
-    val account by viewModel.googleProfile.collectAsStateWithLifecycle()
     val updateCheck by viewModel.updateCheck.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -121,7 +120,6 @@ internal fun SettingsHomeScreen(
                         deepFlow = deepFlow,
                         updateCheckingLabel = checkingLabel.takeIf { updateCheck == UpdateCheckState.Checking },
                         selectedRowFocus = selectedRowFocus,
-                        account = account,
                     ),
                 actions =
                     SettingsHomeActions(

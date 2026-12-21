@@ -3,8 +3,6 @@ package io.github.aedev.flow.ui.screens.library
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import io.github.aedev.flow.data.account.GoogleAccountManager
-import io.github.aedev.flow.data.account.GoogleProfile
 import io.github.aedev.flow.data.local.LikedVideosRepository
 import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.data.local.PlaylistRepository
@@ -72,13 +70,8 @@ class LibraryViewModel
         playerPreferences: PlayerPreferences,
         private val recapReadiness: RecapReadiness,
         notesRepository: NotesRepository,
-        googleAccountManager: GoogleAccountManager,
     ) : ViewModel() {
         private val sharing = SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000L)
-
-        /** The signed-in Google account, or null when nobody is signed in. */
-        val googleProfile: StateFlow<GoogleProfile?> =
-            googleAccountManager.state.map { it.profile }.distinctUntilChanged().stateIn(viewModelScope, sharing, null)
 
         /** Null while notes are turned off in Content settings, which hides the Notes row. */
         internal val notesCount: StateFlow<Int?> =
