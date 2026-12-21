@@ -93,23 +93,7 @@ private fun JsonArray.toCommentsSection(): VideoCommentsSection? {
                 .objectOrNull()
                 ?.continuationToken()
         }
-    val createCommentParams =
-        firstNotNullOfOrNull { item ->
-            item
-                .objectOrNull()
-                ?.get("commentSimpleboxRenderer")
-                .objectOrNull()
-                ?.get("submitButton")
-                .objectOrNull()
-                ?.get("buttonRenderer")
-                .objectOrNull()
-                ?.get("serviceEndpoint")
-                .objectOrNull()
-                ?.get("createCommentEndpoint")
-                .objectOrNull()
-                ?.get("createCommentParams")
-                .stringOrNull()
-        }
+    val createCommentParams = firstNotNullOfOrNull { it.findCreateCommentParams() }
     return when {
         token != null -> VideoCommentsSection.Open(token, createCommentParams)
         any { it.objectOrNull()?.containsKey("messageRenderer") == true } -> VideoCommentsSection.TurnedOff
@@ -186,23 +170,7 @@ internal fun JsonElement.toVideoCommentsPage(ownVideoId: String?): VideoComments
         }
     val comments = mutableListOf<Comment>()
     var continuation: String? = null
-    val createCommentParams =
-        items.firstNotNullOfOrNull { item ->
-            item
-                .objectOrNull()
-                ?.get("commentSimpleboxRenderer")
-                .objectOrNull()
-                ?.get("submitButton")
-                .objectOrNull()
-                ?.get("buttonRenderer")
-                .objectOrNull()
-                ?.get("serviceEndpoint")
-                .objectOrNull()
-                ?.get("createCommentEndpoint")
-                .objectOrNull()
-                ?.get("createCommentParams")
-                .stringOrNull()
-        }
+    val createCommentParams = items.firstNotNullOfOrNull { it.findCreateCommentParams() }
 
     items.forEach { item ->
         val entry = item.objectOrNull() ?: return@forEach
@@ -341,3 +309,16 @@ private fun JsonElement.continuationItems(): List<JsonElement> =
                     ?: return@flatMap emptyList<JsonElement>()
             command["continuationItems"].arrayOrNull() ?: JsonArray(emptyList())
         }
+
+/**
+ * The composer's params wherever the response keeps them: a plain box among the items, or, as the first
+ * page now has it, inside the comments header's createRenderer.
+ */
+internal fun JsonElement.findCreateCommentParams(): String? =
+    when (this) {
+        is JsonObject ->
+            this["createCommentParams"].stringOrNull()?.takeIf(String::isNotBlank)
+                ?: values.firstNotNullOfOrNull { it.findCreateCommentParams() }
+        is JsonArray -> firstNotNullOfOrNull { it.findCreateCommentParams() }
+        else -> null
+    }

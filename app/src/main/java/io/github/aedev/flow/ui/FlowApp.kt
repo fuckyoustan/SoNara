@@ -41,6 +41,7 @@ import io.github.aedev.flow.ui.components.donation.DonationPromptHost
 import io.github.aedev.flow.ui.components.equalizer.LocalEqualizerState
 import io.github.aedev.flow.ui.components.googlelogin.GoogleLoginPromptHost
 import io.github.aedev.flow.ui.components.layout.LocalFlowBottomInsets
+import io.github.aedev.flow.ui.components.layout.BottomBarOverride
 import io.github.aedev.flow.ui.components.layout.LocalFlowSnackbarHostState
 import io.github.aedev.flow.ui.components.layout.navigation.FlowNavigationChrome
 import io.github.aedev.flow.ui.components.layout.navigation.FlowNavigationDefaults
@@ -421,7 +422,7 @@ fun FlowApp(
                 },
             ownerTab = ownerTab,
             onTabSelected = navController.tabTapHandler(currentTab, ownerTab, navigationTabs, defaultTab, currentRoute, navTransitions),
-            barVisible = barComposed,
+            barVisible = barComposed && !BottomBarOverride.hidden,
             barCovered = isPlayerCoveringContent,
             barCoveredFraction = { if (playerVisible) 1f - playerSheetState.fraction else 0f },
             barScrollState = navScrollState,

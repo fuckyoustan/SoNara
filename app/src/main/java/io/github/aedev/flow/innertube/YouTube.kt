@@ -2424,8 +2424,7 @@ object YouTube {
                         .toVideoCommentsPage(videoId)
                 }
             val params =
-                firstPage
-                    ?.createCommentParams
+                (firstPage?.createCommentParams ?: (section as? VideoCommentsSection.Open)?.createCommentParams)
                     ?.takeIf(String::isNotBlank)
                     ?: error("YouTube did not provide a comment composer for this video")
             innerTube.createComment(currentMusicClient(), params, text.trim())
