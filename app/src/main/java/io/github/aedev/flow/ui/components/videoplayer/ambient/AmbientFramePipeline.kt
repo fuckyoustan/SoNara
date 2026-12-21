@@ -5,6 +5,7 @@ import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.util.Log
 import android.view.TextureView
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -43,6 +44,7 @@ import kotlin.math.exp
  * is black for the rest of this video" with no way back.
  */
 private const val MAX_BACKOFF_MULTIPLIER = 8L
+private const val FAILURES_BEFORE_LOG = 3
 
 private const val CAPTURE_MS_ASYNC = 900L
 private const val CAPTURE_MS_RESPONSIVE = 750L
@@ -278,6 +280,7 @@ internal class AmbientPipeline(
 
             else -> {
                 consecutiveFailures++
+                if (consecutiveFailures == FAILURES_BEFORE_LOG) Log.w("AmbientPipeline", "Surface readback keeps failing; the light waits")
                 base * (1L shl consecutiveFailures.coerceAtMost(3)).coerceAtMost(MAX_BACKOFF_MULTIPLIER)
             }
         }

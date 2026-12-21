@@ -1,4 +1,5 @@
 ## Improved
+- Ambient mode no longer switches itself off for the rest of a video when the first frame read fails; it retries with a growing pause and logs when reads keep failing.
 - Posting a comment works again: the composer token is now found wherever YouTube puts it in the response. The comment box rises above the keyboard, and the navigation bar steps aside while a Short has a sheet open so it no longer covers the box.
 - Library sync loads playlists, liked songs, Watch later, history and subscriptions at the same time, and fills up to four playlists in parallel, so a sync takes roughly as long as its slowest list instead of the sum of all.
 - The profile menu in the header now offers Google sign-in, lists every saved Google account and adds another one, so switching accounts no longer needs a sign-out.
