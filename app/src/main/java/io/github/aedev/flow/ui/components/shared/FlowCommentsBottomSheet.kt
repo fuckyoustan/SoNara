@@ -58,6 +58,7 @@ fun FlowCommentsBottomSheet(
     expandedHeight: Dp? = null,
     collapsedHeight: Dp = 0.dp,
     onSheetProgressChange: (Float) -> Unit = {},
+    bottomOverlayPadding: Dp = 0.dp,
     dismissOnOutsideTap: Boolean = false,
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState(),
@@ -81,6 +82,8 @@ fun FlowCommentsBottomSheet(
         shape = RectangleShape,
         containerColor = MaterialTheme.colorScheme.surface,
         onProgressChange = onSheetProgressChange,
+        imeAware = true,
+        bottomOverlayPadding = bottomOverlayPadding,
         header = { dragModifier ->
             // Not FlowSheetHeader: the sort chips sit under the title row, inside the same padding
             // and above the divider, which no header parameter can express.

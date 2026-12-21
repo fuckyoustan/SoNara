@@ -24,6 +24,12 @@ class CurrentWebClientTest {
             suspendCoroutineUninterceptedOrReturn<Any?> { continuation -> method.invoke(YouTube, continuation) } as YouTubeClient
         }
 
+    private fun currentCommentClient(): YouTubeClient =
+        runBlocking {
+            val method = YouTube::class.java.getDeclaredMethod("currentCommentClient", Continuation::class.java).apply { isAccessible = true }
+            suspendCoroutineUninterceptedOrReturn<Any?> { continuation -> method.invoke(YouTube, continuation) } as YouTubeClient
+        }
+
     @Test
     fun `the WEB client carries the version YouTube currently serves`() {
         WebClientVersionStub.answer("2.20261116.01.00")
@@ -37,5 +43,19 @@ class CurrentWebClientTest {
 
         assertThat(currentWebClient()).isEqualTo(YouTubeClient.WEB)
         assertThat(currentWebClient().clientVersion).isEqualTo("2.20261123.08.00")
+    }
+
+    @Test
+    fun `comment creation uses the current WEB client`() {
+        WebClientVersionStub.answer("2.20261116.01.00")
+
+        assertThat(currentCommentClient()).isEqualTo(YouTubeClient.WEB.copy(clientVersion = "2.20261116.01.00"))
+    }
+
+    @Test
+    fun `comment creation falls back to the shipped WEB client`() {
+        WebClientVersionStub.fail()
+
+        assertThat(currentCommentClient()).isEqualTo(YouTubeClient.WEB)
     }
 }

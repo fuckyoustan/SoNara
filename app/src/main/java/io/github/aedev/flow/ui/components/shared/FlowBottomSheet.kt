@@ -7,13 +7,16 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -125,6 +128,8 @@ fun FlowBottomSheet(
     onBack: (() -> Unit)? = null,
     onProgressChange: (Float) -> Unit = {},
     onVisibleHeightChange: (Float) -> Unit = {},
+    imeAware: Boolean = false,
+    bottomOverlayPadding: Dp = 0.dp,
     header: (@Composable ColumnScope.(dragModifier: Modifier) -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -226,10 +231,15 @@ fun FlowBottomSheet(
             }
         }
 
-    Box(
-        modifier = modifier.fillMaxSize(),
+    BoxWithConstraints(
+        modifier =
+            modifier
+                .then(if (imeAware) Modifier.imePadding() else Modifier)
+                .padding(bottom = bottomOverlayPadding)
+                .fillMaxSize(),
         contentAlignment = Alignment.BottomCenter,
     ) {
+        val availableHeight = this.maxHeight
         if (dismissOnOutsideTap) {
             Box(
                 modifier =
@@ -245,7 +255,13 @@ fun FlowBottomSheet(
                 Modifier
                     .widthIn(max = BottomSheetDefaults.SheetMaxWidth)
                     .fillMaxWidth()
-                    .then(if (expandedHeight != null) Modifier.height(expandedHeight) else Modifier)
+                    .then(
+                        if (expandedHeight != null) {
+                            Modifier.height(expandedHeight.coerceAtMost(availableHeight))
+                        } else {
+                            Modifier
+                        },
+                    )
                     .then(if (maxHeight != null) Modifier.heightIn(max = maxHeight) else Modifier)
                     .onSizeChanged { size -> sheetHeightPx = size.height }
                     .graphicsLayer {

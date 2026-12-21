@@ -1049,14 +1049,11 @@ class InnerTube {
         client: YouTubeClient,
         createCommentParams: String,
         commentText: String,
-    ) = httpClient.post("comment/create_comment") {
-        ytClient(client, setLogin = true)
-        setBody(
-            CreateCommentBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                createCommentParams = createCommentParams,
-                commentText = commentText,
-            ),
+    ) = mainSitePost(client, "comment/create_comment", authenticated = true) { requestVisitorData ->
+        CreateCommentBody(
+            context = client.toContext(locale, requestVisitorData, if (useLoginForBrowse) dataSyncId else null),
+            createCommentParams = createCommentParams,
+            commentText = commentText,
         )
     }
 

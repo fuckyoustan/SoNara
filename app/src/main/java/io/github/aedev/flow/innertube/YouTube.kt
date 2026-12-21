@@ -364,6 +364,8 @@ object YouTube {
 
     private suspend fun currentWebClient(): YouTubeClient = webClients.live(WEB)
 
+    internal suspend fun currentCommentClient(): YouTubeClient = currentWebClient()
+
     private fun currentMusicClient(): YouTubeClient = webClients.current(WEB_REMIX)
 
     /** [client] with the version its own site sends today when it is a web client, else unchanged. */
@@ -2428,7 +2430,7 @@ object YouTube {
                     ?.createCommentParams
                     ?.takeIf(String::isNotBlank)
                     ?: error("YouTube did not provide a comment composer for this video")
-            innerTube.createComment(currentMusicClient(), params, text.trim())
+            innerTube.createComment(currentCommentClient(), params, text.trim())
             Unit
         }
 
