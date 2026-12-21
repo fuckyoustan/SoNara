@@ -150,6 +150,21 @@ internal fun SubscriptionAndLikeEffect(
     }
 }
 
+/** Lets the account's own subscribe state, as YouTube's watch page reports it, correct the stored one. */
+@Composable
+internal fun SubscriptionReconcileEffect(
+    uiState: VideoPlayerUiState,
+    viewModel: VideoPlayerViewModel,
+) {
+    val remote = uiState.watchHeader?.ownerSubscribed
+    val cached = uiState.cachedVideo
+    LaunchedEffect(remote, cached?.id, cached?.channelId) {
+        if (remote == null || cached == null || cached.channelId.isEmpty()) return@LaunchedEffect
+        val thumbnail = uiState.channelAvatarUrl?.takeIf { it.isNotEmpty() } ?: cached.channelThumbnailUrl.orEmpty()
+        viewModel.reconcileSubscription(cached.channelId, cached.channelName, thumbnail, remote)
+    }
+}
+
 @Composable
 internal fun SponsorSkipEffect(
     context: Context,

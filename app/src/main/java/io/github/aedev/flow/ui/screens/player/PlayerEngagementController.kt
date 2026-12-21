@@ -91,11 +91,23 @@ internal class PlayerEngagementController(
         }
     }
 
+    fun reconcile(
+        channelId: String,
+        channelName: String,
+        channelThumbnail: String,
+        remoteSubscribed: Boolean,
+    ) {
+        scope.launch {
+            engagement.reconcileSubscription(channelId, channelName, channelThumbnail, remoteSubscribed) { isSubscribed ->
+                state.update { it.copy(isSubscribed = isSubscribed) }
+            }
+        }
+    }
+
     fun observe(
         channelId: String,
         videoId: String,
     ) {
-        if (this.channelId == channelId && this.videoId == videoId && job?.isActive == true) return
         job?.cancel()
         this.channelId = channelId
         this.videoId = videoId
