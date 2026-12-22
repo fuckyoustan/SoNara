@@ -1,4 +1,5 @@
 ## Improved
+- A members-only video on Home now keeps its "Members only" label when the Home feed is shown again from the saved copy, so paid-members videos can be told apart from free ones.
 - Signing out of Google, or switching to another account, now discards subscription changes that had not been sent yet, so they can never reach a different account.
 - Watch history from YouTube now reaches the app within seconds: the top of the account history is pulled when the app opens and every 20 seconds while it is open, and the resume point from YouTube moves a partly watched video forward in Continue watching.
 - Comments are simpler and tidier: the name stands out with the age quiet beside it, a smaller avatar and tighter spacing, a clearer like count, a blue Read more, and a comment box with a send button.

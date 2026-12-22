@@ -72,4 +72,29 @@ class HomeFeedCacheRepositoryTest {
 
         assertThat(page.map { it.video.id }).containsExactly("r1", "r2", "d1").inOrder()
     }
+
+    @Test
+    fun `a members-only label survives the cache round trip`() {
+        val raw = encodeCachedTags(listOf("jazz", "live"), "Members only")
+
+        val decoded = decodeCachedTags(raw)
+
+        assertThat(decoded.membersOnlyText).isEqualTo("Members only")
+        assertThat(decoded.tags).containsExactly("jazz", "live").inOrder()
+    }
+
+    @Test
+    fun `an ordinary video keeps the plain tag array and no label`() {
+        val raw = encodeCachedTags(listOf("jazz"), null)
+
+        assertThat(raw).isEqualTo("[\"jazz\"]")
+        assertThat(decodeCachedTags(raw).membersOnlyText).isNull()
+    }
+
+    @Test
+    fun `rows written before the label existed and corrupt rows still decode`() {
+        assertThat(decodeCachedTags("[\"a\",\"\",\"b\"]").tags).containsExactly("a", "b").inOrder()
+        assertThat(decodeCachedTags("not json").tags).isEmpty()
+        assertThat(decodeCachedTags("not json").membersOnlyText).isNull()
+    }
 }
