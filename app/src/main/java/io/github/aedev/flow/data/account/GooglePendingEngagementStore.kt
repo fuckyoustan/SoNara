@@ -49,6 +49,11 @@ class GooglePendingEngagementStore @Inject constructor(
         }
     }
 
+    /** Drops every waiting change; they belong to the account that made them and must not reach another. */
+    suspend fun clear() {
+        store.edit { it.remove(key) }
+    }
+
     suspend fun remove(channelId: String) {
         update { current -> current.filterNot { it.channelId == channelId } }
     }
