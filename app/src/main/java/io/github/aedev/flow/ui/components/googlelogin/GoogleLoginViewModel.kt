@@ -78,6 +78,11 @@ class GoogleLoginViewModel
             _report.value = librarySync.sync()
         }
 
+        /** A quick pull of the account's latest watch history; the screens read it from the local history. */
+        suspend fun refreshHistory() {
+            librarySync.refreshHistory()
+        }
+
         /** Moves to another saved account, then pulls that account's library. */
         fun switchTo(id: String) {
             viewModelScope.launch {
