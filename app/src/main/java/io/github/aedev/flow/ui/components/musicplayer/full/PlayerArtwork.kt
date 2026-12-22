@@ -29,7 +29,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
@@ -37,9 +36,10 @@ import coil3.request.crossfade
 import coil3.size.Precision
 import io.github.aedev.flow.R
 import io.github.aedev.flow.ui.components.shared.SkipDirection
+import io.github.aedev.flow.ui.theme.SonaraCorners
 import kotlinx.coroutines.launch
 
-internal val PlayerArtworkCornerRadius = 12.dp
+internal val PlayerArtworkCornerRadius = SonaraCorners.ExtraLarge
 
 @Composable
 private fun rememberArtworkRequest(thumbnailUrl: String?): ImageRequest {

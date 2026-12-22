@@ -60,7 +60,7 @@ class AppearanceViewModel
         val topBarProfile = preferences.showProfileInTopBar.asState(true)
         val topBarHideOnScroll = preferences.topBarHideOnScroll.asState(true)
         val videoCardStyle = preferences.videoCardStyle.asState(VideoCardStyle.ROUNDED)
-        val settingsInProfileMenu = preferences.settingsInProfileMenu.asState(false)
+        val settingsInProfileMenu = preferences.settingsInProfileMenu.asState(true)
         val groupBadges = preferences.showChannelGroupBadges.asState(false)
         val cardLikeButtons = preferences.videoCardActionsEnabled.asState(false)
         val cardMarkWatched = preferences.videoCardMarkWatchedEnabled.asState(false)

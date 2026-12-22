@@ -142,7 +142,7 @@ fun FlowCommentItem(
                     onAuthorClick = onAuthorClick,
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(2.dp))
 
                 Box(modifier = Modifier.animateContentSize()) {
                     SelectionContainer {
@@ -183,9 +183,9 @@ fun FlowCommentItem(
                 if (isOverflowing && !isExpanded) {
                     Text(
                         text = stringResource(R.string.read_more),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
                         modifier =
                             Modifier
                                 .padding(top = 4.dp)
@@ -197,7 +197,7 @@ fun FlowCommentItem(
 
                 comment.image?.let { FlowCommentImage(image = it, modifier = Modifier.padding(top = 8.dp)) }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 CommentEngagementRow(comment = comment)
 

@@ -16,12 +16,18 @@ import io.github.aedev.flow.ui.screens.music.collection.toStoredVideo
 import io.github.aedev.flow.ui.screens.music.convertSongToMusicTrack
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -77,12 +83,19 @@ class GoogleLibrarySync
             lock.withLock {
                 _syncing.value = true
                 try {
-                    var failed = false
-                    val playlistCount = step { syncPlaylists() }.also { if (it == null) failed = true } ?: 0
-                    val liked = step { syncLikedSongs() }.also { if (it == null) failed = true } ?: 0
-                    val later = step { syncWatchLater() }.also { if (it == null) failed = true } ?: 0
-                    val history = step { syncHistory() }.also { if (it == null) failed = true } ?: 0
-                    val subs = step { syncSubscriptions() }.also { if (it == null) failed = true } ?: 0
+                    // The five lists are independent requests, so they load side by side instead of one after another.
+                    val results =
+                        coroutineScope {
+                            listOf(
+                                async { step { syncPlaylists() } },
+                                async { step { syncLikedSongs() } },
+                                async { step { syncWatchLater() } },
+                                async { step { historyLock.withLock { syncHistory(MAX_LIBRARY_PAGES) } } },
+                                async { step { syncSubscriptions() } },
+                            ).awaitAll()
+                        }
+                    val failed = results.any { it == null }
+                    val (playlistCount, liked, later, history, subs) = results.map { it ?: 0 }
                     GoogleSyncReport(playlistCount, liked, later, history, subs, failed)
                 } finally {
                     _syncing.value = false
@@ -112,25 +125,21 @@ class GoogleLibrarySync
                 token = next.continuation
             }
             var added = 0
-            var filled = 0
+            val toFill = mutableListOf<String>()
             for (item in found.distinctBy { it.id }) {
                 if (item.id in BUILT_IN_LISTS) continue
                 // Without its videos stored the library lists the playlist as empty until it is opened once,
                 // so a playlist saved earlier but never filled is filled now too.
                 if (playlists.isExternalPlaylistSaved(item.id)) {
-                    if (filled < MAX_FILLED_PLAYLISTS && playlists.getPlaylistVideoIds(item.id).isEmpty()) {
-                        filled++
-                        fillPlaylist(item.id)
-                    }
+                    if (toFill.size < MAX_FILLED_PLAYLISTS && playlists.getPlaylistVideoIds(item.id).isEmpty()) toFill += item.id
                     continue
                 }
                 playlists.saveExternalMusicPlaylist(item.id, item.title, "", item.thumbnail.orEmpty())
                 added++
-                if (filled < MAX_FILLED_PLAYLISTS) {
-                    filled++
-                    fillPlaylist(item.id)
-                }
+                if (toFill.size < MAX_FILLED_PLAYLISTS) toFill += item.id
             }
+            val gate = Semaphore(FILL_PARALLELISM)
+            coroutineScope { toFill.forEach { id -> launch { gate.withPermit { fillPlaylist(id) } } } }
             return added
         }
 
@@ -202,28 +211,81 @@ class GoogleLibrarySync
         }
 
         /** The account's watch history, newest first, filed as stubs that never overwrite real progress. */
-        private suspend fun syncHistory(): Int {
-            val videos = collectVideos("FEhistory")
-            val base = System.currentTimeMillis()
-            val entries =
-                videos.filter { !it.isShort }.mapIndexed { index, video ->
-                    VideoHistoryEntry(
-                        videoId = video.id,
-                        position = 0L,
-                        duration = video.duration.toLong() * 1000L,
-                        // Keeps the account's order: the newest watch gets the newest stamp.
-                        timestamp = base - index * 1_000L,
-                        title = video.title,
-                        thumbnailUrl = video.thumbnailUrl,
-                        channelName = video.channelName,
-                        channelId = video.channelId,
-                    )
+        private val historyLock = Mutex()
+        private val seenRemoteHistory = HashSet<String>()
+
+        /**
+         * Pulls just the top of the account's watch history, so what was watched on YouTube a moment ago shows
+         * here without waiting for a full sync. Skipped while another history pull is running.
+         */
+        suspend fun refreshHistory(): Int =
+            withContext(Dispatchers.Default) {
+                if (!YouTube.useLoginForBrowse || !historyLock.tryLock()) return@withContext 0
+                try {
+                    step { syncHistory(REFRESH_PAGES) } ?: 0
+                } finally {
+                    historyLock.unlock()
                 }
-            val known = viewHistory.getEntries(entries.map { it.videoId }).mapTo(HashSet()) { it.videoId }
-            val fresh = entries.filter { it.videoId !in known }
-            viewHistory.bulkSaveHistoryEntries(fresh)
-            return fresh.size
+            }
+
+        /**
+         * Adds what the account watched and carries its resume points over. A position only moves forward: the
+         * account's progress replaces a smaller local one, never a larger, and a video the account just advanced
+         * returns to the top of the list.
+         */
+        private suspend fun syncHistory(maxPages: Int): Int {
+            var page = YouTube.accountFeedPage("FEhistory").getOrThrow()
+            val videos = page.videos.toMutableList()
+            val percents = page.resumePercents.toMutableMap()
+            var token = page.continuation
+            var pages = 1
+            while (token != null && videos.size < MAX_HISTORY_VIDEOS && pages++ < maxPages) {
+                page = YouTube.accountFeedPage("FEhistory", token).getOrThrow()
+                videos += page.videos
+                percents += page.resumePercents
+                token = page.continuation
+            }
+            val base = System.currentTimeMillis()
+            val remote = videos.distinctBy { it.id }.filter { !it.isShort }
+            val known = viewHistory.getEntries(remote.map { it.id }).associateBy { it.videoId }
+            val written = mutableListOf<VideoHistoryEntry>()
+            var added = 0
+            remote.forEachIndexed { index, video ->
+                val duration = video.duration.toLong() * 1000L
+                val position = percents[video.id]?.let { duration * it / 100L } ?: 0L
+                // Keeps the account's order: the newest watch gets the newest stamp.
+                val stamp = base - index * 1_000L
+                val local = known[video.id]
+                if (local == null) {
+                    // A video already seen in an earlier pull is not added again, so one deleted here stays deleted.
+                    if (video.id !in seenRemoteHistory) {
+                        added++
+                        written += video.toEntry(position, duration, stamp)
+                    }
+                } else if (position > local.position) {
+                    written +=
+                        local.copy(position = position, duration = local.duration.takeIf { it > 0 } ?: duration, timestamp = stamp)
+                }
+            }
+            viewHistory.upsertEntries(written)
+            seenRemoteHistory += remote.map { it.id }
+            return added
         }
+
+        private fun Video.toEntry(
+            position: Long,
+            duration: Long,
+            stamp: Long,
+        ) = VideoHistoryEntry(
+            videoId = id,
+            position = position,
+            duration = duration,
+            timestamp = stamp,
+            title = title,
+            thumbnailUrl = thumbnailUrl,
+            channelName = channelName,
+            channelId = channelId,
+        )
 
         private suspend fun syncSubscriptions(): Int {
             retryPendingSubscriptions()
@@ -279,6 +341,7 @@ class GoogleLibrarySync
 
         private companion object {
             const val MAX_HISTORY_VIDEOS = 400
+            const val REFRESH_PAGES = 1
             const val TAG = "GoogleLibrarySync"
             const val LIBRARY_PLAYLISTS = "FEmusic_liked_playlists"
             const val LIKED_MUSIC = "LM"
@@ -286,6 +349,7 @@ class GoogleLibrarySync
             const val MAX_LIBRARY_PAGES = 20
             const val MAX_FILLED_PLAYLISTS = 150
             const val MAX_FILL_PAGES = 30
+            const val FILL_PARALLELISM = 4
             const val MAX_LIKED_SONGS = 1_000
 
             /** Lists the account has but the app builds itself from its own stores. */

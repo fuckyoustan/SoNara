@@ -1,63 +1,61 @@
 package io.github.aedev.flow.ui.screens.settings.about
 
+import android.graphics.BitmapFactory
+import android.widget.Toast
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Favorite
+import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.aedev.flow.R
-import io.github.aedev.flow.ui.components.donation.CryptoWallet
-import io.github.aedev.flow.ui.components.donation.DonationWallets
-import io.github.aedev.flow.ui.components.donation.OPEN_COLLECTIVE_URL
-import io.github.aedev.flow.ui.components.donation.PATREON_URL
+import io.github.aedev.flow.ui.components.donation.PAYPAL_URL
+import io.github.aedev.flow.ui.components.donation.SOCIABUZZ_URL
 import io.github.aedev.flow.ui.components.settings.SettingsPage
-import io.github.aedev.flow.utils.copyPlainText
+import io.github.aedev.flow.utils.savePngToPictures
 import kotlinx.coroutines.launch
 
 private val HeaderPadding = 24.dp
 private val HeaderSpacing = 12.dp
 private val HeroIconSize = 48.dp
+private const val QRIS_FOLDER = "SoNara"
+private const val QRIS_FILE_NAME = "SoNara-QRIS"
 
-/** Ways to support the project: Open Collective, Patreon, or a wallet address copied with one tap. */
+/** Ways to support the project: PayPal, SociaBuzz, or a QRIS code any Indonesian payment app can scan. */
 @Composable
 fun DonationsScreen(onNavigateBack: () -> Unit) {
     val uriHandler = LocalUriHandler.current
-    val clipboard = LocalClipboard.current
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val snackbarHostState = remember { SnackbarHostState() }
-    val clipLabel = stringResource(R.string.donation_address_clip_label)
-    val copiedMessage = stringResource(R.string.address_copied_toast)
 
     SettingsPage(
         title = stringResource(R.string.support_donations_title),
         onBack = onNavigateBack,
-        snackbarHostState = snackbarHostState,
     ) {
         item("donations.header") {
             Column(
@@ -83,57 +81,73 @@ fun DonationsScreen(onNavigateBack: () -> Unit) {
                     textAlign = TextAlign.Center,
                 )
                 Button(
-                    onClick = { runCatching { uriHandler.openUri(OPEN_COLLECTIVE_URL) } },
+                    onClick = { runCatching { uriHandler.openUri(PAYPAL_URL) } },
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
                 ) {
-                    Icon(IconOpenCollective, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Icon(Icons.Outlined.Payments, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.support_flow_open_collective))
+                    Text(stringResource(R.string.support_sonara_paypal))
                 }
                 FilledTonalButton(
-                    onClick = { runCatching { uriHandler.openUri(PATREON_URL) } },
+                    onClick = { runCatching { uriHandler.openUri(SOCIABUZZ_URL) } },
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
                 ) {
-                    Icon(IconPatreon, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Icon(Icons.Outlined.Favorite, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text(stringResource(R.string.support_flow_patreon))
+                    Text(stringResource(R.string.support_sonara_sociabuzz))
                 }
             }
         }
-        group(key = "donations.crypto", header = R.string.donations_cryptocurrency, footer = R.string.thank_you_support_message) {
-            DonationWallets.forEach { wallet ->
-                row("donations.${wallet.ticker}") { shape ->
-                    WalletRow(wallet, shape, clipLabel) {
+        item("donations.qris") {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(HeaderSpacing),
+            ) {
+                Text(
+                    text = stringResource(R.string.donations_qris),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Image(
+                    painter = painterResource(R.drawable.qris_donation),
+                    contentDescription = stringResource(R.string.donations_qris_description),
+                    contentScale = ContentScale.Fit,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(1f)
+                            .clip(MaterialTheme.shapes.large),
+                )
+                Text(
+                    text = stringResource(R.string.donations_qris_owner),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                FilledTonalButton(
+                    onClick = {
                         scope.launch {
-                            clipboard.copyPlainText(clipLabel, wallet.address)
-                            snackbarHostState.showSnackbar(copiedMessage)
+                            val bitmap = BitmapFactory.decodeResource(context.resources, R.drawable.qris_donation)
+                            val saved = bitmap != null && savePngToPictures(context, bitmap, QRIS_FOLDER, QRIS_FILE_NAME)
+                            val message = if (saved) R.string.donations_qris_saved else R.string.donations_qris_save_failed
+                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                         }
-                    }
+                    },
+                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                ) {
+                    Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                    Text(stringResource(R.string.donations_qris_download))
                 }
+                Text(
+                    text = stringResource(R.string.thank_you_support_message),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(bottom = HeaderPadding),
+                )
             }
         }
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun WalletRow(
-    wallet: CryptoWallet,
-    shape: Shape,
-    copyLabel: String,
-    onCopy: () -> Unit,
-) {
-    SegmentedListItem(
-        verticalAlignment = Alignment.CenterVertically,
-        onClick = onCopy,
-        shapes = ListItemDefaults.shapes(shape = shape),
-        colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        supportingContent = { Text(wallet.address, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
-        trailingContent = { Icon(Icons.Outlined.ContentCopy, contentDescription = copyLabel) },
-        overlineContent = { Text(wallet.ticker) },
-    ) {
-        Text(stringResource(wallet.name))
     }
 }

@@ -256,6 +256,13 @@ class ViewHistory private constructor(
         announceAll()
     }
 
+    /** Writes [entries] over their rows, adding the ones not stored yet. */
+    suspend fun upsertEntries(entries: List<VideoHistoryEntry>) {
+        if (entries.isEmpty()) return
+        dao.upsertAll(entries.map { it.toEntity() })
+        announceAll()
+    }
+
     /** Puts [entry] back exactly as it was, over whatever the row holds now. */
     suspend fun restoreEntry(entry: VideoHistoryEntry) {
         dao.upsertAll(listOf(entry.toEntity()))

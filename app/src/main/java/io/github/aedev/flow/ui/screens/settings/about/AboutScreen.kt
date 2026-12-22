@@ -54,7 +54,7 @@ import io.github.aedev.flow.ui.screens.settings.index.DestinationIndex
 
 private enum class AboutDialog { CHANGELOG, DEVICE, NOTICES }
 
-private const val WEBSITE_URL = "https://github.com/fuckyoustan/SoNara"
+private const val WEBSITE_URL = "https://appsonara.vercel.app/"
 private const val GITHUB_URL = "https://github.com/fuckyoustan/SoNara"
 private const val TELEGRAM_URL = "https://t.me/EverythingAboutArchive"
 private const val CREATOR_URL = "https://github.com/fuckyoustan"

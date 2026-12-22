@@ -2,7 +2,6 @@ package io.github.aedev.flow.ui.screens.player
 
 import android.content.Context
 import android.util.Log
-import io.github.aedev.flow.data.account.YouTubeWatchHistorySync
 import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.data.local.ViewHistory
 import io.github.aedev.flow.data.localmedia.LocalSubtitles
@@ -77,7 +76,6 @@ internal class PlaybackSessionApplier(
     private val scope: CoroutineScope,
     private val networkDispatcher: CoroutineDispatcher,
     private val ioDispatcher: CoroutineDispatcher,
-    private val youtubeWatchHistory: YouTubeWatchHistorySync,
     private val enterUpcoming: (
         videoId: String,
         releaseMs: Long?,
@@ -326,7 +324,6 @@ internal class PlaybackSessionApplier(
         if (!isLoadCurrent(load.token)) return@withContext
 
         val videoId = load.videoId
-        youtubeWatchHistory.submit(videoId, load.token, result.playerResponse.playbackTracking)
         // One request for the newest segment's headers; it runs while the session is armed.
         val liveSegments = async { LiveSegmentSessions.open(videoId, result.playerResponse) }
         val streams = streamPreparer.assembleLive(videoId, uiState.value.cachedVideo, result)
@@ -390,7 +387,6 @@ internal class PlaybackSessionApplier(
         val relatedVideos = step.relatedVideos
         val streams = streamPreparer.assembleVod(videoId, uiState.value.cachedVideo, step)
         val identity = streams.identity
-        youtubeWatchHistory.submit(videoId, load.token, result.playerResponse.playbackTracking)
         GlobalPlayerState.setCurrentVideo(identity.enrichedVideo)
         if (load.viewerChose) recordWatchClick(identity.enrichedVideo)
 

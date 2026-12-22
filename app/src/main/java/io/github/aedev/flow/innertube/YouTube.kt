@@ -2424,8 +2424,7 @@ object YouTube {
                         .toVideoCommentsPage(videoId)
                 }
             val params =
-                firstPage
-                    ?.createCommentParams
+                (firstPage?.createCommentParams ?: (section as? VideoCommentsSection.Open)?.createCommentParams)
                     ?.takeIf(String::isNotBlank)
                     ?: error("YouTube did not provide a comment composer for this video")
             innerTube.createComment(currentMusicClient(), params, text.trim())
@@ -2490,21 +2489,39 @@ object YouTube {
                 .body<io.github.aedev.flow.innertube.models.response.GetLiveChatResponse>()
         }
 
+    /** The 16-character client playback nonce that ties a playback ping to its watch-time pings. */
+    fun newClientPlaybackNonce(): String =
+        (1..16)
+            .map {
+                "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"[
+                    Random.Default.nextInt(
+                        0,
+                        64,
+                    ),
+                ]
+            }.joinToString("")
+
+    /** Reports how far a played video got, so the account's history keeps its resume point. */
+    suspend fun registerWatchtime(
+        watchtimeTracking: String,
+        cpn: String,
+        positionSeconds: Double,
+        durationSeconds: Double,
+    ) = runCatching {
+        innerTube.registerWatchtime(
+            url = watchtimeTracking.replace("https://s.youtube.com", "https://music.youtube.com"),
+            cpn = cpn,
+            positionSeconds = positionSeconds,
+            durationSeconds = durationSeconds,
+            client = currentMusicClient(),
+        )
+    }
+
     suspend fun registerPlayback(
         playlistId: String? = null,
         playbackTracking: String,
+        cpn: String = newClientPlaybackNonce(),
     ) = runCatching {
-        val cpn =
-            (1..16)
-                .map {
-                    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"[
-                        Random.Default.nextInt(
-                            0,
-                            64,
-                        ),
-                    ]
-                }.joinToString("")
-
         val playbackUrl =
             playbackTracking.replace(
                 "https://s.youtube.com",

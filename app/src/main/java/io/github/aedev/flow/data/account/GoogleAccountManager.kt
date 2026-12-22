@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -15,6 +17,8 @@ import javax.inject.Singleton
 data class GoogleAccountState(
     val signedIn: Boolean = false,
     val profile: GoogleProfile? = null,
+    val activeId: String? = null,
+    val accounts: List<SavedGoogleAccount> = emptyList(),
 )
 
 /**
@@ -27,37 +31,91 @@ class GoogleAccountManager
     @Inject
     constructor(
         private val store: GoogleAccountStore,
+        private val pendingEngagement: GooglePendingEngagementStore,
     ) {
         private val _state = MutableStateFlow(GoogleAccountState())
         val state: StateFlow<GoogleAccountState> = _state.asStateFlow()
 
-        /** Applies the saved session at startup. Safe to call with nobody signed in. */
+        private val lock = Mutex()
+
+        /** Applies the active saved account at startup. Safe to call with nobody signed in. */
         suspend fun restore() {
-            val session = store.session() ?: return
-            apply(session)
-            _state.value = GoogleAccountState(signedIn = true, profile = store.profile())
-            refreshProfile()
+            val accounts = store.accounts()
+            val active = accounts.firstOrNull { it.id == store.activeId() } ?: accounts.firstOrNull() ?: return
+            activate(accounts, active)
         }
 
         suspend fun promptAnswered(): Boolean = store.promptAnswered()
 
         suspend fun markPromptAnswered() = store.markPromptAnswered()
 
+        /** Adds the account, or refreshes its session when it is already saved, and makes it the active one. */
         suspend fun signIn(session: GoogleSession) {
             val clean = session.copy(dataSyncId = normaliseDataSyncId(session.dataSyncId))
-            store.saveSession(clean)
-            apply(clean)
-            _state.value = GoogleAccountState(signedIn = true, profile = null)
-            refreshProfile()
+            val id = accountId(clean)
+            val accounts =
+                lock.withLock {
+                    val kept = store.accounts()
+                    val existing = kept.firstOrNull { it.id == id }
+                    val account = SavedGoogleAccount(id, clean, existing?.profile)
+                    kept.filterNot { it.id == id } + account
+                }
+            activate(accounts, accounts.first { it.id == id })
         }
 
+        /** Makes a saved account the active one; the others stay signed in. */
+        suspend fun switchTo(id: String) {
+            val accounts = store.accounts()
+            val target = accounts.firstOrNull { it.id == id } ?: return
+            if (id == _state.value.activeId) return
+            activate(accounts, target)
+        }
+
+        /** Signs the active account out; the next saved account, if any, takes over. */
         suspend fun signOut() {
+            val active = _state.value.activeId ?: return signOutAll()
+            removeAccount(active)
+        }
+
+        suspend fun removeAccount(id: String) {
+            val rest = store.accounts().filterNot { it.id == id }
+            if (rest.isEmpty()) return signOutAll()
+            if (id != _state.value.activeId) {
+                store.save(rest, _state.value.activeId)
+                _state.update { it.copy(accounts = rest) }
+                return
+            }
+            activate(rest, rest.first())
+        }
+
+        /**
+         * Clears the WebView's sign-in cookies so the next Google login starts on an empty page and returns
+         * only the new account. The saved sessions stay in the store.
+         */
+        suspend fun prepareAddAccount() {
+            withContext(Dispatchers.Main) { expireSignInCookies() }
+        }
+
+        private suspend fun signOutAll() {
             store.clear()
+            pendingEngagement.clear()
             YouTube.cookie = null
             YouTube.dataSyncId = null
             YouTube.useLoginForBrowse = false
             withContext(Dispatchers.Main) { expireSignInCookies() }
             _state.value = GoogleAccountState()
+        }
+
+        private suspend fun activate(
+            accounts: List<SavedGoogleAccount>,
+            account: SavedGoogleAccount,
+        ) {
+            // Waiting changes belong to the account that made them; startup, with no active account yet, keeps them.
+            _state.value.activeId?.takeIf { it != account.id }?.let { pendingEngagement.clear() }
+            store.save(accounts, account.id)
+            apply(account.session)
+            _state.value = GoogleAccountState(signedIn = true, profile = account.profile, activeId = account.id, accounts = accounts)
+            refreshProfile(account.id)
         }
 
         private fun apply(session: GoogleSession) {
@@ -67,13 +125,20 @@ class GoogleAccountManager
         }
 
         /** A failed lookup keeps the session: the cookie may be fine and the network not. */
-        private suspend fun refreshProfile() {
+        private suspend fun refreshProfile(id: String) {
             YouTube
                 .accountInfo()
                 .onSuccess { info ->
+                    if (_state.value.activeId != id) return@onSuccess
                     val profile = GoogleProfile(info.name, info.email, info.channelHandle, info.thumbnailUrl)
-                    store.saveProfile(profile)
-                    _state.update { if (it.signedIn) it.copy(profile = profile) else it }
+                    val accounts =
+                        lock.withLock {
+                            store
+                                .accounts()
+                                .map { if (it.id == id) it.copy(profile = profile) else it }
+                                .also { store.save(it, store.activeId()) }
+                        }
+                    _state.update { if (it.activeId == id) it.copy(profile = profile, accounts = accounts) else it }
                 }.onFailure { Log.w(TAG, "Account lookup failed: ${it.message}") }
         }
 
