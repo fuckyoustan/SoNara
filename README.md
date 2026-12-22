@@ -7,6 +7,7 @@
 
   <p>
     <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white">
+    <img alt="Material 3 Expressive" src="https://img.shields.io/badge/Material%203-Expressive-C8323C?logo=materialdesign&logoColor=white">
     <a href="https://github.com/fuckyoustan/SoNara/releases"><img alt="Rilis" src="https://img.shields.io/github/v/release/fuckyoustan/SoNara?include_prereleases"></a>
     <a href="License"><img alt="Lisensi: GPL-3.0" src="https://img.shields.io/badge/Lisensi-GPL--3.0-blue"></a>
   </p>
@@ -17,6 +18,7 @@
   </p>
 
   <p>
+    <a href="https://appsonara.vercel.app/"><b>Situs web</b></a> ·
     <a href="https://github.com/fuckyoustan/SoNara/releases"><b>Unduh APK</b></a> ·
     <a href="https://github.com/fuckyoustan/SoNara/issues"><b>Laporkan masalah</b></a>
   </p>
@@ -35,13 +37,14 @@ SoNara adalah fork dari [Flow](https://github.com/Flow-Tube/Flow) karya A-EDev d
 ## Fitur
 
 ### Akun Google
-- Masuk dengan akun Google dan keluar kapan saja
+- Masuk dengan akun Google dari menu profil di header, dan keluar kapan saja
+- Tambah beberapa akun Google dan berpindah akun tanpa logout
 - Beranda video dan musik mengikuti rekomendasi akun Anda
 - Sinkronisasi perpustakaan, playlist, dan langganan dari YouTube
 - Subscribe dan unsubscribe di SoNara ikut berlaku di YouTube; yang gagal terkirim dicoba lagi saat sinkronisasi berikutnya
-- Riwayat tontonan ikut tercatat di YouTube asli
+- Riwayat tontonan ikut tercatat di YouTube asli, dan riwayat serta "lanjutkan menonton" dari YouTube muncul di SoNara dalam hitungan detik
 - Menulis komentar dari pemutar video dan Shorts
-- Tanpa akun pun SoNara tetap bisa dipakai penuh
+- Tanpa akun pun SoNara tetap bisa dipakai penuh, tanpa permintaan ke akun apa pun
 
 ### Video
 - Pemutaran berkualitas tinggi lewat ExoPlayer (Media3) dengan pilihan resolusi
@@ -54,6 +57,7 @@ SoNara adalah fork dari [Flow](https://github.com/Flow-Tube/Flow) karya A-EDev d
 - Unduhan dengan format VP9, AV1, dan standar
 - Lanjutkan dari posisi terakhir
 - Shorts dengan penanda
+- Penanda hijau "Members only" pada video khusus anggota berbayar, seperti di YouTube asli
 
 ### Musik
 - Pemutar musik khusus dengan sampul album dan visualisasi audio
@@ -75,7 +79,9 @@ SoNara adalah fork dari [Flow](https://github.com/Flow-Tube/Flow) karya A-EDev d
 - Tanpa iklan, analitik, atau pelacakan dari SoNara
 - Data tersimpan di perangkat Anda; ekspor atau hapus kapan saja
 - Impor langganan dan riwayat dari NewPipe
-- Banyak tema, termasuk OLED Black, dibangun sepenuhnya dengan Jetpack Compose dan Material 3
+- Tema bawaan SoNara berwarna merah klasik, dengan pilihan Material You (warna dinamis dari wallpaper), OLED Black, dan tema kustom
+- Dibangun sepenuhnya dengan Jetpack Compose dan Material 3 Expressive: bentuk, gerak, dan tipografi mengikuti pedoman Material
+- Tampilan komentar yang ringkas dan rapi, serta mode ambient di sekitar pemutar
 
 ---
 
