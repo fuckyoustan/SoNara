@@ -1,5 +1,5 @@
 ## Improved
-- The app icon, splash screen, notification icon, TV banner and README logo now use the SoNara "S" mark, with every launcher icon variant (including the nightly ones) redrawn around it; the README is now in English.
+- The app icon, splash screen, notification icon, TV banner and README logo now use the SoNara brush-stroke "S" mark, with every launcher icon variant (including the nightly ones) redrawn around it; the README is now in English.
 - The "Members only" mark on videos is now YouTube's own green, a little larger and bolder, and keeps that colour in every theme, including Material You.
 - A members-only video on Home now keeps its "Members only" label when the Home feed is shown again from the saved copy, so paid-members videos can be told apart from free ones.
 - Signing out of Google, or switching to another account, now discards subscription changes that had not been sent yet, so they can never reach a different account.

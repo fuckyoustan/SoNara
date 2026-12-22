@@ -1,7 +1,7 @@
 <div align="center">
   <img alt="SoNara" src="Assets/logo.png" width="120">
 
-  <h1>SoNara</h1>
+  <h1><img alt="S" src="Assets/logo_mark.png" height="40" align="absmiddle">oNara</h1>
 
   <h3>A YouTube and YouTube Music client for Android: ad-free, with Google sign-in and a floating player.</h3>
 
