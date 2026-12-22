@@ -1,4 +1,5 @@
 ## Improved
+- Comments are simpler and tidier: the name stands out with the age quiet beside it, a smaller avatar and tighter spacing, a clearer like count, a blue Read more, and a comment box with a send button.
 - Videos played while signed in reach the YouTube watch history again: a playback ping when a video or song starts and a watch-time ping with the resume point when it ends, sent with the account instead of an anonymous player response.
 - The subscribe button in the video player now follows the signed-in account: it takes the subscribed state from the watch page, and subscribing in the app is kept after the video is closed and opened again.
 - Ambient mode no longer switches itself off for the rest of a video when the first frame read fails; it retries with a growing pause and logs when reads keep failing.

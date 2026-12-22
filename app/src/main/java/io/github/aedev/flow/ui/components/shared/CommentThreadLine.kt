@@ -14,9 +14,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 internal val ThreadHorizontalPadding = 16.dp
-internal val CommentAvatarSize = 40.dp
+internal val CommentAvatarSize = 36.dp
 internal val CommentAvatarGap = 12.dp
-internal val CommentRowTopPadding = 12.dp
+internal val CommentRowTopPadding = 10.dp
 internal val ReplyAvatarSize = 24.dp
 internal val ReplyAvatarGap = 8.dp
 internal val ReplyRowVerticalPadding = 8.dp

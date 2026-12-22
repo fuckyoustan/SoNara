@@ -21,12 +21,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.model.Comment
 
-/** "@handle ✓ · 3h ago", with the video creator's handle in a filled pill the way YouTube marks it. */
+/** "@handle ✓  3h", the name in full contrast and the age quiet beside it; the video creator's handle sits in a filled pill. */
 @Composable
 internal fun CommentAuthorRow(
     comment: Comment,
@@ -59,16 +60,11 @@ internal fun CommentAuthorRow(
             )
         }
         Text(
-            text = stringResource(R.string.metadata_separator),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 4.dp),
-        )
-        Text(
             text = localizedCommentPublishedTime(comment.publishedTime),
-            style = MaterialTheme.typography.labelMedium,
+            style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
+            modifier = Modifier.padding(start = 8.dp),
         )
     }
 }
@@ -78,11 +74,12 @@ private fun CommentAuthorHandle(
     comment: Comment,
     modifier: Modifier = Modifier,
 ) {
-    val color = if (comment.isCreator) LocalContentColor.current else MaterialTheme.colorScheme.onSurfaceVariant
+    val color = if (comment.isCreator) LocalContentColor.current else MaterialTheme.colorScheme.onSurface
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = formatAuthorName(comment.author),
-            style = MaterialTheme.typography.labelMedium,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
             color = color,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
