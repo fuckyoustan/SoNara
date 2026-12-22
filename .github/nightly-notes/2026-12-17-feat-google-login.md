@@ -1,4 +1,5 @@
 ## Improved
+- The "Members only" mark on videos is now YouTube's own green, a little larger and bolder, and keeps that colour in every theme, including Material You.
 - A members-only video on Home now keeps its "Members only" label when the Home feed is shown again from the saved copy, so paid-members videos can be told apart from free ones.
 - Signing out of Google, or switching to another account, now discards subscription changes that had not been sent yet, so they can never reach a different account.
 - Watch history from YouTube now reaches the app within seconds: the top of the account history is pulled when the app opens and every 20 seconds while it is open, and the resume point from YouTube moves a partly watched video forward in Continue watching.

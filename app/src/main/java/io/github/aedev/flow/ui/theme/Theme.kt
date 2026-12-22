@@ -139,7 +139,7 @@ fun ThemeMode.isEffectivelyDark(
 data class ExtendedColors(
     val textSecondary: Color,
     val border: Color,
-    val success: Color,
+    val membersOnly: Color,
     val shortsAccent: Color,
     val creatorHeart: Color,
 )
@@ -149,7 +149,7 @@ val LocalExtendedColors =
         ExtendedColors(
             textSecondary = Color.Unspecified,
             border = Color.Unspecified,
-            success = Color.Unspecified,
+            membersOnly = Color.Unspecified,
             shortsAccent = Color.Unspecified,
             creatorHeart = Color.Unspecified,
         )
@@ -183,7 +183,7 @@ fun FlowTheme(
         ExtendedColors(
             textSecondary = colorScheme.onSurfaceVariant,
             border = colorScheme.outlineVariant,
-            success = colorScheme.tertiary,
+            membersOnly = YouTubeMembersGreen,
             // Brand mark, not a scheme role: the Shorts glyph is red in every theme.
             shortsAccent = YouTubeRed,
             // The creator's like reads as YouTube's own mark, so it keeps the full red in every theme.
