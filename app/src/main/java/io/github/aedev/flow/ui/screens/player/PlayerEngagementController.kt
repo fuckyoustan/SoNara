@@ -1,5 +1,6 @@
 package io.github.aedev.flow.ui.screens.player
 
+import io.github.aedev.flow.data.engagement.VideoEngagement
 import io.github.aedev.flow.data.engagement.VideoEngagementUseCase
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.ui.screens.player.state.VideoPlayerUiState
@@ -28,6 +29,7 @@ internal class PlayerEngagementController(
     private var job: Job? = null
     private var channelId: String? = null
     private var videoId: String? = null
+    private var lastEngaged: VideoEngagement? = null
 
     fun toggleSubscription(
         channelId: String,
@@ -108,20 +110,32 @@ internal class PlayerEngagementController(
         channelId: String,
         videoId: String,
     ) {
+        if (this.channelId == channelId && this.videoId == videoId && job?.isActive == true) {
+            // A reopened video resets the screen state while the collector keeps running, so it
+            // would not emit again; hand it the last stored values instead of collecting twice.
+            lastEngaged?.let(::apply)
+            return
+        }
         job?.cancel()
+        lastEngaged = null
         this.channelId = channelId
         this.videoId = videoId
         job =
             scope.launch {
                 engagement.engagement(videoId = videoId, channelId = channelId).collect { engaged ->
-                    state.update {
-                        it.copy(
-                            isSubscribed = engaged.isSubscribed,
-                            isNotificationsEnabled = engaged.isNotificationEnabled,
-                            likeState = engaged.likeState,
-                        )
-                    }
+                    lastEngaged = engaged
+                    apply(engaged)
                 }
             }
+    }
+
+    private fun apply(engaged: VideoEngagement) {
+        state.update {
+            it.copy(
+                isSubscribed = engaged.isSubscribed,
+                isNotificationsEnabled = engaged.isNotificationEnabled,
+                likeState = engaged.likeState,
+            )
+        }
     }
 }
