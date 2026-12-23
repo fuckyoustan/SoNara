@@ -25,6 +25,21 @@ class LiveManifestResultTest {
         assertThat(PlaybackLoadResolver.innerTubeCanStartPlayback(result)).isFalse()
     }
 
+    @Test
+    fun `the solved n and the token go into the manifest path ahead of the playlist name`() {
+        val url = "https://manifest.example.invalid/api/manifest/hls_variant/id/x/n/RAW/sig/s/playlist/index.m3u8"
+
+        assertThat(manifestNChallenge(url)).isEqualTo("RAW")
+        assertThat(protectedManifestUrl(url, solvedN = "OK", pot = "TOKEN"))
+            .isEqualTo("https://manifest.example.invalid/api/manifest/hls_variant/id/x/n/OK/sig/s/pot/TOKEN/playlist/index.m3u8")
+    }
+
+    @Test
+    fun `a manifest without a challenge or a token is left as it was`() {
+        assertThat(manifestNChallenge(HLS)).isNull()
+        assertThat(protectedManifestUrl(HLS, solvedN = null, pot = null)).isEqualTo(HLS)
+    }
+
     private fun sabrResult(hls: String?) =
         InnerTubeVideoStreamExtractor.VideoExtractionResult(
             videoFormats = emptyList(),

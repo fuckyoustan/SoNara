@@ -100,6 +100,8 @@ object InnerTubeVideoStreamExtractor {
         val isLive: Boolean = false,
         val liveHlsUrl: String? = null,
         val liveDashUrl: String? = null,
+        /** The GVS token of a web-client answer, which its manifest URLs need in their path. */
+        val streamingPot: String? = null,
     ) {
         /** An attested SABR session with no direct formats, which plays through its session alone. */
         val isSabrSessionOnly: Boolean
@@ -393,7 +395,7 @@ object InnerTubeVideoStreamExtractor {
                 return live
             }
         }
-        val result = if (liveDetected[0] && !sabr.isLive) sabr.asLiveSession() else sabr
+        val result = if (liveDetected[0] && !sabr.isLive) sabr.asLiveSession().withServableManifests(videoId) else sabr
         val mode =
             when {
                 result.liveHlsUrl != null || result.liveDashUrl != null -> "LIVE/own-manifest"
@@ -403,6 +405,30 @@ object InnerTubeVideoStreamExtractor {
         Log.w(TAG, "Extraction OK for $videoId via ${sabr.usedClient.clientName} (mode=$mode)")
         PlayerDiagnostics.logWarning(TAG, "extract OK $videoId mode=$mode via ${sabr.usedClient.clientName}")
         return result
+    }
+
+    private suspend fun VideoExtractionResult.withServableManifests(videoId: String): VideoExtractionResult =
+        copy(
+            liveHlsUrl = liveHlsUrl?.let { servableManifestUrl(videoId, it, streamingPot) },
+            liveDashUrl = liveDashUrl?.let { servableManifestUrl(videoId, it, streamingPot) },
+        )
+
+    private suspend fun servableManifestUrl(
+        videoId: String,
+        url: String,
+        pot: String?,
+    ): String {
+        val solvedN =
+            manifestNChallenge(url)?.let { challenge ->
+                // The n solvers read a query parameter, so the path's challenge is handed to them as one.
+                val probe = "https://manifest.googlevideo.com/videoplayback?n=$challenge"
+                transformNParamInUrlOrNull(videoId, probe, "live-manifest")?.let(NParameter::extract)
+            }
+        PlayerDiagnostics.logWarning(
+            TAG,
+            "live manifest $videoId: n=${if (manifestNChallenge(url) == null) "none" else (solvedN != null).toString()} pot=${pot != null}",
+        )
+        return protectedManifestUrl(url, solvedN, pot)
     }
 
     /** Videos YouTube reported as removed or unplayable on every client; a queue skips them. */
@@ -1032,6 +1058,7 @@ object InnerTubeVideoStreamExtractor {
                     playerResponse = playerResponse,
                     usedClient = liveClient,
                     sabrInfo = sabrInfo.copy(videoFormats = rawFormats.filter { !it.isAudio && !it.isText }),
+                    streamingPot = streamingPot,
                 )
             }
             if (videoFormats.isEmpty() || audioFormats.isEmpty()) {
@@ -1049,6 +1076,7 @@ object InnerTubeVideoStreamExtractor {
                 playerResponse = playerResponse,
                 usedClient = liveClient,
                 sabrInfo = sabrInfo,
+                streamingPot = streamingPot,
             )
         } catch (e: CancellationException) {
             throw e
