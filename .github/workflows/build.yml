@@ -10,7 +10,14 @@ on:
   workflow_dispatch:
     inputs:
       build_type:
-        description: 'Tujuan build: telegram = APK dikirim ke Telegram saja, GitHub tetap bersih; github = CI penuh lalu rilis nightly dibuat di GitHub (hanya dari branch main)'
+        description: 'Jenis build: test = nightly; release = APK rilis stabil (versi dari versionName)'
+        type: choice
+        options:
+          - test
+          - release
+        default: test
+      target:
+        description: 'Tujuan: telegram = satu APK arm64 ke Telegram saja; github = CI penuh lalu rilis di GitHub (hanya branch main)'
         type: choice
         options:
           - telegram
@@ -34,13 +41,13 @@ env:
   # Certificate of the nightly key. Every nightly must carry it so each one
   # installs over the previous nightly without an uninstall.
   EXPECTED_NIGHTLY_SIGNER_SHA256: 1d15c4f4255bf1ae6c3cc78178dbf3d2ff3874205c2ac1b049caca013c339a0c
-  # Release build: a v* tag.
-  IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') }}
-  # Publish the rolling nightly release: a push to main, or a manual run on main with build_type=github.
-  PUBLISH_NIGHTLY: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.build_type == 'github')) }}
-  # Test build: a manual run with build_type=telegram. Only builds the APK and sends it to Telegram;
-  # no artifacts, releases or tags are created, and checks, unit tests and lint are skipped.
-  IS_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type == 'telegram' }}
+  # Release build: a v* tag, or a manual run with build_type=release.
+  IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.build_type == 'release') }}
+  # Publish the rolling nightly release: a push to main, or a manual test run for github on main.
+  PUBLISH_NIGHTLY: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.build_type == 'test' && inputs.target == 'github')) }}
+  # A manual run for Telegram only builds one APK and sends it there; no artifacts, releases or tags
+  # are created, and checks, unit tests and lint are skipped.
+  TO_TELEGRAM: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'telegram' }}
 
 # checks, tests, lint and build run on separate runners at the same time, and
 # both publish jobs wait for all four. The CI Gradle properties replace the
@@ -49,7 +56,7 @@ jobs:
   checks:
     name: Checks
     runs-on: ubuntu-24.04
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.build_type == 'telegram') }}
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target == 'telegram') }}
     timeout-minutes: 45
 
     steps:
@@ -98,7 +105,7 @@ jobs:
   tests:
     name: Unit tests
     runs-on: ubuntu-24.04
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.build_type == 'telegram') }}
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target == 'telegram') }}
     timeout-minutes: 45
 
     steps:
@@ -142,7 +149,7 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-24.04
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.build_type == 'telegram') }}
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target == 'telegram') }}
     timeout-minutes: 45
 
     steps:
@@ -249,13 +256,13 @@ jobs:
             echo "Nightly keystore secret is not available. This run's nightly is debug-signed and is not published."
           fi
 
-      # GitHub release APKs are only published from tags, and nightly is
+      # GitHub release APKs are built only for tags and release runs, and nightly is
       # initWith(release), so regular runs build nightly in their place.
       - name: Build CI APKs
         if: ${{ env.IS_RELEASE != 'true' }}
         run: >
           ./gradlew :app:assembleGithubNightly
-          ${{ env.IS_TEST != 'true' && ':app:assembleFossRelease' || '' }}
+          ${{ env.TO_TELEGRAM != 'true' && ':app:assembleFossRelease' || '' }}
           ${{ github.event_name == 'pull_request' && '-Pflow.prBuild=true' || '' }}
           --build-cache --stacktrace
         env:
@@ -271,7 +278,8 @@ jobs:
       - name: Build release APKs
         if: ${{ env.IS_RELEASE == 'true' }}
         run: >
-          ./gradlew :app:assembleGithubRelease :app:assembleFossRelease
+          ./gradlew :app:assembleGithubRelease
+          ${{ env.TO_TELEGRAM != 'true' && ':app:assembleFossRelease' || '' }}
           --build-cache --stacktrace
         env:
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
@@ -286,7 +294,7 @@ jobs:
       # Regular runs have only the FOSS release APKs; the nightly is checked
       # against its own key in the next step.
       - name: Verify release signing certificate
-        if: ${{ steps.keystore.outputs.signed == 'true' && env.IS_TEST != 'true' }}
+        if: ${{ steps.keystore.outputs.signed == 'true' && env.TO_TELEGRAM != 'true' }}
         run: |
           set -uo pipefail
           apksigner=$(find "$ANDROID_SDK_ROOT/build-tools" -name apksigner -type f | sort -V | tail -1)
@@ -364,9 +372,9 @@ jobs:
           test ${#apks[@]} -gt 0
           python3 .github/scripts/release_apk_guard.py "${apks[@]}"
 
-      # Test builds leave nothing on GitHub: the APK goes to Telegram and nowhere else.
-      - name: Send test APK to Telegram
-        if: ${{ env.IS_TEST == 'true' }}
+      # Telegram runs leave nothing on GitHub: the APK goes to Telegram and nowhere else.
+      - name: Send APK to Telegram
+        if: ${{ env.TO_TELEGRAM == 'true' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -374,10 +382,16 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
-            echo "::error::Secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set for a test build."
+            echo "::error::Secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set to send the APK to Telegram."
             exit 1
           fi
-          src=$(ls app/build/outputs/apk/github/nightly/app-github-arm64-v8a-nightly*.apk | head -n 1)
+          kind=test
+          variant=nightly
+          if [ "$IS_RELEASE" = "true" ]; then
+            kind=release
+            variant=release
+          fi
+          src=$(ls "app/build/outputs/apk/github/${variant}/app-github-arm64-v8a-${variant}"*.apk | head -n 1)
           test -f "$src"
           bytes=$(stat --format='%s' "$src")
           # Telegram bots cannot upload files over 50 MB.
@@ -385,10 +399,10 @@ jobs:
             echo "::error::$(basename "$src") is $bytes bytes, over the 50 MB Telegram bot upload limit."
             exit 1
           fi
-          name="SoNara-test-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}-arm64-v8a.apk"
+          name="SoNara-${kind}-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}-arm64-v8a.apk"
           cp "$src" "$name"
           sum=$(sha256sum "$name" | awk '{print $1}')
-          caption=$(printf 'SoNara test build #%s\nBranch: %s\nCommit: %s\nSHA-256: %s' "$GITHUB_RUN_NUMBER" "$BRANCH" "${GITHUB_SHA::7}" "$sum")
+          caption=$(printf 'SoNara %s build #%s\nBranch: %s\nCommit: %s\nSHA-256: %s' "$kind" "$GITHUB_RUN_NUMBER" "$BRANCH" "${GITHUB_SHA::7}" "$sum")
           curl -fsS --retry 3 \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
             --form-string "caption=${caption}" \
@@ -397,7 +411,7 @@ jobs:
           grep -q '"ok":true' telegram-response.json
 
       - name: Report individual APK sizes
-        if: ${{ env.IS_TEST != 'true' }}
+        if: ${{ env.TO_TELEGRAM != 'true' }}
         shell: bash
         run: |
           shopt -s nullglob
@@ -433,7 +447,7 @@ jobs:
               printf '| `%s` | %s | %s |\n' "$(basename "$apk")" "$size" "$bytes"
             done
             echo
-            echo '> Release APKs are uploaded individually without compression; GitHub release APKs are built on tags only. Nightly remains a compressed artifact on regular CI runs.'
+            echo '> Release APKs are uploaded individually without compression; GitHub release APKs are built for tags and release runs only. Nightly remains a compressed artifact on regular CI runs.'
           } >> "$GITHUB_STEP_SUMMARY"
 
           # IzzyOnDroid ships the FOSS arm64-v8a APK and caps it at 30 MB; fail with a 0.5 MB margin so growth is seen before a release.
@@ -446,7 +460,7 @@ jobs:
 
       # The universal APKs are the README's download for any device; IzzyOnDroid ships the FOSS arm64-v8a APK.
       - name: Upload GitHub universal APK
-        if: ${{ env.IS_RELEASE == 'true' }}
+        if: ${{ env.IS_RELEASE == 'true' && env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: SoNara-github-universal-release-apk
@@ -456,7 +470,7 @@ jobs:
           compression-level: 0
 
       - name: Upload GitHub ARM64 APK
-        if: ${{ env.IS_RELEASE == 'true' }}
+        if: ${{ env.IS_RELEASE == 'true' && env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: SoNara-github-arm64-release-apk
@@ -466,7 +480,7 @@ jobs:
           compression-level: 0
 
       - name: Upload GitHub ARMv7 APK
-        if: ${{ env.IS_RELEASE == 'true' }}
+        if: ${{ env.IS_RELEASE == 'true' && env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: SoNara-github-armeabi-v7a-release-apk
@@ -476,7 +490,7 @@ jobs:
           compression-level: 0
 
       - name: Upload Nightly APK
-        if: ${{ env.IS_RELEASE != 'true' && env.IS_TEST != 'true' }}
+        if: ${{ env.IS_RELEASE != 'true' && env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: SoNara-nightly-apk
@@ -485,7 +499,7 @@ jobs:
           retention-days: 14
 
       - name: Upload FOSS universal APK
-        if: ${{ env.IS_TEST != 'true' }}
+        if: ${{ env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: SoNara-foss-universal-release-apk
@@ -495,7 +509,7 @@ jobs:
           compression-level: 0
 
       - name: Upload FOSS ARM64 APK
-        if: ${{ env.IS_TEST != 'true' }}
+        if: ${{ env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: SoNara-foss-arm64-release-apk
@@ -505,7 +519,7 @@ jobs:
           compression-level: 0
 
       - name: Upload FOSS ARMv7 APK
-        if: ${{ env.IS_TEST != 'true' }}
+        if: ${{ env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: SoNara-foss-armeabi-v7a-release-apk
@@ -517,7 +531,7 @@ jobs:
       # Crash reports name the R8 map id in every frame; the matching mapping turns them back into
       # source lines with retrace. Kept longer than the APKs because reports arrive weeks later.
       - name: Upload R8 mappings
-        if: ${{ env.IS_TEST != 'true' }}
+        if: ${{ env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: SoNara-r8-mappings
@@ -604,7 +618,7 @@ jobs:
     needs: [checks, tests, lint, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: ${{ startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.build_type == 'release' && inputs.target == 'github' && github.ref == 'refs/heads/main') }}
     permissions:
       contents: write
 
@@ -637,9 +651,26 @@ jobs:
           sha256sum SoNara*.apk > checksums.txt
           cat checksums.txt
 
-      - name: Get version from tag
+      # A tag names the version itself; a manual run takes versionName and must not reuse a release.
+      - name: Get release version
         id: get_version
-        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF#refs/tags/}"
+          else
+            name=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts | head -n 1)
+            test -n "$name"
+            version="v$name"
+            if gh release view "$version" >/dev/null 2>&1; then
+              echo "::error::Release $version already exists. Raise versionName and versionCode in app/build.gradle.kts first."
+              exit 1
+            fi
+          fi
+          echo "VERSION=$version" >> "$GITHUB_OUTPUT"
 
       - name: Validate release notes
         env:
@@ -652,6 +683,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.get_version.outputs.VERSION }}
+          target_commitish: ${{ github.sha }}
           name: SoNara ${{ steps.get_version.outputs.VERSION }}
           body_path: release-notes.md
           generate_release_notes: false
