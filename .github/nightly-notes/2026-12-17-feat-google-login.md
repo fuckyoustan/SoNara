@@ -1,4 +1,5 @@
 ## Improved
+- Fixed live streams failing to start when YouTube bot-walls the live clients: the fallback answer's own live manifest is now played.
 - APK files are now named SoNara instead of flow. Builds installed before this change do not see the update by themselves, so install the new APK by hand once.
 - The nightly release page and its changelog now say SoNara instead of Flow, including the older notes that named the app.
 - Kotlin files are formatted to the project style again so the format check passes: two leftover doc comments were removed, three constants were renamed in upper case, and one test fixture was rewritten without changing what it checks.
