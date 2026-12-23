@@ -37,7 +37,11 @@ internal class SlowImageListener : EventListener() {
     }
 
     private fun hostOf(data: Any): String =
-        runCatching { android.net.Uri.parse(data.toString()).host }.getOrNull() ?: data.javaClass.simpleName
+        runCatching {
+            android.net.Uri
+                .parse(data.toString())
+                .host
+        }.getOrNull() ?: data.javaClass.simpleName
 
     companion object Factory : EventListener.Factory {
         private const val TAG = "SlowImage"

@@ -1,11 +1,10 @@
 package io.github.aedev.flow.ui.components.shared
 
-import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.util.Locale
 
 class TitleCapTest {
-
     @Test
     fun musicCapsBecomesMusic() {
         assertEquals("Music", "MUSIC".firstUppercaseOnly(Locale.ENGLISH))

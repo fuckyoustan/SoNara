@@ -37,7 +37,10 @@ internal fun JsonElement.toAccountFeedPage(): AccountFeedPage {
     ) {
         if (depth > MAX_DEPTH) return
         when (node) {
-            is JsonArray -> node.forEach { walk(it, depth + 1) }
+            is JsonArray -> {
+                node.forEach { walk(it, depth + 1) }
+            }
+
             is JsonObject -> {
                 node["continuationItemRenderer"].objectOrNull()?.let { renderer ->
                     renderer["continuationEndpoint"]
@@ -55,7 +58,10 @@ internal fun JsonElement.toAccountFeedPage(): AccountFeedPage {
                     node.values.forEach { walk(it, depth + 1) }
                 }
             }
-            else -> Unit
+
+            else -> {
+                Unit
+            }
         }
     }
     walk(this, 0)
@@ -81,11 +87,18 @@ internal fun JsonElement.resumePercents(): Map<String, Int> {
     ): Int? {
         if (depth > MAX_DEPTH) return null
         return when (node) {
-            is JsonArray -> node.firstNotNullOfOrNull { percentIn(it, depth + 1) }
-            is JsonObject ->
+            is JsonArray -> {
+                node.firstNotNullOfOrNull { percentIn(it, depth + 1) }
+            }
+
+            is JsonObject -> {
                 (node["percentDurationWatched"] ?: node["startPercent"]).percentOrNull()
                     ?: node.values.firstNotNullOfOrNull { percentIn(it, depth + 1) }
-            else -> null
+            }
+
+            else -> {
+                null
+            }
         }
     }
 
@@ -95,14 +108,20 @@ internal fun JsonElement.resumePercents(): Map<String, Int> {
     ) {
         if (depth > MAX_DEPTH) return
         when (node) {
-            is JsonArray -> node.forEach { walk(it, depth + 1) }
+            is JsonArray -> {
+                node.forEach { walk(it, depth + 1) }
+            }
+
             is JsonObject -> {
                 val isVideoLockup = node["contentType"].stringOrNull()?.endsWith("VIDEO") == true
                 val id = node["videoId"].stringOrNull() ?: node["contentId"].stringOrNull()?.takeIf { isVideoLockup }
                 if (id != null && id !in found) percentIn(node, depth)?.let { found[id] = it.coerceIn(0, 100) }
                 node.values.forEach { walk(it, depth + 1) }
             }
-            else -> Unit
+
+            else -> {
+                Unit
+            }
         }
     }
     walk(this, 0)

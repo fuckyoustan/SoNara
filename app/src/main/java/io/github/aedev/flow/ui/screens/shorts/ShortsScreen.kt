@@ -315,7 +315,10 @@ fun ShortsScreen(
                 isPosting = isPostingComment,
                 postError = commentError,
                 onPostComment = { text ->
-                    uiState.shorts.getOrNull(uiState.currentIndex)?.id?.let { viewModel.postComment(it, text) }
+                    uiState.shorts
+                        .getOrNull(uiState.currentIndex)
+                        ?.id
+                        ?.let { viewModel.postComment(it, text) }
                 },
                 onClearCommentError = viewModel::clearCommentError,
             )

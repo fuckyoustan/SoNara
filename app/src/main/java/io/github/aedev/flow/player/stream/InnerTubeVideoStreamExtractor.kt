@@ -578,8 +578,10 @@ object InnerTubeVideoStreamExtractor {
             val mint =
                 when {
                     !mintable -> null
+
                     // A signed-in session's token is graded against the account, not the anonymous visitor.
                     poTokenIdentity != null -> async { WebPoTokenSession.mintForVisitorData(videoId, poTokenIdentity) }
+
                     else -> async { WebPoTokenSession.mintBounded(videoId) }
                 }
             var mintLogged = false

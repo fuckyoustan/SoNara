@@ -356,7 +356,10 @@ class ShortsViewModel
 
         fun loadMoreComments(videoId: String) = comments.loadMore(videoId)
 
-        fun postComment(videoId: String, text: String) = comments.postComment(videoId, text)
+        fun postComment(
+            videoId: String,
+            text: String,
+        ) = comments.postComment(videoId, text)
 
         fun clearCommentError() = comments.clearCommentError()
 

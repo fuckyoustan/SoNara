@@ -1330,9 +1330,16 @@ object YouTube {
                             val shelf = albumSongs(playlistId, albumItem)
                             shelf.getOrNull().orEmpty().ifEmpty {
                                 // The album's own track shelf came back empty or unreadable: its playlist lists the same songs.
-                                Log.w("AlbumPage", "$browseId: album shelf gave no songs (${shelf.exceptionOrNull()}); reading playlist $playlistId")
+                                Log.w(
+                                    "AlbumPage",
+                                    "$browseId: album shelf gave no songs (${shelf.exceptionOrNull()}); reading playlist $playlistId",
+                                )
                                 val inAlbum = Album(albumItem.title, albumItem.browseId)
-                                playlist(playlistId).getOrNull()?.songs.orEmpty().map { it.copy(album = inAlbum) }
+                                playlist(playlistId)
+                                    .getOrNull()
+                                    ?.songs
+                                    .orEmpty()
+                                    .map { it.copy(album = inAlbum) }
                             }
                         } else {
                             emptyList()
@@ -2304,8 +2311,17 @@ object YouTube {
     ): Result<PlayerResponse> =
         runCatching {
             innerTube
-                .playerWeb(videoId, signatureTimestamp, poToken, visitorData, locale, cpn, reloadToken, webClients.live(client), authenticated)
-                .parsedBody<PlayerResponse>()
+                .playerWeb(
+                    videoId,
+                    signatureTimestamp,
+                    poToken,
+                    visitorData,
+                    locale,
+                    cpn,
+                    reloadToken,
+                    webClients.live(client),
+                    authenticated,
+                ).parsedBody<PlayerResponse>()
         }
 
     /**
@@ -2371,7 +2387,9 @@ object YouTube {
         }
 
     /** Videos whose watch page only answered as the signed-in account; their comment pages are asked the same way. */
-    private val signedInWatchVideos: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    private val signedInWatchVideos: MutableSet<String> =
+        java.util.concurrent.ConcurrentHashMap
+            .newKeySet()
 
     /** The playlist panel's next videos after a [WatchPlaylistWindow], from its continuation [token]. */
     suspend fun watchPlaylistContinuation(token: String): Result<Pair<List<Video>, String?>?> =

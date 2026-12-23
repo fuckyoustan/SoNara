@@ -59,8 +59,8 @@ import io.github.aedev.flow.ui.components.shared.FlowSegmentedGap
 import io.github.aedev.flow.ui.components.shared.flowRowGroupShape
 import io.github.aedev.flow.ui.components.shared.quickactions.QuickActionRow
 import io.github.aedev.flow.ui.components.shared.quickactions.QuickActionsGroup
-import io.github.aedev.flow.ui.screens.settings.integrations.GoogleLoginDialog
 import io.github.aedev.flow.ui.components.shared.quickactions.QuickActionsSheet
+import io.github.aedev.flow.ui.screens.settings.integrations.GoogleLoginDialog
 
 private val TopBarAvatarSize = 32.dp
 private val FooterPadding = 20.dp

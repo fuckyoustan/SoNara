@@ -316,9 +316,16 @@ private fun JsonElement.continuationItems(): List<JsonElement> =
  */
 internal fun JsonElement.findCreateCommentParams(): String? =
     when (this) {
-        is JsonObject ->
+        is JsonObject -> {
             this["createCommentParams"].stringOrNull()?.takeIf(String::isNotBlank)
                 ?: values.firstNotNullOfOrNull { it.findCreateCommentParams() }
-        is JsonArray -> firstNotNullOfOrNull { it.findCreateCommentParams() }
-        else -> null
+        }
+
+        is JsonArray -> {
+            firstNotNullOfOrNull { it.findCreateCommentParams() }
+        }
+
+        else -> {
+            null
+        }
     }
