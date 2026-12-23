@@ -1,4 +1,6 @@
 ## Improved
+- APK files are now named SoNara instead of flow. Builds installed before this change do not see the update by themselves, so install the new APK by hand once.
+- The nightly release page and its changelog now say SoNara instead of Flow, including the older notes that named the app.
 - Kotlin files are formatted to the project style again so the format check passes: two leftover doc comments were removed, three constants were renamed in upper case, and one test fixture was rewritten without changing what it checks.
 - Fixed the unit tests that still expected the old Flow repository links, Home keeping a video that arrives without a length, and the player screen tests that did not stub the comment-posting flows; the subscribe button keeps reading the stored state when a video is reopened without collecting it twice.
 - The app icon, splash screen, notification icon, TV banner and README logo now use the SoNara brush-stroke "S" mark, with every launcher icon variant (including the nightly ones) redrawn around it; the README is now in English.
@@ -14,7 +16,7 @@
 - Library sync loads playlists, liked songs, Watch later, history and subscriptions at the same time, and fills up to four playlists in parallel, so a sync takes roughly as long as its slowest list instead of the sum of all.
 - The profile menu in the header now offers Google sign-in, lists every saved Google account and adds another one, so switching accounts no longer needs a sign-out.
 - The music tab now keeps a fixed order like YouTube Music: speed dial, quick picks, listen again, then your shelves.
-- Flow frees its hidden web engines two minutes after you leave the app with nothing playing, which lowers background memory use. The next video rebuilds them on demand.
+- SoNara frees its hidden web engines two minutes after you leave the app with nothing playing, which lowers background memory use. The next video rebuilds them on demand.
 - The About screen describes Telegram as "Channel SoNara" and Website as "Kode sumber SoNara".
 - The music speed dial now shows your own playlists when there is no listening history and nothing is pinned, instead of disappearing.
 - Music playlists in Library > Playlists can be pinned to or unpinned from the speed dial from their long-press and more menus.
