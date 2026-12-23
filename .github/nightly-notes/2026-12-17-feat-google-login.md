@@ -1,4 +1,6 @@
 ## Improved
+- Kotlin files are formatted to the project style again so the format check passes: two leftover doc comments were removed, three constants were renamed in upper case, and one test fixture was rewritten without changing what it checks.
+- Fixed the unit tests that still expected the old Flow repository links, Home keeping a video that arrives without a length, and the player screen tests that did not stub the comment-posting flows; the subscribe button keeps reading the stored state when a video is reopened without collecting it twice.
 - The app icon, splash screen, notification icon, TV banner and README logo now use the SoNara brush-stroke "S" mark, with every launcher icon variant (including the nightly ones) redrawn around it; the README is now in English.
 - The "Members only" mark on videos is now YouTube's own green, a little larger and bolder, and keeps that colour in every theme, including Material You.
 - A members-only video on Home now keeps its "Members only" label when the Home feed is shown again from the saved copy, so paid-members videos can be told apart from free ones.

@@ -29,8 +29,18 @@ class ArtistShapeChoiceTest {
     fun `varied artist seeds cover more than one shape and rotation`() {
         val choices =
             listOf(
-                "UC_alpha", "UC_beta", "UC_gamma", "UC_delta", "UC_epsilon", "UC_zeta",
-                "UC_eta", "UC_theta", "UC_iota", "UC_kappa", "UC_lambda", "UC_mu",
+                "UC_alpha",
+                "UC_beta",
+                "UC_gamma",
+                "UC_delta",
+                "UC_epsilon",
+                "UC_zeta",
+                "UC_eta",
+                "UC_theta",
+                "UC_iota",
+                "UC_kappa",
+                "UC_lambda",
+                "UC_mu",
             ).mapNotNull(::artistShapeChoice)
 
         assertThat(choices).hasSize(12)

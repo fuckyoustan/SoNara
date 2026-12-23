@@ -64,13 +64,16 @@ internal fun encodeCachedTags(
 internal fun decodeCachedTags(raw: String): CachedTags =
     runCatching {
         when (val json = Json.parseToJsonElement(raw)) {
-            is JsonObject ->
+            is JsonObject -> {
                 CachedTags(
                     tags = json["tags"].tagList(),
                     membersOnlyText = (json["membersOnly"] as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() },
                 )
+            }
 
-            else -> CachedTags(json.tagList(), null)
+            else -> {
+                CachedTags(json.tagList(), null)
+            }
         }
     }.getOrElse { CachedTags(emptyList(), null) }
 

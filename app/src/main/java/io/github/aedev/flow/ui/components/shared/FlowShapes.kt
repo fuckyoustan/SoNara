@@ -21,9 +21,9 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.graphics.shapes.RoundedPolygon
 
-private const val ArtistShapePolygonCount = 9
-private const val ArtistShapeRotationSteps = 8
-private const val ArtistShapeRotationDegrees = 45
+private const val ARTIST_SHAPE_POLYGON_COUNT = 9
+private const val ARTIST_SHAPE_ROTATION_STEPS = 8
+private const val ARTIST_SHAPE_ROTATION_DEGREES = 45
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 private val artistArtworkPolygons: List<RoundedPolygon> =
@@ -40,7 +40,7 @@ private val artistArtworkPolygons: List<RoundedPolygon> =
     )
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-private val artistArtworkShapeCache = arrayOfNulls<Shape>(ArtistShapePolygonCount * ArtistShapeRotationSteps)
+private val artistArtworkShapeCache = arrayOfNulls<Shape>(ARTIST_SHAPE_POLYGON_COUNT * ARTIST_SHAPE_ROTATION_STEPS)
 
 /** The polygon and rotation an artist seed deterministically selects, or null for the default shape. */
 internal data class ArtistShapeChoice(
@@ -52,8 +52,8 @@ internal fun artistShapeChoice(seed: String?): ArtistShapeChoice? {
     if (seed.isNullOrBlank()) return null
     val hash = seed.hashCode() and Int.MAX_VALUE
     return ArtistShapeChoice(
-        polygonIndex = hash % ArtistShapePolygonCount,
-        rotationStep = (hash / ArtistShapePolygonCount) % ArtistShapeRotationSteps,
+        polygonIndex = hash % ARTIST_SHAPE_POLYGON_COUNT,
+        rotationStep = (hash / ARTIST_SHAPE_POLYGON_COUNT) % ARTIST_SHAPE_ROTATION_STEPS,
     )
 }
 
@@ -66,11 +66,11 @@ internal fun artistShapeChoice(seed: String?): ArtistShapeChoice? {
 @Composable
 fun flowArtistShape(seed: String? = null): Shape {
     val choice = artistShapeChoice(seed) ?: return MaterialShapes.Cookie9Sided.toShape()
-    val cacheIndex = choice.polygonIndex * ArtistShapeRotationSteps + choice.rotationStep
+    val cacheIndex = choice.polygonIndex * ARTIST_SHAPE_ROTATION_STEPS + choice.rotationStep
     return artistArtworkShapeCache[cacheIndex]
         ?: run {
             val polygon = artistArtworkPolygons[choice.polygonIndex]
-            val sourcePath = polygon.toPath(startAngle = choice.rotationStep * ArtistShapeRotationDegrees)
+            val sourcePath = polygon.toPath(startAngle = choice.rotationStep * ARTIST_SHAPE_ROTATION_DEGREES)
             FittedPolygonShape(Path().apply { addPath(sourcePath) }.settled())
                 .also { artistArtworkShapeCache[cacheIndex] = it }
         }
@@ -78,7 +78,9 @@ fun flowArtistShape(seed: String? = null): Shape {
 
 private fun Path.settled(): Path = apply { getBounds() }
 
-private class FittedPolygonShape(private val sourcePath: Path) : Shape {
+private class FittedPolygonShape(
+    private val sourcePath: Path,
+) : Shape {
     private val sourceBounds = sourcePath.getBounds()
 
     override fun createOutline(

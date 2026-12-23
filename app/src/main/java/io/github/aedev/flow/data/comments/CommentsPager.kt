@@ -149,7 +149,10 @@ internal class CommentsPager(
         startLoad(videoId, sortToken = null)
     }
 
-    fun postComment(videoId: String, text: String) {
+    fun postComment(
+        videoId: String,
+        text: String,
+    ) {
         if (_isPostingComment.value) return
         if (text.isBlank()) {
             _commentError.value = CommentPostError.EMPTY
@@ -163,7 +166,8 @@ internal class CommentsPager(
         _isPostingComment.value = true
         scope.launch {
             try {
-                source.postComment(videoId, text.trim())
+                source
+                    .postComment(videoId, text.trim())
                     .onFailure { throw it }
                 if (isCurrentVideo(videoId)) startLoad(videoId, sortToken = null)
             } catch (e: CancellationException) {

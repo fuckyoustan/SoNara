@@ -44,7 +44,10 @@ internal fun CommentComposer(
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             OutlinedTextField(
                 value = text,
-                onValueChange = { text = it; if (error != null) onClearError() },
+                onValueChange = {
+                    text = it
+                    if (error != null) onClearError()
+                },
                 modifier = Modifier.weight(1f),
                 placeholder = { Text(stringResource(R.string.comments_write_hint)) },
                 enabled = !isPosting,
@@ -70,13 +73,14 @@ internal fun CommentComposer(
         }
         if (error != null) {
             Text(
-                text = stringResource(
-                    when (error) {
-                        CommentPostError.EMPTY -> R.string.comments_empty_error
-                        CommentPostError.AUTH_REQUIRED -> R.string.comments_login_required
-                        CommentPostError.FAILED -> R.string.comments_post_failed
-                    },
-                ),
+                text =
+                    stringResource(
+                        when (error) {
+                            CommentPostError.EMPTY -> R.string.comments_empty_error
+                            CommentPostError.AUTH_REQUIRED -> R.string.comments_login_required
+                            CommentPostError.FAILED -> R.string.comments_post_failed
+                        },
+                    ),
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 4.dp),

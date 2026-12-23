@@ -1050,9 +1050,6 @@ class Media3MusicService : MediaLibraryService() {
     }
 
     /**
-     * Main error handling logic with error-type-specific handlers.
-     */
-    /**
      * Removed and added again rather than replaced in place, so the item is certain to be handed to
      * the source factory, which then finds the song's SABR session.
      */

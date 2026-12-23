@@ -88,7 +88,6 @@ internal class PlayerCollaborators(
             isCurrentVideo = { videoId -> uiState.value.cachedVideo?.id == videoId },
         )
 
-
     val transcripts =
         VideoTranscriptLoader(
             repository = transcriptRepository,

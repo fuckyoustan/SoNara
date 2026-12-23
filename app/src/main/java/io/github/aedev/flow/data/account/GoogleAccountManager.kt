@@ -111,7 +111,9 @@ class GoogleAccountManager
             account: SavedGoogleAccount,
         ) {
             // Waiting changes belong to the account that made them; startup, with no active account yet, keeps them.
-            _state.value.activeId?.takeIf { it != account.id }?.let { pendingEngagement.clear() }
+            _state.value.activeId
+                ?.takeIf { it != account.id }
+                ?.let { pendingEngagement.clear() }
             store.save(accounts, account.id)
             apply(account.session)
             _state.value = GoogleAccountState(signedIn = true, profile = account.profile, activeId = account.id, accounts = accounts)

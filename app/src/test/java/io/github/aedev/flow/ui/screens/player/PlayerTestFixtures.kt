@@ -155,6 +155,8 @@ internal fun relaxedVideoPlayerViewModel(
     every { viewModel.commentTotalText } returns MutableStateFlow(null)
     every { viewModel.commentsDisabled } returns MutableStateFlow(false)
     every { viewModel.oldestCommentsCapped } returns MutableStateFlow(false)
+    every { viewModel.isPostingComment } returns MutableStateFlow(false)
+    every { viewModel.commentError } returns MutableStateFlow(null)
     every { viewModel.descriptionState } returns MutableStateFlow(null)
     every { viewModel.downloadedVideoIds } returns MutableStateFlow(emptySet())
     every { viewModel.videoNote } returns MutableStateFlow(null)

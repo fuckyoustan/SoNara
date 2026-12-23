@@ -64,8 +64,7 @@ class GoogleLibrarySync
         val syncing: StateFlow<Boolean> = _syncing.asStateFlow()
 
         // Parsing a few hundred history rows on the caller's Main thread froze scrolling, so it runs off it.
-        suspend fun sync(): GoogleSyncReport =
-            withContext(Dispatchers.Default) { syncLocked() }
+        suspend fun sync(): GoogleSyncReport = withContext(Dispatchers.Default) { syncLocked() }
 
         private var filledThisProcess = false
 
@@ -290,7 +289,8 @@ class GoogleLibrarySync
         private suspend fun syncSubscriptions(): Int {
             retryPendingSubscriptions()
             val pendingUnsubscribes =
-                pendingEngagement.operations()
+                pendingEngagement
+                    .operations()
                     .filterNot { it.subscribed }
                     .mapTo(HashSet()) { it.channelId }
             val channels = mutableListOf<Channel>()

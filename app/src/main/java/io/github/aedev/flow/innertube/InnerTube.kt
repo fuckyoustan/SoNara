@@ -552,13 +552,6 @@ class InnerTube {
         }
     }
 
-    /**
-     * The attested main-site player request behind the SABR path.
-     *
-     * [client] must be a web-like client served from `www.youtube.com/youtubei/v1` — WEB or MWEB.
-     * The Android/iOS clients live on the gapis host with a different header set and do not belong
-     * here.
-     */
     /** The signed-in account's cookie and SAPISIDHASH, for the few requests that must be answered as the account. */
     private fun HttpRequestBuilder.accountHeaders(origin: String) {
         val account = cookie ?: return
