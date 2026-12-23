@@ -1,4 +1,5 @@
 ## Improved
+- APK files are now named SoNara instead of flow. Builds installed before this change do not see the update by themselves, so install the new APK by hand once.
 - The nightly release page and its changelog now say SoNara instead of Flow, including the older notes that named the app.
 - Kotlin files are formatted to the project style again so the format check passes: two leftover doc comments were removed, three constants were renamed in upper case, and one test fixture was rewritten without changing what it checks.
 - Fixed the unit tests that still expected the old Flow repository links, Home keeping a video that arrives without a length, and the player screen tests that did not stub the comment-posting flows; the subscribe button keeps reading the stored state when a video is reopened without collecting it twice.

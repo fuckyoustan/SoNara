@@ -217,12 +217,12 @@ internal object UpdateFiles {
     fun apkFile(
         context: Context,
         version: String,
-    ) = File(directory(context), "flow-$version.apk")
+    ) = File(directory(context), "SoNara-$version.apk")
 
     fun partFile(
         context: Context,
         version: String,
-    ) = File(directory(context), "flow-$version.apk.part")
+    ) = File(directory(context), "SoNara-$version.apk.part")
 
     /** Deletes every downloaded update except [keepVersion]'s. */
     fun clean(

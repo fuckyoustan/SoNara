@@ -347,8 +347,8 @@ jobs:
             echo "OK nightly -> $actual"
           fi
           mkdir -p dist-nightly
-          cp "$src" "dist-nightly/flow-nightly-${GITHUB_RUN_NUMBER}.apk"
-          (cd dist-nightly && sha256sum flow-nightly-*.apk | tee checksums.txt)
+          cp "$src" "dist-nightly/SoNara-nightly-${GITHUB_RUN_NUMBER}.apk"
+          (cd dist-nightly && sha256sum SoNara-nightly-*.apk | tee checksums.txt)
 
       # Unit tests run before R8; this reads the shrunk dex for Gson models and generic
       # signatures R8 could have dropped (#996, #964).
@@ -440,7 +440,7 @@ jobs:
           foss_limit=29500000
           foss_bytes=$(stat --format='%s' app/build/outputs/apk/foss/release/app-foss-arm64-v8a-release*.apk)
           if (( foss_bytes > foss_limit )); then
-            printf 'flow-foss-arm64-v8a.apk is %d bytes, over the %d byte budget.\n' "$foss_bytes" "$foss_limit" >&2
+            printf 'SoNara-foss-arm64-v8a.apk is %d bytes, over the %d byte budget.\n' "$foss_bytes" "$foss_limit" >&2
             exit 1
           fi
 
@@ -449,7 +449,7 @@ jobs:
         if: ${{ env.IS_RELEASE == 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-github-universal-release-apk
+          name: SoNara-github-universal-release-apk
           path: app/build/outputs/apk/github/release/app-github-universal-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -459,7 +459,7 @@ jobs:
         if: ${{ env.IS_RELEASE == 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-github-arm64-release-apk
+          name: SoNara-github-arm64-release-apk
           path: app/build/outputs/apk/github/release/app-github-arm64-v8a-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -469,7 +469,7 @@ jobs:
         if: ${{ env.IS_RELEASE == 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-github-armeabi-v7a-release-apk
+          name: SoNara-github-armeabi-v7a-release-apk
           path: app/build/outputs/apk/github/release/app-github-armeabi-v7a-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -479,7 +479,7 @@ jobs:
         if: ${{ env.IS_RELEASE != 'true' && env.IS_TEST != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-nightly-apk
+          name: SoNara-nightly-apk
           path: dist-nightly/*
           if-no-files-found: error
           retention-days: 14
@@ -488,7 +488,7 @@ jobs:
         if: ${{ env.IS_TEST != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-foss-universal-release-apk
+          name: SoNara-foss-universal-release-apk
           path: app/build/outputs/apk/foss/release/app-foss-universal-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -498,7 +498,7 @@ jobs:
         if: ${{ env.IS_TEST != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-foss-arm64-release-apk
+          name: SoNara-foss-arm64-release-apk
           path: app/build/outputs/apk/foss/release/app-foss-arm64-v8a-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -508,7 +508,7 @@ jobs:
         if: ${{ env.IS_TEST != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-foss-armeabi-v7a-release-apk
+          name: SoNara-foss-armeabi-v7a-release-apk
           path: app/build/outputs/apk/foss/release/app-foss-armeabi-v7a-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -520,7 +520,7 @@ jobs:
         if: ${{ env.IS_TEST != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-r8-mappings
+          name: SoNara-r8-mappings
           path: app/build/outputs/mapping/*/mapping.txt
           if-no-files-found: warn
           retention-days: 90
@@ -552,7 +552,7 @@ jobs:
       - name: Download nightly APK
         uses: actions/download-artifact@v8
         with:
-          name: flow-nightly-apk
+          name: SoNara-nightly-apk
           path: dist-nightly/
 
       - name: Move the nightly tag and replace its assets
@@ -561,16 +561,16 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          apk="flow-nightly-${GITHUB_RUN_NUMBER}.apk"
+          apk="SoNara-nightly-${GITHUB_RUN_NUMBER}.apk"
           runs="nightly-note-runs.json"
           test -f "dist-nightly/$apk"
           mkdir -p nightly-state
           previous_run="$GITHUB_RUN_NUMBER"
           if gh release view nightly >/dev/null 2>&1; then
             assets="$(gh release view nightly --json assets --jq '.assets[].name')"
-            last_apk="$(printf '%s\n' "$assets" | grep -E '^flow-nightly-[0-9]+\.apk$' | head -n 1 || true)"
+            last_apk="$(printf '%s\n' "$assets" | grep -E '^(SoNara|flow)-nightly-[0-9]+\.apk$' | head -n 1 || true)"
             if [ -n "$last_apk" ]; then
-              previous_run="${last_apk#flow-nightly-}"
+              previous_run="${last_apk##*-}"
               previous_run="${previous_run%.apk}"
             fi
             if printf '%s\n' "$assets" | grep -qx "$runs"; then
@@ -615,28 +615,26 @@ jobs:
       - name: Download release APKs
         uses: actions/download-artifact@v8
         with:
-          pattern: flow-*-release-apk
+          pattern: SoNara-*-release-apk
           path: dist/
           merge-multiple: true
 
-      # flow.apk and flow-foss.apk are the universal builds and are a public
-      # contract: IzzyOnDroid matches release assets by file name, and the
-      # README links to them directly. Do not rename or drop them without
-      # first updating the IzzyOnDroid entry for io.github.aedev.flow.
+      # The in-app updater picks release assets by these names (GitHubRelease.kt).
+      # SoNara.apk and SoNara-foss.apk are the universal builds.
       - name: Rename APKs for release
         run: |
           set -euo pipefail
-          mv dist/app-github-universal-release.apk   dist/flow.apk
-          mv dist/app-foss-universal-release.apk     dist/flow-foss.apk
-          mv dist/app-github-arm64-v8a-release.apk   dist/flow-arm64-v8a.apk
-          mv dist/app-github-armeabi-v7a-release.apk dist/flow-armeabi-v7a.apk
-          mv dist/app-foss-arm64-v8a-release.apk     dist/flow-foss-arm64-v8a.apk
-          mv dist/app-foss-armeabi-v7a-release.apk   dist/flow-foss-armeabi-v7a.apk
+          mv dist/app-github-universal-release.apk   dist/SoNara.apk
+          mv dist/app-foss-universal-release.apk     dist/SoNara-foss.apk
+          mv dist/app-github-arm64-v8a-release.apk   dist/SoNara-arm64-v8a.apk
+          mv dist/app-github-armeabi-v7a-release.apk dist/SoNara-armeabi-v7a.apk
+          mv dist/app-foss-arm64-v8a-release.apk     dist/SoNara-foss-arm64-v8a.apk
+          mv dist/app-foss-armeabi-v7a-release.apk   dist/SoNara-foss-armeabi-v7a.apk
 
       - name: Generate checksums
         run: |
           cd dist
-          sha256sum flow*.apk > checksums.txt
+          sha256sum SoNara*.apk > checksums.txt
           cat checksums.txt
 
       - name: Get version from tag
@@ -658,12 +656,12 @@ jobs:
           body_path: release-notes.md
           generate_release_notes: false
           files: |
-            dist/flow.apk
-            dist/flow-foss.apk
-            dist/flow-arm64-v8a.apk
-            dist/flow-armeabi-v7a.apk
-            dist/flow-foss-arm64-v8a.apk
-            dist/flow-foss-armeabi-v7a.apk
+            dist/SoNara.apk
+            dist/SoNara-foss.apk
+            dist/SoNara-arm64-v8a.apk
+            dist/SoNara-armeabi-v7a.apk
+            dist/SoNara-foss-arm64-v8a.apk
+            dist/SoNara-foss-armeabi-v7a.apk
             dist/checksums.txt
           draft: false
           prerelease: false
