@@ -34,6 +34,7 @@ import io.github.aedev.flow.utils.DateContextMode
 import io.github.aedev.flow.utils.DateDisplayMode
 import io.github.aedev.flow.utils.DateFormatStyle
 import io.github.aedev.flow.utils.NetworkState
+import io.github.aedev.flow.utils.deviceContentCountry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -2297,7 +2298,7 @@ class PlayerPreferences(
     val trendingRegion: Flow<String> =
         context.devicePreferencesDataStore.data
             .map { preferences ->
-                preferences[DeviceKeys.TRENDING_REGION] ?: "US"
+                preferences[DeviceKeys.TRENDING_REGION] ?: deviceContentCountry(context)
             }
 
     suspend fun setTrendingRegion(region: String) {

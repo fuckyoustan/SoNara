@@ -1,5 +1,7 @@
 package io.github.aedev.flow.utils
 
+import android.content.Context
+import android.telephony.TelephonyManager
 import io.github.aedev.flow.data.local.CONTENT_LANGUAGE_FOLLOW_APP
 import io.github.aedev.flow.innertube.models.YouTubeContentLanguages
 import io.github.aedev.flow.innertube.models.YouTubeLocale
@@ -31,6 +33,29 @@ fun contentYouTubeLocale(
     // A language picked from YouTube's own list is already an `hl` YouTube accepts, regional variant included.
     val hl = if (contentLanguage in YouTubeContentLanguages) contentLanguage else normalizeYouTubeHostLanguage(requested, deviceLocale)
     return YouTubeLocale(gl = normalizeYouTubeCountry(region), hl = hl)
+}
+
+/**
+ * The content region before the viewer picks one. The SIM comes first because it stays home while
+ * roaming; the system locale is last because many phones keep it at en-US wherever they are.
+ */
+fun detectContentCountry(
+    simCountry: String?,
+    networkCountry: String?,
+    localeCountry: String?,
+): String =
+    listOf(simCountry, networkCountry, localeCountry)
+        .map { it.orEmpty().trim().uppercase(Locale.US) }
+        .firstOrNull { it.matches(COUNTRY_CODE) }
+        ?: "US"
+
+fun deviceContentCountry(context: Context): String {
+    val telephony = context.getSystemService(TelephonyManager::class.java)
+    return detectContentCountry(
+        simCountry = telephony?.simCountryIso,
+        networkCountry = telephony?.networkCountryIso,
+        localeCountry = AppLanguageManager.deviceLocale(context).country,
+    )
 }
 
 private val COUNTRY_CODE = Regex("[A-Z]{2}")
