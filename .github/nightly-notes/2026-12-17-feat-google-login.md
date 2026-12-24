@@ -1,4 +1,5 @@
 ## Improved
+- The logo in the Home header, welcome screen, update screen and lyrics cards is now the SoNara "S" mark instead of the old sun and sound wave.
 - Fixed live streams failing to start when YouTube bot-walls the live clients: the fallback answer's own live manifest is now played, with the token and throttling value its video segments require.
 - APK files are now named SoNara instead of flow. Builds installed before this change do not see the update by themselves, so install the new APK by hand once.
 - The nightly release page and its changelog now say SoNara instead of Flow, including the older notes that named the app.
