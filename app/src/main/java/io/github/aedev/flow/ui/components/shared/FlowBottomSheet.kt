@@ -261,8 +261,7 @@ fun FlowBottomSheet(
                         } else {
                             Modifier
                         },
-                    )
-                    .then(if (maxHeight != null) Modifier.heightIn(max = maxHeight) else Modifier)
+                    ).then(if (maxHeight != null) Modifier.heightIn(max = maxHeight) else Modifier)
                     .onSizeChanged { size -> sheetHeightPx = size.height }
                     .graphicsLayer {
                         translationY = dragRangePx(size.height) * (1f - progress.value)

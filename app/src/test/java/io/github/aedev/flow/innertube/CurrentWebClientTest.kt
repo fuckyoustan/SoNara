@@ -26,7 +26,12 @@ class CurrentWebClientTest {
 
     private fun currentCommentClient(): YouTubeClient =
         runBlocking {
-            val method = YouTube::class.java.getDeclaredMethod("currentCommentClient", Continuation::class.java).apply { isAccessible = true }
+            val method =
+                YouTube::class.java
+                    .getDeclaredMethod(
+                        "currentCommentClient",
+                        Continuation::class.java,
+                    ).apply { isAccessible = true }
             suspendCoroutineUninterceptedOrReturn<Any?> { continuation -> method.invoke(YouTube, continuation) } as YouTubeClient
         }
 
