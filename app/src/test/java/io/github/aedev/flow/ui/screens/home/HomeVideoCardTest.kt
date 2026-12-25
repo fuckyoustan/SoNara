@@ -73,6 +73,7 @@ class HomeVideoCardTest {
     private var openedChannel: String? = null
     private var plays = 0
     private var saves = 0
+    private var commentOpens = 0
 
     private fun show(
         item: Video = video,
@@ -103,6 +104,7 @@ class HomeVideoCardTest {
                         state = rememberVideoCardState(item).copy(thumbnailUrl = null, sheets = sheets),
                         liked = liked,
                         onLikedChange = { liked = it },
+                        onComments = { commentOpens++ },
                         onSave = { saves++ },
                         onClick = { plays++ },
                         reason = null,
@@ -122,6 +124,8 @@ class HomeVideoCardTest {
         like.assertIsOff().performClick()
         like.assertIsOn().performClick()
         like.assertIsOff()
+        rule.onNodeWithContentDescription(context.getString(R.string.comments)).performClick()
+        assertThat(commentOpens).isEqualTo(1)
         rule.onNodeWithText(context.getString(R.string.save)).performClick()
         assertThat(saves).isEqualTo(1)
         assertThat(sheets.showQuickActions).isFalse()

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Comment
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.ThumbUp
@@ -48,6 +49,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.model.Video
@@ -78,7 +80,9 @@ private val ThumbnailShape = RoundedCornerShape(SonaraCorners.ExtraLarge - Thumb
 private val ActionSize = 48.dp
 private val ActionPadding = PaddingValues(horizontal = 8.dp)
 private val InlineMenuMinWidth = 200.dp
-private val ActionLabelMinWidth = 260.dp
+private val ActionLabelMinWidth = 320.dp
+private val CommentWidth = 56.dp
+private val BylineRowMinWidth = 260.dp
 private const val LARGE_FONT_SCALE = 1.3f
 private const val TEXT_CONTRAST = 4.5f
 
@@ -95,12 +99,14 @@ internal fun HomeVideoCard(
     val quickActions = sharedQuickActionsViewModel()
     val likeState by remember(video.id) { quickActions.likeState(video.id) }.collectAsStateWithLifecycle(null)
     var showSaveSheet by remember(video.id) { mutableStateOf(false) }
+    val commentsViewModel: HomeCommentsViewModel = hiltViewModel()
 
     HomeVideoCardContent(
         state = state,
         cardWidth = cardWidth,
         liked = likeState == "LIKED",
         onLikedChange = { quickActions.setLiked(video, it) },
+        onComments = { commentsViewModel.open(video.id) },
         onSave = { showSaveSheet = true },
         onClick = onClick,
         reason = reason,
@@ -133,6 +139,7 @@ internal fun HomeVideoCardContent(
     cardWidth: Dp,
     liked: Boolean,
     onLikedChange: (Boolean) -> Unit,
+    onComments: () -> Unit,
     onSave: () -> Unit,
     onClick: () -> Unit,
     reason: String?,
@@ -198,6 +205,7 @@ internal fun HomeVideoCardContent(
         HomeCardActions(
             liked = liked,
             onLikedChange = onLikedChange,
+            onComments = onComments,
             onSave = onSave,
             onMore = if (narrow) null else onMore,
             showLabels = cardWidth >= ActionLabelMinWidth,
@@ -233,7 +241,7 @@ private fun HomeCardByline(
     val video = state.video
     val metadata = videoMetadataLine(video, isUpcoming = video.isUpcoming, compactViews = true)
     val channel = state.channelName
-    val stacked = video.isUpcoming || cardWidth < ActionLabelMinWidth || LocalDensity.current.fontScale > LARGE_FONT_SCALE
+    val stacked = video.isUpcoming || cardWidth < BylineRowMinWidth || LocalDensity.current.fontScale > LARGE_FONT_SCALE
     val ink =
         remember(tint) {
             val muted = tint.onContainer.copy(alpha = 0.8f).compositeOver(tint.container)
@@ -276,6 +284,7 @@ private fun HomeCardByline(
 private fun HomeCardActions(
     liked: Boolean,
     onLikedChange: (Boolean) -> Unit,
+    onComments: () -> Unit,
     onSave: () -> Unit,
     onMore: (() -> Unit)?,
     showLabels: Boolean,
@@ -283,7 +292,7 @@ private fun HomeCardActions(
     ink: Color,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = if (onMore == null) 8.dp else 16.dp).padding(bottom = 16.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = if (onMore == null) 4.dp else 16.dp).padding(bottom = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -295,7 +304,7 @@ private fun HomeCardActions(
             ToggleButton(
                 checked = liked,
                 onCheckedChange = onLikedChange,
-                shapes = connectedButtonShapes(index = 0, count = 2),
+                shapes = connectedButtonShapes(index = 0, count = 3),
                 colors =
                     ToggleButtonDefaults.colors(
                         containerColor = tint.raised,
@@ -308,7 +317,18 @@ private fun HomeCardActions(
             ) {
                 HomeActionLabel(if (liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp, stringResource(R.string.like), showLabels)
             }
-            val trailing = connectedButtonShapes(index = 1, count = 2)
+            val middle = connectedButtonShapes(index = 1, count = 3)
+            FilledTonalButton(
+                onClick = onComments,
+                shapes = ButtonShapes(middle.shape, middle.pressedShape),
+                colors = ButtonDefaults.filledTonalButtonColors(containerColor = tint.raised, contentColor = ink),
+                contentPadding = ActionPadding,
+                // Icon only, so Like and Save keep room for their names.
+                modifier = (if (showLabels) Modifier.width(CommentWidth) else Modifier.weight(1f)).heightIn(min = ActionSize),
+            ) {
+                Icon(Icons.AutoMirrored.Outlined.Comment, contentDescription = stringResource(R.string.comments))
+            }
+            val trailing = connectedButtonShapes(index = 2, count = 3)
             FilledTonalButton(
                 onClick = onSave,
                 shapes = ButtonShapes(trailing.shape, trailing.pressedShape),
