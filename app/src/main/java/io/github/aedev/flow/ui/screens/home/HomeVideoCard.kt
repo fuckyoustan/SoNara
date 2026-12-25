@@ -183,7 +183,7 @@ private fun HomeCardActions(
         ToggleButton(
             checked = liked,
             onCheckedChange = { quickActions.setLiked(video, it) },
-            colors = ToggleButtonDefaults.toggleButtonColors(containerColor = container, contentColor = content),
+            colors = ToggleButtonDefaults.colors(containerColor = container, contentColor = content),
             modifier = Modifier.weight(1f, fill = false).heightIn(min = 48.dp),
         ) {
             HomeCardLabel(icon = if (liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp, text = stringResource(R.string.like))
