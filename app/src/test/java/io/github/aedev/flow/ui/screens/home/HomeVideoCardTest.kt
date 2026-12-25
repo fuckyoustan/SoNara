@@ -120,13 +120,13 @@ class HomeVideoCardTest {
     fun actionsAndAvatarDoNotStartPlayback() {
         show()
         rule.onNodeWithText("12:04").assertIsDisplayed()
-        val like = rule.onNodeWithText(context.getString(R.string.like))
+        val like = rule.onNodeWithContentDescription(context.getString(R.string.like))
         like.assertIsOff().performClick()
         like.assertIsOn().performClick()
         like.assertIsOff()
         rule.onNodeWithContentDescription(context.getString(R.string.comments)).performClick()
         assertThat(commentOpens).isEqualTo(1)
-        rule.onNodeWithText(context.getString(R.string.save)).performClick()
+        rule.onNodeWithContentDescription(context.getString(R.string.save)).performClick()
         assertThat(saves).isEqualTo(1)
         assertThat(sheets.showQuickActions).isFalse()
         rule.onNodeWithContentDescription(context.getString(R.string.more_options)).performClick()
@@ -143,8 +143,8 @@ class HomeVideoCardTest {
     fun largeRtlTextKeepsSeparateTouchTargetsBelowTheByline() {
         show(fontScale = 2f, direction = LayoutDirection.Rtl, dark = true)
         val avatar = rule.onNodeWithContentDescription(video.channelName).fetchSemanticsNode().touchBoundsInRoot
-        val like = rule.onNodeWithText(context.getString(R.string.like)).fetchSemanticsNode().touchBoundsInRoot
-        val save = rule.onNodeWithText(context.getString(R.string.save)).fetchSemanticsNode().touchBoundsInRoot
+        val like = rule.onNodeWithContentDescription(context.getString(R.string.like)).fetchSemanticsNode().touchBoundsInRoot
+        val save = rule.onNodeWithContentDescription(context.getString(R.string.save)).fetchSemanticsNode().touchBoundsInRoot
         val menu = rule.onNodeWithContentDescription(context.getString(R.string.more_options)).fetchSemanticsNode().touchBoundsInRoot
         val minimum = with(rule.density) { 48.dp.toPx() }
         listOf(avatar, like, save, menu).forEach {
@@ -192,13 +192,13 @@ class HomeVideoCardTest {
     }
 
     @Test
-    fun liveCountSharesOneLineWithTheChannelWithoutAnEmptyDate() {
+    fun liveCountSitsUnderTheChannelWithoutAnEmptyDate() {
         show(video.copy(isLive = true, duration = 0))
         rule.onNodeWithText(context.getString(R.string.status_live)).assertIsDisplayed()
         val channel = rule.onNodeWithText(video.channelName, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
-        val count = rule.onNodeWithText(context.getString(R.string.list_separator_dot) + "42", useUnmergedTree = true)
+        val count = rule.onNodeWithText("42", useUnmergedTree = true)
         count.assertIsDisplayed()
-        assertThat(count.fetchSemanticsNode().boundsInRoot.top).isEqualTo(channel.top)
+        assertThat(count.fetchSemanticsNode().boundsInRoot.top).isAtLeast(channel.bottom)
     }
 
     @Test

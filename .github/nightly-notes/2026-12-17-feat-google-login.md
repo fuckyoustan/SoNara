@@ -1,4 +1,5 @@
 ## Improved
+- On Home cards, like and save are now icon buttons and the view count and age sit under the channel name.
 - Home cards have a comment button that opens the comments over the feed, without playing the video.
 - In Indonesian the Library tab is now labelled "Koleksi", so the navigation bar no longer stretches to fit "Perpustakaan".
 - Home has a new Material 3 Expressive card: a rounded card coloured like the settings cards, with a compact channel line, joined like and save buttons and a more button. Other screens keep the previous card.
