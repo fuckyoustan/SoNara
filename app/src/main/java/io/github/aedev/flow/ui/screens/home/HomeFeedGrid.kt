@@ -117,6 +117,7 @@ internal fun HomeFeedGrid(
                     if (spec.layout == VideoCardLayout.Stacked && spec.density == VideoCardDensity.Regular && !dpad) {
                         HomeVideoCard(
                             video = row.video,
+                            cardWidth = if (spec.useInternalPadding) feedLayout.thumbnailWidth else feedLayout.cardWidth,
                             onClick = { onVideoClick(row.video) },
                             reason = reason,
                             whyShown = whyShown,

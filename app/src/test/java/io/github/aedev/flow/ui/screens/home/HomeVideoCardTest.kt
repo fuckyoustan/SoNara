@@ -22,6 +22,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -31,8 +32,17 @@ import io.github.aedev.flow.R
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.ui.components.layout.navigation.LocalMediaNavigator
 import io.github.aedev.flow.ui.components.layout.navigation.MediaNavigator
+import io.github.aedev.flow.ui.components.shared.LocalDateDisplaySettings
 import io.github.aedev.flow.ui.components.shared.card.VideoCardSheetState
 import io.github.aedev.flow.ui.components.shared.card.rememberVideoCardState
+import io.github.aedev.flow.ui.theme.FlowPalettes
+import io.github.aedev.flow.ui.theme.ThemeMode
+import io.github.aedev.flow.ui.theme.ThemeVariant
+import io.github.aedev.flow.ui.theme.contrastRatio
+import io.github.aedev.flow.ui.theme.toColorScheme
+import io.github.aedev.flow.utils.DateDisplayMode
+import io.github.aedev.flow.utils.DateDisplaySettings
+import io.github.aedev.flow.utils.formatPremiereDate
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -69,6 +79,7 @@ class HomeVideoCardTest {
         fontScale: Float = 1f,
         direction: LayoutDirection = LayoutDirection.Ltr,
         dark: Boolean = false,
+        width: Dp = 320.dp,
     ) {
         rule.setContent {
             val parent = LocalMediaNavigator.current
@@ -83,6 +94,7 @@ class HomeVideoCardTest {
             var liked by remember { mutableStateOf(false) }
             CompositionLocalProvider(
                 LocalMediaNavigator provides navigator,
+                LocalDateDisplaySettings provides DateDisplaySettings(globalMode = DateDisplayMode.EXACT),
                 LocalDensity provides Density(LocalDensity.current.density, fontScale),
                 LocalLayoutDirection provides direction,
             ) {
@@ -94,7 +106,8 @@ class HomeVideoCardTest {
                         onSave = { saves++ },
                         onClick = { plays++ },
                         reason = null,
-                        modifier = Modifier.width(320.dp),
+                        cardWidth = width,
+                        modifier = Modifier.width(width),
                     )
                 }
             }
@@ -140,17 +153,66 @@ class HomeVideoCardTest {
     }
 
     @Test
+    fun pinnedColumnsKeepAllThreeActionsReachable() {
+        show(width = 156.dp)
+        val like = rule.onNodeWithContentDescription(context.getString(R.string.like))
+        val save = rule.onNodeWithContentDescription(context.getString(R.string.save))
+        val more = rule.onNodeWithContentDescription(context.getString(R.string.more_options))
+        val minimum = with(rule.density) { 48.dp.toPx() }
+        val bounds = listOf(like, save, more).map { it.assertIsDisplayed().fetchSemanticsNode().boundsInRoot }
+        bounds.forEach {
+            assertThat(it.width).isAtLeast(minimum)
+            assertThat(it.height).isAtLeast(minimum)
+        }
+        assertThat(bounds[0].right).isLessThan(bounds[1].left)
+        assertThat(bounds[2].bottom).isAtMost(bounds[0].top)
+        like.performClick().assertIsOn()
+        save.performClick()
+        more.performClick()
+        assertThat(saves).isEqualTo(1)
+        assertThat(sheets.showQuickActions).isTrue()
+        assertThat(plays).isEqualTo(0)
+    }
+
+    @Test
+    fun fallbackAccentIsReadableOnLightAndDarkContainers() {
+        rule.setContent {
+            val palette = FlowPalettes.forMode(ThemeMode.DARK)
+            for (variant in listOf(ThemeVariant.LIGHT, ThemeVariant.DARK)) {
+                MaterialTheme(colorScheme = palette.colorsFor(variant).toColorScheme(variant)) {
+                    val tint = rememberHomeCardTint(null)
+                    assertThat(contrastRatio(tint.accent, tint.container)).isAtLeast(4.5f)
+                }
+            }
+        }
+    }
+
+    @Test
     fun liveCountSharesOneLineWithTheChannelWithoutAnEmptyDate() {
         show(video.copy(isLive = true, duration = 0))
         rule.onNodeWithText(context.getString(R.string.status_live)).assertIsDisplayed()
-        rule.onNodeWithText(context.getString(R.string.video_metadata_short_template, video.channelName, "42")).assertIsDisplayed()
+        val channel = rule.onNodeWithText(video.channelName, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val count = rule.onNodeWithText(context.getString(R.string.list_separator_dot) + "42", useUnmergedTree = true)
+        count.assertIsDisplayed()
+        assertThat(count.fetchSemanticsNode().boundsInRoot.top).isEqualTo(channel.top)
     }
 
     @Test
     fun premiereKeepsTheChannelAndScheduleWithoutAViewCount() {
         show(video.copy(isUpcoming = true, viewCount = 0))
         rule.onNodeWithText(context.getString(R.string.status_upcoming)).assertIsDisplayed()
-        val schedule = context.getString(R.string.premiere_soon)
-        rule.onNodeWithText(context.getString(R.string.video_metadata_short_template, video.channelName, schedule)).assertIsDisplayed()
+        rule.onNodeWithText(video.channelName, useUnmergedTree = true).assertIsDisplayed()
+        rule.onNodeWithText(context.getString(R.string.premiere_soon), useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun longChannelCannotPushThePremiereTimeOffTheCard() {
+        val release = System.currentTimeMillis() + 86_400_000L
+        val item = video.copy(channelName = "Long channel name ".repeat(12).trim(), isUpcoming = true, timestamp = release)
+        show(item)
+        val channel = rule.onNodeWithText(item.channelName, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val schedule = context.getString(R.string.premiere_date_prefix, formatPremiereDate(release))
+        val date = rule.onNodeWithText(schedule, useUnmergedTree = true).assertIsDisplayed()
+        assertThat(date.fetchSemanticsNode().boundsInRoot.top).isAtLeast(channel.bottom)
     }
 }
