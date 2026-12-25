@@ -85,7 +85,10 @@ internal class ShortsCommentsSource(
         sectionToken: String,
     ): CommentsPageResult = if (readsPanel(videoId)) CommentsPageResult.EMPTY else fallback.timed(videoId, sectionToken)
 
-    override suspend fun postComment(videoId: String, text: String): Result<Unit> = fallback.postComment(videoId, text)
+    override suspend fun postComment(
+        videoId: String,
+        text: String,
+    ): Result<Unit> = fallback.postComment(videoId, text)
 
     private suspend fun readsPanel(videoId: String): Boolean =
         routes[videoId] ?: (panelFor(videoId) != null).also { routes.put(videoId, it) }

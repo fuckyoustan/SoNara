@@ -6,8 +6,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.aedev.flow.data.account.GoogleAccountManager
 import io.github.aedev.flow.data.account.GoogleAccountState
 import io.github.aedev.flow.data.account.GoogleLibrarySync
-import io.github.aedev.flow.data.account.GoogleSyncReport
 import io.github.aedev.flow.data.account.GoogleSession
+import io.github.aedev.flow.data.account.GoogleSyncReport
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -76,6 +76,11 @@ class GoogleLoginViewModel
         private suspend fun runSync() {
             synced = true
             _report.value = librarySync.sync()
+        }
+
+        /** A quick pull of the account's latest watch history; the screens read it from the local history. */
+        suspend fun refreshHistory() {
+            librarySync.refreshHistory()
         }
 
         /** Moves to another saved account, then pulls that account's library. */

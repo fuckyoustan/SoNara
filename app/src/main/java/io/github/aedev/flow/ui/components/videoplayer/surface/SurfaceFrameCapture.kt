@@ -16,7 +16,8 @@ internal const val CAPTURE_UNSUPPORTED = 2
 
 /**
  * Reads the picture on [surface] into [dst], scaled to its size: PixelCopy for a SurfaceView, the
- * texture for a TextureView. [CAPTURE_UNSUPPORTED] means it never will succeed on this surface.
+ * texture for a TextureView. A failed PixelCopy is retried, since a surface with no frame yet reports an
+ * invalid source for a moment and must not switch the light off for the whole video.
  */
 internal suspend fun captureSurface(
     surface: View,
@@ -45,7 +46,6 @@ internal suspend fun captureSurface(
                                 cont.resume(
                                     when (result) {
                                         PixelCopy.SUCCESS -> CAPTURE_OK
-                                        PixelCopy.ERROR_SOURCE_INVALID -> CAPTURE_UNSUPPORTED
                                         else -> CAPTURE_RETRY
                                     },
                                 )

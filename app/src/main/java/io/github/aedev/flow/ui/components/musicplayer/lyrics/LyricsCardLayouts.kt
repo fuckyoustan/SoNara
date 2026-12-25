@@ -122,7 +122,7 @@ internal fun PosterCard(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(HeaderSpacing)) {
             CardArtwork(content.artwork, FooterArtworkSize, MaterialTheme.shapes.small)
             SongNames(content, Modifier.weight(1f), TextAlign.Start)
-            FlowLogo(modifier = Modifier.width(LogoWidth), shapeColor = content.colors.ink, glyphColor = content.colors.ground)
+            FlowLogo(modifier = Modifier.width(LogoWidth), color = content.colors.ink)
         }
     }
 }
@@ -252,7 +252,7 @@ private fun SongNames(
 @Composable
 private fun FlowMark(colors: LyricsCardColors) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(LogoSpacing)) {
-        FlowLogo(modifier = Modifier.width(LogoWidth), shapeColor = colors.ink, glyphColor = colors.ground)
+        FlowLogo(modifier = Modifier.width(LogoWidth), color = colors.ink)
         Text(
             text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.titleSmall,

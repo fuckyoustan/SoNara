@@ -114,6 +114,7 @@ internal fun VideoPlayerSessionEffects(
         uiState = playerUiState,
         viewModel = playerViewModel,
     )
+    SubscriptionReconcileEffect(uiState = playerUiState, viewModel = playerViewModel)
 
     // Short video prompt
     ShortVideoPromptEffect(

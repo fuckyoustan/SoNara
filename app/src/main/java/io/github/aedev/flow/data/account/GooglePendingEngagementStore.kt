@@ -30,39 +30,51 @@ data class PendingSubscriptionOperation(
 )
 
 @Singleton
-class GooglePendingEngagementStore @Inject constructor(
-    @ApplicationContext context: Context,
-) {
-    private val store = context.googlePendingEngagementDataStore
-    private val key = stringPreferencesKey("pending_subscriptions")
+class GooglePendingEngagementStore
+    @Inject
+    constructor(
+        @ApplicationContext context: Context,
+    ) {
+        private val store = context.googlePendingEngagementDataStore
+        private val key = stringPreferencesKey("pending_subscriptions")
 
-    suspend fun operations(): List<PendingSubscriptionOperation> =
-        store.data.first()[key]?.let { raw ->
-            runCatching { Json.decodeFromString(ListSerializer(PendingSubscriptionOperation.serializer()), raw) }
-                .getOrDefault(emptyList())
-        }.orEmpty()
+        suspend fun operations(): List<PendingSubscriptionOperation> =
+            store.data
+                .first()[key]
+                ?.let { raw ->
+                    runCatching { Json.decodeFromString(ListSerializer(PendingSubscriptionOperation.serializer()), raw) }
+                        .getOrDefault(emptyList())
+                }.orEmpty()
 
-    suspend fun put(operation: PendingSubscriptionOperation) {
-        update { current ->
-            (current.filterNot { it.channelId == operation.channelId } + operation)
-                .sortedBy { it.lastAttemptAt }
+        suspend fun put(operation: PendingSubscriptionOperation) {
+            update { current ->
+                (current.filterNot { it.channelId == operation.channelId } + operation)
+                    .sortedBy { it.lastAttemptAt }
+            }
+        }
+
+        /** Drops every waiting change; they belong to the account that made them and must not reach another. */
+        suspend fun clear() {
+            store.edit { it.remove(key) }
+        }
+
+        suspend fun remove(channelId: String) {
+            update { current -> current.filterNot { it.channelId == channelId } }
+        }
+
+        private suspend fun update(transform: (List<PendingSubscriptionOperation>) -> List<PendingSubscriptionOperation>) {
+            store.edit { preferences ->
+                val current =
+                    preferences[key]
+                        ?.let { raw ->
+                            runCatching { Json.decodeFromString(ListSerializer(PendingSubscriptionOperation.serializer()), raw) }
+                                .getOrDefault(emptyList())
+                        }.orEmpty()
+                preferences[key] =
+                    Json.encodeToString(
+                        ListSerializer(PendingSubscriptionOperation.serializer()),
+                        transform(current),
+                    )
+            }
         }
     }
-
-    suspend fun remove(channelId: String) {
-        update { current -> current.filterNot { it.channelId == channelId } }
-    }
-
-    private suspend fun update(transform: (List<PendingSubscriptionOperation>) -> List<PendingSubscriptionOperation>) {
-        store.edit { preferences ->
-            val current = preferences[key]?.let { raw ->
-                runCatching { Json.decodeFromString(ListSerializer(PendingSubscriptionOperation.serializer()), raw) }
-                    .getOrDefault(emptyList())
-            }.orEmpty()
-            preferences[key] = Json.encodeToString(
-                ListSerializer(PendingSubscriptionOperation.serializer()),
-                transform(current),
-            )
-        }
-    }
-}

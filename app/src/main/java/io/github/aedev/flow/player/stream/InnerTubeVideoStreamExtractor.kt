@@ -100,6 +100,8 @@ object InnerTubeVideoStreamExtractor {
         val isLive: Boolean = false,
         val liveHlsUrl: String? = null,
         val liveDashUrl: String? = null,
+        /** The GVS token of a web-client answer, which its manifest URLs need in their path. */
+        val streamingPot: String? = null,
     ) {
         /** An attested SABR session with no direct formats, which plays through its session alone. */
         val isSabrSessionOnly: Boolean
@@ -393,9 +395,40 @@ object InnerTubeVideoStreamExtractor {
                 return live
             }
         }
-        Log.w(TAG, "Extraction OK for $videoId via ${sabr.usedClient.clientName} (mode=SABR)")
-        PlayerDiagnostics.logWarning(TAG, "extract OK $videoId mode=SABR (durable) via ${sabr.usedClient.clientName}")
-        return if (liveDetected[0] && !sabr.isLive) sabr.copy(isLive = true) else sabr
+        val result = if (liveDetected[0] && !sabr.isLive) sabr.asLiveSession().withServableManifests(videoId) else sabr
+        val mode =
+            when {
+                result.liveHlsUrl != null || result.liveDashUrl != null -> "LIVE/own-manifest"
+                result.isLive -> "LIVE/no-manifest"
+                else -> "SABR (durable)"
+            }
+        Log.w(TAG, "Extraction OK for $videoId via ${sabr.usedClient.clientName} (mode=$mode)")
+        PlayerDiagnostics.logWarning(TAG, "extract OK $videoId mode=$mode via ${sabr.usedClient.clientName}")
+        return result
+    }
+
+    private suspend fun VideoExtractionResult.withServableManifests(videoId: String): VideoExtractionResult =
+        copy(
+            liveHlsUrl = liveHlsUrl?.let { servableManifestUrl(videoId, it, streamingPot) },
+            liveDashUrl = liveDashUrl?.let { servableManifestUrl(videoId, it, streamingPot) },
+        )
+
+    private suspend fun servableManifestUrl(
+        videoId: String,
+        url: String,
+        pot: String?,
+    ): String {
+        val solvedN =
+            manifestNChallenge(url)?.let { challenge ->
+                // The n solvers read a query parameter, so the path's challenge is handed to them as one.
+                val probe = "https://manifest.googlevideo.com/videoplayback?n=$challenge"
+                transformNParamInUrlOrNull(videoId, probe, "live-manifest")?.let(NParameter::extract)
+            }
+        PlayerDiagnostics.logWarning(
+            TAG,
+            "live manifest $videoId: n=${if (manifestNChallenge(url) == null) "none" else (solvedN != null).toString()} pot=${pot != null}",
+        )
+        return protectedManifestUrl(url, solvedN, pot)
     }
 
     /** Videos YouTube reported as removed or unplayable on every client; a queue skips them. */
@@ -578,8 +611,10 @@ object InnerTubeVideoStreamExtractor {
             val mint =
                 when {
                     !mintable -> null
+
                     // A signed-in session's token is graded against the account, not the anonymous visitor.
                     poTokenIdentity != null -> async { WebPoTokenSession.mintForVisitorData(videoId, poTokenIdentity) }
+
                     else -> async { WebPoTokenSession.mintBounded(videoId) }
                 }
             var mintLogged = false
@@ -1023,6 +1058,7 @@ object InnerTubeVideoStreamExtractor {
                     playerResponse = playerResponse,
                     usedClient = liveClient,
                     sabrInfo = sabrInfo.copy(videoFormats = rawFormats.filter { !it.isAudio && !it.isText }),
+                    streamingPot = streamingPot,
                 )
             }
             if (videoFormats.isEmpty() || audioFormats.isEmpty()) {
@@ -1040,6 +1076,7 @@ object InnerTubeVideoStreamExtractor {
                 playerResponse = playerResponse,
                 usedClient = liveClient,
                 sabrInfo = sabrInfo,
+                streamingPot = streamingPot,
             )
         } catch (e: CancellationException) {
             throw e
@@ -1093,6 +1130,7 @@ object InnerTubeVideoStreamExtractor {
                 failureReasons.add("${client.clientName}(live): exception=${e.javaClass.simpleName}: ${e.message}")
             }
         }
+        PlayerDiagnostics.logWarning(TAG, "no live manifest for $videoId: ${failureReasons.filter { "(live)" in it }}")
         return null
     }
 
@@ -1107,22 +1145,6 @@ object InnerTubeVideoStreamExtractor {
             hasHlsManifest = !streamingData?.hlsManifestUrl.isNullOrBlank(),
             hasAdaptiveFormats = !streamingData?.adaptiveFormats.isNullOrEmpty(),
         )
-
-    private fun PlayerResponse.toLiveResultOrNull(client: YouTubeClient): VideoExtractionResult? {
-        val hls = streamingData?.hlsManifestUrl?.takeIf { it.isNotBlank() }
-        val dash = streamingData?.dashManifestUrl?.takeIf { it.isNotBlank() }
-        if (hls == null && dash == null) return null
-        return VideoExtractionResult(
-            videoFormats = emptyList(),
-            audioFormats = emptyList(),
-            playerResponse = this,
-            usedClient = client,
-            sabrInfo = null,
-            isLive = true,
-            liveHlsUrl = hls,
-            liveDashUrl = dash,
-        )
-    }
 
     /**
      * Whether YouTube asked this client to attest for this video, and under what shape.

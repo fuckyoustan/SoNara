@@ -56,5 +56,8 @@ internal class VideoCommentsSource(
         sectionToken: String,
     ) = repository.getTimedComments(videoId, sectionToken)
 
-    override suspend fun postComment(videoId: String, text: String) = repository.postComment(videoId, text)
+    override suspend fun postComment(
+        videoId: String,
+        text: String,
+    ) = repository.postComment(videoId, text)
 }

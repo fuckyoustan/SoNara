@@ -552,13 +552,6 @@ class InnerTube {
         }
     }
 
-    /**
-     * The attested main-site player request behind the SABR path.
-     *
-     * [client] must be a web-like client served from `www.youtube.com/youtubei/v1` — WEB or MWEB.
-     * The Android/iOS clients live on the gapis host with a different header set and do not belong
-     * here.
-     */
     /** The signed-in account's cookie and SAPISIDHASH, for the few requests that must be answered as the account. */
     private fun HttpRequestBuilder.accountHeaders(origin: String) {
         val account = cookie ?: return
@@ -642,6 +635,25 @@ class InnerTube {
                 ),
             )
         }
+    }
+
+    suspend fun registerWatchtime(
+        url: String,
+        cpn: String,
+        positionSeconds: Double,
+        durationSeconds: Double,
+        client: YouTubeClient = YouTubeClient.WEB_REMIX,
+    ) = httpClient.get(url) {
+        ytClient(client, true)
+        parameter("ver", "2")
+        parameter("c", client.clientName)
+        parameter("cpn", cpn)
+        parameter("cmt", positionSeconds)
+        parameter("st", 0)
+        parameter("et", positionSeconds)
+        parameter("len", durationSeconds)
+        parameter("state", "paused")
+        parameter("final", 1)
     }
 
     suspend fun registerPlayback(

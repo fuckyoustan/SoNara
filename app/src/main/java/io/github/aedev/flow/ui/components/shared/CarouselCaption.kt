@@ -23,7 +23,10 @@ internal data class CarouselCaptionLayout(
     val alpha: Float,
 )
 
-internal fun carouselCaptionLayout(mask: Rect, itemWidth: Int): CarouselCaptionLayout {
+internal fun carouselCaptionLayout(
+    mask: Rect,
+    itemWidth: Int,
+): CarouselCaptionLayout {
     val left = ceil(mask.left).toInt().coerceIn(0, itemWidth)
     val right = floor(mask.right).toInt().coerceIn(left, itemWidth)
     val visibleWidth = right - left

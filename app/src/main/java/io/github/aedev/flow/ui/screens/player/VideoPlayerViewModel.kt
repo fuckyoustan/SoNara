@@ -444,6 +444,13 @@ class VideoPlayerViewModel
             enabled: Boolean,
         ) = engagementState.setNotificationEnabled(channelId, enabled)
 
+        fun reconcileSubscription(
+            channelId: String,
+            channelName: String,
+            channelThumbnail: String,
+            remoteSubscribed: Boolean,
+        ) = engagementState.reconcile(channelId, channelName, channelThumbnail, remoteSubscribed)
+
         fun likeVideo(
             videoId: String,
             title: String,
@@ -503,7 +510,10 @@ class VideoPlayerViewModel
 
         fun loadMoreComments(videoId: String) = comments.loadMore(videoId)
 
-        fun postComment(videoId: String, text: String) = comments.postComment(videoId, text)
+        fun postComment(
+            videoId: String,
+            text: String,
+        ) = comments.postComment(videoId, text)
 
         fun clearCommentError() = comments.clearCommentError()
 

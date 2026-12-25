@@ -1332,9 +1332,16 @@ object YouTube {
                             val shelf = albumSongs(playlistId, albumItem)
                             shelf.getOrNull().orEmpty().ifEmpty {
                                 // The album's own track shelf came back empty or unreadable: its playlist lists the same songs.
-                                Log.w("AlbumPage", "$browseId: album shelf gave no songs (${shelf.exceptionOrNull()}); reading playlist $playlistId")
+                                Log.w(
+                                    "AlbumPage",
+                                    "$browseId: album shelf gave no songs (${shelf.exceptionOrNull()}); reading playlist $playlistId",
+                                )
                                 val inAlbum = Album(albumItem.title, albumItem.browseId)
-                                playlist(playlistId).getOrNull()?.songs.orEmpty().map { it.copy(album = inAlbum) }
+                                playlist(playlistId)
+                                    .getOrNull()
+                                    ?.songs
+                                    .orEmpty()
+                                    .map { it.copy(album = inAlbum) }
                             }
                         } else {
                             emptyList()
@@ -2306,8 +2313,17 @@ object YouTube {
     ): Result<PlayerResponse> =
         runCatching {
             innerTube
-                .playerWeb(videoId, signatureTimestamp, poToken, visitorData, locale, cpn, reloadToken, webClients.live(client), authenticated)
-                .parsedBody<PlayerResponse>()
+                .playerWeb(
+                    videoId,
+                    signatureTimestamp,
+                    poToken,
+                    visitorData,
+                    locale,
+                    cpn,
+                    reloadToken,
+                    webClients.live(client),
+                    authenticated,
+                ).parsedBody<PlayerResponse>()
         }
 
     /**
@@ -2373,7 +2389,9 @@ object YouTube {
         }
 
     /** Videos whose watch page only answered as the signed-in account; their comment pages are asked the same way. */
-    private val signedInWatchVideos: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    private val signedInWatchVideos: MutableSet<String> =
+        java.util.concurrent.ConcurrentHashMap
+            .newKeySet()
 
     /** The playlist panel's next videos after a [WatchPlaylistWindow], from its continuation [token]. */
     suspend fun watchPlaylistContinuation(token: String): Result<Pair<List<Video>, String?>?> =
@@ -2426,8 +2444,7 @@ object YouTube {
                         .toVideoCommentsPage(videoId)
                 }
             val params =
-                firstPage
-                    ?.createCommentParams
+                (firstPage?.createCommentParams ?: (section as? VideoCommentsSection.Open)?.createCommentParams)
                     ?.takeIf(String::isNotBlank)
                     ?: error("YouTube did not provide a comment composer for this video")
             innerTube.createComment(currentCommentClient(), params, text.trim())
@@ -2492,21 +2509,39 @@ object YouTube {
                 .body<io.github.aedev.flow.innertube.models.response.GetLiveChatResponse>()
         }
 
+    /** The 16-character client playback nonce that ties a playback ping to its watch-time pings. */
+    fun newClientPlaybackNonce(): String =
+        (1..16)
+            .map {
+                "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"[
+                    Random.Default.nextInt(
+                        0,
+                        64,
+                    ),
+                ]
+            }.joinToString("")
+
+    /** Reports how far a played video got, so the account's history keeps its resume point. */
+    suspend fun registerWatchtime(
+        watchtimeTracking: String,
+        cpn: String,
+        positionSeconds: Double,
+        durationSeconds: Double,
+    ) = runCatching {
+        innerTube.registerWatchtime(
+            url = watchtimeTracking.replace("https://s.youtube.com", "https://music.youtube.com"),
+            cpn = cpn,
+            positionSeconds = positionSeconds,
+            durationSeconds = durationSeconds,
+            client = currentMusicClient(),
+        )
+    }
+
     suspend fun registerPlayback(
         playlistId: String? = null,
         playbackTracking: String,
+        cpn: String = newClientPlaybackNonce(),
     ) = runCatching {
-        val cpn =
-            (1..16)
-                .map {
-                    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"[
-                        Random.Default.nextInt(
-                            0,
-                            64,
-                        ),
-                    ]
-                }.joinToString("")
-
         val playbackUrl =
             playbackTracking.replace(
                 "https://s.youtube.com",

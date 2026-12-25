@@ -1,2 +1,2 @@
 ## Improved
-- Flow uses less memory with a long watch history
+- SoNara uses less memory with a long watch history

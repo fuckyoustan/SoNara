@@ -33,9 +33,7 @@ private class RestrainedFlingBehavior(
  * to the end of a long shelf.
  */
 @Composable
-internal fun rememberGalleryFlingBehavior(
-    delegate: FlingBehavior = ScrollableDefaults.flingBehavior(),
-): TargetedFlingBehavior {
+internal fun rememberGalleryFlingBehavior(delegate: FlingBehavior = ScrollableDefaults.flingBehavior()): TargetedFlingBehavior {
     val maxVelocity = with(LocalDensity.current) { GalleryMaxFlingVelocity.toPx() }
     return remember(delegate, maxVelocity) {
         RestrainedFlingBehavior(delegate, maxVelocity)

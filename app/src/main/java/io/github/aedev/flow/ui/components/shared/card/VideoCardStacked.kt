@@ -107,7 +107,9 @@ internal fun VideoCardStacked(
             }
         }
 
-        if (!dense && !LocalDpadNavigation.current && ((cardPreferences.actionsEnabled && !video.fromAccount) || cardPreferences.markWatchedEnabled)) {
+        if (!dense && !LocalDpadNavigation.current &&
+            ((cardPreferences.actionsEnabled && !video.fromAccount) || cardPreferences.markWatchedEnabled)
+        ) {
             VideoCardFeedback(
                 state = state,
                 showRating = cardPreferences.actionsEnabled && !video.fromAccount,

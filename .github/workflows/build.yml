@@ -10,12 +10,19 @@ on:
   workflow_dispatch:
     inputs:
       build_type:
-        description: 'Jenis build: test = APK dikirim ke Telegram saja, GitHub tetap bersih; release = build rilis lengkap'
+        description: 'Jenis build: test = nightly; release = APK rilis stabil (versi dari versionName)'
         type: choice
         options:
           - test
           - release
         default: test
+      target:
+        description: 'Tujuan: telegram = satu APK arm64 ke Telegram saja; github = CI penuh lalu rilis di GitHub (hanya branch main)'
+        type: choice
+        options:
+          - telegram
+          - github
+        default: telegram
 
 # Collapse superseded runs on branches and PRs. Tag runs publish the release
 # artifacts and must never be cancelled by a subsequent push.
@@ -27,7 +34,7 @@ permissions:
   contents: read
 
 env:
-  # Certificate of the official Flow release key. IzzyOnDroid and every
+  # Certificate of the official SoNara release key. IzzyOnDroid and every
   # installed client pin this value; an APK signed with anything else cannot
   # be installed as an update. Changing it forces every user to reinstall.
   EXPECTED_SIGNER_SHA256: 1d15c4f4255bf1ae6c3cc78178dbf3d2ff3874205c2ac1b049caca013c339a0c
@@ -36,9 +43,11 @@ env:
   EXPECTED_NIGHTLY_SIGNER_SHA256: 1d15c4f4255bf1ae6c3cc78178dbf3d2ff3874205c2ac1b049caca013c339a0c
   # Release build: a v* tag, or a manual run with build_type=release.
   IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.build_type == 'release') }}
-  # Test build: a manual run with build_type=test. Only builds the APK and sends it to Telegram;
-  # no artifacts, releases or tags are created, and checks, unit tests and lint are skipped.
-  IS_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type == 'test' }}
+  # Publish the rolling nightly release: a push to main, or a manual test run for github on main.
+  PUBLISH_NIGHTLY: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.build_type == 'test' && inputs.target == 'github')) }}
+  # A manual run for Telegram only builds one APK and sends it there; no artifacts, releases or tags
+  # are created, and checks, unit tests and lint are skipped.
+  TO_TELEGRAM: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'telegram' }}
 
 # checks, tests, lint and build run on separate runners at the same time, and
 # both publish jobs wait for all four. The CI Gradle properties replace the
@@ -47,7 +56,7 @@ jobs:
   checks:
     name: Checks
     runs-on: ubuntu-24.04
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.build_type == 'test') }}
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target == 'telegram') }}
     timeout-minutes: 45
 
     steps:
@@ -96,7 +105,7 @@ jobs:
   tests:
     name: Unit tests
     runs-on: ubuntu-24.04
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.build_type == 'test') }}
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target == 'telegram') }}
     timeout-minutes: 45
 
     steps:
@@ -140,7 +149,7 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-24.04
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.build_type == 'test') }}
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target == 'telegram') }}
     timeout-minutes: 45
 
     steps:
@@ -237,23 +246,23 @@ jobs:
           if [ -n "$NIGHTLY_KEYSTORE_BASE64" ]; then
             echo "$NIGHTLY_KEYSTORE_BASE64" | base64 --decode > nightly.keystore
             echo "signed=true" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
+          elif [ "$PUBLISH_NIGHTLY" = "true" ]; then
             # Main publishes the nightly testers install; a debug-signed build
             # could not update the previous one.
-            echo "::error::NIGHTLY_KEYSTORE_BASE64 is unavailable on a main push. Refusing to publish a debug-signed nightly."
+            echo "::error::NIGHTLY_KEYSTORE_BASE64 is unavailable for a nightly publish. Refusing to publish a debug-signed nightly."
             exit 1
           else
             echo "signed=false" >> "$GITHUB_OUTPUT"
             echo "Nightly keystore secret is not available. This run's nightly is debug-signed and is not published."
           fi
 
-      # GitHub release APKs are only published from tags, and nightly is
+      # GitHub release APKs are built only for tags and release runs, and nightly is
       # initWith(release), so regular runs build nightly in their place.
       - name: Build CI APKs
         if: ${{ env.IS_RELEASE != 'true' }}
         run: >
           ./gradlew :app:assembleGithubNightly
-          ${{ env.IS_TEST != 'true' && ':app:assembleFossRelease' || '' }}
+          ${{ env.TO_TELEGRAM != 'true' && ':app:assembleFossRelease' || '' }}
           ${{ github.event_name == 'pull_request' && '-Pflow.prBuild=true' || '' }}
           --build-cache --stacktrace
         env:
@@ -269,7 +278,8 @@ jobs:
       - name: Build release APKs
         if: ${{ env.IS_RELEASE == 'true' }}
         run: >
-          ./gradlew :app:assembleGithubRelease :app:assembleFossRelease
+          ./gradlew :app:assembleGithubRelease
+          ${{ env.TO_TELEGRAM != 'true' && ':app:assembleFossRelease' || '' }}
           --build-cache --stacktrace
         env:
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
@@ -284,7 +294,7 @@ jobs:
       # Regular runs have only the FOSS release APKs; the nightly is checked
       # against its own key in the next step.
       - name: Verify release signing certificate
-        if: ${{ steps.keystore.outputs.signed == 'true' && env.IS_TEST != 'true' }}
+        if: ${{ steps.keystore.outputs.signed == 'true' && env.TO_TELEGRAM != 'true' }}
         run: |
           set -uo pipefail
           apksigner=$(find "$ANDROID_SDK_ROOT/build-tools" -name apksigner -type f | sort -V | tail -1)
@@ -345,8 +355,8 @@ jobs:
             echo "OK nightly -> $actual"
           fi
           mkdir -p dist-nightly
-          cp "$src" "dist-nightly/flow-nightly-${GITHUB_RUN_NUMBER}.apk"
-          (cd dist-nightly && sha256sum flow-nightly-*.apk | tee checksums.txt)
+          cp "$src" "dist-nightly/SoNara-nightly-${GITHUB_RUN_NUMBER}.apk"
+          (cd dist-nightly && sha256sum SoNara-nightly-*.apk | tee checksums.txt)
 
       # Unit tests run before R8; this reads the shrunk dex for Gson models and generic
       # signatures R8 could have dropped (#996, #964).
@@ -362,9 +372,9 @@ jobs:
           test ${#apks[@]} -gt 0
           python3 .github/scripts/release_apk_guard.py "${apks[@]}"
 
-      # Test builds leave nothing on GitHub: the APK goes to Telegram and nowhere else.
-      - name: Send test APK to Telegram
-        if: ${{ env.IS_TEST == 'true' }}
+      # Telegram runs leave nothing on GitHub: the APK goes to Telegram and nowhere else.
+      - name: Send APK to Telegram
+        if: ${{ env.TO_TELEGRAM == 'true' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -372,10 +382,16 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
-            echo "::error::Secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set for a test build."
+            echo "::error::Secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set to send the APK to Telegram."
             exit 1
           fi
-          src=$(ls app/build/outputs/apk/github/nightly/app-github-arm64-v8a-nightly*.apk | head -n 1)
+          kind=test
+          variant=nightly
+          if [ "$IS_RELEASE" = "true" ]; then
+            kind=release
+            variant=release
+          fi
+          src=$(ls "app/build/outputs/apk/github/${variant}/app-github-arm64-v8a-${variant}"*.apk | head -n 1)
           test -f "$src"
           bytes=$(stat --format='%s' "$src")
           # Telegram bots cannot upload files over 50 MB.
@@ -383,19 +399,20 @@ jobs:
             echo "::error::$(basename "$src") is $bytes bytes, over the 50 MB Telegram bot upload limit."
             exit 1
           fi
-          name="SoNara-test-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}-arm64-v8a.apk"
+          name="SoNara-${kind}-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}-arm64-v8a.apk"
           cp "$src" "$name"
           sum=$(sha256sum "$name" | awk '{print $1}')
-          caption=$(printf 'SoNara test build #%s\nBranch: %s\nCommit: %s\nSHA-256: %s' "$GITHUB_RUN_NUMBER" "$BRANCH" "${GITHUB_SHA::7}" "$sum")
-          curl -fsS --retry 3 \
+          caption=$(printf 'SoNara %s build #%s\nBranch: %s\nCommit: %s\nSHA-256: %s' "$kind" "$GITHUB_RUN_NUMBER" "$BRANCH" "${GITHUB_SHA::7}" "$sum")
+          # Telegram explains a refused upload in the body, so print it before failing.
+          curl -sS --fail-with-body --retry 3 \
             --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
             --form-string "caption=${caption}" \
             -F "document=@${name}" \
-            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument" -o telegram-response.json
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument" -o telegram-response.json || { cat telegram-response.json; echo; exit 1; }
           grep -q '"ok":true' telegram-response.json
 
       - name: Report individual APK sizes
-        if: ${{ env.IS_TEST != 'true' }}
+        if: ${{ env.TO_TELEGRAM != 'true' }}
         shell: bash
         run: |
           shopt -s nullglob
@@ -431,82 +448,82 @@ jobs:
               printf '| `%s` | %s | %s |\n' "$(basename "$apk")" "$size" "$bytes"
             done
             echo
-            echo '> Release APKs are uploaded individually without compression; GitHub release APKs are built on tags only. Nightly remains a compressed artifact on regular CI runs.'
+            echo '> Release APKs are uploaded individually without compression; GitHub release APKs are built for tags and release runs only. Nightly remains a compressed artifact on regular CI runs.'
           } >> "$GITHUB_STEP_SUMMARY"
 
           # IzzyOnDroid ships the FOSS arm64-v8a APK and caps it at 30 MB; fail with a 0.5 MB margin so growth is seen before a release.
           foss_limit=29500000
           foss_bytes=$(stat --format='%s' app/build/outputs/apk/foss/release/app-foss-arm64-v8a-release*.apk)
           if (( foss_bytes > foss_limit )); then
-            printf 'flow-foss-arm64-v8a.apk is %d bytes, over the %d byte budget.\n' "$foss_bytes" "$foss_limit" >&2
+            printf 'SoNara-foss-arm64-v8a.apk is %d bytes, over the %d byte budget.\n' "$foss_bytes" "$foss_limit" >&2
             exit 1
           fi
 
       # The universal APKs are the README's download for any device; IzzyOnDroid ships the FOSS arm64-v8a APK.
       - name: Upload GitHub universal APK
-        if: ${{ env.IS_RELEASE == 'true' }}
+        if: ${{ env.IS_RELEASE == 'true' && env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-github-universal-release-apk
+          name: SoNara-github-universal-release-apk
           path: app/build/outputs/apk/github/release/app-github-universal-release*.apk
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
 
       - name: Upload GitHub ARM64 APK
-        if: ${{ env.IS_RELEASE == 'true' }}
+        if: ${{ env.IS_RELEASE == 'true' && env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-github-arm64-release-apk
+          name: SoNara-github-arm64-release-apk
           path: app/build/outputs/apk/github/release/app-github-arm64-v8a-release*.apk
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
 
       - name: Upload GitHub ARMv7 APK
-        if: ${{ env.IS_RELEASE == 'true' }}
+        if: ${{ env.IS_RELEASE == 'true' && env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-github-armeabi-v7a-release-apk
+          name: SoNara-github-armeabi-v7a-release-apk
           path: app/build/outputs/apk/github/release/app-github-armeabi-v7a-release*.apk
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
 
       - name: Upload Nightly APK
-        if: ${{ env.IS_RELEASE != 'true' && env.IS_TEST != 'true' }}
+        if: ${{ env.IS_RELEASE != 'true' && env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-nightly-apk
+          name: SoNara-nightly-apk
           path: dist-nightly/*
           if-no-files-found: error
           retention-days: 14
 
       - name: Upload FOSS universal APK
-        if: ${{ env.IS_TEST != 'true' }}
+        if: ${{ env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-foss-universal-release-apk
+          name: SoNara-foss-universal-release-apk
           path: app/build/outputs/apk/foss/release/app-foss-universal-release*.apk
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
 
       - name: Upload FOSS ARM64 APK
-        if: ${{ env.IS_TEST != 'true' }}
+        if: ${{ env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-foss-arm64-release-apk
+          name: SoNara-foss-arm64-release-apk
           path: app/build/outputs/apk/foss/release/app-foss-arm64-v8a-release*.apk
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
 
       - name: Upload FOSS ARMv7 APK
-        if: ${{ env.IS_TEST != 'true' }}
+        if: ${{ env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-foss-armeabi-v7a-release-apk
+          name: SoNara-foss-armeabi-v7a-release-apk
           path: app/build/outputs/apk/foss/release/app-foss-armeabi-v7a-release*.apk
           if-no-files-found: error
           retention-days: 14
@@ -515,10 +532,10 @@ jobs:
       # Crash reports name the R8 map id in every frame; the matching mapping turns them back into
       # source lines with retrace. Kept longer than the APKs because reports arrive weeks later.
       - name: Upload R8 mappings
-        if: ${{ env.IS_TEST != 'true' }}
+        if: ${{ env.TO_TELEGRAM != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: flow-r8-mappings
+          name: SoNara-r8-mappings
           path: app/build/outputs/mapping/*/mapping.txt
           if-no-files-found: warn
           retention-days: 90
@@ -531,7 +548,7 @@ jobs:
     needs: [checks, tests, lint, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.build_type == 'github')) }}
     permissions:
       contents: write
     concurrency:
@@ -550,7 +567,7 @@ jobs:
       - name: Download nightly APK
         uses: actions/download-artifact@v8
         with:
-          name: flow-nightly-apk
+          name: SoNara-nightly-apk
           path: dist-nightly/
 
       - name: Move the nightly tag and replace its assets
@@ -559,16 +576,16 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          apk="flow-nightly-${GITHUB_RUN_NUMBER}.apk"
+          apk="SoNara-nightly-${GITHUB_RUN_NUMBER}.apk"
           runs="nightly-note-runs.json"
           test -f "dist-nightly/$apk"
           mkdir -p nightly-state
           previous_run="$GITHUB_RUN_NUMBER"
           if gh release view nightly >/dev/null 2>&1; then
             assets="$(gh release view nightly --json assets --jq '.assets[].name')"
-            last_apk="$(printf '%s\n' "$assets" | grep -E '^flow-nightly-[0-9]+\.apk$' | head -n 1 || true)"
+            last_apk="$(printf '%s\n' "$assets" | grep -E '^(SoNara|flow)-nightly-[0-9]+\.apk$' | head -n 1 || true)"
             if [ -n "$last_apk" ]; then
-              previous_run="${last_apk#flow-nightly-}"
+              previous_run="${last_apk##*-}"
               previous_run="${previous_run%.apk}"
             fi
             if printf '%s\n' "$assets" | grep -qx "$runs"; then
@@ -577,7 +594,7 @@ jobs:
           fi
           # Built before the tag moves, so a failure here leaves the previous nightly intact.
           python3 .github/scripts/nightly_notes.py \
-            --intro "Built from ${GITHUB_SHA::7} by run ${GITHUB_RUN_NUMBER}. Installs next to the stable app as Flow Nightly and updates itself from here." \
+            --intro "Built from ${GITHUB_SHA::7} by run ${GITHUB_RUN_NUMBER}. Installs next to the stable app as SoNara Nightly and updates itself from here." \
             --run "$GITHUB_RUN_NUMBER" --previous-run "$previous_run" \
             --runs-in "nightly-state/$runs" --runs-out "dist-nightly/$runs" \
             > nightly-body.md
@@ -585,7 +602,7 @@ jobs:
             gh api -X PATCH "repos/$GH_REPO/git/refs/tags/nightly" -f sha="$GITHUB_SHA" -F force=true >/dev/null
           else
             gh release create nightly --target "$GITHUB_SHA" --prerelease --latest=false \
-              --title "Flow nightly" --notes "Rolling nightly build."
+              --title "SoNara nightly" --notes "Rolling nightly build."
           fi
           gh release upload nightly "dist-nightly/$apk" dist-nightly/checksums.txt "dist-nightly/$runs" --clobber
           for old in $(gh release view nightly --json assets --jq '.assets[].name'); do
@@ -594,7 +611,7 @@ jobs:
             fi
           done
           gh release edit nightly --prerelease --latest=false \
-            --title "Flow nightly ${GITHUB_RUN_NUMBER}" \
+            --title "SoNara nightly ${GITHUB_RUN_NUMBER}" \
             --notes-file nightly-body.md
 
   release:
@@ -602,7 +619,7 @@ jobs:
     needs: [checks, tests, lint, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: ${{ startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.build_type == 'release' && inputs.target == 'github' && github.ref == 'refs/heads/main') }}
     permissions:
       contents: write
 
@@ -613,55 +630,71 @@ jobs:
       - name: Download release APKs
         uses: actions/download-artifact@v8
         with:
-          pattern: flow-*-release-apk
+          pattern: SoNara-*-release-apk
           path: dist/
           merge-multiple: true
 
-      # flow.apk and flow-foss.apk are the universal builds and are a public
-      # contract: IzzyOnDroid matches release assets by file name, and the
-      # README links to them directly. Do not rename or drop them without
-      # first updating the IzzyOnDroid entry for io.github.aedev.flow.
+      # The in-app updater picks release assets by these names (GitHubRelease.kt).
+      # SoNara.apk and SoNara-foss.apk are the universal builds.
       - name: Rename APKs for release
         run: |
           set -euo pipefail
-          mv dist/app-github-universal-release.apk   dist/flow.apk
-          mv dist/app-foss-universal-release.apk     dist/flow-foss.apk
-          mv dist/app-github-arm64-v8a-release.apk   dist/flow-arm64-v8a.apk
-          mv dist/app-github-armeabi-v7a-release.apk dist/flow-armeabi-v7a.apk
-          mv dist/app-foss-arm64-v8a-release.apk     dist/flow-foss-arm64-v8a.apk
-          mv dist/app-foss-armeabi-v7a-release.apk   dist/flow-foss-armeabi-v7a.apk
+          mv dist/app-github-universal-release.apk   dist/SoNara.apk
+          mv dist/app-foss-universal-release.apk     dist/SoNara-foss.apk
+          mv dist/app-github-arm64-v8a-release.apk   dist/SoNara-arm64-v8a.apk
+          mv dist/app-github-armeabi-v7a-release.apk dist/SoNara-armeabi-v7a.apk
+          mv dist/app-foss-arm64-v8a-release.apk     dist/SoNara-foss-arm64-v8a.apk
+          mv dist/app-foss-armeabi-v7a-release.apk   dist/SoNara-foss-armeabi-v7a.apk
 
       - name: Generate checksums
         run: |
           cd dist
-          sha256sum flow*.apk > checksums.txt
+          sha256sum SoNara*.apk > checksums.txt
           cat checksums.txt
 
-      - name: Get version from tag
+      # A tag names the version itself; a manual run takes versionName and must not reuse a release.
+      - name: Get release version
         id: get_version
-        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF#refs/tags/}"
+          else
+            name=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts | head -n 1)
+            test -n "$name"
+            version="v$name"
+            if gh release view "$version" >/dev/null 2>&1; then
+              echo "::error::Release $version already exists. Raise versionName and versionCode in app/build.gradle.kts first."
+              exit 1
+            fi
+          fi
+          echo "VERSION=$version" >> "$GITHUB_OUTPUT"
 
       - name: Validate release notes
         env:
           RELEASE_VERSION: ${{ steps.get_version.outputs.VERSION }}
         run: |
           test -s release-notes.md
-          grep -Fqx "# Flow ${RELEASE_VERSION}" release-notes.md
+          grep -Fqx "# SoNara ${RELEASE_VERSION}" release-notes.md
 
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.get_version.outputs.VERSION }}
-          name: Flow ${{ steps.get_version.outputs.VERSION }}
+          target_commitish: ${{ github.sha }}
+          name: SoNara ${{ steps.get_version.outputs.VERSION }}
           body_path: release-notes.md
           generate_release_notes: false
           files: |
-            dist/flow.apk
-            dist/flow-foss.apk
-            dist/flow-arm64-v8a.apk
-            dist/flow-armeabi-v7a.apk
-            dist/flow-foss-arm64-v8a.apk
-            dist/flow-foss-armeabi-v7a.apk
+            dist/SoNara.apk
+            dist/SoNara-foss.apk
+            dist/SoNara-arm64-v8a.apk
+            dist/SoNara-armeabi-v7a.apk
+            dist/SoNara-foss-arm64-v8a.apk
+            dist/SoNara-foss-armeabi-v7a.apk
             dist/checksums.txt
           draft: false
           prerelease: false

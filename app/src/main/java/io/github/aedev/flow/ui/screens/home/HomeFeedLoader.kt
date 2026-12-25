@@ -351,7 +351,10 @@ internal class HomeFeedLoader(
                                 "watched=${watched.size} quotas=${mix.quotas}",
                         )
                         Log.w(HOME_LOG_TAG, "Home filters discovery: ${rawDiscovery.filterBreakdown(watched, exclusions, now)}")
-                        Log.w(HOME_LOG_TAG, "Home filters related: ${rawRelated.map { it.video }.filterBreakdown(watched, exclusions, now)}")
+                        Log.w(
+                            HOME_LOG_TAG,
+                            "Home filters related: ${rawRelated.map { it.video }.filterBreakdown(watched, exclusions, now)}",
+                        )
                         // The lanes kept nothing, but the fetches did return videos: show those rather than a blank Home.
                         val rescue =
                             (accountCandidates.map { it.video } + rawRelated.map { it.video } + rawDiscovery)
@@ -465,7 +468,15 @@ internal class HomeFeedLoader(
                     if (visibleFeed.isEmpty() && accountCandidates.isNotEmpty()) {
                         // The lanes gave nothing: show what YouTube recommends to the signed-in account instead of a blank Home.
                         val fallback = accountCandidates.map { it.video }.distinctBy { it.id }
-                        uiState.update { it.copy(videos = fallback, isFlowFeed = true, isLoading = false, isRefreshing = false, error = null) }
+                        uiState.update {
+                            it.copy(
+                                videos = fallback,
+                                isFlowFeed = true,
+                                isLoading = false,
+                                isRefreshing = false,
+                                error = null,
+                            )
+                        }
                         visibleFeed = fallback
                     }
                     HomeFeedCache.update(visibleFeed, rankedShorts ?: uiState.value.shorts)

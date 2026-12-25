@@ -40,6 +40,7 @@ import io.github.aedev.flow.sync2.service.LinkedCatchUp
 import io.github.aedev.flow.ui.components.donation.DonationPromptHost
 import io.github.aedev.flow.ui.components.equalizer.LocalEqualizerState
 import io.github.aedev.flow.ui.components.googlelogin.GoogleLoginPromptHost
+import io.github.aedev.flow.ui.components.layout.BottomBarOverride
 import io.github.aedev.flow.ui.components.layout.LocalFlowBottomInsets
 import io.github.aedev.flow.ui.components.layout.LocalFlowSnackbarHostState
 import io.github.aedev.flow.ui.components.layout.navigation.FlowNavigationChrome
@@ -376,8 +377,10 @@ fun FlowApp(
         // itself would hide the navigation bar and leave the system back gesture as the only way home.
         val showingShortsOverTab =
             currentTab == null &&
-                (currentEntry?.destination?.route == SHORTS_ROUTE_PATTERN ||
-                    currentEntry?.destination?.route == SHORTS_OVER_TAB_ROUTE)
+                (
+                    currentEntry?.destination?.route == SHORTS_ROUTE_PATTERN ||
+                        currentEntry?.destination?.route == SHORTS_OVER_TAB_ROUTE
+                )
         val barOnScreen =
             showingShortsOverTab ||
                 navigationBarShown(currentTab, currentEntry?.destination?.route, searchShowsNavBar, innerPagesShowNavBar)
@@ -421,7 +424,7 @@ fun FlowApp(
                 },
             ownerTab = ownerTab,
             onTabSelected = navController.tabTapHandler(currentTab, ownerTab, navigationTabs, defaultTab, currentRoute, navTransitions),
-            barVisible = barComposed,
+            barVisible = barComposed && !BottomBarOverride.hidden,
             barCovered = isPlayerCoveringContent,
             barCoveredFraction = { if (playerVisible) 1f - playerSheetState.fraction else 0f },
             barScrollState = navScrollState,
