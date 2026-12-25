@@ -4,20 +4,28 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -51,58 +58,52 @@ import io.github.aedev.flow.ui.components.shared.card.rememberVideoCardState
 import io.github.aedev.flow.ui.components.shared.card.videoCardChannelClickable
 import io.github.aedev.flow.ui.components.shared.card.videoCardClickable
 import io.github.aedev.flow.ui.components.shared.quickactions.sharedQuickActionsViewModel
-import io.github.aedev.flow.ui.components.shared.rememberMediaArtworkTint
 import io.github.aedev.flow.ui.components.shared.videoMetadataLine
-import io.github.aedev.flow.ui.theme.cardTitle
-
-private const val PANEL_ALPHA = 0.6f
 
 /**
- * Home's own card: the thumbnail across the card with a translucent panel tinted by it underneath,
- * holding the title, the channel and the video's actions. Other screens keep the shared card.
+ * Home's own card: one contained surface, coloured like the settings cards, holding an inset
+ * thumbnail, the title, the channel and the video's actions. Other screens keep the shared card.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun HomeVideoCard(
     video: Video,
     onClick: () -> Unit,
-    edgeToEdge: Boolean,
     reason: String?,
     whyShown: String?,
     modifier: Modifier = Modifier,
 ) {
     val state = rememberVideoCardState(video)
     val cardPreferences = LocalVideoCardPreferences.current
-    val tint = rememberMediaArtworkTint(state.thumbnailUrl)
-    val rounded = MaterialTheme.shapes.large
-    val shape = if (edgeToEdge) rounded.copy(topStart = CornerSize(0.dp), topEnd = CornerSize(0.dp)) else rounded
 
     Column(
         modifier =
             modifier
                 .fillMaxWidth()
-                .clip(shape)
-                .background(tint.container.copy(alpha = PANEL_ALPHA))
-                .videoCardClickable(state, onClick),
+                .clip(MaterialTheme.shapes.extraLarge)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .videoCardClickable(state, onClick)
+                .padding(6.dp),
     ) {
         VideoCardThumbnail(
             state = state,
             isUpcoming = video.isUpcoming,
-            shape = RectangleShape,
+            shape = MaterialTheme.shapes.largeIncreased,
             modifier = Modifier.fillMaxWidth(),
         )
 
         Text(
             text = state.title,
-            style = MaterialTheme.typography.cardTitle,
+            style = MaterialTheme.typography.titleMediumEmphasized,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
+            modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 12.dp),
         )
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 6.dp),
         ) {
             ChannelAvatarStack(
                 urls = state.avatarUrls,
@@ -114,9 +115,10 @@ internal fun HomeVideoCard(
                         .clip(CircleShape)
                         .videoCardChannelClickable(state),
             )
-            HomeCardByline(video = video, state = state, reason = reason, modifier = Modifier.weight(1f).padding(start = 4.dp))
-            HomeCardActions(video = video, state = state)
+            HomeCardByline(video = video, state = state, reason = reason, modifier = Modifier.weight(1f).padding(start = 8.dp))
         }
+
+        HomeCardActions(video = video, state = state)
 
         val showRating = cardPreferences.actionsEnabled && !video.fromAccount
         if (showRating || cardPreferences.markWatchedEnabled) {
@@ -125,11 +127,7 @@ internal fun HomeVideoCard(
                 showRating = showRating,
                 showWatched = cardPreferences.markWatchedEnabled,
                 actions = LocalVideoCardActions.current,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = VideoCardDefaults.Inset)
-                        .padding(bottom = VideoCardDefaults.Inset),
+                modifier = Modifier.fillMaxWidth().padding(4.dp),
             )
         }
     }
@@ -164,6 +162,7 @@ private fun HomeCardByline(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun HomeCardActions(
     video: Video,
@@ -173,18 +172,39 @@ private fun HomeCardActions(
     val likeState by remember(video.id) { quickActions.likeState(video.id) }.collectAsStateWithLifecycle(null)
     var showSaveSheet by remember { mutableStateOf(false) }
     val liked = likeState == "LIKED"
+    val container = MaterialTheme.colorScheme.surfaceContainerHighest
+    val content = MaterialTheme.colorScheme.onSurface
 
-    IconToggleButton(checked = liked, onCheckedChange = { quickActions.setLiked(video, it) }) {
-        HomeCardIcon(
-            icon = if (liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp,
-            description = stringResource(R.string.like),
-        )
-    }
-    IconButton(onClick = { showSaveSheet = true }) {
-        HomeCardIcon(icon = Icons.Outlined.BookmarkBorder, description = stringResource(R.string.save_to))
-    }
-    IconButton(onClick = { state.sheets.showQuickActions = true }) {
-        HomeCardIcon(icon = Icons.Rounded.MoreHoriz, description = stringResource(R.string.more_options))
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().padding(4.dp),
+    ) {
+        ToggleButton(
+            checked = liked,
+            onCheckedChange = { quickActions.setLiked(video, it) },
+            colors = ToggleButtonDefaults.toggleButtonColors(containerColor = container, contentColor = content),
+            modifier = Modifier.weight(1f, fill = false).heightIn(min = 48.dp),
+        ) {
+            HomeCardLabel(icon = if (liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp, text = stringResource(R.string.like))
+        }
+        Button(
+            onClick = { showSaveSheet = true },
+            shapes = ButtonDefaults.shapes(),
+            colors = ButtonDefaults.buttonColors(containerColor = container, contentColor = content),
+            modifier = Modifier.weight(1f, fill = false).heightIn(min = 48.dp),
+        ) {
+            HomeCardLabel(icon = Icons.Outlined.BookmarkBorder, text = stringResource(R.string.save))
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        FilledIconButton(
+            onClick = { state.sheets.showQuickActions = true },
+            shapes = IconButtonDefaults.shapes(),
+            colors = IconButtonDefaults.filledIconButtonColors(containerColor = container, contentColor = content),
+            modifier = Modifier.size(48.dp),
+        ) {
+            Icon(imageVector = Icons.Rounded.MoreHoriz, contentDescription = stringResource(R.string.more_options))
+        }
     }
 
     if (showSaveSheet) {
@@ -193,9 +213,11 @@ private fun HomeCardActions(
 }
 
 @Composable
-private fun HomeCardIcon(
+private fun HomeCardLabel(
     icon: ImageVector,
-    description: String,
+    text: String,
 ) {
-    Icon(imageVector = icon, contentDescription = description, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(20.dp))
+    Spacer(modifier = Modifier.width(8.dp))
+    Text(text = text, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
