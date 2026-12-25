@@ -118,7 +118,6 @@ internal fun HomeFeedGrid(
                         HomeVideoCard(
                             video = row.video,
                             onClick = { onVideoClick(row.video) },
-                            edgeToEdge = !spec.useInternalPadding,
                             reason = reason,
                             whyShown = whyShown,
                             modifier =
