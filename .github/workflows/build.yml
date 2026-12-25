@@ -135,7 +135,7 @@ jobs:
         run: >
           ./gradlew :app:testGithubDebugUnitTest :app:testFossDebugUnitTest
           :app:compileGithubDebugAndroidTestKotlin
-          --build-cache --stacktrace
+          --max-workers=1 --build-cache --stacktrace
 
       - name: Upload unit test reports
         if: ${{ failure() }}
