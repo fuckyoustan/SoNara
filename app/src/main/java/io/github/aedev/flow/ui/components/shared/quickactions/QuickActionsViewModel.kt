@@ -28,6 +28,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -159,6 +160,20 @@ class QuickActionsViewModel
                         arg = channelName,
                         undo = QuickActionUndo.Subscription(channelId, channelName, avatar, subscribed = !subscribe),
                     )
+                }
+            }
+        }
+
+        fun likeState(videoId: String): Flow<String?> = engagement.likeState(videoId)
+
+        /** The like button a card carries itself; the icon is its own confirmation. */
+        fun setLiked(
+            video: Video,
+            liked: Boolean,
+        ) {
+            viewModelScope.launch {
+                runAction {
+                    if (liked) engagement.like(video = video, signalVideo = video) else engagement.removeLike(video.id)
                 }
             }
         }

@@ -1,4 +1,5 @@
 ## Improved
+- Home has a new card: a full-width thumbnail over a translucent panel tinted by it, with like, save and more buttons. Other screens keep the previous card.
 - The Subscriptions tab no longer keeps re-checking channels that just failed: automatic refreshes leave them for 30 minutes, and pull to refresh still checks all of them.
 - The content region is now detected from your SIM, mobile network or system language instead of starting as United States. A region you picked in Settings is kept.
 - The logo in the Home header, welcome screen, update screen and lyrics cards is now the SoNara "S" mark instead of the old sun and sound wave.

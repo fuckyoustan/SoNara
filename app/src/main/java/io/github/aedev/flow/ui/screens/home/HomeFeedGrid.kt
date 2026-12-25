@@ -2,6 +2,7 @@ package io.github.aedev.flow.ui.screens.home
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -22,8 +23,12 @@ import io.github.aedev.flow.ui.components.home.ContinueWatchingShelf
 import io.github.aedev.flow.ui.components.home.ContinueWatchingShelfDefaults
 import io.github.aedev.flow.ui.components.layout.flowBottomContentPadding
 import io.github.aedev.flow.ui.components.shared.FlowFeedProgress
+import io.github.aedev.flow.ui.components.shared.LocalDpadNavigation
 import io.github.aedev.flow.ui.components.shared.MediaShortsShelf
 import io.github.aedev.flow.ui.components.shared.card.MediaVideoCard
+import io.github.aedev.flow.ui.components.shared.card.VideoCardDefaults
+import io.github.aedev.flow.ui.components.shared.card.VideoCardDensity
+import io.github.aedev.flow.ui.components.shared.card.VideoCardLayout
 import io.github.aedev.flow.ui.components.shared.dpadFocusGroup
 import io.github.aedev.flow.ui.components.shared.feedStripCardWidth
 import io.github.aedev.flow.ui.components.shared.rememberFeedGridPlan
@@ -53,6 +58,7 @@ internal fun HomeFeedGrid(
     topPadding: Dp = 0.dp,
 ) {
     val videos = uiState.videos
+    val dpad = LocalDpadNavigation.current
     val channelMemoryReason = stringResource(R.string.home_reason_channel_memory)
     val rows =
         remember(videos, feedLayout.columns, uiState.continueWatchingVideos.isNotEmpty(), showShorts && uiState.shorts.isNotEmpty()) {
@@ -104,14 +110,32 @@ internal fun HomeFeedGrid(
                             onEnrichChannelMetadata(row.video)
                         }
                     }
-                    MediaVideoCard(
-                        video = row.video,
-                        spec = plan.videoCard(index),
-                        onClick = { onVideoClick(row.video) },
-                        reason = channelMemoryReason.takeIf { uiState.origins[row.video.id]?.kind == HomeCardOrigin.Kind.CHANNEL_MEMORY },
-                        whyShown = uiState.origins[row.video.id]?.explanation(uiState.readsTitles),
-                        modifier = Modifier.testTag("home_video_card"),
-                    )
+                    val spec = plan.videoCard(index)
+                    val reason = channelMemoryReason.takeIf { uiState.origins[row.video.id]?.kind == HomeCardOrigin.Kind.CHANNEL_MEMORY }
+                    val whyShown = uiState.origins[row.video.id]?.explanation(uiState.readsTitles)
+                    // Rows, dense columns and D-pad screens have no room for the panel's buttons.
+                    if (spec.layout == VideoCardLayout.Stacked && spec.density == VideoCardDensity.Regular && !dpad) {
+                        HomeVideoCard(
+                            video = row.video,
+                            onClick = { onVideoClick(row.video) },
+                            edgeToEdge = !spec.useInternalPadding,
+                            reason = reason,
+                            whyShown = whyShown,
+                            modifier =
+                                Modifier
+                                    .then(if (spec.useInternalPadding) Modifier.padding(horizontal = VideoCardDefaults.Inset) else Modifier)
+                                    .testTag("home_video_card"),
+                        )
+                    } else {
+                        MediaVideoCard(
+                            video = row.video,
+                            spec = spec,
+                            onClick = { onVideoClick(row.video) },
+                            reason = reason,
+                            whyShown = whyShown,
+                            modifier = Modifier.testTag("home_video_card"),
+                        )
+                    }
                 }
 
                 HomeFeedRow.ContinueWatching -> {
