@@ -166,6 +166,8 @@ class InnerTube {
 
                     // Retry on connection failure
                     retryOnConnectionFailure(true)
+                    // Closes an HTTP/2 connection that stopped answering instead of queueing requests on it.
+                    pingInterval(10, java.util.concurrent.TimeUnit.SECONDS)
 
                     // High concurrency dispatcher
                     dispatcher(

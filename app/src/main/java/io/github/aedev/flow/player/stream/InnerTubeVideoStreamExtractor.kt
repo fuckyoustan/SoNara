@@ -10,6 +10,7 @@ import io.github.aedev.flow.innertube.models.AttestationPlatform
 import io.github.aedev.flow.innertube.models.YouTubeClient
 import io.github.aedev.flow.innertube.models.YouTubeLocale
 import io.github.aedev.flow.innertube.models.response.PlayerResponse
+import io.github.aedev.flow.network.SharedConnectionPool
 import io.github.aedev.flow.player.error.PlayerDiagnostics
 import io.github.aedev.flow.player.sabr.SabrRoutingPolicy
 import io.github.aedev.flow.player.sabr.core.SabrCpn
@@ -673,6 +674,8 @@ object InnerTubeVideoStreamExtractor {
                         currentCoroutineContext().ensureActive()
                         Log.w(TAG, "${client.clientName} timed out for $videoId, retrying once")
                         PlayerDiagnostics.logWarning(TAG, "${client.clientName} timed out for $videoId, retrying once")
+                        // A pooled connection that died with a network change hangs every request on it.
+                        SharedConnectionPool.pool.evictAll()
                         attempt = requestPlayer()
                     }
                     val playerResponse = attempt?.getOrNull()
