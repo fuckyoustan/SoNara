@@ -12,7 +12,6 @@
     <string name="shorts">Shorts</string>
     <string name="failed_to_load_channel">Nije uspjelo učitati kanal</string>
     <string name="subscribers">Pretplatnici</string>
-    <string name="stats">Statistika</string>
     <string name="library">Biblioteka</string>
     <string name="library_section_header">Vaš sadržaj</string>
     <string name="library_history_label">Historija</string>
@@ -30,11 +29,8 @@
     <string name="empty_watch_history">Nema historije gledanja</string>
     <string name="empty_watch_history_body">Videozapisi koje pogledate pojavit će se ovdje</string>
     <string name="liked">Sviđa mi se</string>
-    <string name="liked_music">Omiljena muzika</string>
-    <string name="liked_videos">Omiljeni videi</string>
     <string name="share_song">Podijeli pjesmu</string>
     <string name="empty_liked_body">Videi koje voliš pojavit će se ovdje</string>
-    <string name="song">Pjesma</string>
     <string name="video">Video</string>
     <string name="share">Podijeli</string>
     <string name="downloaded">Preuzeto</string>
@@ -42,7 +38,6 @@
     <string name="save">Sačuvaj</string>
     <string name="up_next">SLJEDEĆE</string>
     <string name="lyrics">TEKST</string>
-    <string name="related">Povezani</string>
     <string name="close">Zatvori</string>
     <string name="more_options">Više opcija</string>
     <string name="like">Sviđa mi se</string>
@@ -57,7 +52,6 @@
     <string name="move_up">Pomakni gore</string>
     <string name="move_down">Pomakni dolje</string>
     <string name="lyrics_not_available">Tekst nije dostupan</string>
-    <string name="playing">Reproducira se</string>
     <string name="remove">Ukloni</string>
     <string name="share_message_template">Poslušaj ovu pjesmu: %1$s od %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hz</string>
@@ -76,13 +70,11 @@
     <string name="unsubscribe">Otpreplati se</string>
     <string name="share_video">Podijeli video</string>
     <string name="check_out_video_template">Pogledaj ovaj video: %1$s\nhttps://youtube.com/watch?v=%2$s</string>
-    <string name="related_videos">Srodni videi</string>
     <string name="quality_auto">Automatski</string>
     <string name="quality_auto_template">Automatski (%1$dp)</string>
     <string name="play_mode_suggestion_title">Sugerirani mod sviranja</string>
     <string name="play_mode_suggestion_body">Ovaj videozapis traje manje od 2 minute. Želite li prebaciti na specijalizirani player?</string>
     <string name="shorts_player">Player za Shorts</string>
-    <string name="music_player">Player za muziku</string>
     <plurals name="channels_count">
         <item quantity="one">%d kanal</item>
         <item quantity="few">%d kanala</item>
@@ -149,8 +141,6 @@
     <string name="description_copied">Opis kopiran u međuspremnik</string>
     <string name="tags">Oznake</string>
     <string name="sb_manual_skip">Preskoči</string>
-    <string name="ago">Prije</string>
-    <string name="since">Od</string>
     <string name="add_to_playlist">Dodaj u listu za reprodukciju</string>
     <string name="playback_header">Reprodukcija</string>
     <string name="play_next">Reproduciraj sljedeće</string>
@@ -176,7 +166,6 @@
     <string name="empty_downloads">Još nema preuzimanja</string>
     <string name="play_all">Reproduciraj sve</string>
     <string name="remove_from_watch_later">Ukloni iz Gledaj kasnije</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">Nema sačuvanih videa</string>
     <string name="no_videos_saved_body">Videi koje sačuvaš za Gledaj kasnije pojavit će se ovdje</string>
     <string name="search_hint">Pretraži</string>

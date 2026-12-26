@@ -24,7 +24,6 @@
     <string name="collaborators">Əməkdaşlar</string>
     <string name="collaborator">Əməkdaş</string>
     <string name="channel_and_more_template">%1$s və daha %2$d</string>
-    <string name="stats">Statistika</string>
     <string name="library">Kitabxana</string>
     <string name="library_section_header">Məzmununuz</string>
     <string name="library_history_label">Tarixçə</string>
@@ -60,14 +59,11 @@
     <string name="history_tab_local_videos">Yerli videolar</string>
     <string name="history_tab_local_music">Yerli musiqi</string>
     <string name="liked">Bəyənilən</string>
-    <string name="liked_music">Bəyənilən Musiqi</string>
-    <string name="liked_videos">Bəyənmələr</string>
     <string name="share_song">Mahnını paylaş</string>
     <string name="empty_liked_body">Bəyəndiyiniz məzmun burada görünəcək</string>
     <string name="empty_liked_videos">Bəyənilən video yoxdur</string>
     <string name="empty_liked_music">Bəyənilən musiqi yoxdur</string>
     <string name="empty_liked_music_body">Bəyəndiyiniz mahnılar burada görünəcək</string>
-    <string name="song">Mahnı</string>
     <string name="video">Video</string>
     <string name="share">Paylaş</string>
     <string name="downloaded">Yüklənib</string>
@@ -83,7 +79,6 @@
     <string name="open">Aç</string>
     <string name="up_next">NÖVBƏTİ</string>
     <string name="lyrics">MAHNI SÖZLƏRİ</string>
-    <string name="related">ƏLAQƏLİ</string>
     <string name="close">Bağla</string>
     <string name="more_options">Digər seçimlər</string>
     <string name="like">Bəyən</string>
@@ -100,7 +95,6 @@
     <string name="move_down">Aşağı endir</string>
     <string name="lyrics_not_available">Mahnı sözləri mövcud deyil</string>
     <string name="refresh_lyrics">Mahnı sözlərini yenilə</string>
-    <string name="playing">Oynadılır</string>
     <string name="remove">Sil</string>
     <string name="share_message_template">Bu mahnıya baxın: %1$s (%2$s)\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hs</string>
@@ -122,13 +116,11 @@
     <string name="share_link_only_template">https://youtube.com/watch?v=%1$s</string>
     <string name="content_settings_share_without_text_title">Keçidləri mətnsiz paylaş</string>
     <string name="content_settings_share_without_text_subtitle">“Bu videoya baxın” mesajı olmadan yalnız video keçidini paylaş</string>
-    <string name="related_videos">Əlaqəli Videolar</string>
     <string name="quality_auto">Avtomatik</string>
     <string name="quality_auto_template">Avtomatik (%1$dp)</string>
     <string name="play_mode_suggestion_title">Oynatma Rejimi Təklifi</string>
     <string name="play_mode_suggestion_body">Bu video 2 dəqiqədən azdır. Xüsusi oynadıcıya keçmək istəyirsiniz?</string>
     <string name="shorts_player">Shorts Oynadıcısı</string>
-    <string name="music_player">Musiqi Oynadıcısı</string>
     <plurals name="channels_count">
         <item quantity="one">%d kanal</item>
         <item quantity="other">%d kanal</item>
@@ -218,8 +210,6 @@
     <string name="tags">Etiketlər</string>
     <string name="sb_manual_skip">Ötür</string>
     <string name="sb_skip_segment">%1$s hissəsini ötür</string>
-    <string name="ago">Əvvəl</string>
-    <string name="since">-dən bəri</string>
     <string name="add_to_playlist">İzləmə siyahısına əlavə et</string>
     <string name="playback_header">Oynatma</string>
     <string name="play_next">Növbəti oynat</string>
@@ -258,7 +248,6 @@
     <string name="empty_downloads">Hələ ki yükləmə yoxdur</string>
     <string name="play_all">Hamısını oynat</string>
     <string name="remove_from_watch_later">Sonra İzlədən Sil</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">Video saxlanılmayıb</string>
     <string name="no_videos_saved_body">Sonra izləmək üçün saxladığınız videolar burada görünəcək</string>
     <string name="search_hint">Axtar</string>

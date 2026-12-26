@@ -20,7 +20,6 @@
     <string name="subscribers">Oděratelé</string>
     <string name="collaborators">Kolaborace</string>
     <string name="collaborator">Spolupracovník</string>
-    <string name="stats">Statistiky</string>
     <string name="library">Knihovna</string>
     <string name="library_section_header">Váš obsah</string>
     <string name="library_history_label">Historie</string>
@@ -53,14 +52,11 @@
     <string name="history_tab_local_videos">Lokální videa</string>
     <string name="history_tab_local_music">Lokální hudba</string>
     <string name="liked">Lajkované</string>
-    <string name="liked_music">Lajkovaná Hudba</string>
-    <string name="liked_videos">Lajky</string>
     <string name="share_song">Sdílet hudbu</string>
     <string name="empty_liked_body">Váš lajkovaný content bude zde</string>
     <string name="empty_liked_videos">Žádné lajkované videa</string>
     <string name="empty_liked_music">Žádná lajkovaná hudba</string>
     <string name="empty_liked_music_body">Hudba kterou jste lajkovali se zobrazí zde</string>
-    <string name="song">Hudba</string>
     <string name="video">Videa</string>
     <string name="subscriptions_search_placeholder">Hledat odběry...</string>
     <string name="history_tab_shorts">Shorts</string>
@@ -90,19 +86,16 @@
     <string name="move_up">Přesunou nahoru</string>
     <string name="move_down">Posunou dolů</string>
     <string name="lyrics_not_available">Lyrics nejsou dostupné</string>
-    <string name="playing">Hraje</string>
     <string name="remove">Odstranit</string>
     <string name="filter_popular">Populární</string>
     <string name="share_video">Sdílet video</string>
     <string name="content_settings_share_without_text_title">Sdílet odkaz bez textu</string>
-    <string name="related_videos">Navrhnout Videa</string>
     <string name="subscriptions_last_refreshed_time_only_template">Naposledy aktualizováno %1$s</string>
     <string name="channel_error_log_clip_label">Záznam chyb kanálu SoNara</string>
     <string name="channel_and_more_template">%1$s a %2$d dalších</string>
     <string name="local_media_empty_title">Nebylo nalezeno žádné %1$s</string>
     <string name="local_media_permission_body">Povolte přístup k médiím, aby SoNara mohl vyhledávat a přehrávat místní videa a hudbu.</string>
     <string name="lyrics">karaoke</string>
-    <string name="related">SOUVISEJÍCÍ</string>
     <string name="shuffle">Náhodně</string>
     <string name="autoplay">Auto-Přehrávání</string>
     <string name="refresh_lyrics">Obnovit Karaoke</string>
@@ -217,7 +210,6 @@
     <string name="play_mode_suggestion_title">Návrh režimu přehrávání</string>
     <string name="play_mode_suggestion_body">Toto video je kratší než 2 minuty. Chtěli byste přejít na specializovaného hráče?</string>
     <string name="shorts_player">Přehrávač Shorts</string>
-    <string name="music_player">Hudební přehrávač</string>
     <string name="music_service_disabled">Hudba nemůže hrát. Hudební služba SoNara je na tomto zařízení vypnutá.</string>
     <plurals name="channels_count">
         <item quantity="one">%d kanál</item>
@@ -340,8 +332,6 @@
     <string name="tags">Tagy</string>
     <string name="sb_manual_skip">Přeskočit</string>
     <string name="sb_skip_segment">Přeskočit %1$s</string>
-    <string name="ago">Před</string>
-    <string name="since">Od</string>
     <string name="add_to_playlist">Přidat do seznamu skladeb</string>
     <string name="playback_header">Přehrávání</string>
     <string name="start_radio">Spusťte rádio</string>
@@ -448,7 +438,6 @@
     <string name="downloads_find_earlier_running">Vyhledávání…</string>
     <string name="play_all">Přehrát všechny</string>
     <string name="remove_from_watch_later">Odebrat z Přehrát později</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">Nebyla uložena žádná videa</string>
     <string name="no_videos_saved_body">Zde se zobrazí videa, která si uložíte ke zhlédnutí později</string>
     <string name="search_hint">Vyhledávání</string>

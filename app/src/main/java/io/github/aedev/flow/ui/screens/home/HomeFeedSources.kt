@@ -68,7 +68,13 @@ class HomeFeedSources
         private val relatedSemaphore = Semaphore(RELATED_FETCH_CONCURRENCY)
         private val savedSeedCooldown = ConcurrentHashMap<String, Long>()
 
-        @Volatile private var accountFeed: Pair<Long, List<Video>>? = null
+        @Volatile private var accountFeed: AccountFeed? = null
+
+        private class AccountFeed(
+            val cookie: String?,
+            val fetchedAt: Long,
+            val videos: List<Video>,
+        )
 
         /**
          * What YouTube itself recommends to the signed-in account, as related-lane candidates. Empty
@@ -78,7 +84,8 @@ class HomeFeedSources
         internal suspend fun accountRecommendations(): List<GraphCandidate> {
             if (!YouTube.useLoginForBrowse) return emptyList()
             val now = System.currentTimeMillis()
-            val cached = accountFeed?.takeIf { now - it.first < ACCOUNT_FEED_TTL_MS }?.second
+            val cookie = YouTube.cookie
+            val cached = accountFeed?.takeIf { it.cookie == cookie && now - it.fetchedAt < ACCOUNT_FEED_TTL_MS }?.videos
             val videos =
                 cached
                     ?: withTimeoutOrNull(ACCOUNT_FEED_TIMEOUT_MS) {
@@ -96,7 +103,7 @@ class HomeFeedSources
                         pages.toList()
                     }?.filter { !it.isShort && it.id.isNotBlank() }
                         ?.distinctBy { it.id }
-                        ?.also { accountFeed = now to it }
+                        ?.also { accountFeed = AccountFeed(cookie, now, it) }
                         .orEmpty()
             return videos.mapIndexed { index, video ->
                 GraphCandidate(

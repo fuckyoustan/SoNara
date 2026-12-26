@@ -23,7 +23,6 @@
     <string name="collaborators">Колаборатори</string>
     <string name="collaborator">Колаборатор</string>
     <string name="channel_and_more_template">%1$s и још %2$d</string>
-    <string name="stats">Статистике</string>
     <string name="library">Библиотека</string>
     <string name="library_section_header">Ваш садржај</string>
     <string name="library_history_label">Историја</string>
@@ -67,13 +66,11 @@
     <string name="check_out_video_template">Види овај снимак: %1$s\nhttps://youtube.com/watch?v=%2$s</string>
     <string name="content_settings_share_without_text_title">Дели линкове без текста</string>
     <string name="content_settings_share_without_text_subtitle">Једино дели линк снимка, без поруке \"Види овај снимак\"</string>
-    <string name="related_videos">Слични снимци</string>
     <string name="quality_auto">Аутоматски</string>
     <string name="quality_auto_template">Аутоматски (%1$dp)</string>
     <string name="play_mode_suggestion_title">Сугестија мода за пуштање</string>
     <string name="play_mode_suggestion_body">Овај снимак је краћи од 2 минута. Желите ли да се пребаците у посебан плејер видеа?</string>
     <string name="shorts_player">Shorts плејер</string>
-    <string name="music_player">Плејер музике</string>
     <plurals name="channels_count">
         <item quantity="one">%d канал</item>
         <item quantity="few">%d канала</item>

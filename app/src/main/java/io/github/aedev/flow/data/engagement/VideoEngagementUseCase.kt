@@ -2,8 +2,6 @@ package io.github.aedev.flow.data.engagement
 
 import android.util.Log
 import io.github.aedev.flow.data.account.AccountLibraryPush
-import io.github.aedev.flow.data.account.GooglePendingEngagementStore
-import io.github.aedev.flow.data.account.PendingSubscriptionOperation
 import io.github.aedev.flow.data.local.ChannelSubscription
 import io.github.aedev.flow.data.local.LikedVideoInfo
 import io.github.aedev.flow.data.local.LikedVideosRepository
@@ -13,7 +11,6 @@ import io.github.aedev.flow.data.recommendation.InteractionType
 import io.github.aedev.flow.data.stats.DislikedVideo
 import io.github.aedev.flow.data.stats.LedgerAction
 import io.github.aedev.flow.data.stats.VideoStatsRecorder
-import io.github.aedev.flow.innertube.YouTube
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
@@ -50,7 +47,6 @@ class VideoEngagementUseCase
         private val likedVideosRepository: LikedVideosRepository,
         private val signals: VideoEngagementSignals,
         private val videoStats: VideoStatsRecorder,
-        private val pendingEngagement: GooglePendingEngagementStore,
     ) {
         fun subscriptionState(channelId: String): Flow<Boolean> = subscriptionRepository.isSubscribed(channelId)
 
@@ -78,28 +74,6 @@ class VideoEngagementUseCase
                     likeState = likeState,
                 )
             }
-
-        /**
-         * Brings the stored subscription in line with what the signed-in account says on YouTube. A change
-         * still waiting to be sent wins, since YouTube has not seen it yet.
-         */
-        suspend fun reconcileSubscription(
-            channelId: String,
-            channelName: String,
-            channelThumbnail: String,
-            remoteSubscribed: Boolean,
-            onApplied: (Boolean) -> Unit = {},
-        ) {
-            if (!YouTube.useLoginForBrowse || channelId.isBlank()) return
-            if (pendingEngagement.operations().any { it.channelId == channelId }) return
-            if (subscriptionRepository.isSubscribed(channelId).first() == remoteSubscribed) return
-            if (remoteSubscribed) {
-                subscriptionRepository.subscribe(ChannelSubscription(channelId, channelName, channelThumbnail))
-            } else {
-                subscriptionRepository.unsubscribe(channelId)
-            }
-            onApplied(remoteSubscribed)
-        }
 
         /** Flips the stored subscription, reporting the state it landed on. */
         suspend fun toggleSubscription(
@@ -141,25 +115,6 @@ class VideoEngagementUseCase
                 subscriptionRepository.unsubscribe(channelId)
             }
             onApplied(subscribed)
-            runCatching {
-                if (YouTube.useLoginForBrowse) {
-                    YouTube.subscribeChannel(channelId, subscribed).getOrThrow()
-                    pendingEngagement.remove(channelId)
-                }
-            }.onFailure {
-                if (YouTube.useLoginForBrowse) {
-                    pendingEngagement.put(
-                        PendingSubscriptionOperation(
-                            channelId = channelId,
-                            channelName = channelName,
-                            channelThumbnail = channelThumbnail,
-                            subscribed = subscribed,
-                            lastAttemptAt = System.currentTimeMillis(),
-                        ),
-                    )
-                }
-                Log.w(TAG, "Failed to mirror subscription", it)
-            }
             runCatching {
                 signals.channelSubscriptionChanged(channelId, channelName, subscribed)
             }.onFailure { Log.w(TAG, "Failed to record subscription signal", it) }

@@ -64,8 +64,14 @@ class MusicCollectionActionsViewModel
             viewModelScope.launch {
                 runAction(announce) {
                     val pinned = speedDialPins.toggle(item)
-                    _isPinned.value = pinned
-                    announce(if (pinned) R.string.speed_dial_pin_toast else R.string.speed_dial_unpin_toast)
+                    _isPinned.value = pinned == true
+                    announce(
+                        when (pinned) {
+                            true -> R.string.speed_dial_pin_toast
+                            false -> R.string.speed_dial_unpin_toast
+                            null -> R.string.speed_dial_full_toast
+                        },
+                    )
                 }
             }
         }

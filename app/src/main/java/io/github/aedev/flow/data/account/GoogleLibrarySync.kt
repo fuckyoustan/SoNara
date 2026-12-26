@@ -276,7 +276,6 @@ class GoogleLibrarySync
 
         /** The account's watch history, newest first, filed as stubs that never overwrite real progress. */
         private val historyLock = Mutex()
-        private val seenRemoteHistory = HashSet<String>()
 
         /**
          * Pulls just the top of the account's watch history, so what was watched on YouTube a moment ago shows
@@ -312,6 +311,7 @@ class GoogleLibrarySync
             val base = System.currentTimeMillis()
             val remote = videos.distinctBy { it.id }.filter { !it.isShort }
             val known = viewHistory.getEntries(remote.map { it.id }).associateBy { it.videoId }
+            val seenRemoteHistory = pendingEngagement.seenHistory()
             val written = mutableListOf<VideoHistoryEntry>()
             var added = 0
             remote.forEachIndexed { index, video ->
@@ -332,7 +332,7 @@ class GoogleLibrarySync
                 }
             }
             viewHistory.upsertEntries(written)
-            seenRemoteHistory += remote.map { it.id }
+            pendingEngagement.addSeenHistory(remote.map { it.id })
             return added
         }
 
@@ -388,20 +388,6 @@ class GoogleLibrarySync
                     pendingEngagement.put(operation.copy(lastAttemptAt = System.currentTimeMillis()))
                 }
             }
-        }
-
-        private suspend fun collectVideos(browseId: String): List<Video> {
-            val videos = mutableListOf<Video>()
-            var page = YouTube.accountFeedPage(browseId).getOrThrow()
-            videos += page.videos
-            var token = page.continuation
-            var pages = 0
-            while (token != null && videos.size < MAX_HISTORY_VIDEOS && pages++ < MAX_LIBRARY_PAGES) {
-                page = YouTube.accountFeedPage(browseId, token).getOrThrow()
-                videos += page.videos
-                token = page.continuation
-            }
-            return videos.distinctBy { it.id }
         }
 
         private companion object {

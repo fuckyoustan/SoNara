@@ -6,9 +6,13 @@ import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import io.github.aedev.flow.data.account.AccountLibraryPush
+import io.github.aedev.flow.data.account.GooglePendingEngagementStore
+import io.github.aedev.flow.data.account.PendingSubscriptionOperation
 import io.github.aedev.flow.data.engagement.FeedInvalidationBus
 import io.github.aedev.flow.data.local.AppDatabase
 import io.github.aedev.flow.data.profile.StoreScope
+import io.github.aedev.flow.innertube.YouTube
 import io.github.aedev.flow.utils.ThumbnailUrlResolver
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -58,6 +62,7 @@ class SubscriptionRepository private constructor(
      * Subscribe to a channel
      */
     suspend fun subscribe(channel: ChannelSubscription) {
+        mirrorToAccount(channel, subscribed = true)
         context.subscriptionsDataStore.edit { preferences ->
             val safeChannel = channel.withPreservedThumbnail(preferences)
 
@@ -112,7 +117,28 @@ class SubscriptionRepository private constructor(
     /**
      * Unsubscribe from a channel
      */
+
+    /** Recorded as waiting before it is sent, so a sync running meanwhile cannot undo it. */
+    private suspend fun mirrorToAccount(
+        channel: ChannelSubscription,
+        subscribed: Boolean,
+    ) {
+        if (!YouTube.useLoginForBrowse) return
+        val pending = GooglePendingEngagementStore(context)
+        pending.put(
+            PendingSubscriptionOperation(
+                channelId = channel.channelId,
+                channelName = channel.channelName,
+                channelThumbnail = channel.channelThumbnail,
+                subscribed = subscribed,
+                lastAttemptAt = System.currentTimeMillis(),
+            ),
+        )
+        AccountLibraryPush.subscription(channel.channelId, subscribed) { pending.remove(channel.channelId, subscribed) }
+    }
+
     suspend fun unsubscribe(channelId: String) {
+        mirrorToAccount(ChannelSubscription(channelId, channelName = "", channelThumbnail = ""), subscribed = false)
         val now = System.currentTimeMillis()
         context.subscriptionsDataStore.edit { preferences ->
             preferences.remove(channelKey(channelId))

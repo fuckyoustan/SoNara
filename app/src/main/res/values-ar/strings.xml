@@ -16,7 +16,6 @@
     <string name="view_all_button_label">الكل</string>
     <string name="no_subscriptions_yet">لا يوجد اشتراكات</string>
     <string name="failed_to_load_channel">فشل تحميل القناة</string>
-    <string name="stats">الإحصائيات</string>
     <string name="clear_all">مسح الكل</string>
     <string name="clear_watch_history_alert_title">مسح سجل المشاهدة؟</string>
     <string name="share">مشاركة</string>
@@ -24,7 +23,6 @@
     <string name="download">تحميل</string>
     <string name="save">حفظ</string>
     <string name="lyrics">الكلمات</string>
-    <string name="related">مشابه</string>
     <string name="close">إغلاق</string>
     <string name="more_options">خيارات إضافية</string>
     <string name="like">إعجاب</string>
@@ -49,10 +47,8 @@
     <string name="subscribed_to">مشترك لـ %s</string>
     <string name="unsubscribe">إلغاء الإشتراك</string>
     <string name="share_video">مشاركة</string>
-    <string name="related_videos">الفيديوهات المشابه</string>
     <string name="quality_auto">تلقائي</string>
     <string name="quality_auto_template">تلقائي (%1$dp)</string>
-    <string name="music_player">مشغل الموسيقى</string>
     <string name="tab_videos">الفيديوهات</string>
     <string name="tab_music">الموسيقى</string>
     <string name="action_go_to_home">رجوع للقائمة الرئيسية</string>
@@ -230,7 +226,6 @@
     <string name="empty_liked_body">المحتوى الذي أعجبتَ به سيظهر هنا</string>
     <string name="video">فيديو</string>
     <string name="up_next">التالي</string>
-    <string name="playing">يُشغّل</string>
     <string name="hz">هرتز</string>
     <string name="kbps">kbps</string>
     <string name="unsubscribed_from">تم إلغاء الاشتراك من %s</string>
@@ -683,10 +678,7 @@
     <string name="merge_playlist_no_playlists">لا توجد قوائم تشغيل حتى الآن. أنشئ واحدة أولاً!</string>
     <string name="app_name">SoNara</string>
     <string name="clear">مسح</string>
-    <string name="liked_music">موسيقى أعجبتني</string>
-    <string name="liked_videos">الإعجابات</string>
     <string name="share_song">مشاركة الأغنية</string>
-    <string name="song">أغنية</string>
     <string name="share_message_template">تحقق من تلك الأغنية: %1$s من %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="codec_label">الترميز</string>
     <string name="sample_rate_label">معدل العينة</string>
@@ -725,12 +717,9 @@
     <string name="nav_shorts">مقاطع قصيرة</string>
     <string name="nav_music">موسيقى</string>
     <string name="tags">العلامات</string>
-    <string name="ago">منذ</string>
-    <string name="since">منذ</string>
     <string name="play_next_desc">يُشغّل بعد الأغنية الحالية</string>
     <string name="app_name_uppercase">SoNara</string>
     <string name="notification_badge_9_plus">9+</string>
-    <string name="explicit">صريحة</string>
     <string name="filter_hd">HD</string>
     <string name="filter_4k">4K</string>
     <string name="tab_shorts">المقاطع القصيرة</string>

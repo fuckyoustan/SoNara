@@ -2,7 +2,6 @@ package io.github.aedev.flow.ui
 
 import androidx.compose.animation.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
 import androidx.navigation.NavGraphBuilder
@@ -56,7 +55,6 @@ import io.github.aedev.flow.ui.screens.shorts.ShortsScreen
 import io.github.aedev.flow.ui.screens.subscriptions.SubscriptionsScreen
 import io.github.aedev.flow.ui.screens.update.UPDATE_ROUTE
 import io.github.aedev.flow.ui.screens.update.UpdateScreen
-import kotlinx.coroutines.flow.first
 
 @Composable
 private fun ShortsRouteContent(

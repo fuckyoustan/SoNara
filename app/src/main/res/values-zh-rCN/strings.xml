@@ -24,7 +24,6 @@
     <string name="collaborators">合作者</string>
     <string name="collaborator">合作者</string>
     <string name="channel_and_more_template">%1$s 和 %2$d 更多</string>
-    <string name="stats">数据统计</string>
     <string name="library">媒体库</string>
     <string name="library_section_header">您的内容</string>
     <string name="library_history_label">历史</string>
@@ -60,14 +59,11 @@
     <string name="history_tab_local_videos">本地视频</string>
     <string name="history_tab_local_music">本地音乐</string>
     <string name="liked">已点赞</string>
-    <string name="liked_music">已点赞的音乐</string>
-    <string name="liked_videos">点赞</string>
     <string name="share_song">分享歌曲</string>
     <string name="empty_liked_body">您点赞的内容将出现在这里</string>
     <string name="empty_liked_videos">暂无已点赞视频</string>
     <string name="empty_liked_music">暂无已点赞音乐</string>
     <string name="empty_liked_music_body">您点赞的歌曲会显示在这里</string>
-    <string name="song">歌曲</string>
     <string name="video">视频</string>
     <string name="share">分享</string>
     <string name="downloaded">已下载</string>
@@ -83,7 +79,6 @@
     <string name="open">打开</string>
     <string name="up_next">接下来</string>
     <string name="lyrics">歌词</string>
-    <string name="related">相关内容</string>
     <string name="close">关闭</string>
     <string name="more_options">更多选项</string>
     <string name="like">点赞</string>
@@ -100,7 +95,6 @@
     <string name="move_down">下移</string>
     <string name="lyrics_not_available">歌词不可用</string>
     <string name="refresh_lyrics">刷新歌词</string>
-    <string name="playing">正在播放</string>
     <string name="remove">删除</string>
     <string name="share_message_template">看看这首歌：%1$s，作者：%2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">赫兹</string>
@@ -122,13 +116,11 @@
     <string name="share_link_only_template">https://youtube.com/watch?v=%1$s</string>
     <string name="content_settings_share_without_text_title">分享不带文字的链接</string>
     <string name="content_settings_share_without_text_subtitle">仅分享视频链接，不显示“查看此视频”消息</string>
-    <string name="related_videos">相关视频</string>
     <string name="quality_auto">自动</string>
     <string name="quality_auto_template">自动 (%1$dp)</string>
     <string name="play_mode_suggestion_title">播放模式建议</string>
     <string name="play_mode_suggestion_body">此视频不足 2 分钟。要切换到专用播放器吗？</string>
     <string name="shorts_player">Shorts 播放器</string>
-    <string name="music_player">音乐播放器</string>
     <plurals name="channels_count">
         <item quantity="other">%d 个频道</item>
     </plurals>
@@ -217,8 +209,6 @@
     <string name="tags">标签</string>
     <string name="sb_manual_skip">跳过</string>
     <string name="sb_skip_segment">跳过 %1$s</string>
-    <string name="ago">前</string>
-    <string name="since">自从</string>
     <string name="add_to_playlist">添加到播放列表</string>
     <string name="playback_header">播放</string>
     <string name="play_next">播放下一个</string>
@@ -257,7 +247,6 @@
     <string name="empty_downloads">还没有下载</string>
     <string name="play_all">播放全部</string>
     <string name="remove_from_watch_later">从稍后观看中删除</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">没有保存视频</string>
     <string name="no_videos_saved_body">您保存以供稍后观看的视频将显示在此处</string>
     <string name="search_hint">搜索</string>

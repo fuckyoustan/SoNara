@@ -60,7 +60,6 @@
     <string name="streamed_date_template">%1$s আগে স্ট্রিম করা হয়েছে</string>
     <string name="premiered_date_template">প্রিমিয়ার করা হয়েছে %1$s</string>
     <string name="channel_and_more_template">%1$s এবং আরও %2$d টি</string>
-    <string name="stats">পরিসংখ্যান</string>
     <string name="library">লাইব্রেরি</string>
     <string name="library_section_header">আপনার কনটেন্ট</string>
     <string name="library_history_label">ইতিহাস</string>

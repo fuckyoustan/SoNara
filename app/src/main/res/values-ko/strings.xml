@@ -19,7 +19,6 @@
     <string name="collaborators">공동 작업자</string>
     <string name="collaborator">공동 작업자</string>
     <string name="channel_and_more_template">%1$s 외 %2$d명</string>
-    <string name="stats">통계</string>
     <string name="library_section_header">내 콘텐츠</string>
     <string name="library_history_label">기록</string>
     <string name="library_saved_shorts_label">저장한 Shorts</string>
@@ -52,8 +51,6 @@
     <string name="history_tab_shorts">Shorts</string>
     <string name="history_tab_local_videos">로컬 동영상</string>
     <string name="liked">좋아요 표시함</string>
-    <string name="liked_music">좋아요 표시한 음악</string>
-    <string name="liked_videos">좋아요</string>
     <string name="share_song">노래 공유</string>
     <string name="empty_liked_body">좋아요 표시한 동영상이 여기에 표시됩니다</string>
     <string name="empty_liked_music_body">좋아요 표시한 노래가 여기에 표시됩니다</string>
@@ -69,7 +66,6 @@
     <string name="open">열기</string>
     <string name="up_next">다음 재생</string>
     <string name="lyrics">가사</string>
-    <string name="related">관련 콘텐츠</string>
     <string name="close">닫기</string>
     <string name="more_options">옵션 더보기</string>
     <string name="like">좋아요</string>
@@ -92,7 +88,6 @@
     <string name="move_down">아래로 이동</string>
     <string name="lyrics_not_available">가사를 사용할 수 없습니다</string>
     <string name="refresh_lyrics">가사 새로고침</string>
-    <string name="playing">재생 중</string>
     <string name="remove">삭제</string>
     <string name="share_message_template">이 노래를 들어보세요: %2$s의 %1$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="filter_popular">인기곡</string>
@@ -107,7 +102,6 @@
     <string name="logs_copied">로그를 복사했습니다</string>
     <string name="logs_copy_failed">로그를 복사할 수 없습니다</string>
     <string name="channel_error_log_clip_label">SoNara 채널 오류 로그</string>
-    <string name="song">노래</string>
     <string name="playlist_filter_owned">내가 만든 항목</string>
     <string name="playlist_creation_menu_open">재생목록 만들기</string>
     <string name="playlist_creation_menu_close">재생목록 만들기 메뉴 닫기</string>
@@ -122,13 +116,11 @@
     <string name="share_link_only_template">https://youtube.com/watch?v=%1$s</string>
     <string name="content_settings_share_without_text_title">문구 없이 링크 공유</string>
     <string name="content_settings_share_without_text_subtitle">“이 동영상을 확인해 보세요” 문구 없이 동영상 링크만 공유합니다</string>
-    <string name="related_videos">관련 동영상</string>
     <string name="quality_auto">자동</string>
     <string name="quality_auto_template">자동 (%1$dp)</string>
     <string name="play_mode_suggestion_title">재생 모드 추천</string>
     <string name="play_mode_suggestion_body">이 동영상은 2분 미만입니다. 전용 플레이어로 전환할까요?</string>
     <string name="shorts_player">Shorts 플레이어</string>
-    <string name="music_player">음악 플레이어</string>
     <plurals name="channels_count">
         <item quantity="other">채널 %d개</item>
     </plurals>
@@ -217,8 +209,6 @@
     <string name="tags">태그</string>
     <string name="sb_manual_skip">건너뛰기</string>
     <string name="sb_skip_segment">%1$s 건너뛰기</string>
-    <string name="ago">전</string>
-    <string name="since">이후</string>
     <string name="add_to_playlist">재생목록에 추가</string>
     <string name="playback_header">재생</string>
     <string name="play_next">다음에 재생</string>
@@ -257,7 +247,6 @@
     <string name="empty_downloads">아직 다운로드한 항목이 없습니다</string>
     <string name="play_all">모두 재생</string>
     <string name="remove_from_watch_later">나중에 볼 동영상에서 삭제</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">저장한 동영상이 없습니다</string>
     <string name="no_videos_saved_body">나중에 보려고 저장한 동영상이 여기에 표시됩니다</string>
     <string name="search_hint">검색</string>

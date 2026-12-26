@@ -53,7 +53,6 @@
     <string name="conjunction_and">és</string>
     <string name="streamed_date_template">Streamelt %1$s</string>
     <string name="channel_and_more_template">%1$s és további %2$d</string>
-    <string name="stats">Statisztika</string>
     <string name="library">Könyvtár</string>
     <string name="library_section_header">Az Ön tartalma</string>
     <string name="library_history_label">Előzmények</string>
@@ -89,14 +88,11 @@
     <string name="history_tab_local_videos">Helyi videók</string>
     <string name="history_tab_local_music">Helyi zene</string>
     <string name="liked">Tetszett</string>
-    <string name="liked_music">Tetszett a Zene</string>
-    <string name="liked_videos">Kedvelt videók</string>
     <string name="share_song">Oszd meg a dalt</string>
     <string name="empty_liked_body">A kedvelt tartalom itt fog megjelenni</string>
     <string name="empty_liked_videos">Nincsenek kedvelt videók</string>
     <string name="empty_liked_music">Nem szerette a zenét</string>
     <string name="empty_liked_music_body">Itt fognak megjelenni az Ön által kedvelt dalok</string>
-    <string name="song">Dal</string>
     <string name="video">Videó</string>
     <string name="share">Megosztás</string>
     <string name="downloaded">Letöltve</string>
@@ -133,7 +129,6 @@
     <string name="player_appearance_plain_control_colors_title">Szabályozza a színeket</string>
     <string name="player_appearance_plain_control_colors_monochrome">Fekete-fehér</string>
     <string name="player_appearance_plain_control_colors_app">App téma</string>
-    <string name="related">ÖSSZEFÜGGŐ</string>
     <string name="close">Közeli</string>
     <string name="more_options">További lehetőségek</string>
     <string name="like">Mint</string>
@@ -176,7 +171,6 @@
     <string name="lyrics_source_embedded">Beágyazott dalszöveg</string>
     <string name="lyrics_current_source">Jelenlegi forrás: %1$s</string>
     <string name="lyrics_display_header">Kijelző</string>
-    <string name="playing">Játék</string>
     <string name="remove">Távolítsa el</string>
     <string name="share_message_template">Nézd meg ezt a dalt: %1$s, szerző: %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hz</string>
@@ -201,13 +195,11 @@
     <string name="link_not_supported">Az SoNara nem tudja megnyitni az ilyen típusú hivatkozást</string>
     <string name="content_settings_share_without_text_title">Linkek megosztása szöveg nélkül</string>
     <string name="content_settings_share_without_text_subtitle">Csak a videó linkjét oszd meg a „Nézd meg ezt a videót” üzenet nélkül</string>
-    <string name="related_videos">Kapcsolódó videók</string>
     <string name="quality_auto">Auto</string>
     <string name="quality_auto_template">Automatikus (%1$dp)</string>
     <string name="play_mode_suggestion_title">Lejátszási mód javaslat</string>
     <string name="play_mode_suggestion_body">Ez a videó kevesebb, mint 2 perc hosszú. Szeretne speciális játékosra váltani?</string>
     <string name="shorts_player">Shorts lejátszó</string>
-    <string name="music_player">Zenelejátszó</string>
     <string name="music_service_disabled">A zene nem játszható le. Az SoNara zeneszolgáltatása ki van kapcsolva ezen az eszközön.</string>
     <plurals name="channels_count">
         <item quantity="one">%d csatorna</item>
@@ -326,8 +318,6 @@
     <string name="tags">Címkék</string>
     <string name="sb_manual_skip">Kihagyás</string>
     <string name="sb_skip_segment">Az %1$s kihagyása</string>
-    <string name="ago">Ezelőtt</string>
-    <string name="since">Mivel</string>
     <string name="add_to_playlist">Hozzáadás a lejátszási listához</string>
     <string name="playback_header">Lejátszás</string>
     <string name="start_radio">Indítsa el a rádiót</string>
@@ -418,7 +408,6 @@
     <string name="downloads_find_earlier_running">Keresés…</string>
     <string name="play_all">Az összes lejátszása</string>
     <string name="remove_from_watch_later">Eltávolítás a Megnézendő videók közül</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">Nincs mentett videó</string>
     <string name="no_videos_saved_body">Itt jelennek meg azok a videók, amelyeket mentett későbbi megtekintéshez</string>
     <string name="search_hint">Keresés</string>

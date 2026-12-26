@@ -396,6 +396,7 @@ class PlayerPreferences(
         val RECAP_SOURCE = stringPreferencesKey("recap_source")
         val HIDDEN_MUSIC_HOME_SHELVES = stringSetPreferencesKey("hidden_music_home_shelves")
         val HIDDEN_LIBRARY_SECTIONS = stringSetPreferencesKey("hidden_library_sections")
+        val SPEED_DIAL_PINS = stringPreferencesKey("speed_dial_pins")
         val SPEED_PER_CHANNEL = booleanPreferencesKey("speed_per_channel")
         val CHANNEL_PLAYBACK_SPEEDS = stringSetPreferencesKey("channel_playback_speeds")
 
@@ -3530,6 +3531,14 @@ class PlayerPreferences(
             val current = preferences[Keys.HIDDEN_MUSIC_HOME_SHELVES].orEmpty()
             preferences[Keys.HIDDEN_MUSIC_HOME_SHELVES] = if (hidden) current + shelf else current - shelf
         }
+    }
+
+    /** The speed dial pins as stored; [io.github.aedev.flow.data.local.SpeedDialPinsRepository] reads them. */
+    val speedDialPinsJson: Flow<String?> =
+        context.playerPreferencesDataStore.data.map { it[Keys.SPEED_DIAL_PINS] }
+
+    suspend fun editSpeedDialPins(transform: (String?) -> String) {
+        context.playerPreferencesDataStore.edit { it[Keys.SPEED_DIAL_PINS] = transform(it[Keys.SPEED_DIAL_PINS]) }
     }
 
     val hiddenLibrarySections: Flow<Set<String>> =

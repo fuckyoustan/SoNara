@@ -3,6 +3,7 @@ package io.github.aedev.flow.data.account
 import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.aedev.flow.data.local.safePreferencesDataStore
 import io.github.aedev.flow.data.profile.StoreScope
@@ -29,6 +30,8 @@ data class PendingSubscriptionOperation(
     val lastAttemptAt: Long = 0L,
 )
 
+private const val MAX_SEEN_HISTORY = 5_000
+
 @Singleton
 class GooglePendingEngagementStore
     @Inject
@@ -37,6 +40,7 @@ class GooglePendingEngagementStore
     ) {
         private val store = context.googlePendingEngagementDataStore
         private val key = stringPreferencesKey("pending_subscriptions")
+        private val seenKey = stringSetPreferencesKey("seen_history")
 
         suspend fun operations(): List<PendingSubscriptionOperation> =
             store.data
@@ -55,11 +59,30 @@ class GooglePendingEngagementStore
 
         /** Drops every waiting change; they belong to the account that made them and must not reach another. */
         suspend fun clear() {
-            store.edit { it.remove(key) }
+            store.edit {
+                it.remove(key)
+                it.remove(seenKey)
+            }
         }
 
-        suspend fun remove(channelId: String) {
-            update { current -> current.filterNot { it.channelId == channelId } }
+        /** With [subscribed], only a waiting change of that kind goes: a newer opposite one stays. */
+        suspend fun remove(
+            channelId: String,
+            subscribed: Boolean? = null,
+        ) {
+            update { current ->
+                current.filterNot { it.channelId == channelId && (subscribed == null || it.subscribed == subscribed) }
+            }
+        }
+
+        /** Account history ids already pulled, so what the viewer deleted here is not brought back. */
+        suspend fun seenHistory(): Set<String> = store.data.first()[seenKey].orEmpty()
+
+        suspend fun addSeenHistory(ids: Collection<String>) {
+            store.edit { preferences ->
+                val all = preferences[seenKey].orEmpty() + ids
+                preferences[seenKey] = if (all.size > MAX_SEEN_HISTORY) ids.toSet() else all
+            }
         }
 
         private suspend fun update(transform: (List<PendingSubscriptionOperation>) -> List<PendingSubscriptionOperation>) {

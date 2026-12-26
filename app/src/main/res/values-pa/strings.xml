@@ -54,7 +54,6 @@
     <string name="conjunction_and">ਅਤੇ</string>
     <string name="streamed_date_template">ਸਟ੍ਰੀਮ ਕੀਤਾ %1$s</string>
     <string name="channel_and_more_template">%1$s ਅਤੇ %2$d ਹੋਰ</string>
-    <string name="stats">ਅੰਕੜੇ</string>
     <string name="library">ਲਾਇਬ੍ਰੇਰੀ</string>
     <string name="library_section_header">ਤੁਹਾਡੀ ਸਮੱਗਰੀ</string>
     <string name="library_history_label">ਇਤਿਹਾਸ</string>
@@ -90,14 +89,11 @@
     <string name="history_tab_local_videos">ਸਥਾਨਕ ਵੀਡੀਓਜ਼</string>
     <string name="history_tab_local_music">ਸਥਾਨਕ ਸੰਗੀਤ</string>
     <string name="liked">ਪਸੰਦ ਕੀਤਾ</string>
-    <string name="liked_music">ਸੰਗੀਤ ਪਸੰਦ ਕੀਤਾ</string>
-    <string name="liked_videos">ਲਾਈਕਸ</string>
     <string name="share_song">ਗੀਤ ਸ਼ੇਅਰ ਕਰੋ</string>
     <string name="empty_liked_body">ਤੁਹਾਡੀ ਪਸੰਦ ਕੀਤੀ ਸਮੱਗਰੀ ਇੱਥੇ ਦਿਖਾਈ ਦੇਵੇਗੀ</string>
     <string name="empty_liked_videos">ਕੋਈ ਪਸੰਦ ਕੀਤੇ ਵੀਡੀਓ ਨਹੀਂ ਹਨ</string>
     <string name="empty_liked_music">ਕੋਈ ਪਸੰਦੀਦਾ ਸੰਗੀਤ ਨਹੀਂ</string>
     <string name="empty_liked_music_body">ਤੁਹਾਡੇ ਪਸੰਦੀਦਾ ਗੀਤ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੇ</string>
-    <string name="song">ਗੀਤ</string>
     <string name="video">ਵੀਡੀਓ</string>
     <string name="share">ਸ਼ੇਅਰ ਕਰੋ</string>
     <string name="downloaded">ਡਾਊਨਲੋਡ ਕੀਤਾ</string>
@@ -134,7 +130,6 @@
     <string name="player_appearance_plain_control_colors_title">ਕੰਟਰੋਲ ਰੰਗ</string>
     <string name="player_appearance_plain_control_colors_monochrome">ਕਾਲਾ ਅਤੇ ਚਿੱਟਾ</string>
     <string name="player_appearance_plain_control_colors_app">ਐਪ ਥੀਮ</string>
-    <string name="related">ਸੰਬੰਧਿਤ</string>
     <string name="close">ਬੰਦ ਕਰੋ</string>
     <string name="more_options">ਹੋਰ ਵਿਕਲਪ</string>
     <string name="like">ਪਸੰਦ ਹੈ</string>
@@ -177,7 +172,6 @@
     <string name="lyrics_source_embedded">ਏਮਬੇਡ ਕੀਤੇ ਬੋਲ</string>
     <string name="lyrics_current_source">ਮੌਜੂਦਾ ਸਰੋਤ: %1$s</string>
     <string name="lyrics_display_header">ਡਿਸਪਲੇ</string>
-    <string name="playing">ਖੇਡ ਰਿਹਾ ਹੈ</string>
     <string name="remove">ਹਟਾਓ</string>
     <string name="share_message_template">ਇਹ ਗੀਤ ਦੇਖੋ: %2$s ਦੁਆਰਾ %1$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hz</string>
@@ -202,13 +196,11 @@
     <string name="link_not_supported">SoNara ਇਸ ਕਿਸਮ ਦਾ ਲਿੰਕ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦਾ</string>
     <string name="content_settings_share_without_text_title">ਬਿਨਾਂ ਟੈਕਸਟ ਦੇ ਲਿੰਕ ਸਾਂਝੇ ਕਰੋ</string>
     <string name="content_settings_share_without_text_subtitle">\"ਇਸ ਵੀਡੀਓ ਨੂੰ ਦੇਖੋ\" ਸੁਨੇਹੇ ਤੋਂ ਬਿਨਾਂ, ਸਿਰਫ਼ ਵੀਡੀਓ ਲਿੰਕ ਨੂੰ ਸਾਂਝਾ ਕਰੋ</string>
-    <string name="related_videos">ਸੰਬੰਧਿਤ ਵੀਡੀਓਜ਼</string>
     <string name="quality_auto">ਆਟੋ</string>
     <string name="quality_auto_template">ਆਟੋ (%1$dp)</string>
     <string name="play_mode_suggestion_title">ਪਲੇ ਮੋਡ ਸੁਝਾਅ</string>
     <string name="play_mode_suggestion_body">ਇਹ ਵੀਡੀਓ 2 ਮਿੰਟ ਤੋਂ ਘੱਟ ਲੰਬਾ ਹੈ। ਕੀ ਤੁਸੀਂ ਕਿਸੇ ਵਿਸ਼ੇਸ਼ ਖਿਡਾਰੀ \'ਤੇ ਜਾਣਾ ਚਾਹੁੰਦੇ ਹੋ?</string>
     <string name="shorts_player">Shorts ਪਲੇਅਰ</string>
-    <string name="music_player">ਸੰਗੀਤ ਪਲੇਅਰ</string>
     <string name="music_service_disabled">ਸੰਗੀਤ ਨਹੀਂ ਚੱਲ ਸਕਦਾ। SoNara ਦੀ ਸੰਗੀਤ ਸੇਵਾ ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਬੰਦ ਹੈ।</string>
     <plurals name="channels_count">
         <item quantity="one">%d ਚੈਨਲ</item>
@@ -327,8 +319,6 @@
     <string name="tags">ਟੈਗਸ</string>
     <string name="sb_manual_skip">ਛੱਡੋ</string>
     <string name="sb_skip_segment">ਛੱਡੋ %1$s</string>
-    <string name="ago">ਪਹਿਲਾਂ</string>
-    <string name="since">ਤੋਂ</string>
     <string name="add_to_playlist">ਪਲੇਲਿਸਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="playback_header">ਪਲੇਬੈਕ</string>
     <string name="start_radio">ਰੇਡੀਓ ਸ਼ੁਰੂ ਕਰੋ</string>
@@ -419,7 +409,6 @@
     <string name="downloads_find_earlier_running">ਖੋਜ ਰਿਹਾ ਹੈ…</string>
     <string name="play_all">ਸਾਰੇ ਚਲਾਓ</string>
     <string name="remove_from_watch_later">ਬਾਅਦ ਵਿੱਚ ਦੇਖੋ ਤੋਂ ਹਟਾਓ</string>
-    <string name="explicit">ਈ</string>
     <string name="no_videos_saved">ਕੋਈ ਵੀਡਿਓ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਗਈ</string>
     <string name="no_videos_saved_body">ਤੁਹਾਡੇ ਦੁਆਰਾ ਬਾਅਦ ਵਿੱਚ ਦੇਖਣ ਲਈ ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਵੀਡੀਓ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੇ</string>
     <string name="search_hint">ਖੋਜ</string>

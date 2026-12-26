@@ -79,7 +79,12 @@ class MusicPlaylistsViewModel
                             kind = SpeedDialPinKind.PLAYLIST,
                         ),
                     )
-                val message = if (pinned) R.string.speed_dial_pin_toast else R.string.speed_dial_unpin_toast
+                val message =
+                    when (pinned) {
+                        true -> R.string.speed_dial_pin_toast
+                        false -> R.string.speed_dial_unpin_toast
+                        null -> R.string.speed_dial_full_toast
+                    }
                 Toast.makeText(context, context.getString(message), Toast.LENGTH_SHORT).show()
             }
         }

@@ -11,7 +11,6 @@
     <string name="retry">Tentar Novamente</string>
     <string name="failed_to_load_channel">Não foi possível carregar o canal</string>
     <string name="subscribers">Inscritos</string>
-    <string name="stats">Estatísticas</string>
     <string name="library">Biblioteca</string>
     <string name="library_section_header">O seu Conteúdo</string>
     <string name="library_history_label">Histórico</string>
@@ -28,17 +27,14 @@
     <string name="empty_watch_history">Sem Histórico de Exibição</string>
     <string name="empty_watch_history_body">Os vídeos que viu irão aparecer aqui</string>
     <string name="liked">Gostei</string>
-    <string name="liked_music">Músicas Curtidas</string>
     <string name="share_song">Partilhar música</string>
     <string name="empty_liked_body">Os vídeos que curtir irão aparecer aqui</string>
-    <string name="song">Música</string>
     <string name="video">Vídeo</string>
     <string name="share">Partilhar</string>
     <string name="downloaded">Descarregado(s)</string>
     <string name="download">Descarregar</string>
     <string name="save">Guardar</string>
     <string name="up_next">A SEGUIR</string>
-    <string name="related">RELACIONADOS</string>
     <string name="close">Fechar</string>
     <string name="more_options">Mais opções</string>
     <string name="like">Gostei</string>
@@ -69,12 +65,10 @@
     <string name="unsubscribe">Cancelar inscrição</string>
     <string name="share_video">Partilhar vídeo</string>
     <string name="check_out_video_template">Confira este vídeo: %1$s\nhttps://youtube.com/watch?v=%2$s</string>
-    <string name="related_videos">Vídeos Relacionados</string>
     <string name="quality_auto">Automático</string>
     <string name="quality_auto_template">Automático (%1$dp)</string>
     <string name="play_mode_suggestion_title">Sugestão de modo de Play</string>
     <string name="play_mode_suggestion_body">Este vídeo tem menos que 2 minutos de duração. Gostaria de mudar para um player especializado?</string>
-    <string name="music_player">Player de Músicas</string>
     <string name="tab_videos">Vídeos</string>
     <string name="tab_music">Música</string>
     <string name="empty_offline_title">Off-line %1$s</string>
@@ -129,8 +123,6 @@
     <string name="description_copied">Descrição copiada para a área de transferência</string>
     <string name="tags">Etiquetas</string>
     <string name="sb_manual_skip">Pular</string>
-    <string name="ago">Atrás</string>
-    <string name="since">Desde</string>
     <string name="add_to_playlist">Adicionar à Playlist</string>
     <string name="play_next">Próximo Vídeo</string>
     <string name="play_next_desc">Adicionar ao início da fila</string>
@@ -151,7 +143,6 @@
     <string name="unsubscribed_from_template">Inscrição cancelada em %1$s</string>
     <string name="empty_downloads">Ainda não há downloads</string>
     <string name="remove_from_watch_later">Remover da lista de Assistir mais tarde</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">Nenhum vídeo guardado</string>
     <string name="no_videos_saved_body">Os vídeos que guardar para assistir mais tarde aparecerão aqui</string>
     <string name="search_hint">Procurar</string>
@@ -254,7 +245,6 @@
     <string name="resume">Resumir</string>
     <string name="autoplay">Reprodução automática</string>
     <string name="refresh_lyrics">Atualizar letras</string>
-    <string name="playing">Reproduzindo</string>
     <string name="content_settings_share_without_text_title">Compartilhar links sem texto</string>
     <plurals name="subscriptions_refresh_progress_template">
         <item quantity="one">Atualizando %1$d de %2$d canal</item>
@@ -274,7 +264,6 @@
     <string name="conjunction_and">e</string>
     <string name="streamed_date_template">Transmitido em %1$s</string>
     <string name="history_tab_shorts">Shorts</string>
-    <string name="liked_videos">Curtidos</string>
     <string name="empty_liked_videos">Sem vídeos curtidos</string>
     <string name="empty_liked_music">Sem músicas curtidas</string>
     <string name="empty_liked_music_body">Músicas que você curte vão aparecer aqui</string>

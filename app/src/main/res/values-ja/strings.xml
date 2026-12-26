@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="subscriptions_sort_default">デフォルト</string>
-    <string name="stats">統計</string>
     <string name="library">ライブラリ</string>
     <string name="local_media_title">ローカルメディア</string>
     <string name="subscribers">チャンネル登録者数</string>
@@ -34,8 +33,6 @@
     <string name="app_name">SoNara</string>
     <string name="history_tab_shorts">ショート</string>
     <string name="liked">高評価</string>
-    <string name="liked_music">高く評価した音楽</string>
-    <string name="liked_videos">高く評価した動画</string>
     <string name="empty_liked_body">高く評価した動画がここに表示されます</string>
     <string name="empty_liked_videos">高く評価した動画はありません</string>
     <string name="empty_liked_music">高く評価した音楽はありません</string>
@@ -71,7 +68,6 @@
     <string name="deep_flow_duration_24h">24 時間</string>
     <string name="notif_interval_2h">2 時間</string>
     <string name="notif_interval_3h">3 時間</string>
-    <string name="ago">前</string>
     <string name="continue_watching_title">続きを見る</string>
     <string name="player_mini_player_continue_watching_label">続きを見る</string>
     <string name="library_watch_later_label">後で見る</string>
@@ -259,7 +255,6 @@
     <string name="history_tab_local_videos">ローカルの動画</string>
     <string name="history_tab_local_music">ローカルの音楽</string>
     <string name="share_song">曲をシェアする</string>
-    <string name="song">歌</string>
     <string name="download_all">すべてダウンロード</string>
     <string name="playlist_filter_owned">所有</string>
     <string name="playlist_creation_menu_close">再生リスト作成メニューを閉じる</string>
@@ -288,7 +283,6 @@
     <string name="player_appearance_plain_control_colors_title">コントロールカラー</string>
     <string name="player_appearance_plain_control_colors_monochrome">黒と白</string>
     <string name="player_appearance_plain_control_colors_app">アプリのテーマ</string>
-    <string name="related">関連している</string>
     <string name="close">閉じる</string>
     <string name="more_options">その他</string>
     <string name="previous">前の</string>
@@ -328,7 +322,6 @@
     <string name="lyrics_source_embedded">埋め込み歌詞</string>
     <string name="lyrics_current_source">現在のソース: %1$s</string>
     <string name="lyrics_display_header">画面</string>
-    <string name="playing">再生中</string>
     <string name="remove">取り除く</string>
     <string name="share_message_template">この曲をチェックしてください: %2$s の %1$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hz</string>
@@ -351,13 +344,11 @@
     <string name="link_not_supported">SoNara はこの種のリンクを開けません</string>
     <string name="content_settings_share_without_text_title">テキストなしでリンクを共有する</string>
     <string name="content_settings_share_without_text_subtitle">「この動画をチェックしてください」というメッセージを表示せずに、動画リンクのみを共有する</string>
-    <string name="related_videos">関連動画</string>
     <string name="quality_auto">自動</string>
     <string name="quality_auto_template">自動 (%1$dp)</string>
     <string name="play_mode_suggestion_title">再生モードの提案</string>
     <string name="play_mode_suggestion_body">この動画の長さは 2 分未満です。専用のプレーヤーに切り替えますか?</string>
     <string name="shorts_player">Shorts プレーヤー</string>
-    <string name="music_player">音楽プレーヤー</string>
     <string name="music_service_disabled">音楽が再生できません。このデバイスでは SoNara の音楽サービスがオフになっています。</string>
     <plurals name="channels_count">
         <item quantity="other">%d チャンネル</item>
@@ -435,7 +426,6 @@
     <string name="tags">タグ</string>
     <string name="sb_manual_skip">スキップ</string>
     <string name="sb_skip_segment">%1$sをスキップ</string>
-    <string name="since">以来</string>
     <string name="add_to_playlist">再生リストに追加</string>
     <string name="start_radio">ラジオを開始する</string>
     <string name="start_radio_desc">この曲に基づくステーションを再生する</string>
@@ -490,7 +480,6 @@
     <string name="downloads_find_earlier_title">以前のダウンロードを見つける</string>
     <string name="downloads_find_earlier_running">検索中…</string>
     <string name="remove_from_watch_later">後で見るから削除</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">動画は保存されていません</string>
     <string name="no_videos_saved_body">後で見るために保存した動画がここに表示されます</string>
     <string name="search_hint">検索</string>

@@ -26,11 +26,8 @@
     <string name="clear">Limpar</string>
     <string name="cancel">Cancelar</string>
     <string name="empty_watch_history_body">Os vídeos que você assistir irão aparecer aqui</string>
-    <string name="liked_music">Músicas curtidas</string>
-    <string name="liked_videos">Curtidos</string>
     <string name="share_song">Compartilhar música</string>
     <string name="empty_liked_body">O conteúdo que você curtiu aparecerá aqui</string>
-    <string name="song">Música</string>
     <string name="video">Vídeo</string>
     <string name="share">Compartilhar</string>
     <string name="download">Baixar</string>
@@ -47,7 +44,6 @@
     <string name="move_up">Para cima</string>
     <string name="move_down">Para baixo</string>
     <string name="lyrics_not_available">Letra indisponível</string>
-    <string name="playing">Tocando</string>
     <string name="remove">Remover</string>
     <string name="hz">Hz</string>
     <string name="kbps">kbps</string>
@@ -58,15 +54,12 @@
     <string name="clear_all">Limpar tudo</string>
     <string name="empty_watch_history">Não há histórico de exibição</string>
     <string name="liked">Curtidos</string>
-    <string name="related_videos">Vídeos relacionados</string>
     <string name="quality_auto">Automática</string>
     <string name="quality_auto_template">Automática (%1$dp)</string>
     <string name="failed_to_load_channel">Ocorreu um erro ao carregar o canal</string>
-    <string name="stats">Estatísticas</string>
     <string name="library_playlists_label">Playlists</string>
     <string name="downloaded">Baixado</string>
     <string name="up_next">A SEGUIR</string>
-    <string name="related">RELACIONADOS</string>
     <string name="shuffle">Aleatório</string>
     <string name="play">Reproduzir</string>
     <string name="autoplay">Reproduzir automaticamente</string>
@@ -91,7 +84,6 @@
     <string name="download_deleted">Download excluído</string>
     <string name="action_undo">Desfazer</string>
     <string name="cd_delete_download">Excluir %1$s</string>
-    <string name="music_player">Reprodutor de Músicas</string>
     <string name="empty_offline_title">Off-line %1$s</string>
     <string name="save_to">Salvar em...</string>
     <string name="watch_later">Assistir mais tarde</string>
@@ -138,8 +130,6 @@
     <string name="description_copied">Descrição copiada para a área de transferência</string>
     <string name="tags">Etiquetas</string>
     <string name="sb_manual_skip">Pular</string>
-    <string name="ago">Atrás</string>
-    <string name="since">Desde</string>
     <string name="add_to_playlist">Adicionar à Playlist</string>
     <string name="play_next">Próximo Vídeo</string>
     <string name="play_next_desc">Tocar em seguida</string>
@@ -160,7 +150,6 @@
     <string name="unsubscribed_from_template">Inscrição cancelada em %1$s</string>
     <string name="empty_downloads">Ainda não há downloads</string>
     <string name="remove_from_watch_later">Remover da playlist Assistir mais tarde</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">Nenhum vídeo salvo</string>
     <string name="no_videos_saved_body">Os vídeos que você salvar para assistir mais tarde aparecerão aqui</string>
     <string name="search_hint">Pesquisar</string>

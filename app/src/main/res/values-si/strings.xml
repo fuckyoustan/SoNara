@@ -24,7 +24,6 @@
     <string name="collaborators">සහයෝගිතාකරුවන්</string>
     <string name="collaborator">සහයෝගිතාකරු</string>
     <string name="channel_and_more_template">%1$sසහ%2$dතව</string>
-    <string name="stats">සංඛ්‍යාලේඛන</string>
     <string name="library">පුස්තකාලය</string>
     <string name="library_section_header">ඔබේ අන්තර්ගතය</string>
     <string name="library_history_label">ඉතිහාසය</string>
@@ -60,14 +59,11 @@
     <string name="history_tab_local_videos">දේශීය වීඩියෝ</string>
     <string name="history_tab_local_music">දේශීය සංගීතය</string>
     <string name="liked">කැමති වුණු</string>
-    <string name="liked_music">කැමති වුණු සංගීතය</string>
-    <string name="liked_videos">ලයික්ස්</string>
     <string name="share_song">ගීතය බෙදා ගන්න</string>
     <string name="empty_liked_body">ඔබ කැමති වූ අන්තර්ගතය මෙහි දිස්වනු ඇත</string>
     <string name="empty_liked_videos">කැමති වූ වීඩියෝ නැත</string>
     <string name="empty_liked_music">කැමති සංගීතයක් නැත</string>
     <string name="empty_liked_music_body">ඔබ කැමති ගීත මෙහි දිස්වනු ඇත</string>
-    <string name="song">සිංදුව</string>
     <string name="video">වීඩියෝව</string>
     <string name="share">බෙදාගන්න</string>
     <string name="downloaded">බාගත කරන ලද</string>
@@ -83,7 +79,6 @@
     <string name="open">විවෘත</string>
     <string name="up_next">ඊළඟට</string>
     <string name="lyrics">ගී පද</string>
-    <string name="related">අදාළ</string>
     <string name="close">වසන්න</string>
     <string name="more_options">තවත් විකල්ප</string>
     <string name="like">ලයික්</string>
@@ -100,7 +95,6 @@
     <string name="move_down">පහළට යවන්න</string>
     <string name="lyrics_not_available">පද රචනා නොමැත</string>
     <string name="refresh_lyrics">පද රචනා නැවුම් කරන්න</string>
-    <string name="playing">ධාවනය වෙමින්</string>
     <string name="remove">ඉවත් කරන්න</string>
     <string name="share_message_template">මේ සින්දුව බලන්න :%1$sගේ %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">හට්ස්</string>
@@ -122,13 +116,11 @@
     <string name="share_link_only_template">https://youtube.com/watch?v=%1$s</string>
     <string name="content_settings_share_without_text_title">පෙළ නොමැතිව සබැඳි බෙදා ගන්න</string>
     <string name="content_settings_share_without_text_subtitle">\"මෙම වීඩියෝව බලන්න\" පණිවිඩය නොමැතිව, වීඩියෝ සබැඳිය පමණක් බෙදා ගන්න</string>
-    <string name="related_videos">ගැලපෙන වීඩියෝ</string>
     <string name="quality_auto">ඔටෝ</string>
     <string name="quality_auto_template">ඔටෝ(%1$d)</string>
     <string name="play_mode_suggestion_title">ධාවන ප්‍රකාර යෝජනාව</string>
     <string name="play_mode_suggestion_body">මෙම වීඩියෝව මිනිත්තු 2කට වඩා අඩුය. විශේෂිත වාදකයකට මාරු වීමට ඔබ කැමතිද?</string>
     <string name="shorts_player">ශෝට්ස් ධාවකය</string>
-    <string name="music_player">සංගීත වාදකය</string>
     <plurals name="channels_count">
         <item quantity="one">%d නාලිකාව</item>
         <item quantity="other">%d නාලිකා</item>

@@ -1,5 +1,6 @@
 package io.github.aedev.flow.data.local
 
+import io.github.aedev.flow.data.account.AccountLibraryPush
 import io.github.aedev.flow.data.local.entity.PlaylistVideoCrossRef
 import io.github.aedev.flow.data.model.Video
 import kotlinx.coroutines.flow.first
@@ -26,7 +27,9 @@ class WatchLaterCleanup
         ) {
             if (!preferences.removeWatchedFromWatchLater.first()) return
             if (!preferences.watchedThreshold.first().isWatched(positionMs, durationMs)) return
-            if (playlists.isInWatchLater(videoId)) playlists.removeFromWatchLater(videoId)
+            if (!playlists.isInWatchLater(videoId)) return
+            playlists.removeFromWatchLater(videoId)
+            AccountLibraryPush.watchLater(videoId, saved = false)
         }
 
         /** The viewer marked [videoId] as watched, or it played to its end; returns what Undo needs to put it back. */

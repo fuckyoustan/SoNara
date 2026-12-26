@@ -3,7 +3,6 @@ package io.github.aedev.flow.data.account
 import android.util.Log
 import io.github.aedev.flow.innertube.YouTube
 import io.ktor.client.statement.HttpResponse
-import io.ktor.http.isSuccess
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -16,14 +15,23 @@ private const val ACCOUNT_PLAYLIST_PREFIX = "PL"
 
 /** Mirrors likes and saves made in the app to the signed-in account. Signed out, it does nothing. */
 object AccountLibraryPush {
-    private val requests = Channel<suspend () -> Result<HttpResponse>>(Channel.UNLIMITED)
+    private class Request(
+        val cookie: String?,
+        val send: suspend () -> Result<HttpResponse>,
+        val onSent: suspend () -> Unit,
+    )
+
+    private val requests = Channel<Request>(Channel.UNLIMITED)
 
     init {
         // One at a time, so a like followed by an unlike cannot reach YouTube the other way round.
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             for (request in requests) {
-                request()
-                    .onSuccess { if (!it.status.isSuccess()) Log.w(TAG, "YouTube refused a change: ${it.status}") }
+                // A change still waiting after a sign-out or account switch must not reach whoever is signed in now.
+                if (request.cookie != YouTube.cookie) continue
+                request
+                    .send()
+                    .onSuccess { runCatching { request.onSent() } }
                     .onFailure { Log.w(TAG, "Change not sent: ${it.message}") }
             }
         }
@@ -33,6 +41,12 @@ object AccountLibraryPush {
         videoId: String,
         liked: Boolean,
     ) = enqueue { YouTube.likeVideo(videoId, liked) }
+
+    fun subscription(
+        channelId: String,
+        subscribed: Boolean,
+        onSent: suspend () -> Unit,
+    ) = enqueue(onSent) { YouTube.subscribeChannel(channelId, subscribed) }
 
     fun watchLater(
         videoId: String,
@@ -56,7 +70,10 @@ object AccountLibraryPush {
         if (saved) YouTube.addToPlaylist(playlistId, videoId) else YouTube.removeVideoFromPlaylist(playlistId, videoId)
     }
 
-    private fun enqueue(request: suspend () -> Result<HttpResponse>) {
-        if (YouTube.useLoginForBrowse) requests.trySend(request)
+    private fun enqueue(
+        onSent: suspend () -> Unit = {},
+        send: suspend () -> Result<HttpResponse>,
+    ) {
+        if (YouTube.useLoginForBrowse) requests.trySend(Request(YouTube.cookie, send, onSent))
     }
 }

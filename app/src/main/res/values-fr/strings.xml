@@ -65,7 +65,6 @@
     <string name="streamed_date_template">Diffusé en direct %1$s</string>
     <string name="premiered_date_template">Première diffusée %1$s</string>
     <string name="channel_and_more_template">%1$s et %2$d autres</string>
-    <string name="stats">Statistiques</string>
     <string name="library">Bibliothèque</string>
     <string name="library_section_header">Votre contenu</string>
     <string name="library_history_label">Historique</string>
@@ -103,14 +102,11 @@
     <string name="history_tab_local_videos">Vidéos locales</string>
     <string name="history_tab_local_music">Musique locale</string>
     <string name="liked">Aimés</string>
-    <string name="liked_music">Musique aimée</string>
-    <string name="liked_videos">Vidéos « J\'aime »</string>
     <string name="share_song">Partager le titre</string>
     <string name="empty_liked_body">Vos contenus aimés apparaîtront ici</string>
     <string name="empty_liked_videos">Aucune vidéo aimée</string>
     <string name="empty_liked_music">Aucune musique aimée</string>
     <string name="empty_liked_music_body">Les titres que vous aimez apparaîtront ici</string>
-    <string name="song">Titre</string>
     <string name="video">Vidéo</string>
     <string name="share">Partager</string>
     <string name="downloaded">Téléchargé</string>
@@ -288,7 +284,6 @@
     <string name="player_appearance_plain_control_colors_title">Couleurs des commandes</string>
     <string name="player_appearance_plain_control_colors_monochrome">Noir et blanc</string>
     <string name="player_appearance_plain_control_colors_app">Thème de l\'application</string>
-    <string name="related">ASSOCIÉS</string>
     <string name="close">Fermer</string>
     <string name="more_options">Plus d\'options</string>
     <string name="like">J\'aime</string>
@@ -356,7 +351,6 @@
     <string name="lyrics_source_embedded">Paroles intégrées</string>
     <string name="lyrics_current_source">Source actuelle : %1$s</string>
     <string name="lyrics_display_header">Affichage</string>
-    <string name="playing">En lecture</string>
     <string name="remove">Supprimer</string>
     <string name="share_message_template">Découvrez ce morceau : %1$s par %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hz</string>
@@ -381,14 +375,12 @@
     <string name="link_not_supported">SoNara ne peut pas ouvrir ce type de lien</string>
     <string name="content_settings_share_without_text_title">Partager les liens sans texte</string>
     <string name="content_settings_share_without_text_subtitle">Partager uniquement le lien de la vidéo, sans le message « Découvrez cette vidéo »</string>
-    <string name="related_videos">Vidéos associées</string>
     <string name="quality_auto">Auto</string>
     <string name="quality_auto_template">Auto (%1$dp)</string>
     <string name="quality_auto_with_resolution">Auto (%1$s)</string>
     <string name="play_mode_suggestion_title">Suggestion de mode de lecture</string>
     <string name="play_mode_suggestion_body">Cette vidéo dure moins de 2 minutes. Souhaitez-vous passer sur un lecteur dédié ?</string>
     <string name="shorts_player">Lecteur de Shorts</string>
-    <string name="music_player">Lecteur musical</string>
     <string name="music_service_disabled">Impossible de lire la musique. Le service musical de SoNara est désactivé sur cet appareil.</string>
     <plurals name="channels_count">
         <item quantity="one">%d chaîne</item>
@@ -550,8 +542,6 @@
     <string name="tags">Mots-clés</string>
     <string name="sb_manual_skip">Ignorer</string>
     <string name="sb_skip_segment">Ignorer %1$s</string>
-    <string name="ago">Il y a</string>
-    <string name="since">Depuis</string>
     <string name="add_to_playlist">Ajouter à une playlist</string>
     <string name="playback_header">Lecture</string>
     <string name="start_radio">Lancer la radio</string>
@@ -673,7 +663,6 @@
     <string name="downloads_find_earlier_running">Recherche en cours…</string>
     <string name="play_all">Tout lire</string>
     <string name="remove_from_watch_later">Retirer de À regarder plus tard</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">Aucune vidéo enregistrée</string>
     <string name="no_videos_saved_body">Les vidéos que vous enregistrez dans À regarder plus tard apparaîtront ici</string>
     <!-- Search Screen -->

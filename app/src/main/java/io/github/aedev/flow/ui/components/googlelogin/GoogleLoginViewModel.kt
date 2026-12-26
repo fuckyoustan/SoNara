@@ -50,6 +50,8 @@ class GoogleLoginViewModel
 
         fun signIn(session: GoogleSession) {
             _promptVisible.value = false
+            // Set before signing in, or the prompt's own first sync starts a second one beside this.
+            synced = true
             viewModelScope.launch {
                 manager.signIn(session)
                 manager.markPromptAnswered()
@@ -97,10 +99,6 @@ class GoogleLoginViewModel
                 manager.prepareAddAccount()
                 onReady()
             }
-        }
-
-        fun removeAccount(id: String) {
-            viewModelScope.launch { manager.removeAccount(id) }
         }
 
         fun signOut() {
