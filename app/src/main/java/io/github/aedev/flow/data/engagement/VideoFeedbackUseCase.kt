@@ -3,6 +3,7 @@ package io.github.aedev.flow.data.engagement
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.account.AccountLibraryPush
 import io.github.aedev.flow.data.local.PlaylistRepository
 import io.github.aedev.flow.data.local.ViewHistory
 import io.github.aedev.flow.data.local.WatchLaterCleanup
@@ -43,6 +44,7 @@ class VideoFeedbackUseCase
         suspend fun toggleWatchLater(video: Video): Boolean {
             if (saveToWatchLater(video)) return true
             playlistRepository.removeFromWatchLater(video.id)
+            AccountLibraryPush.watchLater(video.id, saved = false)
             return false
         }
 
@@ -50,6 +52,7 @@ class VideoFeedbackUseCase
         suspend fun saveToWatchLater(video: Video): Boolean {
             if (playlistRepository.isInWatchLater(video.id)) return false
             playlistRepository.addToWatchLater(video)
+            AccountLibraryPush.watchLater(video.id, saved = true)
             videoStats.onAction(LedgerAction.SAVE)
             runCatching { FlowNeuroEngine.onVideoInteraction(context, video, InteractionType.SAVED) }
             return true
@@ -60,6 +63,7 @@ class VideoFeedbackUseCase
             saved: Boolean,
         ) {
             if (saved) playlistRepository.addToWatchLater(video) else playlistRepository.removeFromWatchLater(video.id)
+            AccountLibraryPush.watchLater(video.id, saved)
         }
 
         /**

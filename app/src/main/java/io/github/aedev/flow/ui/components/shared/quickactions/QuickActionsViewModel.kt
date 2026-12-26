@@ -166,6 +166,8 @@ class QuickActionsViewModel
 
         fun likeState(videoId: String): Flow<String?> = engagement.likeState(videoId)
 
+        fun savedState(videoId: String): Flow<Boolean> = playlistRepository.isVideoSavedToAnyPlaylistFlow(videoId)
+
         /** The like button a card carries itself; the icon is its own confirmation. */
         fun setLiked(
             video: Video,

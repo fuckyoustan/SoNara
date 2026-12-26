@@ -1,6 +1,7 @@
 package io.github.aedev.flow.data.engagement
 
 import android.util.Log
+import io.github.aedev.flow.data.account.AccountLibraryPush
 import io.github.aedev.flow.data.account.GooglePendingEngagementStore
 import io.github.aedev.flow.data.account.PendingSubscriptionOperation
 import io.github.aedev.flow.data.local.ChannelSubscription
@@ -191,6 +192,7 @@ class VideoEngagementUseCase
                     durationSeconds = video.duration,
                 ),
             )
+            AccountLibraryPush.like(video.id, liked = true)
             onApplied()
             videoStats.onAction(LedgerAction.LIKE)
             if (signalVideo == null) return
@@ -207,6 +209,7 @@ class VideoEngagementUseCase
             onApplied: () -> Unit = {},
         ) {
             likedVideosRepository.dislikeVideo(videoId)
+            AccountLibraryPush.like(videoId, liked = false)
             onApplied()
             videoStats.onDislike(
                 DislikedVideo(
@@ -226,6 +229,7 @@ class VideoEngagementUseCase
 
         suspend fun removeLike(videoId: String) {
             likedVideosRepository.removeLikeState(videoId)
+            AccountLibraryPush.like(videoId, liked = false)
             videoStats.onDislikeRemoved(videoId)
         }
     }

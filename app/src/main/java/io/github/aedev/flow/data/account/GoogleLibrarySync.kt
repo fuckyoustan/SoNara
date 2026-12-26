@@ -2,11 +2,14 @@ package io.github.aedev.flow.data.account
 
 import android.util.Log
 import io.github.aedev.flow.data.local.ChannelSubscription
+import io.github.aedev.flow.data.local.LikedVideoInfo
+import io.github.aedev.flow.data.local.LikedVideosRepository
 import io.github.aedev.flow.data.local.PlaylistRepository
 import io.github.aedev.flow.data.local.SubscriptionRepository
 import io.github.aedev.flow.data.local.VideoHistoryEntry
 import io.github.aedev.flow.data.local.ViewHistory
 import io.github.aedev.flow.data.model.Channel
+import io.github.aedev.flow.data.model.Playlist
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.newmusic.InnertubeMusicService
 import io.github.aedev.flow.data.repository.YouTubePlaylistRepository
@@ -45,7 +48,7 @@ data class GoogleSyncReport(
 
 /**
  * Copies the signed-in account's library into the app: its playlists (YouTube and YouTube Music share
- * one list), its liked songs and Watch later. Playlists are saved by reference, so they open with the
+ * one list), its liked songs and videos and Watch later. Playlists are saved by reference, so they open with the
  * account's cookies and always show what the account holds now; sync only adds what is missing.
  */
 @Singleton
@@ -58,6 +61,7 @@ class GoogleLibrarySync
         private val viewHistory: ViewHistory,
         private val subscriptions: SubscriptionRepository,
         private val pendingEngagement: GooglePendingEngagementStore,
+        private val likedVideos: LikedVideosRepository,
     ) {
         private val lock = Mutex()
         private val _syncing = MutableStateFlow(false)
@@ -82,7 +86,7 @@ class GoogleLibrarySync
             lock.withLock {
                 _syncing.value = true
                 try {
-                    // The five lists are independent requests, so they load side by side instead of one after another.
+                    // The lists are independent requests, so they load side by side instead of one after another.
                     val results =
                         coroutineScope {
                             listOf(
@@ -93,7 +97,9 @@ class GoogleLibrarySync
                                 async { step { syncSubscriptions() } },
                             ).awaitAll()
                         }
-                    val failed = results.any { it == null }
+                    // After the liked songs are in, so they can be told apart from liked videos.
+                    val likedVideoCount = step { syncLikedVideos() }
+                    val failed = results.any { it == null } || likedVideoCount == null
                     val (playlistCount, liked, later, history, subs) = results.map { it ?: 0 }
                     GoogleSyncReport(playlistCount, liked, later, history, subs, failed)
                 } finally {
@@ -137,17 +143,51 @@ class GoogleLibrarySync
                 added++
                 if (toFill.size < MAX_FILLED_PLAYLISTS) toFill += item.id
             }
+            // The YouTube Music library leaves out playlists without music, so the site's own list adds those.
+            val videoIds = mutableSetOf<String>()
+            val musicIds = found.mapTo(HashSet()) { it.id }
+            step {
+                for (item in accountPlaylists()) {
+                    if (item.id in musicIds || item.id in BUILT_IN_LISTS || item.id.startsWith(MIX_PREFIX)) continue
+                    videoIds += item.id
+                    val saved = playlists.isExternalPlaylistSaved(item.id)
+                    if (!saved) {
+                        playlists.saveExternalVideoPlaylist(item.id, item.name, "", item.thumbnailUrl)
+                        added++
+                    }
+                    if (toFill.size < MAX_FILLED_PLAYLISTS && (!saved || playlists.getPlaylistVideoIds(item.id).isEmpty())) {
+                        toFill += item.id
+                    }
+                }
+                videoIds.size
+            }
             val gate = Semaphore(FILL_PARALLELISM)
-            coroutineScope { toFill.forEach { id -> launch { gate.withPermit { fillPlaylist(id) } } } }
+            coroutineScope { toFill.forEach { id -> launch { gate.withPermit { fillPlaylist(id, id in videoIds) } } } }
             return added
         }
 
-        private suspend fun fillPlaylist(id: String) {
+        private suspend fun accountPlaylists(): List<Playlist> {
+            var page = YouTube.accountFeedPage(ALL_PLAYLISTS).getOrThrow()
+            val found = page.playlists.toMutableList()
+            var token = page.continuation
+            var pages = 0
+            while (token != null && pages++ < MAX_LIBRARY_PAGES) {
+                page = YouTube.accountFeedPage(ALL_PLAYLISTS, token).getOrThrow()
+                found += page.playlists
+                token = page.continuation
+            }
+            return found.distinctBy { it.id }
+        }
+
+        private suspend fun fillPlaylist(
+            id: String,
+            videoOnly: Boolean,
+        ) {
             try {
                 // Opening a saved music playlist loads it from the music endpoint, and that is the one that
                 // answers for these lists; the video endpoint used here before came back empty for them, which
                 // left them at 0 songs until opened. The video endpoint stays as the second try.
-                val songs = musicPlaylistSongs(id)
+                val songs = if (videoOnly) emptyList() else musicPlaylistSongs(id)
                 if (songs.isNotEmpty()) {
                     playlists.syncSavedPlaylistVideos(id, songs)
                     Log.w(TAG, "Playlist $id filled from the music endpoint: ${songs.size} songs")
@@ -205,9 +245,34 @@ class GoogleLibrarySync
         }
 
         private suspend fun syncWatchLater(): Int {
-            val page = remotePlaylists.complete(WATCH_LATER) ?: return 0
-            return playlists.importIntoFixedList(PlaylistRepository.WATCH_LATER_ID, page.videos)
+            val videos = accountListVideos(WATCH_LATER)
+            return playlists.importIntoFixedList(PlaylistRepository.WATCH_LATER_ID, videos)
         }
+
+        private suspend fun syncLikedVideos(): Int {
+            val songs = musicPlaylists.favorites.first().mapTo(HashSet()) { it.videoId }
+            val now = System.currentTimeMillis()
+            val likes =
+                accountListVideos(LIKED_VIDEOS)
+                    .filter { it.id !in songs }
+                    .mapIndexed { index, video ->
+                        LikedVideoInfo(
+                            videoId = video.id,
+                            title = video.title,
+                            thumbnail = video.thumbnailUrl,
+                            channelName = video.channelName,
+                            channelId = video.channelId.takeIf(String::isNotBlank),
+                            durationSeconds = video.duration,
+                            likedAt = now - index * 1_000L,
+                        )
+                    }
+            return likedVideos.importLikes(likes).size
+        }
+
+        /** The whole list, or its first page when a later one fails; no answer at all counts as a failed step. */
+        private suspend fun accountListVideos(listId: String): List<Video> =
+            (remotePlaylists.complete(listId) ?: remotePlaylists.firstPage(listId))?.videos
+                ?: error("Account list $listId did not load")
 
         /** The account's watch history, newest first, filed as stubs that never overwrite real progress. */
         private val historyLock = Mutex()
@@ -346,6 +411,9 @@ class GoogleLibrarySync
             const val LIBRARY_PLAYLISTS = "FEmusic_liked_playlists"
             const val LIKED_MUSIC = "LM"
             const val WATCH_LATER = "WL"
+            const val LIKED_VIDEOS = "LL"
+            const val ALL_PLAYLISTS = "FEplaylist_aggregation"
+            const val MIX_PREFIX = "RD"
             const val MAX_LIBRARY_PAGES = 20
             const val MAX_FILLED_PLAYLISTS = 150
             const val MAX_FILL_PAGES = 30

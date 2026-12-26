@@ -1,4 +1,5 @@
 ## Improved
+- Likes, Watch later and playlist saves made in SoNara now reach your YouTube account, liked videos and saved video playlists are pulled in, and the Save button on Home cards animates once a video is saved.
 - Video lengths show again on watch page thumbnails for languages that write them with dots, such as Indonesian.
 - A request stuck on a dead connection is retried on a new one, so videos are less likely to hang while loading.
 - On Home cards, like and save are now icon buttons and the view count and age sit under the channel name.

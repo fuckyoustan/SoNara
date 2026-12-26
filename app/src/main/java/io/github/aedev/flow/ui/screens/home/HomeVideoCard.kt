@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Comment
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.ThumbUp
@@ -30,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -89,12 +91,17 @@ internal fun HomeVideoCard(
     val quickActions = sharedQuickActionsViewModel()
     val likeState by remember(video.id) { quickActions.likeState(video.id) }.collectAsStateWithLifecycle(null)
     var showSaveSheet by remember(video.id) { mutableStateOf(false) }
+    val saved by remember(video.id) { quickActions.savedState(video.id) }.collectAsStateWithLifecycle(false)
+    var shownSaved by remember(video.id) { mutableStateOf(false) }
+    // Held while the sheet covers the card, so the button animates where the viewer can see it.
+    LaunchedEffect(saved, showSaveSheet) { if (!showSaveSheet) shownSaved = saved }
     val commentsViewModel: HomeCommentsViewModel = hiltViewModel()
 
     HomeVideoCardContent(
         state = state,
         cardWidth = cardWidth,
         liked = likeState == "LIKED",
+        saved = shownSaved,
         onLikedChange = { quickActions.setLiked(video, it) },
         onComments = { commentsViewModel.open(video.id) },
         onSave = { showSaveSheet = true },
@@ -131,6 +138,7 @@ internal fun HomeVideoCardContent(
     onLikedChange: (Boolean) -> Unit,
     onComments: () -> Unit,
     onSave: () -> Unit,
+    saved: Boolean = false,
     onClick: () -> Unit,
     reason: String?,
     modifier: Modifier = Modifier,
@@ -197,6 +205,7 @@ internal fun HomeVideoCardContent(
             onLikedChange = onLikedChange,
             onComments = onComments,
             onSave = onSave,
+            saved = saved,
             onMore = if (narrow) null else onMore,
             tint = tint,
             ink = actionInk,
@@ -254,6 +263,7 @@ private fun HomeCardActions(
     onLikedChange: (Boolean) -> Unit,
     onComments: () -> Unit,
     onSave: () -> Unit,
+    saved: Boolean,
     onMore: (() -> Unit)?,
     tint: MediaArtworkTint,
     ink: Color,
@@ -298,14 +308,25 @@ private fun HomeCardActions(
                 Icon(Icons.AutoMirrored.Outlined.Comment, contentDescription = stringResource(R.string.comments))
             }
             val trailing = connectedButtonShapes(index = 2, count = 3)
-            FilledTonalButton(
-                onClick = onSave,
-                shapes = ButtonShapes(trailing.shape, trailing.pressedShape),
-                colors = ButtonDefaults.filledTonalButtonColors(containerColor = tint.raised, contentColor = ink),
+            ToggleButton(
+                checked = saved,
+                // Both directions open the sheet; the saved state itself comes back from the store.
+                onCheckedChange = { onSave() },
+                shapes = trailing,
+                colors =
+                    ToggleButtonDefaults.colors(
+                        containerColor = tint.raised,
+                        contentColor = ink,
+                        checkedContainerColor = tint.accent,
+                        checkedContentColor = tint.container,
+                    ),
                 contentPadding = ActionPadding,
                 modifier = Modifier.weight(1f).heightIn(min = ActionSize),
             ) {
-                Icon(Icons.Outlined.BookmarkBorder, contentDescription = stringResource(R.string.save))
+                Icon(
+                    imageVector = if (saved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                    contentDescription = stringResource(R.string.save),
+                )
             }
         }
         if (onMore != null) HomeMoreButton(tint, ink, onMore)

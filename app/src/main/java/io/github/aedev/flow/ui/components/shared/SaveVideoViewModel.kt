@@ -3,6 +3,7 @@ package io.github.aedev.flow.ui.components.shared
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.aedev.flow.data.account.AccountLibraryPush
 import io.github.aedev.flow.data.local.PlaylistRepository
 import io.github.aedev.flow.data.model.PlaylistInfo
 import io.github.aedev.flow.data.model.Video
@@ -76,18 +77,22 @@ class SaveVideoViewModel
                     when {
                         collectionId == PlaylistRepository.WATCH_LATER_ID && wasSaved -> {
                             repository.removeFromWatchLater(video.id)
+                            AccountLibraryPush.watchLater(video.id, saved = false)
                         }
 
                         collectionId == PlaylistRepository.WATCH_LATER_ID -> {
                             repository.addToWatchLater(video)
+                            AccountLibraryPush.watchLater(video.id, saved = true)
                         }
 
                         wasSaved -> {
                             repository.removeVideoFromPlaylist(collectionId, video.id)
+                            AccountLibraryPush.playlist(collectionId, video.id, saved = false)
                         }
 
                         else -> {
                             repository.addVideoToPlaylist(collectionId, video)
+                            AccountLibraryPush.playlist(collectionId, video.id, saved = true)
                         }
                     }
                 }.onFailure {
