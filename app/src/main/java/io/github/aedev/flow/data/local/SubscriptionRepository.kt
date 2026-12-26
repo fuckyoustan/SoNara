@@ -114,10 +114,6 @@ class SubscriptionRepository private constructor(
         }
     }
 
-    /**
-     * Unsubscribe from a channel
-     */
-
     /** Recorded as waiting before it is sent, so a sync running meanwhile cannot undo it. */
     private suspend fun mirrorToAccount(
         channel: ChannelSubscription,
@@ -137,6 +133,9 @@ class SubscriptionRepository private constructor(
         AccountLibraryPush.subscription(channel.channelId, subscribed) { pending.remove(channel.channelId, subscribed) }
     }
 
+    /**
+     * Unsubscribe from a channel
+     */
     suspend fun unsubscribe(channelId: String) {
         mirrorToAccount(ChannelSubscription(channelId, channelName = "", channelThumbnail = ""), subscribed = false)
         val now = System.currentTimeMillis()
