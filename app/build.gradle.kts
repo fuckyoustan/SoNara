@@ -253,11 +253,16 @@ tasks.withType<Test>().configureEach {
             listOf("-Drobolectric.offline=true", "-Drobolectric.dependency.dir=${jarsDir.get()}")
         },
     )
+    // The sync payload tests hold 64 MiB arrays twice over; the default test heap runs out.
+    maxHeapSize = "2g"
     maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
     // `-Dflow.fuzz.cases=N` and `-Dflow.fuzz.seed=S` reach the property tests.
     for (name in listOf("flow.fuzz.cases", "flow.fuzz.seed")) providers.systemProperty(name).orNull?.let { systemProperty(name, it) }
     // A failure's cause, e.g. what an earlier test leaked into runTest, otherwise only reaches the HTML report.
-    testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+    testLogging {
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        if (providers.environmentVariable("CI").isPresent) events("started", "failed")
+    }
 }
 
 // kotlin-reflect comes in through ktor-server-core, which only reaches it in development mode, and
