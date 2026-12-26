@@ -259,10 +259,7 @@ tasks.withType<Test>().configureEach {
     // `-Dflow.fuzz.cases=N` and `-Dflow.fuzz.seed=S` reach the property tests.
     for (name in listOf("flow.fuzz.cases", "flow.fuzz.seed")) providers.systemProperty(name).orNull?.let { systemProperty(name, it) }
     // A failure's cause, e.g. what an earlier test leaked into runTest, otherwise only reaches the HTML report.
-    testLogging {
-        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
-        if (providers.environmentVariable("CI").isPresent) events("started", "failed")
-    }
+    testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }
 
 // kotlin-reflect comes in through ktor-server-core, which only reaches it in development mode, and
