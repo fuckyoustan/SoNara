@@ -22,6 +22,7 @@ import io.github.aedev.flow.innertube.pages.WatchPageHeader
 import io.github.aedev.flow.innertube.pages.WatchPlaylistWindow
 import io.github.aedev.flow.innertube.pages.YouTubeCountParser
 import io.github.aedev.flow.innertube.pages.channel.ChannelHeader
+import io.github.aedev.flow.innertube.pages.channel.parseLengthText
 import io.github.aedev.flow.innertube.pages.parseYouTubeViewCount
 import io.github.aedev.flow.innertube.pages.search.resultVideos
 import io.github.aedev.flow.innertube.pages.toWatchPageHeader
@@ -876,16 +877,8 @@ internal fun looksLikeMusicVideo(
 
 private val MUSIC_TITLE_MARKERS = listOf("official music video", "official video", "official audio", "(official)")
 
-internal fun parseDurationTextToSeconds(text: String?): Int {
-    if (text.isNullOrBlank()) return 0
-    val parts = text.split(":").mapNotNull { it.trim().toIntOrNull() }
-    return when (parts.size) {
-        3 -> parts[0] * 3600 + parts[1] * 60 + parts[2]
-        2 -> parts[0] * 60 + parts[1]
-        1 -> parts[0]
-        else -> 0
-    }
-}
+// Some locales, Indonesian among them, write the clock with dots ("3.29"), which parseLengthText reads.
+internal fun parseDurationTextToSeconds(text: String?): Int = parseLengthText(text).takeIf { it > 0 } ?: text?.trim()?.toIntOrNull() ?: 0
 
 /**
  * Process-lifetime memo for video categories. Separate from the repository so the keep/skip rules

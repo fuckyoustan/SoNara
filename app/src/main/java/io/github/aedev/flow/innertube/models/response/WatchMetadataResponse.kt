@@ -1,6 +1,7 @@
 package io.github.aedev.flow.innertube.models.response
 
 import io.github.aedev.flow.data.model.VideoCollaborator
+import io.github.aedev.flow.innertube.pages.channel.parseLengthText
 import io.github.aedev.flow.innertube.pages.renderer.ContentSignals
 import io.github.aedev.flow.innertube.pages.renderer.collaboratorDialog
 import io.github.aedev.flow.utils.relativedate.RelativeUploadDateParser
@@ -294,11 +295,11 @@ data class WatchMetadataResponse(
                 overlay.thumbnailOverlayBadgeViewModel
                     ?.thumbnailBadges
                     .orEmpty()
-                    .firstNotNullOfOrNull { it.thumbnailBadgeViewModel?.text?.takeIf { text -> text.contains(":") } }
+                    .firstNotNullOfOrNull { it.thumbnailBadgeViewModel?.text?.takeIf { text -> parseLengthText(text) > 0 } }
                     ?: overlay.thumbnailBottomOverlayViewModel
                         ?.badges
                         .orEmpty()
-                        .firstNotNullOfOrNull { it.thumbnailBadgeViewModel?.text?.takeIf { text -> text.contains(":") } }
+                        .firstNotNullOfOrNull { it.thumbnailBadgeViewModel?.text?.takeIf { text -> parseLengthText(text) > 0 } }
             }
     }
 
