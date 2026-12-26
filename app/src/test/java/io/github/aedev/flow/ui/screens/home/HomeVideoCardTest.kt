@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -73,6 +74,7 @@ class HomeVideoCardTest {
     private var openedChannel: String? = null
     private var plays = 0
     private var saves = 0
+    private var comments = 0
 
     private fun show(
         item: Video = video,
@@ -104,6 +106,7 @@ class HomeVideoCardTest {
                         liked = liked,
                         onLikedChange = { liked = it },
                         onSave = { saves++ },
+                        onComments = { comments++ },
                         onClick = { plays++ },
                         reason = null,
                         cardWidth = width,
@@ -118,11 +121,14 @@ class HomeVideoCardTest {
     fun actionsAndAvatarDoNotStartPlayback() {
         show()
         rule.onNodeWithText("12:04").assertIsDisplayed()
-        val like = rule.onNodeWithText(context.getString(R.string.like))
+        val like = rule.onNodeWithContentDescription(context.getString(R.string.like))
         like.assertIsOff().performClick()
         like.assertIsOn().performClick()
         like.assertIsOff()
-        rule.onNodeWithText(context.getString(R.string.save)).performClick()
+        rule.onNodeWithContentDescription(context.getString(R.string.comments)).performClick()
+        assertThat(comments).isEqualTo(1)
+        assertThat(plays).isEqualTo(0)
+        rule.onNodeWithContentDescription(context.getString(R.string.save)).performClick()
         assertThat(saves).isEqualTo(1)
         assertThat(sheets.showQuickActions).isFalse()
         rule.onNodeWithContentDescription(context.getString(R.string.more_options)).performClick()
@@ -139,48 +145,81 @@ class HomeVideoCardTest {
     fun largeRtlTextKeepsSeparateTouchTargetsBelowTheByline() {
         show(fontScale = 2f, direction = LayoutDirection.Rtl, dark = true)
         val avatar = rule.onNodeWithContentDescription(video.channelName).fetchSemanticsNode().touchBoundsInRoot
-        val like = rule.onNodeWithText(context.getString(R.string.like)).fetchSemanticsNode().touchBoundsInRoot
-        val save = rule.onNodeWithText(context.getString(R.string.save)).fetchSemanticsNode().touchBoundsInRoot
+        val like = rule.onNodeWithContentDescription(context.getString(R.string.like)).fetchSemanticsNode().touchBoundsInRoot
+        val comment = rule.onNodeWithContentDescription(context.getString(R.string.comments)).fetchSemanticsNode().touchBoundsInRoot
+        val save = rule.onNodeWithContentDescription(context.getString(R.string.save)).fetchSemanticsNode().touchBoundsInRoot
         val menu = rule.onNodeWithContentDescription(context.getString(R.string.more_options)).fetchSemanticsNode().touchBoundsInRoot
         val minimum = with(rule.density) { 48.dp.toPx() }
-        listOf(avatar, like, save, menu).forEach {
+        listOf(avatar, like, comment, save, menu).forEach {
             assertThat(it.width).isAtLeast(minimum)
             assertThat(it.height).isAtLeast(minimum)
         }
         assertThat(like.top).isAtLeast(avatar.bottom)
-        assertThat(like.left).isGreaterThan(save.right)
+        assertThat(like.left).isGreaterThan(comment.right)
+        assertThat(comment.left).isGreaterThan(save.right)
         assertThat(save.left).isGreaterThan(menu.right)
     }
 
     @Test
-    fun pinnedColumnsKeepAllThreeActionsReachable() {
+    fun pinnedColumnsKeepAllFourActionsReachable() {
         show(width = 156.dp)
         val like = rule.onNodeWithContentDescription(context.getString(R.string.like))
+        val comment = rule.onNodeWithContentDescription(context.getString(R.string.comments))
         val save = rule.onNodeWithContentDescription(context.getString(R.string.save))
         val more = rule.onNodeWithContentDescription(context.getString(R.string.more_options))
         val minimum = with(rule.density) { 48.dp.toPx() }
-        val bounds = listOf(like, save, more).map { it.assertIsDisplayed().fetchSemanticsNode().boundsInRoot }
+        val bounds = listOf(like, comment, save, more).map { it.assertIsDisplayed().fetchSemanticsNode().boundsInRoot }
         bounds.forEach {
             assertThat(it.width).isAtLeast(minimum)
             assertThat(it.height).isAtLeast(minimum)
         }
         assertThat(bounds[0].right).isLessThan(bounds[1].left)
-        assertThat(bounds[2].bottom).isAtMost(bounds[0].top)
+        assertThat(bounds[1].right).isLessThan(bounds[2].left)
+        assertThat(bounds[3].bottom).isAtMost(bounds[0].top)
         like.performClick().assertIsOn()
+        comment.performClick()
         save.performClick()
         more.performClick()
+        assertThat(comments).isEqualTo(1)
         assertThat(saves).isEqualTo(1)
         assertThat(sheets.showQuickActions).isTrue()
         assertThat(plays).isEqualTo(0)
     }
 
     @Test
-    fun fallbackAccentIsReadableOnLightAndDarkContainers() {
+    fun wideCardsShowActionLabelsWithCommentsBetweenLikeAndSave() {
+        show(width = 440.dp)
+        val like = rule.onNodeWithText(context.getString(R.string.like)).assertIsDisplayed()
+        val comment = rule.onNodeWithText(context.getString(R.string.comments)).assertIsDisplayed()
+        val save = rule.onNodeWithText(context.getString(R.string.save)).assertIsDisplayed()
+        val more = rule.onNodeWithContentDescription(context.getString(R.string.more_options)).assertIsDisplayed()
+        val bounds =
+            listOf(like, comment, save, more).map {
+                it.fetchSemanticsNode().boundsInRoot
+            }
+        assertThat(bounds[0].right).isLessThan(bounds[1].left)
+        assertThat(bounds[1].right).isLessThan(bounds[2].left)
+        assertThat(bounds[2].right).isLessThan(bounds[3].left)
+    }
+
+    @Test
+    fun compactCardsUseIconOnlyActions() {
+        show(width = 320.dp)
+        rule.onNodeWithText(context.getString(R.string.comments)).assertDoesNotExist()
+        rule.onNodeWithContentDescription(context.getString(R.string.comments)).assertIsDisplayed()
+    }
+
+    @Test
+    fun cardUsesSettingsSurfaceTokensWithReadableAccent() {
         rule.setContent {
             val palette = FlowPalettes.forMode(ThemeMode.DARK)
             for (variant in listOf(ThemeVariant.LIGHT, ThemeVariant.DARK)) {
-                MaterialTheme(colorScheme = palette.colorsFor(variant).toColorScheme(variant)) {
-                    val tint = rememberHomeCardTint(null)
+                val scheme = palette.colorsFor(variant).toColorScheme(variant)
+                MaterialTheme(colorScheme = scheme) {
+                    val tint = rememberHomeCardTint()
+                    assertThat(tint.container).isEqualTo(scheme.surfaceContainerHigh)
+                    assertThat(tint.onContainer).isEqualTo(scheme.onSurface)
+                    assertThat(tint.raised).isEqualTo(scheme.surfaceContainerHighest)
                     assertThat(contrastRatio(tint.accent, tint.container)).isAtLeast(4.5f)
                 }
             }
