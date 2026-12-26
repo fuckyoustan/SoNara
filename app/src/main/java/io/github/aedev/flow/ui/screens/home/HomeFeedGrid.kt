@@ -43,6 +43,7 @@ internal fun HomeFeedGrid(
     isListView: Boolean,
     gridState: LazyGridState,
     onVideoClick: (Video) -> Unit,
+    onCommentsClick: (Video) -> Unit,
     onEnrichChannelMetadata: ((Video) -> Unit)?,
     onContinueWatchingClick: (VideoHistoryEntry) -> Unit,
     onContinueWatchingRemove: (String) -> Unit,
@@ -121,6 +122,7 @@ internal fun HomeFeedGrid(
                             onClick = { onVideoClick(row.video) },
                             reason = reason,
                             whyShown = whyShown,
+                            onComments = { onCommentsClick(row.video) },
                             modifier =
                                 Modifier
                                     .then(if (spec.useInternalPadding) Modifier.padding(horizontal = VideoCardDefaults.Inset) else Modifier)

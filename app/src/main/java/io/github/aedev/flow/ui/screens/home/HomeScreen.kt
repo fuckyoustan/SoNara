@@ -25,8 +25,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
@@ -51,6 +53,7 @@ import io.github.aedev.flow.ui.TabScrollEventBus
 import io.github.aedev.flow.ui.components.layout.LocalFlowBottomInsets
 import io.github.aedev.flow.ui.components.layout.floatAboveBottomChrome
 import io.github.aedev.flow.ui.components.layout.navigation.FlowTab
+import io.github.aedev.flow.ui.components.layout.navigation.LocalMediaNavigator
 import io.github.aedev.flow.ui.components.layout.topbar.FlowScrollAwayLayout
 import io.github.aedev.flow.ui.components.layout.topbar.FlowTopBar
 import io.github.aedev.flow.ui.components.layout.topbar.rememberFlowScrollAwayState
@@ -119,6 +122,9 @@ fun HomeScreen(
     )
 
     val previewViewModel: HomePreviewViewModel = hiltViewModel()
+    val commentsViewModel: HomeCommentsViewModel = hiltViewModel()
+    val mediaNavigator = LocalMediaNavigator.current
+    var commentsVideo by remember { mutableStateOf<Video?>(null) }
     HomePreviewEffects(
         viewModel = previewViewModel,
         gridState = gridStates.feed,
@@ -221,6 +227,7 @@ fun HomeScreen(
                             isListView = homeViewMode == HomeViewMode.LIST,
                             homeFeedEnabled = homeFeedEnabled,
                             onVideoClick = openVideo,
+                            onCommentsClick = { video -> commentsVideo = video },
                             onPlayMix = onPlayMix,
                             onShortClick = onShortClick,
                             onNavigateToHistory = onNavigateToHistory,
@@ -233,6 +240,15 @@ fun HomeScreen(
                 }
             }
         }
+    }
+
+    commentsVideo?.let { video ->
+        HomeCommentsSheet(
+            video = video,
+            viewModel = commentsViewModel,
+            onDismiss = { commentsVideo = null },
+            onAuthorClick = { channelRef -> mediaNavigator.openChannel(channelRef) },
+        )
     }
 }
 
