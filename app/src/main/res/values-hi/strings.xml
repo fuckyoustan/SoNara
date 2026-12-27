@@ -10,7 +10,6 @@
     <string name="retry">फिर प्रयास करें</string>
     <string name="failed_to_load_channel">चैनल लोड करने में असफल</string>
     <string name="subscribers">सब्सक्राइबर्स</string>
-    <string name="stats">आँकड़े</string>
     <string name="library_history_label">इतिहास</string>
     <string name="library_playlists_label">प्लेलिस्ट</string>
     <string name="library_saved_shorts_label">सहेजे गए Shorts</string>
@@ -20,9 +19,7 @@
     <string name="clear_all">सभी को साफ़ करें</string>
     <string name="cancel">रद्द करें</string>
     <string name="liked">पसंद किए</string>
-    <string name="liked_videos">लाइक्स</string>
     <string name="empty_liked_body">आपकी लाइक की गई सामग्री यहाँ दिखाई देगी</string>
-    <string name="song">गीत</string>
     <string name="video">वीडियो</string>
     <string name="share">सांझा करें</string>
     <string name="shorts">Shorts</string>
@@ -39,14 +36,12 @@
     <string name="clear">साफ़ करें</string>
     <string name="empty_watch_history">कोई देखने का इतिहास नहीं</string>
     <string name="empty_watch_history_body">आपके द्वारा देखे गए वीडियो यहाँ दिखेंगे</string>
-    <string name="liked_music">पसंदीदा संगीत</string>
     <string name="share_song">गीत साझा करें</string>
     <string name="downloaded">डाउनलोड किया गया</string>
     <string name="download">डाउनलोड</string>
     <string name="save">सेव करें</string>
     <string name="up_next">अगला</string>
     <string name="lyrics">बोल</string>
-    <string name="related">संबंधित</string>
     <string name="close">बंद करें</string>
     <string name="more_options">अधिक विकल्प</string>
     <string name="like">पसंद करें</string>
@@ -61,7 +56,6 @@
     <string name="move_up">ऊपर ले जाएँ</string>
     <string name="move_down">नीचे ले जाएँ</string>
     <string name="lyrics_not_available">बोल उपलब्ध नहीं</string>
-    <string name="playing">चल रहा है</string>
     <string name="remove">हटाएँ</string>
     <string name="share_message_template">इस गीत को देखें: %1$s by %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hz</string>
@@ -80,13 +74,11 @@
     <string name="unsubscribe">अनसब्सक्राइब करें</string>
     <string name="share_video">वीडियो सांझा करें</string>
     <string name="check_out_video_template">यह वीडियो देखें: %1$s\nhttps://youtube.com/watch?v=%2$s</string>
-    <string name="related_videos">संबंधित वीडियो</string>
     <string name="quality_auto">स्वचालित</string>
     <string name="quality_auto_template">स्वचालित (%1$dp)</string>
     <string name="play_mode_suggestion_title">प्ले मोड सुझाव</string>
     <string name="play_mode_suggestion_body">यह वीडियो 2 मिनट से कम का है। क्या आप एक विशेष प्लेयर पर स्विच करना चाहेंगे?</string>
     <string name="shorts_player">Shorts प्लेयर</string>
-    <string name="music_player">संगीत प्लेयर</string>
     <string name="tab_videos">वीडियो</string>
     <string name="tab_music">संगीत</string>
     <string name="empty_offline_title">ऑफ़लाइन %1$s</string>
@@ -148,8 +140,6 @@
     <string name="description_copied">विवरण क्लिपबोर्ड पर कॉपी किया गया</string>
     <string name="tags">टैगस</string>
     <string name="sb_manual_skip">छोड़ें</string>
-    <string name="ago">पहले</string>
-    <string name="since">से</string>
     <string name="add_to_playlist">प्लेलिस्ट में जोड़ें</string>
     <string name="playback_header">प्लेबैक</string>
     <string name="play_next">आगे चलाएँ</string>
@@ -175,7 +165,6 @@
     <string name="empty_downloads">अभी तक कोई डाउनलोड नहीं</string>
     <string name="play_all">सभी चलाएँ</string>
     <string name="remove_from_watch_later">बाद में देखें सूची से हटाएं</string>
-    <string name="explicit">अश्लील</string>
     <string name="no_videos_saved">कोई वीडियो सहेजा नहीं गया</string>
     <string name="no_videos_saved_body">बाद में देखने के लिए सहेजे गए वीडियो यहाँ दिखेंगे</string>
     <string name="search_hint">खोजें</string>

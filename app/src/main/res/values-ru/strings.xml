@@ -12,7 +12,6 @@
     <string name="shorts">Shorts</string>
     <string name="failed_to_load_channel">Не удалось загрузить канал</string>
     <string name="subscribers">Подписчики</string>
-    <string name="stats">Статистика</string>
     <string name="library">Библиотека</string>
     <string name="library_section_header">Ваш контент</string>
     <string name="library_history_label">История</string>
@@ -30,11 +29,8 @@
     <string name="empty_watch_history">История просмотра пуста</string>
     <string name="empty_watch_history_body">Здесь появятся просмотренные видео</string>
     <string name="liked">Нравится</string>
-    <string name="liked_music">Понравившаяся музыка</string>
-    <string name="liked_videos">Нравится</string>
     <string name="share_song">Поделиться треком</string>
     <string name="empty_liked_body">Здесь появится понравившийся вам контент</string>
-    <string name="song">Трек</string>
     <string name="video">Видео</string>
     <string name="share">Поделиться</string>
     <string name="downloaded">Скачано</string>
@@ -42,7 +38,6 @@
     <string name="save">Сохранить</string>
     <string name="up_next">ДАЛЕЕ</string>
     <string name="lyrics">ТЕКСТ ПЕСНИ</string>
-    <string name="related">ПОХОЖИЕ</string>
     <string name="close">Закрыть</string>
     <string name="more_options">Параметры</string>
     <string name="like">Нравится</string>
@@ -57,7 +52,6 @@
     <string name="move_up">Вверх</string>
     <string name="move_down">Вниз</string>
     <string name="lyrics_not_available">Текст песни недоступен</string>
-    <string name="playing">Воспроизведение</string>
     <string name="remove">Удалить</string>
     <string name="share_message_template">Послушай этот трек: %1$s от %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Гц</string>
@@ -76,13 +70,11 @@
     <string name="unsubscribe">Отписаться</string>
     <string name="share_video">Поделиться видео</string>
     <string name="check_out_video_template">Посмотрите это видео: %1$s\nhttps://youtube.com/watch?v=%2$s</string>
-    <string name="related_videos">Похожие видео</string>
     <string name="quality_auto">Авто</string>
     <string name="quality_auto_template">Авто (%1$dp)</string>
     <string name="play_mode_suggestion_title">Предложение режима воспроизведения</string>
     <string name="play_mode_suggestion_body">Это видео длится менее 2 минут. Хотите переключиться на специализированный плеер?</string>
     <string name="shorts_player">Shorts-плеер</string>
-    <string name="music_player">Музыкальный плеер</string>
     <plurals name="channels_count">
         <item quantity="one">%d канал</item>
         <item quantity="few">%d канала</item>
@@ -150,8 +142,6 @@
     <string name="description_copied">Описание скопировано в буфер обмена</string>
     <string name="tags">Теги</string>
     <string name="sb_manual_skip">Пропустить</string>
-    <string name="ago">назад</string>
-    <string name="since">С тех пор как</string>
     <string name="add_to_playlist">Добавить в плейлист</string>
     <string name="playback_header">Воспроизведение</string>
     <string name="play_next">Воспроизвести следующим</string>
@@ -177,7 +167,6 @@
     <string name="empty_downloads">Скачанных файлов пока нет</string>
     <string name="play_all">Воспроизвести все</string>
     <string name="remove_from_watch_later">Удалить из «Смотреть позже»</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">Нет сохраненных видео</string>
     <string name="no_videos_saved_body">Здесь появятся видео для отложенного просмотра</string>
     <string name="search_hint">Поиск</string>

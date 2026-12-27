@@ -17,7 +17,6 @@
     <string name="tab_videos">Tividyutin</string>
     <string name="tab_music">Aẓawan</string>
     <string name="action_delete">Kkes</string>
-    <string name="song">Tizlit</string>
     <string name="hz">Hz</string>
     <string name="downloads_title">Isidar</string>
     <string name="playlist_name">Isem</string>
@@ -39,8 +38,6 @@
     <string name="filter_4k">4K</string>
     <string name="filter_subtitles">Iduzwilen</string>
     <string name="date_today">Ass-a</string>
-    <string name="ago">Aya</string>
-    <string name="since">Seg</string>
     <string name="subscribe">Lteɣ</string>
     <string name="tab_about">Ɣef</string>
     <string name="time_today">Ass-a</string>
@@ -122,7 +119,6 @@
     <string name="conjunction_and">d</string>
     <string name="streamed_date_template">%1$s</string>
     <string name="channel_and_more_template">%1$s d %2$d ugar</string>
-    <string name="stats">Igraden</string>
     <string name="library">Tamkarḍit</string>
     <string name="library_section_header">Tezmert-ik</string>
     <string name="library_history_label">Amezruy</string>
@@ -155,8 +151,6 @@
     <string name="history_tab_local_videos">Tividyutin timuɣliyin</string>
     <string name="history_tab_local_music">Aẓawan adigan</string>
     <string name="liked">Yeɛǧeb-as</string>
-    <string name="liked_music">Aẓawan iḥemmlen</string>
-    <string name="liked_videos">Iḥemmlen</string>
     <string name="share_song">Bḍu tizlit</string>
     <string name="empty_liked_body">Ad d-yeffeɣ lḥal-ik i tḥemmleḍ.</string>
     <string name="empty_liked_videos">Ulac tividyutin i iḥemmlen.</string>
@@ -193,7 +187,6 @@
     <string name="player_appearance_plain_control_colors_title">Tiwlafin n uḥdiq</string>
     <string name="player_appearance_plain_control_colors_monochrome">Aberkan d amellal</string>
     <string name="player_appearance_plain_control_colors_app">Asentel n uhil</string>
-    <string name="related">Ɣur-s wamek i d-yewwin.</string>
     <string name="more_options">Ugar n yifranen</string>
     <string name="like">Amzun</string>
     <string name="shuffle">Aɣelluy</string>
@@ -235,7 +228,6 @@
     <string name="lyrics_source_embedded">Imeslayen n yimeslayen</string>
     <string name="lyrics_current_source">Asɣal n tura: %1$s</string>
     <string name="lyrics_display_header">Isseknay</string>
-    <string name="playing">Yetturar</string>
     <string name="remove">Kkes</string>
     <string name="share_message_template">Wali tizlit-a: %1$s s %2$s\nhttps ed music.youtube.com/watch?v: %3$s</string>
     <string name="kbps">kbps</string>
@@ -256,13 +248,11 @@
     <string name="link_not_supported">SoNara ur yezmir ara ad yeldi ṣṣenf-a n wassaɣ</string>
     <string name="content_settings_share_without_text_title">Bḍu tissawalin war aḍris</string>
     <string name="content_settings_share_without_text_subtitle">Ssekni kan asmel n uswir n usaru, ur d-yeffiḍ ara \"Aḍerḍeḍ usaru-ya\"</string>
-    <string name="related_videos">Ividyuten yesɛan azal</string>
     <string name="quality_auto">S timmad-is</string>
     <string name="quality_auto_template">Iwwi-d (%1$dp)</string>
     <string name="play_mode_suggestion_title">Asugen n wurar</string>
     <string name="play_mode_suggestion_body">Aẓar-a yeṭṭef-it ugar n sin n ddqayeq. Tebɣiḍ ad t-teddleḍ ɣer yiwen n umurar isehlen?</string>
     <string name="shorts_player">Amyurar n Shorts</string>
-    <string name="music_player">Amyurar n uẓawan</string>
     <string name="music_service_disabled">Ur tezmir ara ad t-tessurar ccna. Sseḥbes-d uselmed n tmaziɣt n SoNara deg uselkim-a.</string>
     <plurals name="channels_count">
         <item quantity="one">%d akanali</item>
@@ -454,7 +444,6 @@
     <string name="downloads_find_earlier_running">Yettnadi…</string>
     <string name="play_all">Uraren akk</string>
     <string name="remove_from_watch_later">Kkes-d seg Wallaɣ ar deqqal</string>
-    <string name="explicit">S</string>
     <string name="no_videos_saved">Ulac tividyutin i yettwamnen</string>
     <string name="no_videos_saved_body">Tividyutin i tḥemmleḍ akken ad twaliḍ ticki ad d-banen da.</string>
     <string name="search_hint">Nadi</string>

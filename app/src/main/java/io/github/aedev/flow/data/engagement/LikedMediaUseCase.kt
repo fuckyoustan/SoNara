@@ -1,5 +1,6 @@
 package io.github.aedev.flow.data.engagement
 
+import io.github.aedev.flow.data.account.AccountLibraryPush
 import io.github.aedev.flow.data.local.LikedVideoInfo
 import io.github.aedev.flow.data.local.LikedVideosRepository
 import io.github.aedev.flow.data.model.toMusicTrack
@@ -21,6 +22,7 @@ class LikedMediaUseCase
         /** Unlikes [videoIds]; the result is what [restore] needs to undo it. */
         suspend fun unlike(videoIds: Collection<String>): List<LikedVideoInfo> {
             val taken = likes.takeLikes(videoIds)
+            taken.forEach { AccountLibraryPush.like(it.videoId, liked = false) }
             taken.filter { it.isMusic }.forEach {
                 musicLibrary.removeFromFavorites(it.videoId)
                 scrobbler.onLikeChanged(it.toMusicTrack(), liked = false)
@@ -30,6 +32,7 @@ class LikedMediaUseCase
 
         suspend fun restore(taken: List<LikedVideoInfo>) {
             likes.restoreLikes(taken)
+            taken.forEach { AccountLibraryPush.like(it.videoId, liked = true) }
             taken.filter { it.isMusic }.map { it.toMusicTrack() }.forEach {
                 musicLibrary.addToFavorites(it)
                 scrobbler.onLikeChanged(it, liked = true)

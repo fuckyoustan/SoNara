@@ -37,7 +37,6 @@
     <string name="conjunction_and">ແລະ</string>
     <string name="streamed_date_template">ຖ່າຍທອດ %1$s</string>
     <string name="channel_and_more_template">%1$s ແລະ %2$d ເພີ່ມເຕີມ</string>
-    <string name="stats">ສະຖິຕິ</string>
     <string name="library">ຫໍສະໝຸດ</string>
     <string name="library_section_header">ເນື້ອຫາຂອງທ່ານ</string>
     <string name="library_history_label">ປະຫວັດ</string>
@@ -73,14 +72,11 @@
     <string name="history_tab_local_videos">ວິດີໂອທ້ອງຖິ່ນ</string>
     <string name="history_tab_local_music">ດົນຕີທ້ອງຖິ່ນ</string>
     <string name="liked">ມັກ</string>
-    <string name="liked_music">ດົນຕີທີ່ມັກ</string>
-    <string name="liked_videos">ມັກ</string>
     <string name="share_song">ແບ່ງປັນເພງ</string>
     <string name="empty_liked_body">ເນື້ອຫາທີ່ທ່ານມັກຈະປາກົດຢູ່ບ່ອນນີ້</string>
     <string name="empty_liked_videos">ບໍ່ມີວິດີໂອທີ່ມັກ</string>
     <string name="empty_liked_music">ບໍ່ມີເພງທີ່ມັກ</string>
     <string name="empty_liked_music_body">ເພງທີ່ທ່ານມັກຈະປາກົດຢູ່ບ່ອນນີ້</string>
-    <string name="song">ເພງ</string>
     <string name="video">ວິດີໂອ</string>
     <string name="share">ແບ່ງປັນ</string>
     <string name="downloaded">ດາວໂຫຼດແລ້ວ</string>
@@ -117,7 +113,6 @@
     <string name="player_appearance_plain_control_colors_title">ຄວບຄຸມສີ</string>
     <string name="player_appearance_plain_control_colors_monochrome">ສີດໍາແລະສີຂາວ</string>
     <string name="player_appearance_plain_control_colors_app">ຫົວຂໍ້ແອັບ</string>
-    <string name="related">ທີ່ກ່ຽວຂ້ອງ</string>
     <string name="close">ປິດ</string>
     <string name="more_options">ທາງເລືອກເພີ່ມເຕີມ</string>
     <string name="like">ມັກ</string>
@@ -156,7 +151,6 @@
     <string name="lyrics_source_embedded">ຝັງເນື້ອເພງ</string>
     <string name="lyrics_current_source">ແຫຼ່ງປັດຈຸບັນ: %1$s</string>
     <string name="lyrics_display_header">ຈໍສະແດງຜົນ</string>
-    <string name="playing">ຫຼີ້ນ</string>
     <string name="remove">ເອົາອອກ</string>
     <string name="share_message_template">ລອງເບິ່ງເພງນີ້: %1$s ໂດຍ %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hz</string>
@@ -181,13 +175,11 @@
     <string name="link_not_supported">SoNara ບໍ່ສາມາດເປີດລິ້ງປະເພດນີ້ໄດ້</string>
     <string name="content_settings_share_without_text_title">ແບ່ງປັນລິ້ງໂດຍບໍ່ມີຂໍ້ຄວາມ</string>
     <string name="content_settings_share_without_text_subtitle">ແບ່ງປັນພຽງແຕ່ການເຊື່ອມຕໍ່ວິດີໂອ, ໂດຍບໍ່ມີການ \"ກວດເບິ່ງວິດີໂອນີ້\" ຂໍ້ຄວາມ</string>
-    <string name="related_videos">ວິດີໂອທີ່ກ່ຽວຂ້ອງ</string>
     <string name="quality_auto">ອັດຕະໂນມັດ</string>
     <string name="quality_auto_template">ອັດຕະໂນມັດ (%1$dp)</string>
     <string name="play_mode_suggestion_title">ການແນະນຳໂໝດຫຼິ້ນ</string>
     <string name="play_mode_suggestion_body">ວິດີໂອນີ້ມີຄວາມຍາວໜ້ອຍກວ່າ 2 ນາທີ. ທ່ານຕ້ອງການປ່ຽນເປັນເຄື່ອງຫຼິ້ນສະເພາະບໍ?</string>
     <string name="shorts_player">ຜູ້ນ Shorts</string>
-    <string name="music_player">ເຄື່ອງຫຼິ້ນເພງ</string>
     <string name="music_service_disabled">ດົນຕີບໍ່ສາມາດຫຼິ້ນໄດ້. ບໍລິການເພງຂອງ SoNara ປິດຢູ່ໃນອຸປະກອນນີ້.</string>
     <plurals name="channels_count">
         <item quantity="other">%d ຊ່ອງ</item>
@@ -301,8 +293,6 @@
     <string name="tags">ປ້າຍກຳກັບ</string>
     <string name="sb_manual_skip">ຂ້າມ</string>
     <string name="sb_skip_segment">ຂ້າມ %1$s</string>
-    <string name="ago">ກ່ອນຫນ້ານີ້</string>
-    <string name="since">ນັບຕັ້ງແຕ່</string>
     <string name="add_to_playlist">ເພີ່ມໃສ່ລາຍການຫຼິ້ນ</string>
     <string name="playback_header">ຫຼິ້ນຄືນ</string>
     <string name="start_radio">ເລີ່ມວິທະຍຸ</string>
@@ -373,7 +363,6 @@
     <string name="downloads_find_earlier_running">ກຳລັງຊອກຫາ…</string>
     <string name="play_all">ຫຼິ້ນທັງຫມົດ</string>
     <string name="remove_from_watch_later">ເອົາອອກຈາກເບິ່ງພາຍຫຼັງ</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">ບໍ່ມີວິດີໂອຖືກບັນທຶກໄວ້</string>
     <string name="no_videos_saved_body">ວິດີໂອທີ່ທ່ານບັນທຶກໄວ້ເບິ່ງພາຍຫຼັງຈະປາກົດຢູ່ບ່ອນນີ້</string>
     <string name="search_hint">ຊອກຫາ</string>

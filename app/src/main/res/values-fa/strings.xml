@@ -53,7 +53,6 @@
     <string name="conjunction_and">و</string>
     <string name="streamed_date_template">پخش جریانی %1$s</string>
     <string name="channel_and_more_template">%1$s و %2$d موارد دیگر</string>
-    <string name="stats">آمار</string>
     <string name="library">کتابخانه</string>
     <string name="library_section_header">مطالب شما</string>
     <string name="library_history_label">تاریخچه</string>
@@ -89,14 +88,11 @@
     <string name="history_tab_local_videos">ویدیوهای محلی</string>
     <string name="history_tab_local_music">موسیقی محلی</string>
     <string name="liked">پسندید</string>
-    <string name="liked_music">موسیقی را دوست داشت</string>
-    <string name="liked_videos">لایک‌ها</string>
     <string name="share_song">آهنگ را به اشتراک بگذارید</string>
     <string name="empty_liked_body">محتوای پسندیده شما در اینجا نمایش داده می شود</string>
     <string name="empty_liked_videos">هیچ ویدیوی پسندیده ای وجود ندارد</string>
     <string name="empty_liked_music">موسیقی دوست نداشت</string>
     <string name="empty_liked_music_body">آهنگهایی که دوست دارید در اینجا ظاهر می شوند</string>
-    <string name="song">آهنگ</string>
     <string name="video">ویدئو</string>
     <string name="share">به اشتراک بگذارید</string>
     <string name="downloaded">دانلود شد</string>
@@ -133,7 +129,6 @@
     <string name="player_appearance_plain_control_colors_title">رنگها را کنترل کنید</string>
     <string name="player_appearance_plain_control_colors_monochrome">سیاه و سفید</string>
     <string name="player_appearance_plain_control_colors_app">تم برنامه</string>
-    <string name="related">مرتبط</string>
     <string name="close">بستن</string>
     <string name="more_options">گزینههای بیشتر</string>
     <string name="like">مانند</string>
@@ -176,7 +171,6 @@
     <string name="lyrics_source_embedded">اشعار تعبیه شده</string>
     <string name="lyrics_current_source">منبع فعلی: %1$s</string>
     <string name="lyrics_display_header">نمایش</string>
-    <string name="playing">در حال پخش</string>
     <string name="remove">حذف کنید</string>
     <string name="share_message_template">این آهنگ را ببینید: %1$s توسط %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">هرتز</string>
@@ -201,13 +195,11 @@
     <string name="link_not_supported">SoNara نمی تواند این نوع پیوند را باز کند</string>
     <string name="content_settings_share_without_text_title">لینکها را بدون متن به اشتراک بگذارید</string>
     <string name="content_settings_share_without_text_subtitle">فقط پیوند ویدیو را بدون پیام «این ویدیو را بررسی کنید» به اشتراک بگذارید</string>
-    <string name="related_videos">ویدیوهای مرتبط</string>
     <string name="quality_auto">خودکار</string>
     <string name="quality_auto_template">خودکار (%1$dp)</string>
     <string name="play_mode_suggestion_title">پیشنهاد حالت پخش</string>
     <string name="play_mode_suggestion_body">این ویدیو کمتر از 2 دقیقه است. آیا می خواهید به یک بازیکن تخصصی تغییر دهید؟</string>
     <string name="shorts_player">پخش کننده Shorts</string>
-    <string name="music_player">پخش کننده موسیقی</string>
     <string name="music_service_disabled">موسیقی نمی تواند پخش شود. سرویس موسیقی SoNara در این دستگاه خاموش است.</string>
     <plurals name="channels_count">
         <item quantity="one">%d کانال</item>
@@ -326,8 +318,6 @@
     <string name="tags">برچسبها</string>
     <string name="sb_manual_skip">پرش کنید</string>
     <string name="sb_skip_segment">از %1$s بگذرید</string>
-    <string name="ago">قبل</string>
-    <string name="since">از آنجایی که</string>
     <string name="add_to_playlist">به لیست پخش اضافه کنید</string>
     <string name="playback_header">پخش</string>
     <string name="start_radio">رادیو را راه اندازی کنید</string>
@@ -418,7 +408,6 @@
     <string name="downloads_find_earlier_running">در حال جستجو…</string>
     <string name="play_all">همه را پخش کنید</string>
     <string name="remove_from_watch_later">حذف از تماشا در فرصتی دیگر</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">هیچ ویدیویی ذخیره نشد</string>
     <string name="no_videos_saved_body">ویدیوهایی که ذخیره میکنید تا بعداً تماشا کنید، اینجا ظاهر میشوند</string>
     <string name="search_hint">جستجو کنید</string>

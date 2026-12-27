@@ -444,13 +444,6 @@ class VideoPlayerViewModel
             enabled: Boolean,
         ) = engagementState.setNotificationEnabled(channelId, enabled)
 
-        fun reconcileSubscription(
-            channelId: String,
-            channelName: String,
-            channelThumbnail: String,
-            remoteSubscribed: Boolean,
-        ) = engagementState.reconcile(channelId, channelName, channelThumbnail, remoteSubscribed)
-
         fun likeVideo(
             videoId: String,
             title: String,

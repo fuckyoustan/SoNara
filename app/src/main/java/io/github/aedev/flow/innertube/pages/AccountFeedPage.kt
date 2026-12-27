@@ -1,6 +1,7 @@
 package io.github.aedev.flow.innertube.pages
 
 import io.github.aedev.flow.data.model.Channel
+import io.github.aedev.flow.data.model.Playlist
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.innertube.pages.renderer.FeedItem
 import io.github.aedev.flow.innertube.pages.renderer.FeedItemOwner
@@ -9,13 +10,14 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 
-/** A page of the signed-in account's own lists: its recommendations, watch history or subscriptions. */
+/** A page of the signed-in account's own lists: its recommendations, watch history, subscriptions or playlists. */
 data class AccountFeedPage(
     val videos: List<Video> = emptyList(),
     val channels: List<Channel> = emptyList(),
     val continuation: String? = null,
     /** How far the account got in each video, in percent, as the progress bar on its thumbnail says. */
     val resumePercents: Map<String, Int> = emptyMap(),
+    val playlists: List<Playlist> = emptyList(),
 )
 
 private const val MAX_DEPTH = 40
@@ -70,6 +72,7 @@ internal fun JsonElement.toAccountFeedPage(): AccountFeedPage {
         channels = items.filterIsInstance<FeedItem.RelatedChannelItem>().map { it.channel }.distinctBy { it.id },
         continuation = continuation,
         resumePercents = resumePercents(),
+        playlists = items.filterIsInstance<FeedItem.PlaylistItem>().map { it.playlist }.distinctBy { it.id },
     )
 }
 

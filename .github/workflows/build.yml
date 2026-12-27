@@ -129,13 +129,14 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
+      # One worker: two variants compiling at once run the shared Kotlin daemon out of memory.
       # Instrumentation tests are not executed in CI, but they must still
       # compile: breakage here otherwise lands on main unnoticed.
       - name: Run unit tests and compile instrumentation tests
         run: >
           ./gradlew :app:testGithubDebugUnitTest :app:testFossDebugUnitTest
           :app:compileGithubDebugAndroidTestKotlin
-          --build-cache --stacktrace
+          --build-cache --stacktrace --max-workers=1
 
       - name: Upload unit test reports
         if: ${{ failure() }}

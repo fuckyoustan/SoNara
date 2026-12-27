@@ -1,5 +1,6 @@
 package io.github.aedev.flow.data.local
 
+import io.github.aedev.flow.data.account.AccountLibraryPush
 import io.github.aedev.flow.data.local.dao.PlaylistDao
 import io.github.aedev.flow.data.local.dao.PlaylistWithCount
 import io.github.aedev.flow.data.local.dao.VideoDao
@@ -401,10 +402,15 @@ class PlaylistRepository
         suspend fun takeVideosFromPlaylist(
             playlistId: String,
             videoIds: Collection<String>,
-        ): List<PlaylistVideoCrossRef> = playlistDao.takePlaylistVideos(playlistId, videoIds.toList())
+        ): List<PlaylistVideoCrossRef> {
+            val taken = playlistDao.takePlaylistVideos(playlistId, videoIds.toList())
+            if (playlistId == WATCH_LATER_ID) taken.forEach { AccountLibraryPush.watchLater(it.videoId, saved = false) }
+            return taken
+        }
 
         suspend fun restorePlaylistVideos(entries: List<PlaylistVideoCrossRef>) {
             if (entries.isNotEmpty()) playlistDao.restorePlaylistVideos(entries)
+            entries.filter { it.playlistId == WATCH_LATER_ID }.forEach { AccountLibraryPush.watchLater(it.videoId, saved = true) }
         }
 
         suspend fun reorderVideosInPlaylist(

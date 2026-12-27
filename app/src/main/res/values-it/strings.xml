@@ -11,7 +11,6 @@
     <string name="shorts">Shorts</string>
     <string name="failed_to_load_channel">Impossibile caricare il canale</string>
     <string name="subscribers">Iscritti</string>
-    <string name="stats">Statistiche</string>
     <string name="library">Libreria</string>
     <string name="library_section_header">I tuoi contenuti</string>
     <string name="library_history_label">Cronologia</string>
@@ -29,18 +28,14 @@
     <string name="empty_watch_history">Nessuna cronologia delle visualizzazioni</string>
     <string name="empty_watch_history_body">I video che guardi appariranno qui</string>
     <string name="liked">Piaciuti</string>
-    <string name="liked_music">Musica piaciuta</string>
-    <string name="liked_videos">Mi piace</string>
     <string name="share_song">Condividi brano</string>
     <string name="empty_liked_body">I contenuti a cui metti mi piace appariranno qui</string>
-    <string name="song">Brani</string>
     <string name="video">Video</string>
     <string name="share">Condividi</string>
     <string name="downloaded">Scaricati</string>
     <string name="download">Scarica</string>
     <string name="save">Salva</string>
     <string name="lyrics">TESTI</string>
-    <string name="related">CORRELATI</string>
     <string name="close">Chiudi</string>
     <string name="more_options">Altre opzioni</string>
     <string name="like">Mi piace</string>
@@ -55,7 +50,6 @@
     <string name="move_up">Sposta su</string>
     <string name="move_down">Sposta giù</string>
     <string name="lyrics_not_available">Testo non disponibile</string>
-    <string name="playing">In riproduzione</string>
     <string name="remove">Rimuovi</string>
     <string name="share_message_template">Ascolta questo brano: %1$s di %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hz</string>
@@ -74,14 +68,12 @@
     <string name="unsubscribe">Annulla</string>
     <string name="share_video">Condividi video</string>
     <string name="check_out_video_template">Guarda questo video: %1$s\nhttps://youtube.com/watch?v=%2$s</string>
-    <string name="related_videos">Video correlati</string>
     <string name="quality_auto">Automatica</string>
     <string name="quality_auto_template">Automatica (%1$dp)</string>
     <string name="play_mode_suggestion_title">Suggerimento modalità di riproduzione</string>
     <string name="view_all_button_label">Tutti</string>
     <string name="play_mode_suggestion_body">Questo video dura meno di 2 minuti. Vuoi passare a un player specializzato?</string>
     <string name="shorts_player">Player degli Shorts</string>
-    <string name="music_player">Player musicale</string>
     <plurals name="channels_count">
         <item quantity="one">%d canale</item>
         <item quantity="many">%d canali</item>
@@ -134,8 +126,6 @@
     <string name="description_copied">Descrizione copiata negli appunti</string>
     <string name="tags">Tag</string>
     <string name="sb_manual_skip">Salta</string>
-    <string name="ago">fa</string>
-    <string name="since">Dal</string>
     <string name="add_to_playlist">Aggiungi alla playlist</string>
     <string name="playback_header">Riproduzione</string>
     <string name="play_next">Riproduci successivo</string>
@@ -161,7 +151,6 @@
     <string name="empty_downloads">Ancora nessun download</string>
     <string name="play_all">Riproduci tutto</string>
     <string name="remove_from_watch_later">Rimuovi da Guarda più tardi</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">Nessun video salvato</string>
     <string name="no_videos_saved_body">I video salvati da guardare più tardi appariranno qui</string>
     <string name="search_hint">Cerca</string>
