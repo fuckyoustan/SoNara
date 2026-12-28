@@ -51,6 +51,7 @@ object AccountWatchHistoryPush {
         durationMs: Long,
     ) {
         val pending = started.remove(videoId) ?: return
+        if (YouTube.cookie == null) return
         scope.launch {
             val ping = pending.await() ?: return@launch
             val url = ping.watchtimeUrl ?: return@launch

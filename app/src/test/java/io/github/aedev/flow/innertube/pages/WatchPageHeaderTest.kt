@@ -61,19 +61,6 @@ class WatchPageHeaderTest {
         assertNull(plain.ownerBadge)
     }
 
-    @Test
-    fun `reads whether the account follows the channel from the owner's subscribe button`() {
-        fun subscribedIn(flag: String): Boolean? {
-            val button = """{"subscribeButtonRenderer":{"subscribed":$flag}}"""
-            val secondary = """{"owner":{"videoOwnerRenderer":{"subscribeButton":$button}}}"""
-            return Json.parseToJsonElement(watchResponse(secondary = secondary)).toWatchPageHeader("abc").ownerSubscribed
-        }
-
-        assertEquals(true, subscribedIn("true"))
-        assertEquals(false, subscribedIn("false"))
-        assertNull(Json.parseToJsonElement(watchResponse(secondary = owner())).toWatchPageHeader("abc").ownerSubscribed)
-    }
-
     private fun owner(vararg styles: String): String =
         """
         {"owner":{"videoOwnerRenderer":{"badges":[

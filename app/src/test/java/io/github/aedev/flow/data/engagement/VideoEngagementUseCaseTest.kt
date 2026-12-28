@@ -1,7 +1,6 @@
 package io.github.aedev.flow.data.engagement
 
 import com.google.common.truth.Truth.assertThat
-import io.github.aedev.flow.data.account.GooglePendingEngagementStore
 import io.github.aedev.flow.data.local.ChannelSubscription
 import io.github.aedev.flow.data.local.LikedVideoInfo
 import io.github.aedev.flow.data.local.LikedVideosRepository
@@ -38,7 +37,6 @@ class VideoEngagementUseCaseTest {
     private val subscriptionRepository: SubscriptionRepository = mockk(relaxed = true)
     private val likedVideosRepository: LikedVideosRepository = mockk(relaxed = true)
     private val signals: VideoEngagementSignals = mockk(relaxed = true)
-    private val pendingEngagement: GooglePendingEngagementStore = mockk(relaxed = true)
 
     private val useCase =
         VideoEngagementUseCase(
@@ -46,7 +44,6 @@ class VideoEngagementUseCaseTest {
             likedVideosRepository = likedVideosRepository,
             signals = signals,
             videoStats = mockk(relaxed = true),
-            pendingEngagement = pendingEngagement,
         )
 
     private val order = mutableListOf<String>()

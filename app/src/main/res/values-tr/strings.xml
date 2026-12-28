@@ -11,7 +11,6 @@
     <string name="shorts">Shorts</string>
     <string name="subscribers">Aboneler</string>
     <string name="failed_to_load_channel">Kanal yüklenemedi</string>
-    <string name="stats">İstatistikler</string>
     <string name="library">Kitaplık</string>
     <string name="library_section_header">İçeriğin</string>
     <string name="library_history_label">Geçmiş</string>
@@ -28,11 +27,8 @@
     <string name="cancel">İptal</string>
     <string name="empty_watch_history">İzleme Geçmişi Yok</string>
     <string name="empty_watch_history_body">İzlediğin videolar burada görünecek</string>
-    <string name="liked_music">Beğenilen Müzik</string>
-    <string name="liked_videos">Beğenilen Videolar</string>
     <string name="share_song">Şarkıyı paylaş</string>
     <string name="empty_liked_body">Beğendiğin içerikler burada görünecek</string>
-    <string name="song">Şarkı</string>
     <string name="video">Video</string>
     <string name="share">Paylaş</string>
     <string name="downloaded">İndirildi</string>
@@ -40,7 +36,6 @@
     <string name="save">Kaydet</string>
     <string name="up_next">SIRADAKİ</string>
     <string name="lyrics">SÖZLER</string>
-    <string name="related">İLGİLİ</string>
     <string name="close">Kapat</string>
     <string name="more_options">Diğer seçenekler</string>
     <string name="like">Beğen</string>
@@ -69,11 +64,9 @@
     <string name="unsubscribe">Abonelikten çık</string>
     <string name="unsubscribed_from">%s aboneliğinden çıkıldı</string>
     <string name="share_video">Videoyu paylaş</string>
-    <string name="related_videos">İlgili Videolar</string>
     <string name="quality_auto">Oto</string>
     <string name="quality_auto_template">Otomatik (%1$dp)</string>
     <string name="shorts_player">Shorts Oynatıcı</string>
-    <string name="music_player">Müzik Oynatıcı</string>
     <plurals name="channels_count">
         <item quantity="one">%d kanal</item>
         <item quantity="other">%d kanal</item>
@@ -110,7 +103,6 @@
     <string name="download_all">Hepsini indir</string>
     <string name="saved">Kaydedildi</string>
     <string name="resume">Devam et</string>
-    <string name="playing">Oynatılıyor</string>
     <string name="remove">Kaldır</string>
     <string name="codec_label">Kodek</string>
     <string name="check_out_video_template">Şu videoya göz at: %1$s\nhttps://youtube.com/watch?v=%2$s</string>
@@ -249,8 +241,6 @@
     <string name="status_upcoming">YAKINDA</string>
     <string name="tags">Etiketler</string>
     <string name="sb_manual_skip">Atla</string>
-    <string name="ago">Önce</string>
-    <string name="since">Beri</string>
     <string name="add_to_playlist">Oynatma listesine ekle</string>
     <string name="playback_header">Oynatma</string>
     <string name="play_next">Sonrakini oynat</string>
@@ -271,7 +261,6 @@
     <string name="empty_downloads">Henüz indirme yok</string>
     <string name="play_all">Hepsini oynat</string>
     <string name="remove_from_watch_later">Daha Sonra İzle\'den kaldır</string>
-    <string name="explicit">E</string>
     <string name="unlike">Beğeniyi Kaldır</string>
     <string name="remove_from_history">Geçmişten sil</string>
     <string name="time_today">Bugün</string>

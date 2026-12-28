@@ -49,6 +49,9 @@ env:
   # are created, and checks, unit tests and lint are skipped.
   TO_TELEGRAM: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'telegram' }}
 
+# checks, tests, lint and build run on separate runners at the same time, and
+# both publish jobs wait for all four. The CI Gradle properties replace the
+# --max-workers=1 that #1011 needed when everything shared one runner.
 jobs:
   checks:
     name: Checks
@@ -100,18 +103,10 @@ jobs:
           --build-cache --stacktrace
 
   tests:
-    name: Unit tests (${{ matrix.flavor }})
+    name: Unit tests
     runs-on: ubuntu-24.04
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.target == 'telegram') }}
     timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - flavor: GitHub
-            tasks: :app:testGithubDebugUnitTest :app:compileGithubDebugAndroidTestKotlin
-          - flavor: FOSS
-            tasks: :app:testFossDebugUnitTest
 
     steps:
       - name: Checkout code
@@ -134,18 +129,20 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
+      # One worker: two variants compiling at once run the shared Kotlin daemon out of memory.
       # Instrumentation tests are not executed in CI, but they must still
       # compile: breakage here otherwise lands on main unnoticed.
-      - name: Run ${{ matrix.flavor }} test tasks
+      - name: Run unit tests and compile instrumentation tests
         run: >
-          ./gradlew ${{ matrix.tasks }} -Pflow.testMaxHeapSize=2g
-          --max-workers=1 --build-cache --stacktrace
+          ./gradlew :app:testGithubDebugUnitTest :app:testFossDebugUnitTest
+          :app:compileGithubDebugAndroidTestKotlin
+          --build-cache --stacktrace --max-workers=1
 
       - name: Upload unit test reports
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
         with:
-          name: unit-test-reports-${{ matrix.flavor }}
+          name: unit-test-reports
           path: app/build/reports/tests/
           if-no-files-found: ignore
           retention-days: 7

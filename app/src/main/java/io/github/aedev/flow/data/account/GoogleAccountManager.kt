@@ -1,8 +1,12 @@
 package io.github.aedev.flow.data.account
 
+import android.content.Context
 import android.util.Log
 import android.webkit.CookieManager
+import dagger.hilt.android.qualifiers.ApplicationContext
+import io.github.aedev.flow.data.local.HomeFeedCacheRepository
 import io.github.aedev.flow.innertube.YouTube
+import io.github.aedev.flow.ui.screens.home.HomeFeedCache
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,6 +34,7 @@ data class GoogleAccountState(
 class GoogleAccountManager
     @Inject
     constructor(
+        @ApplicationContext private val context: Context,
         private val store: GoogleAccountStore,
         private val pendingEngagement: GooglePendingEngagementStore,
     ) {
@@ -83,8 +88,11 @@ class GoogleAccountManager
             if (id != _state.value.activeId) {
                 store.save(rest, _state.value.activeId)
                 _state.update { it.copy(accounts = rest) }
+                // The WebView may still hold the removed account's sign-in.
+                withContext(Dispatchers.Main) { expireSignInCookies() }
                 return
             }
+            withContext(Dispatchers.Main) { expireSignInCookies() }
             activate(rest, rest.first())
         }
 
@@ -104,6 +112,13 @@ class GoogleAccountManager
             YouTube.useLoginForBrowse = false
             withContext(Dispatchers.Main) { expireSignInCookies() }
             _state.value = GoogleAccountState()
+            forgetAccountFeeds()
+        }
+
+        /** Home holds the leaving account's recommendations, on disk and in memory. */
+        private suspend fun forgetAccountFeeds() {
+            HomeFeedCache.clear()
+            HomeFeedCacheRepository(context).clearAll()
         }
 
         private suspend fun activate(
@@ -113,7 +128,10 @@ class GoogleAccountManager
             // Waiting changes belong to the account that made them; startup, with no active account yet, keeps them.
             _state.value.activeId
                 ?.takeIf { it != account.id }
-                ?.let { pendingEngagement.clear() }
+                ?.let {
+                    pendingEngagement.clear()
+                    forgetAccountFeeds()
+                }
             store.save(accounts, account.id)
             apply(account.session)
             _state.value = GoogleAccountState(signedIn = true, profile = account.profile, activeId = account.id, accounts = accounts)
@@ -161,8 +179,8 @@ class GoogleAccountManager
                         ?.filter { it.isNotEmpty() && (expireAll || isSignInCookie(it)) }
                         .orEmpty()
                 for (name in names) {
-                    cookies.setCookie(origin, "$name=; Max-Age=0; Path=/")
-                    cookies.setCookie(origin, "$name=; Max-Age=0; Domain=$root; Path=/")
+                    cookies.setCookie(origin, "$name=; Max-Age=0; Path=/; Secure")
+                    cookies.setCookie(origin, "$name=; Max-Age=0; Domain=$root; Path=/; Secure")
                 }
             }
             cookies.flush()

@@ -11,7 +11,6 @@
     <string name="shorts">Shorts</string>
     <string name="failed_to_load_channel">Error al cargar el canal</string>
     <string name="subscribers">Suscriptores</string>
-    <string name="stats">Estadísticas</string>
     <string name="library">Biblioteca</string>
     <string name="library_section_header">Tu contenido</string>
     <string name="library_history_label">Historial</string>
@@ -28,22 +27,17 @@
     <string name="empty_watch_history">Sin historial de reproducción</string>
     <string name="empty_watch_history_body">Los videos que veas aparecerán aquí</string>
     <string name="liked">Me gusta</string>
-    <string name="liked_music">Música Favorita</string>
-    <string name="liked_videos">Me gusta</string>
     <string name="share_song">Compartir canción</string>
     <string name="empty_liked_body">Tu contenido con «Me gusta» aparecerá aquí</string>
-    <string name="song">Canción</string>
     <string name="share">Compartir</string>
     <string name="downloaded">Descargado</string>
     <string name="download">Descargar</string>
     <string name="save">Guardar</string>
     <string name="up_next">A CONTINUACIÓN</string>
     <string name="lyrics">LETRA</string>
-    <string name="related">RELACIONADO</string>
     <string name="close">Cerrar</string>
     <string name="more_options">Más opciones</string>
     <string name="error_occurred">Se ha producido un error</string>
-    <string name="playing">Reproduciendo</string>
     <string name="remove">Eliminar</string>
     <string name="share_message_template">Escucha esta canción: %1$s de %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="filter_popular">Popular</string>
@@ -57,7 +51,6 @@
     <string name="unsubscribed_from">Te has dado de baja de %s</string>
     <string name="share_video">Compartir video</string>
     <string name="check_out_video_template">Mira este video: %1$s\nhttps://youtube.com/watch?v=%2$s</string>
-    <string name="related_videos">Videos relacionados</string>
     <string name="quality_auto">Automático</string>
     <string name="play_mode_suggestion_title">Sugerencia del modo reproducir</string>
     <string name="play_mode_suggestion_body">Este video dura menos de 2 minutos. ¿Quieres cambiar a un reproductor especializado?</string>
@@ -89,7 +82,6 @@
     <string name="lyrics_not_available">Letras no disponibles</string>
     <string name="video_id_label">ID de Video</string>
     <string name="unsubscribe">Desuscribirse</string>
-    <string name="music_player">Reproductor de música</string>
     <plurals name="channels_count">
         <item quantity="one">%d canal</item>
         <item quantity="many">%d canales</item>
@@ -150,7 +142,6 @@
     <string name="description_copied">Descripción copiada al portapapeles</string>
     <string name="tags">Etiquetas</string>
     <string name="sb_manual_skip">Omitir</string>
-    <string name="since">Desde</string>
     <string name="playback_header">Reproducción</string>
     <string name="play_next_desc">Reproducir después de la canción actual</string>
     <string name="add_to_queue_desc">Añadir al final de la cola</string>
@@ -209,7 +200,6 @@
     <string name="search">Buscar</string>
     <string name="notifications">Notificaciones</string>
     <string name="settings">Ajustes</string>
-    <string name="ago">Hace</string>
     <string name="play_next">Reproducir siguiente</string>
     <string name="copy_description">Copiar descripción</string>
     <string name="add_to_playlist">Agregar a la lista</string>
@@ -220,7 +210,6 @@
     <string name="empty_downloads">Aún no hay descargas</string>
     <string name="play_all">Reproducir todo</string>
     <string name="remove_from_watch_later">Quitar de Ver más tarde</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved_body">Los vídeos que guardes para verlos más tarde aparecerán aquí</string>
     <string name="no_videos_saved">No hay vídeos guardados</string>
     <string name="search_hint">Buscar</string>

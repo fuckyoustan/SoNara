@@ -49,7 +49,6 @@
     <string name="conjunction_and">同</string>
     <string name="streamed_date_template">串流 %1$s</string>
     <string name="channel_and_more_template">%1$s 同埋 %2$d多</string>
-    <string name="stats">統計資料</string>
     <string name="library">媒體庫</string>
     <string name="library_section_header">你嘅內容</string>
     <string name="library_history_label">歷史</string>
@@ -85,14 +84,11 @@
     <string name="history_tab_local_videos">本地影片</string>
     <string name="history_tab_local_music">本地音樂</string>
     <string name="liked">鍾意咗</string>
-    <string name="liked_music">鍾意音樂</string>
-    <string name="liked_videos">讚好</string>
     <string name="share_song">分享歌曲</string>
     <string name="empty_liked_body">你鍾意嘅內容會喺呢度出現</string>
     <string name="empty_liked_videos">冇鍾意嘅影片</string>
     <string name="empty_liked_music">冇鍾意嘅音樂</string>
     <string name="empty_liked_music_body">你鍾意嘅歌會喺呢度出現</string>
-    <string name="song">歌曲</string>
     <string name="video">影片</string>
     <string name="share">分享</string>
     <string name="downloaded">下載咗</string>
@@ -129,7 +125,6 @@
     <string name="player_appearance_plain_control_colors_title">控制顏色</string>
     <string name="player_appearance_plain_control_colors_monochrome">黑白</string>
     <string name="player_appearance_plain_control_colors_app">應用程式主題</string>
-    <string name="related">相關嘅</string>
     <string name="close">閂</string>
     <string name="more_options">更多選擇</string>
     <string name="like">似</string>
@@ -171,7 +166,6 @@
     <string name="lyrics_source_embedded">嵌入咗嘅歌詞</string>
     <string name="lyrics_current_source">目前來源： %1$s</string>
     <string name="lyrics_display_header">佈置</string>
-    <string name="playing">玩緊</string>
     <string name="remove">去除</string>
     <string name="share_message_template">睇下呢首歌： %1$s 乘 %2$s\nhttps://music.youtube.com/ 手錶 ? v = %3$s</string>
     <string name="hz">赫茲</string>
@@ -196,13 +190,11 @@
     <string name="link_not_supported">SoNara 開唔到呢類連結</string>
     <string name="content_settings_share_without_text_title">分享冇文字嘅連結</string>
     <string name="content_settings_share_without_text_subtitle">只分享影片連結，而唔會顯示「睇吓呢段影片」嘅訊息</string>
-    <string name="related_videos">相關影片</string>
     <string name="quality_auto">自動</string>
     <string name="quality_auto_template">自動（ %1$dp ）</string>
     <string name="play_mode_suggestion_title">播放模式建議</string>
     <string name="play_mode_suggestion_body">呢段片唔夠2分鐘。你想唔想轉用專門嘅玩家？</string>
     <string name="shorts_player">Shorts 播放器</string>
-    <string name="music_player">音樂播放器</string>
     <string name="music_service_disabled">音樂播唔到。呢部裝置閂咗 SoNara 嘅音樂服務。</string>
     <plurals name="channels_count">
         <item quantity="other">%d頻道</item>
@@ -319,8 +311,6 @@
     <string name="tags">標籤</string>
     <string name="sb_manual_skip">跳過</string>
     <string name="sb_skip_segment">跳過 %1$s</string>
-    <string name="ago">之前</string>
-    <string name="since">從</string>
     <string name="add_to_playlist">加入播放清單</string>
     <string name="playback_header">播放</string>
     <string name="start_radio">開始收音機</string>
@@ -403,7 +393,6 @@
     <string name="downloads_find_earlier_running">搜尋緊 …</string>
     <string name="play_all">玩晒</string>
     <string name="remove_from_watch_later">遲啲喺手錶入面移除</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">冇儲存任何影片</string>
     <string name="no_videos_saved_body">你儲存嚟遲啲睇嘅影片會喺呢度顯示</string>
     <string name="search_hint">搜尋</string>

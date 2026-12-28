@@ -5,19 +5,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Comment
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material3.ButtonDefaults
@@ -33,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,13 +41,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.aedev.flow.R
 import io.github.aedev.flow.data.model.Video
@@ -79,9 +76,6 @@ private val ThumbnailShape = RoundedCornerShape(SonaraCorners.ExtraLarge - Thumb
 private val ActionSize = 48.dp
 private val ActionPadding = PaddingValues(horizontal = 8.dp)
 private val InlineMenuMinWidth = 200.dp
-private val InlineBylineMinWidth = 260.dp
-private val ActionLabelMinWidth = 440.dp
-private const val LARGE_FONT_SCALE = 1.3f
 private const val TEXT_CONTRAST = 4.5f
 
 @Composable
@@ -91,21 +85,26 @@ internal fun HomeVideoCard(
     onClick: () -> Unit,
     reason: String?,
     whyShown: String?,
-    onComments: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state = rememberVideoCardState(video)
     val quickActions = sharedQuickActionsViewModel()
     val likeState by remember(video.id) { quickActions.likeState(video.id) }.collectAsStateWithLifecycle(null)
     var showSaveSheet by remember(video.id) { mutableStateOf(false) }
+    val saved by remember(video.id) { quickActions.savedState(video.id) }.collectAsStateWithLifecycle(false)
+    var shownSaved by remember(video.id) { mutableStateOf(false) }
+    // Held while the sheet covers the card, so the button animates where the viewer can see it.
+    LaunchedEffect(saved, showSaveSheet) { if (!showSaveSheet) shownSaved = saved }
+    val commentsViewModel: HomeCommentsViewModel = hiltViewModel()
 
     HomeVideoCardContent(
         state = state,
         cardWidth = cardWidth,
         liked = likeState == "LIKED",
+        saved = shownSaved,
         onLikedChange = { quickActions.setLiked(video, it) },
+        onComments = { commentsViewModel.open(video.id) },
         onSave = { showSaveSheet = true },
-        onComments = onComments,
         onClick = onClick,
         reason = reason,
         modifier = modifier,
@@ -137,8 +136,9 @@ internal fun HomeVideoCardContent(
     cardWidth: Dp,
     liked: Boolean,
     onLikedChange: (Boolean) -> Unit,
-    onSave: () -> Unit,
     onComments: () -> Unit,
+    onSave: () -> Unit,
+    saved: Boolean = false,
     onClick: () -> Unit,
     reason: String?,
     modifier: Modifier = Modifier,
@@ -193,20 +193,20 @@ internal fun HomeVideoCardContent(
             if (narrow) {
                 HomeMoreButton(tint, actionInk, onMore)
             } else {
-                HomeCardByline(state, reason, tint, cardWidth, Modifier.weight(1f).padding(start = 4.dp))
+                HomeCardByline(state, reason, tint, Modifier.weight(1f).padding(start = 4.dp))
             }
         }
         if (narrow) {
-            HomeCardByline(state, reason, tint, cardWidth, Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp))
+            HomeCardByline(state, reason, tint, Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp))
         }
 
         HomeCardActions(
             liked = liked,
             onLikedChange = onLikedChange,
-            onSave = onSave,
             onComments = onComments,
+            onSave = onSave,
+            saved = saved,
             onMore = if (narrow) null else onMore,
-            showLabels = cardWidth >= ActionLabelMinWidth,
             tint = tint,
             ink = actionInk,
         )
@@ -233,13 +233,11 @@ private fun HomeCardByline(
     state: VideoCardState,
     reason: String?,
     tint: MediaArtworkTint,
-    cardWidth: Dp,
     modifier: Modifier = Modifier,
 ) {
     val video = state.video
     val metadata = videoMetadataLine(video, isUpcoming = video.isUpcoming, compactViews = true)
     val channel = state.channelName
-    val stacked = video.isUpcoming || cardWidth < InlineBylineMinWidth || LocalDensity.current.fontScale > LARGE_FONT_SCALE
     val ink =
         remember(tint) {
             val muted = tint.onContainer.copy(alpha = 0.8f).compositeOver(tint.container)
@@ -247,30 +245,11 @@ private fun HomeCardByline(
         }
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         val style = MaterialTheme.typography.bodyMedium
-        if (stacked || channel.isBlank() || metadata.isBlank()) {
-            if (channel.isNotBlank()) {
-                Text(channel, style = style, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-            if (metadata.isNotBlank()) {
-                Text(metadata, style = style, color = if (video.isUpcoming) tint.accent else ink)
-            }
-        } else {
-            Row {
-                Text(
-                    text = channel,
-                    modifier = Modifier.weight(1f, fill = false),
-                    style = style,
-                    color = ink,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = stringResource(R.string.list_separator_dot) + metadata,
-                    modifier = Modifier.widthIn(max = cardWidth / 2),
-                    style = style,
-                    color = ink,
-                )
-            }
+        if (channel.isNotBlank()) {
+            Text(channel, style = style, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        if (metadata.isNotBlank()) {
+            Text(metadata, style = style, color = if (video.isUpcoming) tint.accent else ink)
         }
         MembersOnlyLabel(video)
         (rememberAiListLabel(video) ?: reason)?.let { CardReasonLabel(it) }
@@ -282,15 +261,15 @@ private fun HomeCardByline(
 private fun HomeCardActions(
     liked: Boolean,
     onLikedChange: (Boolean) -> Unit,
-    onSave: () -> Unit,
     onComments: () -> Unit,
+    onSave: () -> Unit,
+    saved: Boolean,
     onMore: (() -> Unit)?,
-    showLabels: Boolean,
     tint: MediaArtworkTint,
     ink: Color,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = if (onMore == null) 2.dp else 16.dp).padding(bottom = 16.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = if (onMore == null) 4.dp else 16.dp).padding(bottom = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -313,7 +292,10 @@ private fun HomeCardActions(
                 contentPadding = ActionPadding,
                 modifier = Modifier.weight(1f).heightIn(min = ActionSize),
             ) {
-                HomeActionLabel(if (liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp, stringResource(R.string.like), showLabels)
+                Icon(
+                    imageVector = if (liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp,
+                    contentDescription = stringResource(R.string.like),
+                )
             }
             val middle = connectedButtonShapes(index = 1, count = 3)
             FilledTonalButton(
@@ -323,17 +305,28 @@ private fun HomeCardActions(
                 contentPadding = ActionPadding,
                 modifier = Modifier.weight(1f).heightIn(min = ActionSize),
             ) {
-                HomeActionLabel(Icons.Outlined.ChatBubbleOutline, stringResource(R.string.comments), showLabels)
+                Icon(Icons.AutoMirrored.Outlined.Comment, contentDescription = stringResource(R.string.comments))
             }
             val trailing = connectedButtonShapes(index = 2, count = 3)
-            FilledTonalButton(
-                onClick = onSave,
-                shapes = ButtonShapes(trailing.shape, trailing.pressedShape),
-                colors = ButtonDefaults.filledTonalButtonColors(containerColor = tint.raised, contentColor = ink),
+            ToggleButton(
+                checked = saved,
+                // Both directions open the sheet; the saved state itself comes back from the store.
+                onCheckedChange = { onSave() },
+                shapes = trailing,
+                colors =
+                    ToggleButtonDefaults.colors(
+                        containerColor = tint.raised,
+                        contentColor = ink,
+                        checkedContainerColor = tint.accent,
+                        checkedContentColor = tint.container,
+                    ),
                 contentPadding = ActionPadding,
                 modifier = Modifier.weight(1f).heightIn(min = ActionSize),
             ) {
-                HomeActionLabel(Icons.Outlined.BookmarkBorder, stringResource(R.string.save), showLabels)
+                Icon(
+                    imageVector = if (saved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                    contentDescription = stringResource(R.string.save),
+                )
             }
         }
         if (onMore != null) HomeMoreButton(tint, ink, onMore)
@@ -353,27 +346,4 @@ private fun HomeMoreButton(
     ) {
         Icon(Icons.Rounded.MoreHoriz, contentDescription = stringResource(R.string.more_options))
     }
-}
-
-@Composable
-private fun HomeActionLabel(
-    icon: ImageVector,
-    label: String,
-    showLabel: Boolean,
-) {
-    if (!showLabel) {
-        Icon(icon, contentDescription = label)
-        return
-    }
-    if (LocalDensity.current.fontScale <= LARGE_FONT_SCALE) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-    }
-    Text(
-        text = label,
-        style = MaterialTheme.typography.labelLarge,
-        textAlign = TextAlign.Center,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-    )
 }

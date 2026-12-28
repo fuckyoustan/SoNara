@@ -1,6 +1,7 @@
 package io.github.aedev.flow.ui.screens.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -25,10 +26,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
@@ -53,7 +52,6 @@ import io.github.aedev.flow.ui.TabScrollEventBus
 import io.github.aedev.flow.ui.components.layout.LocalFlowBottomInsets
 import io.github.aedev.flow.ui.components.layout.floatAboveBottomChrome
 import io.github.aedev.flow.ui.components.layout.navigation.FlowTab
-import io.github.aedev.flow.ui.components.layout.navigation.LocalMediaNavigator
 import io.github.aedev.flow.ui.components.layout.topbar.FlowScrollAwayLayout
 import io.github.aedev.flow.ui.components.layout.topbar.FlowTopBar
 import io.github.aedev.flow.ui.components.layout.topbar.rememberFlowScrollAwayState
@@ -122,9 +120,6 @@ fun HomeScreen(
     )
 
     val previewViewModel: HomePreviewViewModel = hiltViewModel()
-    val commentsViewModel: HomeCommentsViewModel = hiltViewModel()
-    val mediaNavigator = LocalMediaNavigator.current
-    var commentsVideo by remember { mutableStateOf<Video?>(null) }
     HomePreviewEffects(
         viewModel = previewViewModel,
         gridState = gridStates.feed,
@@ -152,103 +147,97 @@ fun HomeScreen(
     val logoClicks = Modifier.homeLogoClicks(homeLabel, deepFlowLabel, onClick = reselectHome, onLongClick = toggleDeepFlow)
     OnTabReselected(FlowTab.Home.route) { headerState.show(headerSpec) }
 
-    Scaffold(
-        modifier = modifier.fillMaxSize().reachUnderStatusBar(),
-        contentWindowInsets = WindowInsets(0.dp),
-        snackbarHost = {
-            SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
-        },
-    ) { padding ->
-        FlowScrollAwayLayout(
-            modifier = Modifier.padding(padding),
-            state = headerState,
-            hideOnScroll = topBarHideOnScroll,
-            header = {
-                FlowTopBar(
-                    title = {
-                        Text(
-                            stringResource(R.string.app_name_uppercase),
-                            modifier = logoClicks,
-                            style =
-                                MaterialTheme.typography.titleLarge.copy(
-                                    fontWeight = FontWeight.ExtraBold,
-                                    letterSpacing = 1.sp,
-                                ),
-                        )
-                    },
-                    leading =
-                        if (showAppLogoIcon) {
-                            {
-                                FlowHeaderLogoIcon(
-                                    isDeepFlowActive = deepFlowActive,
-                                    modifier = Modifier.size(32.dp).then(logoClicks),
-                                )
-                            }
-                        } else {
-                            null
+    Box(modifier = modifier) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize().reachUnderStatusBar(),
+            contentWindowInsets = WindowInsets(0.dp),
+            snackbarHost = {
+                SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
+            },
+        ) { padding ->
+            FlowScrollAwayLayout(
+                modifier = Modifier.padding(padding),
+                state = headerState,
+                hideOnScroll = topBarHideOnScroll,
+                header = {
+                    FlowTopBar(
+                        title = {
+                            Text(
+                                stringResource(R.string.app_name_uppercase),
+                                modifier = logoClicks,
+                                style =
+                                    MaterialTheme.typography.titleLarge.copy(
+                                        fontWeight = FontWeight.ExtraBold,
+                                        letterSpacing = 1.sp,
+                                    ),
+                            )
                         },
-                    actions = {
-                        if (showSearchAction) {
-                            IconButton(onClick = onSearchClick) {
-                                Icon(
-                                    Icons.Outlined.Search,
-                                    contentDescription = stringResource(R.string.search),
-                                )
+                        leading =
+                            if (showAppLogoIcon) {
+                                {
+                                    FlowHeaderLogoIcon(
+                                        isDeepFlowActive = deepFlowActive,
+                                        modifier = Modifier.size(32.dp).then(logoClicks),
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                        actions = {
+                            if (showSearchAction) {
+                                IconButton(onClick = onSearchClick) {
+                                    Icon(
+                                        Icons.Outlined.Search,
+                                        contentDescription = stringResource(R.string.search),
+                                    )
+                                }
                             }
-                        }
-                    },
-                )
-                if (homeFeedEnabled && chips.chips.size > 1) {
-                    HomeChipRow(
-                        state = chips,
-                        onSelect = { key ->
-                            coroutineScope.launch { headerState.show(headerSpec) }
-                            viewModel.selectChip(key)
                         },
                     )
-                }
-            },
-        ) { topPadding ->
-            ResettableHomePullToRefreshBox(
-                resetKey = uiState.isLoading && uiState.videos.isEmpty(),
-                isRefreshing = if (chips.isAll) uiState.isRefreshing else chips.isRefreshing,
-                onRefresh = { if (chips.isAll) viewModel.refreshFeed() else viewModel.refreshSelectedChip() },
-                indicatorTopPadding = topPadding,
-                modifier = Modifier.fillMaxSize(),
-            ) {
-                CompositionLocalProvider(LocalVideoCardThumbnailOverlay provides previewOverlay) {
-                    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                        HomeFeedBody(
-                            viewModel = viewModel,
-                            uiState = uiState,
-                            chips = chips,
-                            gridStates = gridStates,
-                            feedLayout = rememberFeedGridLayout(maxWidth, homeFeedColumns),
-                            isListView = homeViewMode == HomeViewMode.LIST,
-                            homeFeedEnabled = homeFeedEnabled,
-                            onVideoClick = openVideo,
-                            onCommentsClick = { video -> commentsVideo = video },
-                            onPlayMix = onPlayMix,
-                            onShortClick = onShortClick,
-                            onNavigateToHistory = onNavigateToHistory,
-                            onOpenShortsFeed = onOpenShortsFeed,
-                            onOpenDownloads = onOpenDownloads,
-                            topPadding = topPadding,
-                            headerOffsetPx = { headerState.headerOffsetPx },
+                    if (homeFeedEnabled && chips.chips.size > 1) {
+                        HomeChipRow(
+                            state = chips,
+                            onSelect = { key ->
+                                coroutineScope.launch { headerState.show(headerSpec) }
+                                viewModel.selectChip(key)
+                            },
                         )
+                    }
+                },
+            ) { topPadding ->
+                ResettableHomePullToRefreshBox(
+                    resetKey = uiState.isLoading && uiState.videos.isEmpty(),
+                    isRefreshing = if (chips.isAll) uiState.isRefreshing else chips.isRefreshing,
+                    onRefresh = { if (chips.isAll) viewModel.refreshFeed() else viewModel.refreshSelectedChip() },
+                    indicatorTopPadding = topPadding,
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    CompositionLocalProvider(LocalVideoCardThumbnailOverlay provides previewOverlay) {
+                        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                            HomeFeedBody(
+                                viewModel = viewModel,
+                                uiState = uiState,
+                                chips = chips,
+                                gridStates = gridStates,
+                                feedLayout = rememberFeedGridLayout(maxWidth, homeFeedColumns),
+                                isListView = homeViewMode == HomeViewMode.LIST,
+                                homeFeedEnabled = homeFeedEnabled,
+                                onVideoClick = openVideo,
+                                onPlayMix = onPlayMix,
+                                onShortClick = onShortClick,
+                                onNavigateToHistory = onNavigateToHistory,
+                                onOpenShortsFeed = onOpenShortsFeed,
+                                onOpenDownloads = onOpenDownloads,
+                                topPadding = topPadding,
+                                headerOffsetPx = { headerState.headerOffsetPx },
+                            )
+                        }
                     }
                 }
             }
         }
-    }
 
-    commentsVideo?.let { video ->
-        HomeCommentsSheet(
-            video = video,
-            viewModel = commentsViewModel,
-            onDismiss = { commentsVideo = null },
-            onAuthorClick = { channelRef -> mediaNavigator.openChannel(channelRef) },
-        )
+        HomeCommentsSheet()
     }
 }
 

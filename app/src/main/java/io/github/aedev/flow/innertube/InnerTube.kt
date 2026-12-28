@@ -166,6 +166,8 @@ class InnerTube {
 
                     // Retry on connection failure
                     retryOnConnectionFailure(true)
+                    // Closes an HTTP/2 connection that stopped answering instead of queueing requests on it.
+                    pingInterval(10, java.util.concurrent.TimeUnit.SECONDS)
 
                     // High concurrency dispatcher
                     dispatcher(
@@ -1061,11 +1063,14 @@ class InnerTube {
         client: YouTubeClient,
         createCommentParams: String,
         commentText: String,
-    ) = mainSitePost(client, "comment/create_comment", authenticated = true) { requestVisitorData ->
-        CreateCommentBody(
-            context = client.toContext(locale, requestVisitorData, if (useLoginForBrowse) dataSyncId else null),
-            createCommentParams = createCommentParams,
-            commentText = commentText,
+    ) = httpClient.post("comment/create_comment") {
+        ytClient(client, setLogin = true)
+        setBody(
+            CreateCommentBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                createCommentParams = createCommentParams,
+                commentText = commentText,
+            ),
         )
     }
 
@@ -1109,6 +1114,21 @@ class InnerTube {
                     listOf(
                         Action.AddVideoAction(addedVideoId = videoId),
                     ),
+            ),
+        )
+    }
+
+    suspend fun removeVideoFromPlaylist(
+        client: YouTubeClient,
+        playlistId: String,
+        videoId: String,
+    ) = httpClient.post("browse/edit_playlist") {
+        ytClient(client, setLogin = true)
+        setBody(
+            EditPlaylistBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                playlistId = playlistId.removePrefix("VL"),
+                actions = listOf(Action.RemoveVideoByIdAction(removedVideoId = videoId)),
             ),
         )
     }

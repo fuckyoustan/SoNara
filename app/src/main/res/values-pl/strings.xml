@@ -30,7 +30,6 @@
     <string name="resume">Wznów</string>
     <string name="retry">Ponów</string>
     <string name="subscribers">Subskrybenci</string>
-    <string name="stats">Statystyki</string>
     <string name="library_settings_data_header"><![CDATA[Ustawienia i Dane]]></string>
     <string name="about">O aplikacji</string>
     <string name="clear_all">Wyczyść wszystko</string>
@@ -48,13 +47,10 @@
     <string name="history_tab_videos">Filmy</string>
     <string name="history_tab_shorts">Shorts</string>
     <string name="liked">Polubione</string>
-    <string name="liked_music">Polubiona Muzyka</string>
-    <string name="liked_videos">Polubione filmy</string>
     <string name="empty_liked_body">Tu pojawią się twoje polubione treści</string>
     <string name="empty_liked_videos">Brak polubionych filmów</string>
     <string name="empty_liked_music">Brak polubionej muzyki</string>
     <string name="empty_liked_music_body">Utwory które polubisz pojawią się tutaj</string>
-    <string name="song">Utwór</string>
     <string name="video">Film</string>
     <string name="downloaded">Pobrane</string>
     <string name="download_all">Pobierz wszystko</string>
@@ -62,7 +58,6 @@
     <string name="saved_to_library">Zapisano do biblioteki</string>
     <string name="open">Otwórz</string>
     <string name="lyrics">TEKST</string>
-    <string name="related">POLECANE</string>
     <string name="like">Polub</string>
     <string name="shuffle">Wymieszaj</string>
     <string name="previous">Poprzedni</string>
@@ -73,7 +68,6 @@
     <string name="error_occurred">Wystąpił błąd</string>
     <string name="lyrics_not_available">Tekst niedostępny</string>
     <string name="refresh_lyrics">Odśwież tekst</string>
-    <string name="playing">Odtwarzanie</string>
     <string name="remove">Usuń</string>
     <string name="share_message_template">Sprawdź ten utwór: %1$s od artysty %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hz</string>
@@ -92,12 +86,10 @@
     <string name="unsubscribe">Odsubskrybuj</string>
     <string name="share_video">Udostępnij film</string>
     <string name="check_out_video_template">Sprawdź ten film: %1$s\nhttps://youtube.com/watch?v=%2$s</string>
-    <string name="related_videos">Polecane Filmy</string>
     <string name="quality_auto">Automatyczna</string>
     <string name="quality_auto_template">Automatyczna (%1$dp)</string>
     <string name="play_mode_suggestion_body">Ten film jest krótszy niż 2 minuty. Czy chcesz przejść do trybu odtwarzania Shorts?</string>
     <string name="shorts_player">Odtwarzacz Shorts</string>
-    <string name="music_player">Odtwarzacz Muzyki</string>
     <plurals name="channels_count">
         <item quantity="one">%d kanał</item>
         <item quantity="few">%d kanały</item>
@@ -173,8 +165,6 @@
     <string name="title_copied">Tytuł skopiowany do schowka</string>
     <string name="tags">Tagi</string>
     <string name="sb_manual_skip">Pomiń</string>
-    <string name="ago">Temu</string>
-    <string name="since">Od</string>
     <string name="add_to_playlist">Dodaj do playlisty</string>
     <string name="playback_header">Odtwarzanie</string>
     <string name="play_next">Odtwórz jako następne</string>
@@ -219,7 +209,6 @@
     <string name="empty_downloads">Brak pobranych</string>
     <string name="play_all">Odtwórz wszystko</string>
     <string name="remove_from_watch_later">Usuń z Obejrzyj Później</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">Brak zapisanych filmów</string>
     <string name="no_videos_saved_body">Filmy, które zapiszesz do późniejszego obejrzenia pojawią się tutaj</string>
     <string name="search_hint">Szukaj</string>

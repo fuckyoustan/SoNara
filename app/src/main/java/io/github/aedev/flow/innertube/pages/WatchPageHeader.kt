@@ -13,8 +13,6 @@ data class WatchPageHeader(
     val ownerBadge: ChannelBadge? = null,
     /** Present when the server wants the counts refreshed through `updated_metadata`. */
     val updatedMetadata: UpdatedMetadataEndpoint? = null,
-    /** Whether the signed-in account follows the channel, as YouTube's own button says; null when it says nothing. */
-    val ownerSubscribed: Boolean? = null,
 )
 
 data class UpdatedMetadataEndpoint(
@@ -65,24 +63,10 @@ internal fun JsonElement.toWatchPageHeader(ownVideoId: String?): WatchPageHeader
                 val videoId = endpoint["videoId"].stringOrNull()?.takeIf { it.isNotBlank() } ?: return@let null
                 UpdatedMetadataEndpoint(videoId, endpoint["initialDelayMs"].stringOrNull()?.toLongOrNull())
             }
-    val ownerSubscribed =
-        watchInfoRenderer("videoSecondaryInfoRenderer")
-            ?.get("owner")
-            .objectOrNull()
-            ?.get("videoOwnerRenderer")
-            .objectOrNull()
-            ?.get("subscribeButton")
-            .objectOrNull()
-            ?.get("subscribeButtonRenderer")
-            .objectOrNull()
-            ?.get("subscribed")
-            .stringOrNull()
-            ?.toBooleanStrictOrNull()
     return WatchPageHeader(
         superTitle = superTitle,
         ownerBadge = ownerBadge,
         updatedMetadata = updatedMetadata,
-        ownerSubscribed = ownerSubscribed,
     )
 }
 

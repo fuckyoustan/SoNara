@@ -308,7 +308,6 @@ fun ShortsScreen(
                     onChannelClick(authorChannelRef)
                 },
                 expandedHeight = sheetExpandedHeight,
-                bottomOverlayPadding = bottomNavOverlayPadding,
                 onSheetProgressChange = { progress -> sheetInsets.follow(sheetExpandedHeightPx * progress) },
                 dismissOnOutsideTap = true,
                 onDismiss = { showCommentsSheet = false },

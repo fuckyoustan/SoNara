@@ -61,7 +61,6 @@
     <string name="streamed_date_template">Streamed %1$s</string>
     <string name="premiered_date_template">Premiered %1$s</string>
     <string name="channel_and_more_template">%1$s and %2$d more</string>
-    <string name="stats">Stats</string>
     <string name="library">Library</string>
     <string name="library_section_header">Your Content</string>
     <string name="library_history_label">History</string>
@@ -100,14 +99,11 @@
     <string name="history_tab_local_videos">Local videos</string>
     <string name="history_tab_local_music">Local music</string>
     <string name="liked">Liked</string>
-    <string name="liked_music">Liked Music</string>
-    <string name="liked_videos">Likes</string>
     <string name="share_song">Share song</string>
     <string name="empty_liked_body">Your liked content will appear here</string>
     <string name="empty_liked_videos">No liked videos</string>
     <string name="empty_liked_music">No liked music</string>
     <string name="empty_liked_music_body">Songs you like will appear here</string>
-    <string name="song">Song</string>
     <string name="video">Video</string>
     <string name="share">Share</string>
     <string name="downloaded">Downloaded</string>
@@ -312,7 +308,6 @@
     <string name="player_appearance_plain_control_colors_title">Control colors</string>
     <string name="player_appearance_plain_control_colors_monochrome">Black and white</string>
     <string name="player_appearance_plain_control_colors_app">App theme</string>
-    <string name="related">RELATED</string>
     <string name="close">Close</string>
     <string name="more_options">More options</string>
     <string name="like">Like</string>
@@ -379,7 +374,6 @@
     <string name="lyrics_source_embedded">Embedded lyrics</string>
     <string name="lyrics_current_source">Current source: %1$s</string>
     <string name="lyrics_display_header">Display</string>
-    <string name="playing">Playing</string>
     <string name="remove">Remove</string>
     <string name="share_message_template">Check out this song: %1$s by %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hz</string>
@@ -405,14 +399,12 @@
     <string name="link_not_supported">SoNara can\'t open this kind of link</string>
     <string name="content_settings_share_without_text_title">Share links without text</string>
     <string name="content_settings_share_without_text_subtitle">Share just the video link, without the “Check out this video” message</string>
-    <string name="related_videos">Related Videos</string>
     <string name="quality_auto">Auto</string>
     <string name="quality_auto_template">Auto (%1$dp)</string>
     <string name="quality_auto_with_resolution">Auto (%1$s)</string>
     <string name="play_mode_suggestion_title">Play Mode Suggestion</string>
     <string name="play_mode_suggestion_body">This video is less than 2 minutes long. Would you like to switch to a specialized player?</string>
     <string name="shorts_player">Shorts Player</string>
-    <string name="music_player">Music Player</string>
     <string name="music_service_disabled">Music can\'t play. SoNara\'s music service is turned off on this device.</string>
     <plurals name="channels_count">
         <item quantity="one">%d channel</item>
@@ -582,8 +574,6 @@
     <string name="tags">Tags</string>
     <string name="sb_manual_skip">Skip</string>
     <string name="sb_skip_segment">Skip %1$s</string>
-    <string name="ago">Ago</string>
-    <string name="since">Since</string>
     <string name="add_to_playlist">Add to playlist</string>
     <string name="playback_header">Playback</string>
     <string name="start_radio">Start radio</string>
@@ -697,7 +687,6 @@
     <string name="downloads_find_earlier_running">Searching…</string>
     <string name="play_all">Play all</string>
     <string name="remove_from_watch_later">Remove from Watch Later</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">No videos saved</string>
     <string name="no_videos_saved_body">Videos you save to watch later will appear here</string>
     <!-- Search Screen -->
@@ -5158,6 +5147,7 @@
     <string name="unpin_from_speed_dial">Remove from speed dial</string>
     <string name="speed_dial_pin_toast">Pinned to speed dial</string>
     <string name="speed_dial_unpin_toast">Removed from speed dial</string>
+    <string name="speed_dial_full_toast">Speed dial is full. Unpin something first.</string>
     <string name="speed_dial_surprise">Surprise me</string>
     <string name="speed_dial_pinned_item">Pinned item</string>
 </resources>

@@ -22,7 +22,6 @@
     <string name="subscribers">Người đăng ký</string>
     <string name="collaborators">Cộng tác viên</string>
     <string name="collaborator">Cộng tác viên</string>
-    <string name="stats">Thống kê</string>
     <string name="library">Thư viện</string>
     <string name="library_section_header">Nội dung của bạn</string>
     <string name="library_history_label">Lịch sử</string>
@@ -57,14 +56,11 @@
     <string name="history_tab_local_videos">Video cục bộ</string>
     <string name="history_tab_local_music">Nhạc cục bộ</string>
     <string name="liked">Đã thích</string>
-    <string name="liked_music">Nhạc đã thích</string>
-    <string name="liked_videos">Đã thích</string>
     <string name="share_song">Chia sẻ bài hát</string>
     <string name="empty_liked_body">Nội dung bạn thích sẽ xuất hiện tại đây</string>
     <string name="empty_liked_videos">Chưa có video đã thích</string>
     <string name="empty_liked_music">Chưa có nhạc đã thích</string>
     <string name="empty_liked_music_body">Bài hát bạn thích sẽ xuất hiện tại đây</string>
-    <string name="song">Bài hát</string>
     <string name="video">Video</string>
     <string name="share">Chia sẻ</string>
     <string name="downloaded">Đã tải xuống</string>
@@ -77,7 +73,6 @@
     <string name="open">Mở</string>
     <string name="up_next">TIẾP THEO</string>
     <string name="lyrics">LỜI BÀI HÁT</string>
-    <string name="related">LIÊN QUAN</string>
     <string name="close">Đóng</string>
     <string name="more_options">Tùy chọn khác</string>
     <string name="like">Thích</string>
@@ -94,7 +89,6 @@
     <string name="move_down">Di chuyển xuống</string>
     <string name="lyrics_not_available">Không có lời bài hát</string>
     <string name="refresh_lyrics">Làm mới lời bài hát</string>
-    <string name="playing">Đang phát</string>
     <string name="remove">Gỡ</string>
     <string name="share_message_template">Nghe bài hát này: %1$s – %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="hz">Hz</string>
@@ -116,13 +110,11 @@
     <string name="share_link_only_template">https://youtube.com/watch?v=%1$s</string>
     <string name="content_settings_share_without_text_title">Chia sẻ liên kết không kèm văn bản</string>
     <string name="content_settings_share_without_text_subtitle">Chỉ chia sẻ đường dẫn video, không kèm lời nhắn “Xem video này”</string>
-    <string name="related_videos">Video liên quan</string>
     <string name="quality_auto">Tự động</string>
     <string name="quality_auto_template">Tự động (%1$dp)</string>
     <string name="play_mode_suggestion_title">Gợi ý chế độ phát</string>
     <string name="play_mode_suggestion_body">Video này dài dưới 2 phút. Bạn có muốn chuyển sang trình phát chuyên dụng không?</string>
     <string name="shorts_player">Trình phát Shorts</string>
-    <string name="music_player">Trình phát nhạc</string>
     <plurals name="channels_count">
         <item quantity="other">%d kênh</item>
     </plurals>
@@ -217,8 +209,6 @@
     <string name="tags">Thẻ</string>
     <string name="sb_manual_skip">Bỏ qua</string>
     <string name="sb_skip_segment">Bỏ qua %1$s</string>
-    <string name="ago">trước</string>
-    <string name="since">kể từ</string>
     <string name="add_to_playlist">Thêm vào danh sách phát</string>
     <string name="playback_header">Phát</string>
     <string name="play_next">Phát tiếp theo</string>
@@ -257,7 +247,6 @@
     <string name="empty_downloads">Chưa có nội dung tải xuống</string>
     <string name="play_all">Phát tất cả</string>
     <string name="remove_from_watch_later">Xóa khỏi Xem sau</string>
-    <string name="explicit">E</string>
     <string name="no_videos_saved">Chưa có video nào được lưu</string>
     <string name="no_videos_saved_body">Video bạn lưu để xem sau sẽ xuất hiện tại đây</string>
     <string name="search_hint">Tìm kiếm</string>

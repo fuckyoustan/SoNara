@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="shorts">Shorts</string>
-    <string name="stats">Statistik</string>
     <string name="library_history_label">Riwayat</string>
     <string name="share_song">Bagikan lagu</string>
     <string name="download">Unduh</string>
@@ -11,7 +10,6 @@
     <string name="clear_watch_history_alert_body">Ini akan menghapus semua video dari riwayat tontonan Anda. Tindakan ini tidak dapat dibatalkan.</string>
     <string name="video">Video</string>
     <string name="share">Bagikan</string>
-    <string name="song">Lagu</string>
     <string name="save">Simpan</string>
     <string name="lyrics">LIRIK</string>
     <string name="error_occurred">Terjadi kesalahan</string>
@@ -33,11 +31,8 @@
     <string name="nav_music">Musik</string>
     <string name="description">Deskripsi</string>
     <string name="copy_description">Salin deskripsi</string>
-    <string name="ago">Lalu</string>
-    <string name="since">Sejak</string>
     <string name="view_album">Lihat Album</string>
     <string name="artist">Artis</string>
-    <string name="explicit">E</string>
     <string name="filter_hd">HD</string>
     <string name="filter_4k">4K</string>
     <string name="date_last_hour">Sejam terakhir</string>
@@ -125,14 +120,11 @@
     <string name="empty_watch_history">Tidak Ada Riwayat Tontonan</string>
     <string name="empty_watch_history_body">Video yang Anda tonton akan muncul di sini</string>
     <string name="liked">Disukai</string>
-    <string name="liked_music">Musik yang Disukai</string>
-    <string name="liked_videos">Suka</string>
     <string name="empty_liked_body">Konten yang Anda sukai akan muncul di sini</string>
     <string name="downloaded">Diunduh</string>
     <string name="download_all">Unduh semua</string>
     <string name="saved">Disimpan</string>
     <string name="up_next">SELANJUTNYA</string>
-    <string name="related">TERKAIT</string>
     <string name="more_options">Opsi lainnya</string>
     <string name="like">Suka</string>
     <string name="shuffle">Acak</string>
@@ -145,7 +137,6 @@
     <string name="autoplay">Putar Otomatis</string>
     <string name="move_up">Pindah ke atas</string>
     <string name="move_down">Pindah ke bawah</string>
-    <string name="playing">Sedang Diputar</string>
     <string name="remove">Hapus</string>
     <string name="share_message_template">Lihat lagu ini: %1$s oleh %2$s\nhttps://music.youtube.com/watch?v=%3$s</string>
     <string name="filter_popular">Populer</string>
@@ -159,11 +150,9 @@
     <string name="unsubscribe">Berhenti Berlangganan</string>
     <string name="share_video">Bagikan video</string>
     <string name="check_out_video_template">Lihat video ini: %1$s\nhttps://youtube.com/watch?v=%2$s</string>
-    <string name="related_videos">Video Terkait</string>
     <string name="play_mode_suggestion_title">Saran Mode Putar</string>
     <string name="play_mode_suggestion_body">Video ini berdurasi kurang dari 2 menit. Apakah Anda ingin beralih ke pemutar khusus?</string>
     <string name="shorts_player">Pemutar Shorts</string>
-    <string name="music_player">Pemutar Musik</string>
     <plurals name="channels_count">
         <item quantity="other">%d saluran</item>
     </plurals>

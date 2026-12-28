@@ -1,6 +1,14 @@
 ## Improved
+- Membership offers no longer appear on Home as videos that cannot play.
+- Fixed a crash from running out of memory while syncing the account on low-memory phones.
+- Subscribing from a channel page now reaches your YouTube account, speed dial pins carry over from older backups, and signing out clears the account's Home recommendations.
+- Likes, Watch later and playlist saves made in SoNara now reach your YouTube account, liked videos and saved video playlists are pulled in, and the Save button on Home cards animates once a video is saved.
+- Video lengths show again on watch page thumbnails for languages that write them with dots, such as Indonesian.
+- A request stuck on a dead connection is retried on a new one, so videos are less likely to hang while loading.
+- On Home cards, like and save are now icon buttons and the view count and age sit under the channel name.
+- Home cards have a comment button that opens the comments over the feed, without playing the video.
 - In Indonesian the Library tab is now labelled "Koleksi", so the navigation bar no longer stretches to fit "Perpustakaan".
-- Home has a new Material 3 Expressive card with the same surface colours as Settings cards: a rounded card with a compact channel line, joined like, comment and save buttons, and a more button. Comment opens the comments sheet right from Home. Other screens keep the previous card.
+- Home has a new Material 3 Expressive card: a rounded card coloured like the settings cards, with a compact channel line, joined like and save buttons and a more button. Other screens keep the previous card.
 - The Subscriptions tab no longer keeps re-checking channels that just failed: automatic refreshes leave them for 30 minutes, and pull to refresh still checks all of them.
 - The content region is now detected from your SIM, mobile network or system language instead of starting as United States. A region you picked in Settings is kept.
 - The logo in the Home header, welcome screen, update screen and lyrics cards is now the SoNara "S" mark instead of the old sun and sound wave.

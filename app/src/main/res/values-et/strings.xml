@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stats">Statistika</string>
     <string name="library">Meediakogu</string>
     <string name="library_section_header">Sinu sisu</string>
     <string name="library_history_label">Ajalugu</string>
@@ -24,14 +23,12 @@
     <string name="clear">Tühjenda</string>
     <string name="cancel">Katkesta</string>
     <string name="liked">Meeldivaks märgitud</string>
-    <string name="song">Lugu</string>
     <string name="video">Video</string>
     <string name="share">Jaga</string>
     <string name="downloaded">Allalaaaditud</string>
     <string name="download">Laadi alla</string>
     <string name="save">Salvesta</string>
     <string name="lyrics">LAULUSÕNAD</string>
-    <string name="related">SEOTUD</string>
     <string name="close">Sulge</string>
     <string name="like">Meeldib</string>
     <string name="shuffle">Sega järjestust</string>
@@ -41,7 +38,6 @@
     <string name="next">Järgmine</string>
     <string name="repeat">Korda</string>
     <string name="autoplay">Automaatne esitus</string>
-    <string name="playing">Esitamisel</string>
     <string name="remove">Eemalda</string>
     <string name="hz">Hz</string>
     <string name="kbps">kbps</string>
@@ -96,7 +92,6 @@
     <string name="description">Kirjeldus</string>
     <string name="tags">Sildid</string>
     <string name="sb_manual_skip">Jäta vahele</string>
-    <string name="since">Alates</string>
     <string name="playback_header">Taasesitus</string>
     <string name="more_header">Veel</string>
     <string name="chapters">Peatükid</string>
@@ -104,8 +99,6 @@
     <string name="playlist">Esitusloend</string>
     <string name="app_name_uppercase">SoNara</string>
     <string name="notification_badge_9_plus">9+</string>
-    <string name="liked_music">Meeldivaks märgitud muusika</string>
-    <string name="liked_videos">Meeldivaks märgitud videod</string>
     <string name="share_song">Jaga lugu</string>
     <string name="empty_liked_body">Sinu poolt meeldivaks märgitud videod saavad olema nähtavad siin</string>
     <string name="error_occurred">Tekkis viga</string>
@@ -119,7 +112,6 @@
     <string name="unsubscribed_from">Oled lõpetanud tellimuse: %s</string>
     <string name="share_video">Jaga videot</string>
     <string name="check_out_video_template">Vaata seda videot: %1$s\nhttps://youtube.com/watch?v=%2$s</string>
-    <string name="related_videos">Seotud videod</string>
     <string name="quality_auto_template">Automaatne (%1$dp)</string>
     <string name="play_mode_suggestion_title">Esitusrežiimi soovitus</string>
     <string name="play_mode_suggestion_body">Selle video kestus jääb alla 2 minuti. Kas tahaksid kasutada asjakohast esitusvaadet?</string>
@@ -129,7 +121,6 @@
     <string name="shorts_audio_track">Heliriba</string>
     <string name="shorts_quality">Kvaliteet</string>
     <string name="shorts_no_audio_tracks">Heliribasid pole saadaval</string>
-    <string name="music_player">Muusikaesitaja</string>
     <plurals name="channels_count">
         <item quantity="one">%d kanal</item>
         <item quantity="other">%d kanalit</item>
@@ -424,7 +415,6 @@
     <string name="copy_channel_name">Kopeeri kanali nimi</string>
     <string name="channel_name_clip_label">Kanali nimi</string>
     <string name="sb_skip_segment">Jätke %1$s vahele</string>
-    <string name="ago">tagasi</string>
     <string name="start_radio">Käivitage raadio</string>
     <string name="start_radio_desc">Esitage sellel lool põhinevat jaama</string>
     <string name="radio_source_template">Raadio • %1$s</string>
@@ -485,7 +475,6 @@
     <string name="downloads_recovered_none">Varasemast installist allalaadimisi ei leitud</string>
     <string name="downloads_find_earlier_title">Otsige varasemaid allalaadimisi</string>
     <string name="downloads_find_earlier_running">Otsimine…</string>
-    <string name="explicit">E</string>
     <string name="search_voice_prompt">Otsimiseks rääkige…</string>
     <string name="search_failed">Otsing ebaõnnestus</string>
     <string name="load_failed">Laadimine ebaõnnestus</string>
