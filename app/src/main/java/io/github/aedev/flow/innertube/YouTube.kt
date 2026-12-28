@@ -79,6 +79,7 @@ import io.github.aedev.flow.innertube.pages.VideoCommentsPanelHeader
 import io.github.aedev.flow.innertube.pages.VideoCommentsSection
 import io.github.aedev.flow.innertube.pages.VideoDescriptionPage
 import io.github.aedev.flow.innertube.pages.VideoPlaylistPage
+import io.github.aedev.flow.innertube.pages.arrayOrNull
 import io.github.aedev.flow.innertube.pages.channel.CHANNEL_SEARCH_FALLBACK_LANGUAGE
 import io.github.aedev.flow.innertube.pages.channel.ChannelAbout
 import io.github.aedev.flow.innertube.pages.channel.ChannelHeader
@@ -894,16 +895,33 @@ object YouTube {
                 ).parsedJson()
                 .let { json ->
                     json.toAccountFeedPage().also { page ->
-                        // YouTube marks a request it recognised as signed in; without it the feed is the generic one.
-                        val signedIn = Regex("\"key\":\"logged_in\",\"value\":\"(\\d)\"").find(json.toString())?.groupValues?.get(1)
+                        // Read from the tree: turning a whole answer into a string runs small heaps out of memory.
+                        val signedIn = json.loggedInMarker()
                         Log.w("AccountFeed", "$browseId logged_in=$signedIn videos=${page.videos.size} channels=${page.channels.size}")
                         if (page.videos.isEmpty() && page.channels.isEmpty() && page.playlists.isEmpty()) {
-                            // The shape of an empty answer is what tells a changed layout from a signed-out one.
-                            Log.w("AccountFeed", "$browseId came back empty: ${json.toString().take(400)}")
+                            Log.w("AccountFeed", "$browseId came back empty: ${json.objectOrNull()?.keys}")
                         }
                     }
                 }
         }
+
+    /** YouTube marks a request it recognised as signed in with "1"; without it the feed is the generic one. */
+    private fun JsonElement.loggedInMarker(): String? =
+        objectOrNull()
+            ?.get("responseContext")
+            .objectOrNull()
+            ?.get("serviceTrackingParams")
+            .arrayOrNull()
+            ?.flatMap {
+                it
+                    .objectOrNull()
+                    ?.get("params")
+                    .arrayOrNull()
+                    .orEmpty()
+            }?.firstNotNullOfOrNull { param ->
+                val entry = param.objectOrNull()
+                entry?.get("value").stringOrNull().takeIf { entry?.get("key").stringOrNull() == "logged_in" }
+            }
 
     /** A mix's queue, which is the only list of it: the playlist browse refuses mixes. */
     suspend fun mixPlaylistPage(playlistId: String): Result<VideoPlaylistPage> =
