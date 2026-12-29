@@ -55,7 +55,6 @@ import io.github.aedev.flow.ui.components.layout.navigation.FlowTab
 import io.github.aedev.flow.ui.components.layout.topbar.FlowScrollAwayLayout
 import io.github.aedev.flow.ui.components.layout.topbar.FlowTopBar
 import io.github.aedev.flow.ui.components.layout.topbar.rememberFlowScrollAwayState
-import io.github.aedev.flow.ui.components.rememberFeedGridLayout
 import io.github.aedev.flow.ui.components.shared.FlowPullToRefreshBox
 import io.github.aedev.flow.ui.components.shared.card.LocalVideoCardThumbnailOverlay
 import io.github.aedev.flow.ui.screens.home.chips.HomeChipRow
@@ -219,7 +218,12 @@ fun HomeScreen(
                                 uiState = uiState,
                                 chips = chips,
                                 gridStates = gridStates,
-                                feedLayout = rememberFeedGridLayout(maxWidth, homeFeedColumns),
+                                feedLayout =
+                                    rememberHomeFeedGridLayout(
+                                        maxWidth,
+                                        homeFeedColumns,
+                                        tonal = homeViewMode == HomeViewMode.GRID,
+                                    ),
                                 isListView = homeViewMode == HomeViewMode.LIST,
                                 homeFeedEnabled = homeFeedEnabled,
                                 onVideoClick = openVideo,

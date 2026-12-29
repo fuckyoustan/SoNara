@@ -26,7 +26,6 @@ import io.github.aedev.flow.ui.components.shared.FlowFeedProgress
 import io.github.aedev.flow.ui.components.shared.LocalDpadNavigation
 import io.github.aedev.flow.ui.components.shared.MediaShortsShelf
 import io.github.aedev.flow.ui.components.shared.card.MediaVideoCard
-import io.github.aedev.flow.ui.components.shared.card.VideoCardDefaults
 import io.github.aedev.flow.ui.components.shared.card.VideoCardDensity
 import io.github.aedev.flow.ui.components.shared.card.VideoCardLayout
 import io.github.aedev.flow.ui.components.shared.dpadFocusGroup
@@ -123,7 +122,7 @@ internal fun HomeFeedGrid(
                             whyShown = whyShown,
                             modifier =
                                 Modifier
-                                    .then(if (spec.useInternalPadding) Modifier.padding(horizontal = VideoCardDefaults.Inset) else Modifier)
+                                    .then(if (spec.useInternalPadding) Modifier.padding(horizontal = feedLayout.cardInset) else Modifier)
                                     .testTag("home_video_card"),
                         )
                     } else {

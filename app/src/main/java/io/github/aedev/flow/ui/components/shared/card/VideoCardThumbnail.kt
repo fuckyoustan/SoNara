@@ -35,6 +35,7 @@ internal fun VideoCardThumbnail(
     width: Dp = Dp.Unspecified,
     durationSeconds: Int = state.video.duration,
     showWatchProgress: Boolean = LocalVideoCardPreferences.current.showWatchProgress,
+    aspectRatio: Float = MediaThumbnailDefaults.VideoAspectRatio,
 ) {
     val video = state.video
     // DeArrow answers 204 for a frame it has not rendered yet, and the image falls back to YouTube's
@@ -50,6 +51,7 @@ internal fun VideoCardThumbnail(
         onModelLoaded = state.deArrowFrameUrl?.let { frame -> { loaded -> deArrowFrameShown = loaded == frame } },
         youTubeFrames = state.youTubeFrames,
         showImage = state.thumbnailUrl != null,
+        aspectRatio = aspectRatio,
         modifier = modifier,
     ) {
         val badgeModifier = Modifier.padding(MediaThumbnailDefaults.BadgePadding)

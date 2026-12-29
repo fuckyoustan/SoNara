@@ -46,6 +46,7 @@ fun MediaThumbnail(
     onModelLoaded: ((Any) -> Unit)? = null,
     youTubeFrames: Boolean = LocalYouTubeFramesOnly.current,
     showImage: Boolean = true,
+    aspectRatio: Float = MediaThumbnailDefaults.VideoAspectRatio,
     overlay: @Composable BoxScope.() -> Unit = {},
 ) {
     val openOrigin = rememberMediaOpenOrigin(videoId, shape)
@@ -55,7 +56,7 @@ fun MediaThumbnail(
         modifier =
             modifier
                 .width(width)
-                .aspectRatio(MediaThumbnailDefaults.VideoAspectRatio)
+                .aspectRatio(aspectRatio)
                 .mediaOpenOrigin(openOrigin)
                 .clip(shape)
                 .background(MaterialTheme.colorScheme.surfaceContainerHighest),

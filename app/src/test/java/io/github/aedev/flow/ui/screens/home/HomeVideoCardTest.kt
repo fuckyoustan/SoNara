@@ -2,6 +2,8 @@ package io.github.aedev.flow.ui.screens.home
 
 import android.app.Application
 import android.content.Context
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -14,11 +16,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
@@ -33,6 +37,7 @@ import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.ui.components.layout.navigation.LocalMediaNavigator
 import io.github.aedev.flow.ui.components.layout.navigation.MediaNavigator
 import io.github.aedev.flow.ui.components.shared.LocalDateDisplaySettings
+import io.github.aedev.flow.ui.components.shared.card.LocalVideoCardThumbnailOverlay
 import io.github.aedev.flow.ui.components.shared.card.VideoCardSheetState
 import io.github.aedev.flow.ui.components.shared.card.rememberVideoCardState
 import io.github.aedev.flow.ui.theme.FlowPalettes
@@ -81,6 +86,7 @@ class HomeVideoCardTest {
         direction: LayoutDirection = LayoutDirection.Ltr,
         dark: Boolean = false,
         width: Dp = 320.dp,
+        saved: Boolean = false,
     ) {
         rule.setContent {
             val parent = LocalMediaNavigator.current
@@ -98,11 +104,13 @@ class HomeVideoCardTest {
                 LocalDateDisplaySettings provides DateDisplaySettings(globalMode = DateDisplayMode.EXACT),
                 LocalDensity provides Density(LocalDensity.current.density, fontScale),
                 LocalLayoutDirection provides direction,
+                LocalVideoCardThumbnailOverlay provides { Box(Modifier.fillMaxSize().testTag("thumbnail")) },
             ) {
                 MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
                     HomeVideoCardContent(
                         state = rememberVideoCardState(item).copy(thumbnailUrl = null, sheets = sheets),
                         liked = liked,
+                        saved = saved,
                         onLikedChange = { liked = it },
                         onComments = { commentOpens++ },
                         onSave = { saves++ },
@@ -210,6 +218,31 @@ class HomeVideoCardTest {
         }
         assertThat(bounds[0].right).isAtMost(bounds[1].left)
         assertThat(bounds[1].right).isAtMost(bounds[2].left)
+    }
+
+    @Test
+    fun compactRtlChannelRemainsBesideMenuWithLargeText() {
+        show(width = 156.dp, fontScale = 2f, direction = LayoutDirection.Rtl, dark = true)
+        val channel = rule.onNodeWithText(video.channelName, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val menu = rule.onNodeWithContentDescription(context.getString(R.string.more_options)).fetchSemanticsNode().boundsInRoot
+        assertThat(channel.center.y).isWithin(1f).of(menu.center.y)
+        assertThat(channel.left).isAtLeast(menu.right)
+    }
+
+    @Test
+    fun compactThumbnailUsesTheApprovedTallerCrop() {
+        show(width = 156.dp)
+        val thumbnail = rule.onNodeWithTag("thumbnail", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        assertThat(thumbnail.width / thumbnail.height).isWithin(0.02f).of(1.6f)
+    }
+
+    @Test
+    fun savedVideoOpensItsSheetWithoutOptimisticallyClearingState() {
+        show(width = 156.dp, saved = true)
+        val save = rule.onNodeWithContentDescription(context.getString(R.string.save))
+        save.assertIsOn().performClick().assertIsOn()
+        assertThat(saves).isEqualTo(1)
+        assertThat(plays).isEqualTo(0)
     }
 
     @Test

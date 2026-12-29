@@ -1,35 +1,22 @@
 package io.github.aedev.flow.ui.screens.home
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Comment
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.ThumbUp
-import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.material.icons.rounded.MoreHoriz
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.ButtonShapes
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,8 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -65,17 +50,10 @@ import io.github.aedev.flow.ui.components.shared.card.rememberAiListLabel
 import io.github.aedev.flow.ui.components.shared.card.rememberVideoCardState
 import io.github.aedev.flow.ui.components.shared.card.videoCardChannelClickable
 import io.github.aedev.flow.ui.components.shared.card.videoCardClickable
-import io.github.aedev.flow.ui.components.shared.connectedButtonShapes
 import io.github.aedev.flow.ui.components.shared.quickactions.sharedQuickActionsViewModel
 import io.github.aedev.flow.ui.components.shared.videoMetadataLine
-import io.github.aedev.flow.ui.theme.SonaraCorners
 import io.github.aedev.flow.ui.theme.ensureContrastOn
 
-private val ThumbnailInset = SonaraCorners.ExtraSmall
-private val ThumbnailShape = RoundedCornerShape(SonaraCorners.ExtraLarge - ThumbnailInset)
-private val ActionSize = 48.dp
-private val ActionPadding = PaddingValues(horizontal = 8.dp)
-private val InlineMenuMinWidth = 200.dp
 private const val TEXT_CONTRAST = 4.5f
 
 @Composable
@@ -147,22 +125,24 @@ internal fun HomeVideoCardContent(
     val cardPreferences = LocalVideoCardPreferences.current
     val tint = rememberHomeCardTint()
     val actionInk = remember(tint) { ensureContrastOn(tint.onContainer, tint.raised, TEXT_CONTRAST) }
-    val narrow = cardWidth < InlineMenuMinWidth
+    val compact = cardWidth < 384.dp
+    val inset = if (cardWidth < 200.dp) 8.dp else 12.dp
     val onMore = { state.sheets.showQuickActions = true }
 
-    Column(
+    Card(
         modifier =
             modifier
                 .fillMaxWidth()
-                .clip(MaterialTheme.shapes.extraLarge)
-                .background(tint.container)
                 .videoCardClickable(state, onClick),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = tint.container, contentColor = tint.onContainer),
     ) {
         VideoCardThumbnail(
             state = state,
             isUpcoming = video.isUpcoming,
-            shape = ThumbnailShape,
-            modifier = Modifier.fillMaxWidth().padding(start = ThumbnailInset, end = ThumbnailInset, top = ThumbnailInset),
+            shape = MaterialTheme.shapes.medium,
+            aspectRatio = if (compact) 16f / 10f else 16f / 9f,
+            modifier = Modifier.fillMaxWidth().padding(start = inset, end = inset, top = inset),
         )
 
         Text(
@@ -170,35 +150,43 @@ internal fun HomeVideoCardContent(
             style = MaterialTheme.typography.titleMediumEmphasized,
             color = tint.onContainer,
             maxLines = 2,
+            minLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
+            modifier = Modifier.padding(start = inset, end = inset, top = 12.dp),
         )
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp, top = 4.dp, bottom = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = inset, end = inset, top = 4.dp),
         ) {
-            ChannelAvatarStack(
-                urls = state.avatarUrls,
-                contentDescription = state.channelName,
-                avatarSize = 32.dp,
-                ringColor = tint.container,
-                modifier =
-                    Modifier
-                        .clip(CircleShape)
-                        .videoCardChannelClickable(state)
-                        .padding(8.dp),
-            )
-            if (narrow) {
-                HomeMoreButton(tint, actionInk, onMore)
-            } else {
-                HomeCardByline(state, reason, tint, Modifier.weight(1f).padding(start = 4.dp))
+            Row(
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).videoCardChannelClickable(state),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                ChannelAvatarStack(
+                    urls = state.avatarUrls,
+                    contentDescription = state.channelName,
+                    avatarSize = 24.dp,
+                    ringColor = tint.container,
+                )
+                Text(
+                    text = state.channelName,
+                    style = MaterialTheme.typography.bodySmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            IconButton(
+                onClick = onMore,
+                colors = IconButtonDefaults.iconButtonColors(contentColor = tint.onContainer),
+                modifier = Modifier.size(48.dp),
+            ) {
+                Icon(Icons.Rounded.MoreHoriz, contentDescription = stringResource(R.string.more_options))
             }
         }
-        if (narrow) {
-            HomeCardByline(state, reason, tint, Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp))
-        }
+        HomeCardByline(state, reason, tint, Modifier.padding(horizontal = inset).padding(bottom = 12.dp))
 
         HomeCardActions(
             liked = liked,
@@ -206,9 +194,9 @@ internal fun HomeVideoCardContent(
             onComments = onComments,
             onSave = onSave,
             saved = saved,
-            onMore = if (narrow) null else onMore,
             tint = tint,
             ink = actionInk,
+            modifier = Modifier.padding(horizontal = if (cardWidth < 164.dp) 0.dp else inset).padding(bottom = 12.dp),
         )
 
         val showRating = cardPreferences.actionsEnabled && !video.fromAccount
@@ -237,113 +225,17 @@ private fun HomeCardByline(
 ) {
     val video = state.video
     val metadata = videoMetadataLine(video, isUpcoming = video.isUpcoming, compactViews = true)
-    val channel = state.channelName
     val ink =
         remember(tint) {
             val muted = tint.onContainer.copy(alpha = 0.8f).compositeOver(tint.container)
             ensureContrastOn(muted, tint.container, TEXT_CONTRAST)
         }
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        val style = MaterialTheme.typography.bodyMedium
-        if (channel.isNotBlank()) {
-            Text(channel, style = style, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
+        val style = MaterialTheme.typography.bodySmall
         if (metadata.isNotBlank()) {
             Text(metadata, style = style, color = if (video.isUpcoming) tint.accent else ink)
         }
         MembersOnlyLabel(video)
         (rememberAiListLabel(video) ?: reason)?.let { CardReasonLabel(it) }
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun HomeCardActions(
-    liked: Boolean,
-    onLikedChange: (Boolean) -> Unit,
-    onComments: () -> Unit,
-    onSave: () -> Unit,
-    saved: Boolean,
-    onMore: (() -> Unit)?,
-    tint: MediaArtworkTint,
-    ink: Color,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = if (onMore == null) 4.dp else 16.dp).padding(bottom = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Row(
-            modifier = Modifier.weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            ToggleButton(
-                checked = liked,
-                onCheckedChange = onLikedChange,
-                shapes = connectedButtonShapes(index = 0, count = 3),
-                colors =
-                    ToggleButtonDefaults.colors(
-                        containerColor = tint.raised,
-                        contentColor = ink,
-                        checkedContainerColor = tint.accent,
-                        checkedContentColor = tint.container,
-                    ),
-                contentPadding = ActionPadding,
-                modifier = Modifier.weight(1f).heightIn(min = ActionSize),
-            ) {
-                Icon(
-                    imageVector = if (liked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp,
-                    contentDescription = stringResource(R.string.like),
-                )
-            }
-            val middle = connectedButtonShapes(index = 1, count = 3)
-            FilledTonalButton(
-                onClick = onComments,
-                shapes = ButtonShapes(middle.shape, middle.pressedShape),
-                colors = ButtonDefaults.filledTonalButtonColors(containerColor = tint.raised, contentColor = ink),
-                contentPadding = ActionPadding,
-                modifier = Modifier.weight(1f).heightIn(min = ActionSize),
-            ) {
-                Icon(Icons.AutoMirrored.Outlined.Comment, contentDescription = stringResource(R.string.comments))
-            }
-            val trailing = connectedButtonShapes(index = 2, count = 3)
-            ToggleButton(
-                checked = saved,
-                // Both directions open the sheet; the saved state itself comes back from the store.
-                onCheckedChange = { onSave() },
-                shapes = trailing,
-                colors =
-                    ToggleButtonDefaults.colors(
-                        containerColor = tint.raised,
-                        contentColor = ink,
-                        checkedContainerColor = tint.accent,
-                        checkedContentColor = tint.container,
-                    ),
-                contentPadding = ActionPadding,
-                modifier = Modifier.weight(1f).heightIn(min = ActionSize),
-            ) {
-                Icon(
-                    imageVector = if (saved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
-                    contentDescription = stringResource(R.string.save),
-                )
-            }
-        }
-        if (onMore != null) HomeMoreButton(tint, ink, onMore)
-    }
-}
-
-@Composable
-private fun HomeMoreButton(
-    tint: MediaArtworkTint,
-    ink: Color,
-    onMore: () -> Unit,
-) {
-    FilledTonalIconButton(
-        onClick = onMore,
-        colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = tint.raised, contentColor = ink),
-        modifier = Modifier.size(ActionSize),
-    ) {
-        Icon(Icons.Rounded.MoreHoriz, contentDescription = stringResource(R.string.more_options))
     }
 }
