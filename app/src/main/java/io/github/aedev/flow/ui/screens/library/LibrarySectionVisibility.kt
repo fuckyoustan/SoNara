@@ -16,6 +16,13 @@ internal fun libraryGroups(sections: List<LibrarySection>): LibraryGroups {
     return LibraryGroups(LibrarySection.HISTORY in sections, shortcuts, favorites)
 }
 
+/** The overview has a single playlists shortcut, kept while either playlist kind is visible. */
+internal fun mergePlaylistKinds(sections: List<LibrarySection>): List<LibrarySection> =
+    sections
+        .map {
+            if (it == LibrarySection.VIDEO_PLAYLISTS || it == LibrarySection.MUSIC_PLAYLISTS) LibrarySection.PLAYLISTS else it
+        }.distinct()
+
 /** Saved Shorts goes with the Shorts content switch as well as its own. */
 internal fun visibleContentSections(
     hidden: Set<LibrarySection>,

@@ -131,7 +131,7 @@ fun LibraryScreen(
             val settingsSections = visibleSettingsSections(hidden, notesEnabled = notesCount != null)
             if (mode == LibraryPreviews.HISTORY) {
                 libraryOverview(
-                    groups = libraryGroups(contentSections),
+                    groups = libraryGroups(mergePlaylistKinds(contentSections)),
                     settings = settingsSections,
                     notesCount = notesCount,
                     readyLabel = readyLabel,

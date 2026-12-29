@@ -27,6 +27,14 @@ class LibrarySectionVisibilityTest {
     }
 
     @Test
+    fun `overview merges split playlist kinds into four shortcuts`() {
+        val sections = visibleContentSections(emptySet(), separatePlaylistKinds = true, shortsEnabled = true)
+        assertThat(libraryGroups(mergePlaylistKinds(sections)).shortcuts)
+            .containsExactly(LibrarySection.PLAYLISTS, LibrarySection.WATCH_LATER, LibrarySection.DOWNLOADS, LibrarySection.SAVED_SHORTS)
+            .inOrder()
+    }
+
+    @Test
     fun `nothing hidden shows every content section in order`() {
         assertThat(visibleContentSections(emptySet(), separatePlaylistKinds = false, shortsEnabled = true))
             .containsExactly(
