@@ -60,7 +60,7 @@ private val HeaderIconSize = 20.dp
 @Composable
 private fun LibraryShelfHeader(
     title: String,
-    icon: ImageVector,
+    icon: ImageVector?,
     showChevron: Boolean,
     horizontalInset: Dp,
     modifier: Modifier = Modifier,
@@ -73,12 +73,14 @@ private fun LibraryShelfHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(HeaderIconSize),
-        )
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(HeaderIconSize),
+            )
+        }
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,
@@ -122,7 +124,7 @@ internal fun LibraryShelf(
 @Composable
 private fun LibraryShelfFrame(
     title: String,
-    icon: ImageVector,
+    icon: ImageVector?,
     onTitleClick: (() -> Unit)?,
     horizontalInset: Dp,
     modifier: Modifier = Modifier,
@@ -157,7 +159,7 @@ private fun LibraryShelfFrame(
 @Composable
 internal fun LibraryEmptyShelf(
     title: String,
-    icon: ImageVector,
+    icon: ImageVector?,
     message: String,
     onTitleClick: () -> Unit,
 ) {
@@ -181,7 +183,7 @@ internal fun LibraryEmptyShelf(
 @Composable
 internal fun LibraryMediaShelf(
     title: String,
-    icon: ImageVector,
+    icon: ImageVector?,
     items: List<LibraryMediaItem>,
     sourceName: String,
     onTitleClick: () -> Unit,
@@ -303,7 +305,7 @@ internal fun LibraryShortsShelf(
 @Composable
 internal fun LibraryShelfPlaceholder(
     title: String,
-    icon: ImageVector,
+    icon: ImageVector?,
     modifier: Modifier = Modifier,
     portrait: Boolean = false,
 ) {

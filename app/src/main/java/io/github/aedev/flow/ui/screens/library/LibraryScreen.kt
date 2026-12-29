@@ -148,6 +148,7 @@ fun LibraryScreen(
                         onDownloadedVideoClick = onDownloadedVideoClick,
                         onDownloadedMusicClick = onDownloadedMusicClick,
                         emptyMessage = stringResource(R.string.empty_watch_history),
+                        showIcon = false,
                     )
                 }
                 return@LazyColumn

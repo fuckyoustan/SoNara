@@ -36,16 +36,18 @@ internal fun LibraryMediaShelfRoute(
     onDownloadedVideoClick: (List<DownloadedVideo>, Int) -> Unit,
     onDownloadedMusicClick: (List<DownloadedTrack>, Int) -> Unit,
     emptyMessage: String? = null,
+    showIcon: Boolean = true,
 ) {
     val items by itemsFlow.collectAsStateWithLifecycle()
     val title = section.title
+    val icon = section.icon.takeIf { showIcon }
     when {
         items == null -> {
-            LibraryShelfPlaceholder(title = title, icon = section.icon)
+            LibraryShelfPlaceholder(title = title, icon = icon)
         }
 
         items.isNullOrEmpty() && emptyMessage != null -> {
-            LibraryEmptyShelf(title = title, icon = section.icon, message = emptyMessage, onTitleClick = onTitleClick)
+            LibraryEmptyShelf(title = title, icon = icon, message = emptyMessage, onTitleClick = onTitleClick)
         }
 
         items.isNullOrEmpty() -> {
@@ -55,7 +57,7 @@ internal fun LibraryMediaShelfRoute(
         else -> {
             LibraryMediaShelf(
                 title = title,
-                icon = section.icon,
+                icon = icon,
                 items = items.orEmpty(),
                 sourceName = title,
                 onTitleClick = onTitleClick,
@@ -83,7 +85,7 @@ internal fun LibraryPlaylistsShelf(
     val title = section.title
 
     if (videoPlaylists == null && musicPlaylists == null) {
-        LibraryShelfPlaceholder(title = title, icon = section.icon)
+        LibraryShelfPlaceholder(title = title, icon = icon)
         return
     }
     if (videoPlaylists.isNullOrEmpty() && musicPlaylists.isNullOrEmpty()) return
@@ -132,7 +134,7 @@ internal fun LibraryVideoShelf(
     val title = section.title
     when {
         videos == null -> {
-            LibraryShelfPlaceholder(title = title, icon = section.icon)
+            LibraryShelfPlaceholder(title = title, icon = icon)
         }
 
         videos.isNullOrEmpty() -> {
