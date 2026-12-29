@@ -85,7 +85,7 @@ internal fun LibraryPlaylistsShelf(
     val title = section.title
 
     if (videoPlaylists == null && musicPlaylists == null) {
-        LibraryShelfPlaceholder(title = title, icon = icon)
+        LibraryShelfPlaceholder(title = title, icon = section.icon)
         return
     }
     if (videoPlaylists.isNullOrEmpty() && musicPlaylists.isNullOrEmpty()) return
@@ -134,7 +134,7 @@ internal fun LibraryVideoShelf(
     val title = section.title
     when {
         videos == null -> {
-            LibraryShelfPlaceholder(title = title, icon = icon)
+            LibraryShelfPlaceholder(title = title, icon = section.icon)
         }
 
         videos.isNullOrEmpty() -> {
