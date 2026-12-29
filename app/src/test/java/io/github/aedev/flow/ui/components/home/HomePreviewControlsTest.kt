@@ -9,13 +9,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -41,15 +46,22 @@ class HomePreviewControlsTest {
     private var captionToggles = 0
     private var seeks = 0
     private var opens = 0
+    private var lastSeekMs = -1L
 
     private fun show(
         width: Dp,
         height: Dp,
         direction: LayoutDirection = LayoutDirection.Ltr,
+        fontScale: Float = 1f,
+        buffering: Boolean = false,
     ) {
         rule.mainClock.autoAdvance = false
         rule.setContent {
-            CompositionLocalProvider(LocalLayoutDirection provides direction) {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalLayoutDirection provides direction,
+                LocalDensity provides Density(density.density, fontScale),
+            ) {
                 MaterialTheme {
                     Box(Modifier.width(width).height(height).testTag("preview")) {
                         val state =
@@ -58,7 +70,7 @@ class HomePreviewControlsTest {
                                     muted = true,
                                     hasCaptions = true,
                                     captionsOn = false,
-                                    buffering = false,
+                                    buffering = buffering,
                                     playing = false,
                                     durationMs = 60_000L,
                                     storyboard = emptyList(),
@@ -69,7 +81,10 @@ class HomePreviewControlsTest {
                             readPositionMs = { 10_000L },
                             onToggleMute = { muteToggles++ },
                             onToggleCaptions = { captionToggles++ },
-                            onSeekTo = { seeks++ },
+                            onSeekTo = {
+                                seeks++
+                                lastSeekMs = it
+                            },
                             onOpen = { opens++ },
                         )
                     }
@@ -80,11 +95,12 @@ class HomePreviewControlsTest {
 
     private fun tapControl(label: Int) {
         val description = context.getString(label)
-        if (rule.onAllNodesWithContentDescription(description).fetchSemanticsNodes().isEmpty()) {
+        val target = hasContentDescription(description) or hasText(description)
+        if (rule.onAllNodes(target).fetchSemanticsNodes().isEmpty()) {
             rule.onNodeWithContentDescription(context.getString(R.string.more_options)).performTouchInput { click() }
             rule.mainClock.advanceTimeBy(300L)
         }
-        rule.onNodeWithContentDescription(description).performTouchInput { click() }
+        rule.onNode(target).performTouchInput { click() }
     }
 
     @Test
@@ -111,6 +127,41 @@ class HomePreviewControlsTest {
         tapControl(R.string.home_preview_captions_on)
         assertThat(captionToggles).isEqualTo(1)
         assertThat(seeks).isEqualTo(0)
+        assertThat(opens).isEqualTo(0)
+    }
+
+    @Test
+    fun compactMenuKeepsCaptionsAvailableAfterIdleWithLargeText() {
+        show(132.dp, 82.5.dp, fontScale = 2f, buffering = true)
+        rule.mainClock.advanceTimeBy(HomePreviewControlsPolicy.AUTO_HIDE_MS + 100L)
+        tapControl(R.string.home_preview_captions_on)
+        assertThat(captionToggles).isEqualTo(1)
+        assertThat(seeks).isEqualTo(0)
+        assertThat(opens).isEqualTo(0)
+    }
+
+    @Test
+    fun compactLtrSeekUsesOnlyTheTrackOutsideTheMenuStrip() {
+        show(132.dp, 82.5.dp)
+        seekAtTrackCenter(LayoutDirection.Ltr)
+    }
+
+    @Test
+    fun compactRtlSeekUsesPhysicalProgressOutsideTheMenuStrip() {
+        show(132.dp, 82.5.dp, LayoutDirection.Rtl)
+        seekAtTrackCenter(LayoutDirection.Rtl)
+    }
+
+    private fun seekAtTrackCenter(direction: LayoutDirection) {
+        rule.onNodeWithTag("preview").performTouchInput {
+            val strip = 48.dp.toPx()
+            val trackCenter = (width - strip) / 2f
+            click(Offset(if (direction == LayoutDirection.Rtl) strip + trackCenter else trackCenter, height - strip / 2f))
+        }
+        assertThat(seeks).isEqualTo(1)
+        assertThat(lastSeekMs).isWithin(1_000L).of(30_000L)
+        assertThat(muteToggles).isEqualTo(0)
+        assertThat(captionToggles).isEqualTo(0)
         assertThat(opens).isEqualTo(0)
     }
 }

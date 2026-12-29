@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -62,6 +63,7 @@ private val TimeBarTouchHeight = 48.dp
 private val SpinnerSize = 14.dp
 private val BadgeAboveBar = 12.dp
 private val ScrubPreviewWidth = 112.dp
+private val InlineControlsMinHeight = 168.dp
 
 /** What the controls show; the position is read separately, so a tick never rebuilds this. */
 @Immutable
@@ -137,7 +139,9 @@ internal fun HomePreviewControls(
     val currentOnSeekTo by rememberUpdatedState(onSeekTo)
     val currentOnOpen by rememberUpdatedState(onOpen)
 
-    Box(modifier = modifier.fillMaxSize()) {
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val compact = maxHeight < InlineControlsMinHeight
+        val seekEndInset = if (compact) TimeBarTouchHeight else 0.dp
         Box(
             modifier =
                 Modifier
@@ -167,36 +171,46 @@ internal fun HomePreviewControls(
             style = seekIndicatorStyle,
         )
 
-        Column(
-            modifier = Modifier.align(Alignment.TopEnd).padding(ControlsPadding),
-            verticalArrangement = Arrangement.spacedBy(ControlsPadding),
-        ) {
-            PreviewIconButton(
-                icon = if (state.muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
-                contentDescription = stringResource(if (state.muted) R.string.home_preview_unmute else R.string.home_preview_mute),
-                onClick = {
-                    lastTouchMs = SystemClock.uptimeMillis()
-                    onToggleMute()
-                },
+        if (compact) {
+            HomePreviewMenu(
+                state = state,
+                remainingSeconds = remaining,
+                onToggleMute = onToggleMute,
+                onToggleCaptions = onToggleCaptions,
+                modifier = Modifier.align(Alignment.TopEnd),
             )
-            AnimatedVisibility(
-                visible = shown.captions,
-                enter = fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
-                exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
+        } else {
+            Column(
+                modifier = Modifier.align(Alignment.TopEnd).padding(ControlsPadding),
+                verticalArrangement = Arrangement.spacedBy(ControlsPadding),
             ) {
                 PreviewIconButton(
-                    icon = if (state.captionsOn) Icons.Rounded.ClosedCaption else Icons.Rounded.ClosedCaptionOff,
-                    contentDescription =
-                        stringResource(if (state.captionsOn) R.string.home_preview_captions_off else R.string.home_preview_captions_on),
+                    icon = if (state.muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
+                    contentDescription = stringResource(if (state.muted) R.string.home_preview_unmute else R.string.home_preview_mute),
                     onClick = {
                         lastTouchMs = SystemClock.uptimeMillis()
-                        onToggleCaptions()
+                        onToggleMute()
                     },
                 )
+                AnimatedVisibility(
+                    visible = shown.captions,
+                    enter = fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
+                    exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
+                ) {
+                    PreviewIconButton(
+                        icon = if (state.captionsOn) Icons.Rounded.ClosedCaption else Icons.Rounded.ClosedCaptionOff,
+                        contentDescription =
+                            stringResource(if (state.captionsOn) R.string.home_preview_captions_off else R.string.home_preview_captions_on),
+                        onClick = {
+                            lastTouchMs = SystemClock.uptimeMillis()
+                            onToggleCaptions()
+                        },
+                    )
+                }
             }
         }
 
-        if (shown.badge) {
+        if (shown.badge && !compact) {
             Row(
                 modifier =
                     Modifier
@@ -219,7 +233,7 @@ internal fun HomePreviewControls(
                     modifier =
                         Modifier
                             .align(Alignment.BottomCenter)
-                            .padding(bottom = TimeBarTouchHeight)
+                            .padding(end = seekEndInset, bottom = TimeBarTouchHeight)
                             .fillMaxWidth()
                             .anchoredToThumb({ scrubMs ?: 0L }, state.durationMs),
                 ) {
@@ -245,7 +259,7 @@ internal fun HomePreviewControls(
             edgeAligned = true,
             edgeAlignedHeight = TimeBarTouchHeight,
             // A full-width card runs the bar to the screen edge, where a drag would otherwise start the back gesture.
-            modifier = Modifier.align(Alignment.BottomCenter).systemGestureExclusion(),
+            modifier = Modifier.align(Alignment.BottomCenter).padding(end = seekEndInset).systemGestureExclusion(),
         )
     }
 }
@@ -260,7 +274,7 @@ private fun PreviewIconButton(
         onClick = onClick,
         shapes = IconButtonDefaults.shapes(),
         colors = IconButtonDefaults.filledIconButtonColors(containerColor = PlayerScrimAffordance, contentColor = PlayerScrimContent),
-        modifier = Modifier.size(IconButtonDefaults.extraSmallContainerSize()),
+        modifier = Modifier.size(TimeBarTouchHeight),
     ) {
         Icon(imageVector = icon, contentDescription = contentDescription, modifier = Modifier.size(IconButtonDefaults.extraSmallIconSize))
     }
