@@ -15,6 +15,7 @@ import io.github.aedev.flow.data.newmusic.InnertubeMusicService
 import io.github.aedev.flow.data.repository.YouTubePlaylistRepository
 import io.github.aedev.flow.innertube.YouTube
 import io.github.aedev.flow.innertube.models.PlaylistItem
+import io.github.aedev.flow.platform.memory.DeviceTier
 import io.github.aedev.flow.ui.screens.music.collection.toStoredVideo
 import io.github.aedev.flow.ui.screens.music.convertSongToMusicTrack
 import kotlinx.coroutines.CancellationException
@@ -62,7 +63,12 @@ class GoogleLibrarySync
         private val subscriptions: SubscriptionRepository,
         private val pendingEngagement: GooglePendingEngagementStore,
         private val likedVideos: LikedVideosRepository,
+        deviceTier: DeviceTier,
     ) {
+        // Each list is a large answer to hold; on a small heap they take turns instead of loading side by side.
+        private val stepGate = Semaphore(if (deviceTier.isSmallHeap) 1 else SYNC_STEPS)
+        private val fillParallelism = if (deviceTier.isSmallHeap) 1 else FILL_PARALLELISM
+
         private val lock = Mutex()
         private val _syncing = MutableStateFlow(false)
         val syncing: StateFlow<Boolean> = _syncing.asStateFlow()
@@ -90,11 +96,11 @@ class GoogleLibrarySync
                     val results =
                         coroutineScope {
                             listOf(
-                                async { step { syncPlaylists() } },
-                                async { step { syncLikedSongs() } },
-                                async { step { syncWatchLater() } },
-                                async { step { historyLock.withLock { syncHistory(MAX_LIBRARY_PAGES) } } },
-                                async { step { syncSubscriptions() } },
+                                async { stepGate.withPermit { step { syncPlaylists() } } },
+                                async { stepGate.withPermit { step { syncLikedSongs() } } },
+                                async { stepGate.withPermit { step { syncWatchLater() } } },
+                                async { stepGate.withPermit { step { historyLock.withLock { syncHistory(MAX_LIBRARY_PAGES) } } } },
+                                async { stepGate.withPermit { step { syncSubscriptions() } } },
                             ).awaitAll()
                         }
                     // After the liked songs are in, so they can be told apart from liked videos.
@@ -161,7 +167,7 @@ class GoogleLibrarySync
                 }
                 videoIds.size
             }
-            val gate = Semaphore(FILL_PARALLELISM)
+            val gate = Semaphore(fillParallelism)
             coroutineScope { toFill.forEach { id -> launch { gate.withPermit { fillPlaylist(id, id in videoIds) } } } }
             return added
         }
@@ -404,6 +410,7 @@ class GoogleLibrarySync
             const val MAX_FILLED_PLAYLISTS = 150
             const val MAX_FILL_PAGES = 30
             const val FILL_PARALLELISM = 4
+            const val SYNC_STEPS = 5
             const val MAX_LIKED_SONGS = 1_000
 
             /** Lists the account has but the app builds itself from its own stores. */

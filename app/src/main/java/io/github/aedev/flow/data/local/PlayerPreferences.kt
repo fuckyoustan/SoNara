@@ -1614,19 +1614,17 @@ class PlayerPreferences(
         }
     }
 
-    /**
-     * When OFF the Library screen drops the horizontal preview shelves and lists each section as a
-     * single navigation row with its item count.
-     */
-    val libraryShelfPreviewsEnabled: Flow<Boolean> =
+    private val libraryShelfPreviewsEnabled: Flow<Boolean?> =
         context.playerPreferencesDataStore.data
-            .map { preferences ->
-                preferences[Keys.LIBRARY_SHELF_PREVIEWS_ENABLED] ?: true
-            }
+            .map { it[Keys.LIBRARY_SHELF_PREVIEWS_ENABLED] }
 
-    suspend fun setLibraryShelfPreviewsEnabled(enabled: Boolean) {
+    val libraryPreviews: Flow<LibraryPreviews> = libraryShelfPreviewsEnabled.map { LibraryPreviews.fromStored(it) }
+
+    suspend fun setLibraryPreviews(mode: LibraryPreviews) {
         context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.LIBRARY_SHELF_PREVIEWS_ENABLED] = enabled
+            val key = Keys.LIBRARY_SHELF_PREVIEWS_ENABLED
+            val value = mode.stored
+            if (value == null) preferences.remove(key) else preferences[key] = value
         }
     }
 

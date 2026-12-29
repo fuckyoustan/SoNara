@@ -1,4 +1,7 @@
 ## Improved
+- The Library tab now shows watch history as a carousel with shortcuts to your other collections.
+- Membership offers no longer appear on Home as videos that cannot play.
+- Fixed a crash from running out of memory while syncing the account on low-memory phones.
 - Subscribing from a channel page now reaches your YouTube account, speed dial pins carry over from older backups, and signing out clears the account's Home recommendations.
 - Likes, Watch later and playlist saves made in SoNara now reach your YouTube account, liked videos and saved video playlists are pulled in, and the Save button on Home cards animates once a video is saved.
 - Video lengths show again on watch page thumbnails for languages that write them with dots, such as Indonesian.
