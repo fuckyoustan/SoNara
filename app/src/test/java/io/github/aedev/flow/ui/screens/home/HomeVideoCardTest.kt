@@ -153,7 +153,8 @@ class HomeVideoCardTest {
         }
         assertThat(like.top).isAtLeast(avatar.bottom)
         assertThat(like.left).isGreaterThan(save.right)
-        assertThat(save.left).isGreaterThan(menu.right)
+        assertThat(menu.bottom).isAtMost(like.top)
+        assertThat(menu.right).isAtMost(avatar.left)
     }
 
     @Test
@@ -176,6 +177,39 @@ class HomeVideoCardTest {
         assertThat(saves).isEqualTo(1)
         assertThat(sheets.showQuickActions).isTrue()
         assertThat(plays).isEqualTo(0)
+    }
+
+    @Test
+    fun compactChannelAndMenuShareOneLine() {
+        show(width = 156.dp)
+        val channel = rule.onNodeWithText(video.channelName, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val avatar = rule.onNodeWithContentDescription(video.channelName).fetchSemanticsNode().boundsInRoot
+        val menu = rule.onNodeWithContentDescription(context.getString(R.string.more_options)).fetchSemanticsNode().boundsInRoot
+        assertThat(channel.center.y).isWithin(1f).of(menu.center.y)
+        assertThat(channel.center.y).isWithin(1f).of(avatar.center.y)
+        assertThat(channel.right).isAtMost(menu.left)
+    }
+
+    @Test
+    fun compactCommentTargetDoesNotOverlapLikeOrSave() {
+        show(width = 148.dp)
+        val bounds =
+            listOf(R.string.like, R.string.comments, R.string.save).map {
+                rule
+                    .onNodeWithContentDescription(context.getString(it))
+                    .assertIsDisplayed()
+                    .fetchSemanticsNode()
+                    .boundsInRoot
+            }
+        val minimum = with(rule.density) { 48.dp.toPx() }
+        val cardWidth = with(rule.density) { 148.dp.toPx() }
+        bounds.forEach {
+            assertThat(it.width).isAtLeast(minimum)
+            assertThat(it.left).isAtLeast(0f)
+            assertThat(it.right).isAtMost(cardWidth)
+        }
+        assertThat(bounds[0].right).isAtMost(bounds[1].left)
+        assertThat(bounds[1].right).isAtMost(bounds[2].left)
     }
 
     @Test
