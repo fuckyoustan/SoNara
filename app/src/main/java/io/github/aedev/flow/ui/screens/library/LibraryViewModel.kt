@@ -182,10 +182,7 @@ class LibraryViewModel
                 .map(LibrarySection::fromStored)
                 .stateIn(viewModelScope, sharing, null)
 
-        internal val shelfPreviewsEnabled =
-            playerPreferences.libraryShelfPreviewsEnabled
-                .distinctUntilChanged()
-                .stateIn(viewModelScope, sharing, true)
+        internal val libraryPreviews = playerPreferences.libraryPreviews.shared()
 
         /**
          * Counts come off the same shared sources the shelves read, so the compact layout costs one

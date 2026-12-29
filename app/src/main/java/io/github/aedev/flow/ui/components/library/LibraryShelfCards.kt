@@ -23,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -35,7 +34,9 @@ import io.github.aedev.flow.R
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.ui.components.shared.DurationBadge
 import io.github.aedev.flow.ui.components.shared.MediaIconBadge
+import io.github.aedev.flow.ui.components.shared.ThumbnailWatchProgress
 import io.github.aedev.flow.ui.components.shared.VideoThumbnailImage
+import io.github.aedev.flow.ui.components.shared.card.LocalVideoCardPreferences
 import io.github.aedev.flow.ui.components.shared.card.rememberCardTitle
 import io.github.aedev.flow.ui.components.shared.feedStripCardWidth
 import io.github.aedev.flow.ui.components.shared.focusLift
@@ -53,6 +54,7 @@ internal fun LibraryShelfVideoCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     width: Dp = LibraryShelfCardWidth,
+    mask: LibraryHistoryMask? = null,
 ) {
     Column(
         modifier =
@@ -67,7 +69,7 @@ internal fun LibraryShelfVideoCard(
                 Modifier
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f)
-                    .clip(MaterialTheme.shapes.medium)
+                    .libraryArtwork(mask)
                     .background(MaterialTheme.colorScheme.surfaceVariant),
         ) {
             VideoThumbnailImage(
@@ -78,6 +80,9 @@ internal fun LibraryShelfVideoCard(
                 contentScale = ContentScale.Crop,
             )
 
+            if (mask != null && LocalVideoCardPreferences.current.showWatchProgress) {
+                ThumbnailWatchProgress(video.id, Modifier.align(Alignment.BottomCenter))
+            }
             if (video.duration > 0) {
                 DurationBadge(
                     seconds = video.duration,
@@ -89,7 +94,7 @@ internal fun LibraryShelfVideoCard(
             }
         }
 
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(modifier = Modifier.fillMaxWidth().libraryCaption(mask), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = rememberCardTitle(video),
                 style = MaterialTheme.typography.bodyMedium,
@@ -118,6 +123,8 @@ internal fun LibraryAlbumCard(
     isDownloaded: Boolean = false,
     modifier: Modifier = Modifier,
     artworkSize: Dp = LibraryShelfArtworkHeight,
+    mask: LibraryHistoryMask? = null,
+    videoId: String? = null,
     onLongClick: (() -> Unit)? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -136,8 +143,8 @@ internal fun LibraryAlbumCard(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Surface(
-            modifier = Modifier.size(artworkSize),
-            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier.size(artworkSize).libraryArtwork(mask),
+            shape = if (mask == null) MaterialTheme.shapes.medium else MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surfaceVariant,
             tonalElevation = 2.dp,
         ) {
@@ -149,6 +156,9 @@ internal fun LibraryAlbumCard(
                     contentScale = ContentScale.Crop,
                 )
 
+                if (mask != null && videoId != null && LocalVideoCardPreferences.current.showWatchProgress) {
+                    ThumbnailWatchProgress(videoId, Modifier.align(Alignment.BottomCenter))
+                }
                 if (isDownloaded) {
                     MediaIconBadge(
                         icon = Icons.Rounded.OfflinePin,
@@ -162,7 +172,7 @@ internal fun LibraryAlbumCard(
             }
         }
 
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(modifier = Modifier.fillMaxWidth().libraryCaption(mask), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium,

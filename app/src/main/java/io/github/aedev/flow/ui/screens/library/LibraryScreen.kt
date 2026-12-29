@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.aedev.flow.R
+import io.github.aedev.flow.data.local.LibraryPreviews
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.music.DownloadedTrack
 import io.github.aedev.flow.data.music.model.MusicTrack
@@ -72,13 +73,25 @@ fun LibraryScreen(
     viewModel: LibraryViewModel = hiltViewModel(),
 ) {
     val shortsEnabled by viewModel.shortsEnabled.collectAsStateWithLifecycle()
-    val shelfPreviewsEnabled by viewModel.shelfPreviewsEnabled.collectAsStateWithLifecycle()
+    val previews by viewModel.libraryPreviews.collectAsStateWithLifecycle()
+    val shelfPreviewsEnabled = previews == LibraryPreviews.ALL
     val separatePlaylistKinds by viewModel.separatePlaylistKinds.collectAsStateWithLifecycle()
-    val isLibraryEmpty by viewModel.isLibraryEmpty.collectAsStateWithLifecycle()
+    val isLibraryEmpty = shelfPreviewsEnabled && viewModel.isLibraryEmpty.collectAsStateWithLifecycle().value
     val recapReady by viewModel.recapReady.collectAsStateWithLifecycle()
     val notesCount by viewModel.notesCount.collectAsStateWithLifecycle()
     val hiddenSections by viewModel.hiddenSections.collectAsStateWithLifecycle()
     val locale = LocalConfiguration.current.locales[0]
+    val readyLabel =
+        when (val ready = recapReady) {
+            is RecapPeriod.Month -> "${ready.month.month.getDisplayName(TextStyle.FULL_STANDALONE, locale)} ${ready.month.year}"
+            is RecapPeriod.Year -> ready.year.toString()
+            else -> null
+        }
+    val openRecap = {
+        val period = recapReady
+        viewModel.onRecapHandled()
+        onOpenRecap(period)
+    }
     val listState = rememberLazyListState()
     OnTabReselected(FlowTab.Library.route) { listState.animateScrollToItem(0) }
     val openSection: (LibrarySection) -> Unit = { section ->
@@ -112,31 +125,42 @@ fun LibraryScreen(
             contentPadding = PaddingValues(top = ListVerticalPadding, bottom = flowBottomContentPadding(ListVerticalPadding)),
             verticalArrangement = Arrangement.spacedBy(ShelfSpacing),
         ) {
+            val hidden = hiddenSections ?: return@LazyColumn
+            val mode = previews ?: return@LazyColumn
+            val contentSections = visibleContentSections(hidden, separatePlaylistKinds, shortsEnabled)
+            val settingsSections = visibleSettingsSections(hidden, notesEnabled = notesCount != null)
+            if (mode == LibraryPreviews.HISTORY) {
+                libraryOverview(
+                    groups = libraryGroups(contentSections),
+                    settings = settingsSections,
+                    notesCount = notesCount,
+                    readyLabel = readyLabel,
+                    onOpenRecap = openRecap,
+                    onDismissRecap = viewModel::onRecapHandled,
+                    onOpenSection = openSection,
+                ) {
+                    LibraryMediaShelfRoute(
+                        section = LibrarySection.HISTORY,
+                        itemsFlow = viewModel.history,
+                        onTitleClick = onNavigateToHistory,
+                        onVideoClick = onVideoClick,
+                        onMusicClick = onMusicClick,
+                        onDownloadedVideoClick = onDownloadedVideoClick,
+                        onDownloadedMusicClick = onDownloadedMusicClick,
+                        emptyMessage = stringResource(R.string.empty_watch_history),
+                        carousel = true,
+                    )
+                }
+                return@LazyColumn
+            }
             item(key = "recap", contentType = "recap") {
                 RecapEntryCard(
-                    readyLabel =
-                        when (val ready = recapReady) {
-                            is RecapPeriod.Month -> "${ready.month.month.getDisplayName(
-                                TextStyle.FULL_STANDALONE,
-                                locale,
-                            )} ${ready.month.year}"
-
-                            is RecapPeriod.Year -> ready.year.toString()
-
-                            else -> null
-                        },
-                    onOpen = {
-                        val period = recapReady
-                        viewModel.onRecapHandled()
-                        onOpenRecap(period)
-                    },
+                    readyLabel = readyLabel,
+                    onOpen = openRecap,
                     onDismiss = viewModel::onRecapHandled,
                     modifier = Modifier.padding(horizontal = RecapCardPadding),
                 )
             }
-            val hidden = hiddenSections ?: return@LazyColumn
-            val contentSections = visibleContentSections(hidden, separatePlaylistKinds, shortsEnabled)
-            val settingsSections = visibleSettingsSections(hidden, notesEnabled = notesCount != null)
             if (shelfPreviewsEnabled && isLibraryEmpty) {
                 item(key = "library-empty", contentType = "empty") {
                     FlowEmptyState(

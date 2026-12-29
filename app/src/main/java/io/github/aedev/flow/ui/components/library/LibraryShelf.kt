@@ -1,6 +1,9 @@
 package io.github.aedev.flow.ui.components.library
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.ScrollableDefaults
+import androidx.compose.foundation.gestures.snapping.SnapPosition
+import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -10,12 +13,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
@@ -44,6 +50,7 @@ import io.github.aedev.flow.ui.components.shared.MediaShortCard
 import io.github.aedev.flow.ui.components.shared.ShimmerBone
 import io.github.aedev.flow.ui.components.shared.ShortCardDefaults
 import io.github.aedev.flow.ui.components.shared.dpadShelfRow
+import io.github.aedev.flow.ui.components.shared.rememberGalleryFlingBehavior
 
 private const val PLACEHOLDER_CARD_COUNT = 2
 private const val PLACEHOLDER_STAGGER_MS = 120
@@ -95,12 +102,20 @@ internal fun LibraryShelf(
     onTitleClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     horizontalInset: Dp = 16.dp,
+    carouselState: LazyListState? = null,
     content: LazyListScope.(cardWidth: Dp) -> Unit,
 ) {
     val headerFocus = remember { FocusRequester() }
     var headerHasFocus by remember { mutableStateOf(false) }
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val cardWidth = libraryShelfCardWidth(maxWidth)
+        val spacing = if (carouselState != null) 10.dp else 12.dp
+        val cardWidth =
+            if (carouselState != null) {
+                val available = maxWidth - (horizontalInset + spacing) * 2 - 48.dp
+                (available * 16f / 25f).coerceIn(144.dp, LibraryShelfCardWidth)
+            } else {
+                libraryShelfCardWidth(maxWidth)
+            }
         Column(modifier = Modifier.fillMaxWidth()) {
             LibraryShelfHeader(
                 title = title,
@@ -113,6 +128,7 @@ internal fun LibraryShelf(
                             .focusRequester(headerFocus)
                             .onFocusChanged { headerHasFocus = it.isFocused }
                             .clickable(onClick = onTitleClick)
+                            .then(if (carouselState != null) Modifier.heightIn(min = 48.dp) else Modifier)
                     } else {
                         Modifier
                     },
@@ -120,8 +136,15 @@ internal fun LibraryShelf(
 
             LazyRow(
                 modifier = if (onTitleClick != null) Modifier.dpadShelfRow(headerFocus) { headerHasFocus } else Modifier,
+                state = carouselState ?: rememberLazyListState(),
+                flingBehavior =
+                    if (carouselState != null) {
+                        rememberGalleryFlingBehavior(rememberSnapFlingBehavior(carouselState, SnapPosition.Start))
+                    } else {
+                        ScrollableDefaults.flingBehavior()
+                    },
                 contentPadding = PaddingValues(horizontal = horizontalInset),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing),
             ) {
                 content(cardWidth)
             }
@@ -165,6 +188,7 @@ internal fun LibraryMediaShelf(
     onMusicClick: (MusicTrack, List<MusicTrack>, String) -> Unit,
     onDownloadedVideoClick: (List<DownloadedVideo>, Int) -> Unit,
     onDownloadedMusicClick: (List<DownloadedTrack>, Int) -> Unit,
+    carousel: Boolean = false,
 ) {
     val musicQueue =
         remember(items) {
@@ -179,7 +203,8 @@ internal fun LibraryMediaShelf(
             items.mapNotNull { (it as? LibraryMediaItem.DownloadedMusicItem)?.download }
         }
 
-    LibraryShelf(title = title, icon = icon, onTitleClick = onTitleClick) { cardWidth ->
+    val carouselState = if (carousel) rememberLazyListState() else null
+    LibraryShelf(title = title, icon = icon, onTitleClick = onTitleClick, carouselState = carouselState) { cardWidth ->
         val artworkSize = cardWidth * 9f / 16f
         items(
             items = items,
@@ -196,10 +221,12 @@ internal fun LibraryMediaShelf(
                 }
             },
         ) { item ->
+            val mask = carouselState?.let { remember(it, item.key) { LibraryHistoryMask(it, item.key) } }
             when (item) {
                 is LibraryMediaItem.VideoItem -> {
                     LibraryShelfVideoCard(
                         video = item.video,
+                        mask = mask,
                         onClick = { onVideoClick(item.video) },
                         width = cardWidth,
                     )
@@ -208,6 +235,8 @@ internal fun LibraryMediaShelf(
                 is LibraryMediaItem.MusicItem -> {
                     LibraryAlbumCard(
                         title = item.track.title,
+                        mask = mask,
+                        videoId = item.track.videoId,
                         subtitle = item.track.artist,
                         thumbnailUrl = item.track.thumbnailUrl,
                         onClick = { onMusicClick(item.track, musicQueue, sourceName) },
