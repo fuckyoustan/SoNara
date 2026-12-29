@@ -101,7 +101,7 @@ private fun LibraryShelfHeader(
 @Composable
 internal fun LibraryShelf(
     title: String,
-    icon: ImageVector,
+    icon: ImageVector?,
     onTitleClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     horizontalInset: Dp = 16.dp,
