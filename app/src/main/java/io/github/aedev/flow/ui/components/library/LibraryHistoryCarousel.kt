@@ -3,9 +3,11 @@ package io.github.aedev.flow.ui.components.library
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -13,10 +15,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import io.github.aedev.flow.ui.components.shared.carouselCaptionLayout
+import io.github.aedev.flow.ui.components.shared.carouselCaption
 
 internal class LibraryHistoryMask(
     private val state: LazyListState,
@@ -53,9 +54,6 @@ internal fun Modifier.libraryArtwork(mask: LibraryHistoryMask?): Modifier {
 internal fun Modifier.libraryCaption(mask: LibraryHistoryMask?): Modifier {
     if (mask == null) return this
     val direction = LocalLayoutDirection.current
-    return clipToBounds().graphicsLayer {
-        val caption = carouselCaptionLayout(mask.bounds(direction), size.width.toInt())
-        translationX = caption.left.toFloat()
-        alpha = caption.alpha
-    }
+    val bounds = remember(mask, direction) { derivedStateOf(structuralEqualityPolicy()) { mask.bounds(direction) } }
+    return carouselCaption { bounds.value }
 }

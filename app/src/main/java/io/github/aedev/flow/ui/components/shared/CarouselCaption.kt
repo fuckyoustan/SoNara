@@ -45,20 +45,18 @@ internal fun carouselCaptionLayout(
 }
 
 /** Shifts the caption with the carousel mask beside its picture and fades it with the mask. */
-internal fun Modifier.carouselCaption(info: CarouselItemDrawInfo?): Modifier =
-    if (info == null) {
-        this
-    } else {
-        layout { measurable, constraints ->
-            val caption = carouselCaptionLayout(info.maskRect, constraints.maxWidth)
-            val placeable =
-                measurable.measure(
-                    constraints.copy(minWidth = caption.width, maxWidth = caption.width),
-                )
-            layout(constraints.maxWidth, placeable.height) {
-                placeable.placeWithLayer(caption.left, 0) {
-                    alpha = caption.alpha
-                }
+internal fun Modifier.carouselCaption(info: CarouselItemDrawInfo?): Modifier = if (info == null) this else carouselCaption { info.maskRect }
+
+internal fun Modifier.carouselCaption(mask: () -> Rect): Modifier =
+    layout { measurable, constraints ->
+        val caption = carouselCaptionLayout(mask(), constraints.maxWidth)
+        val placeable =
+            measurable.measure(
+                constraints.copy(minWidth = caption.width, maxWidth = caption.width),
+            )
+        layout(constraints.maxWidth, placeable.height) {
+            placeable.placeWithLayer(caption.left, 0) {
+                alpha = caption.alpha
             }
         }
     }

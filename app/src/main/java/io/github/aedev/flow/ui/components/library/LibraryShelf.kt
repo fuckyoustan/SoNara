@@ -134,8 +134,9 @@ internal fun LibraryShelf(
                     },
             )
 
+            val row = if (onTitleClick != null) Modifier.dpadShelfRow(headerFocus) { headerHasFocus } else Modifier
             LazyRow(
-                modifier = if (onTitleClick != null) Modifier.dpadShelfRow(headerFocus) { headerHasFocus } else Modifier,
+                modifier = if (carouselState != null) row.padding(horizontal = horizontalInset) else row,
                 state = carouselState ?: rememberLazyListState(),
                 flingBehavior =
                     if (carouselState != null) {
@@ -143,7 +144,7 @@ internal fun LibraryShelf(
                     } else {
                         ScrollableDefaults.flingBehavior()
                     },
-                contentPadding = PaddingValues(horizontal = horizontalInset),
+                contentPadding = PaddingValues(horizontal = if (carouselState != null) 0.dp else horizontalInset),
                 horizontalArrangement = Arrangement.spacedBy(spacing),
             ) {
                 content(cardWidth)
