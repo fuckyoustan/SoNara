@@ -36,7 +36,6 @@ internal fun LibraryMediaShelfRoute(
     onDownloadedVideoClick: (List<DownloadedVideo>, Int) -> Unit,
     onDownloadedMusicClick: (List<DownloadedTrack>, Int) -> Unit,
     emptyMessage: String? = null,
-    carousel: Boolean = false,
 ) {
     val items by itemsFlow.collectAsStateWithLifecycle()
     val title = section.title
@@ -64,7 +63,7 @@ internal fun LibraryMediaShelfRoute(
                 onMusicClick = onMusicClick,
                 onDownloadedVideoClick = onDownloadedVideoClick,
                 onDownloadedMusicClick = onDownloadedMusicClick,
-                carousel = carousel,
+                carousel = section == LibrarySection.HISTORY,
             )
         }
     }

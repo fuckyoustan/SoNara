@@ -1,9 +1,8 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.github.aedev.flow.ui.components.library
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.ScrollableDefaults
-import androidx.compose.foundation.gestures.snapping.SnapPosition
-import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -18,16 +17,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.carousel.CarouselItemScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,11 +45,13 @@ import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.music.DownloadedTrack
 import io.github.aedev.flow.data.music.model.MusicTrack
 import io.github.aedev.flow.data.video.DownloadedVideo
+import io.github.aedev.flow.ui.components.currentGridThumbnailHeight
+import io.github.aedev.flow.ui.components.shared.MediaCarousel
 import io.github.aedev.flow.ui.components.shared.MediaShortCard
 import io.github.aedev.flow.ui.components.shared.ShimmerBone
 import io.github.aedev.flow.ui.components.shared.ShortCardDefaults
 import io.github.aedev.flow.ui.components.shared.dpadShelfRow
-import io.github.aedev.flow.ui.components.shared.rememberGalleryFlingBehavior
+import io.github.aedev.flow.ui.theme.Dimensions
 
 private const val PLACEHOLDER_CARD_COUNT = 2
 private const val PLACEHOLDER_STAGGER_MS = 120
@@ -102,54 +103,53 @@ internal fun LibraryShelf(
     onTitleClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     horizontalInset: Dp = 16.dp,
-    carouselState: LazyListState? = null,
     content: LazyListScope.(cardWidth: Dp) -> Unit,
 ) {
-    val headerFocus = remember { FocusRequester() }
-    var headerHasFocus by remember { mutableStateOf(false) }
-    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val spacing = if (carouselState != null) 10.dp else 12.dp
-        val cardWidth =
-            if (carouselState != null) {
-                val available = maxWidth - (horizontalInset + spacing) * 2 - 48.dp
-                (available * 16f / 25f).coerceIn(144.dp, LibraryShelfCardWidth)
-            } else {
-                libraryShelfCardWidth(maxWidth)
-            }
-        Column(modifier = Modifier.fillMaxWidth()) {
-            LibraryShelfHeader(
-                title = title,
-                icon = icon,
-                showChevron = onTitleClick != null,
-                horizontalInset = horizontalInset,
-                modifier =
-                    if (onTitleClick != null) {
-                        Modifier
-                            .focusRequester(headerFocus)
-                            .onFocusChanged { headerHasFocus = it.isFocused }
-                            .clickable(onClick = onTitleClick)
-                            .then(if (carouselState != null) Modifier.heightIn(min = 48.dp) else Modifier)
-                    } else {
-                        Modifier
-                    },
-            )
-
-            val row = if (onTitleClick != null) Modifier.dpadShelfRow(headerFocus) { headerHasFocus } else Modifier
+    LibraryShelfFrame(title, icon, onTitleClick, horizontalInset, modifier) { row ->
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val cardWidth = libraryShelfCardWidth(maxWidth)
             LazyRow(
-                modifier = if (carouselState != null) row.padding(horizontal = horizontalInset) else row,
-                state = carouselState ?: rememberLazyListState(),
-                flingBehavior =
-                    if (carouselState != null) {
-                        rememberGalleryFlingBehavior(rememberSnapFlingBehavior(carouselState, SnapPosition.Start))
-                    } else {
-                        ScrollableDefaults.flingBehavior()
-                    },
-                contentPadding = PaddingValues(horizontal = if (carouselState != null) 0.dp else horizontalInset),
-                horizontalArrangement = Arrangement.spacedBy(spacing),
+                modifier = row,
+                contentPadding = PaddingValues(horizontal = horizontalInset),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 content(cardWidth)
             }
         }
+    }
+}
+
+@Composable
+private fun LibraryShelfFrame(
+    title: String,
+    icon: ImageVector,
+    onTitleClick: (() -> Unit)?,
+    horizontalInset: Dp,
+    modifier: Modifier = Modifier,
+    headerModifier: Modifier = Modifier,
+    content: @Composable (Modifier) -> Unit,
+) {
+    val headerFocus = remember { FocusRequester() }
+    var headerHasFocus by remember { mutableStateOf(false) }
+    Column(modifier = modifier.fillMaxWidth()) {
+        LibraryShelfHeader(
+            title = title,
+            icon = icon,
+            showChevron = onTitleClick != null,
+            horizontalInset = horizontalInset,
+            modifier =
+                if (onTitleClick != null) {
+                    headerModifier
+                        .focusRequester(headerFocus)
+                        .onFocusChanged { headerHasFocus = it.isFocused }
+                        .clickable(onClick = onTitleClick)
+                } else {
+                    Modifier
+                },
+        )
+
+        val row = if (onTitleClick != null) Modifier.dpadShelfRow(headerFocus) { headerHasFocus } else Modifier
+        content(row)
     }
 }
 
@@ -191,9 +191,10 @@ internal fun LibraryMediaShelf(
     onDownloadedMusicClick: (List<DownloadedTrack>, Int) -> Unit,
     carousel: Boolean = false,
 ) {
+    val entries = remember(items, carousel) { if (carousel) items.distinctBy(LibraryMediaItem::key) else items }
     val musicQueue =
-        remember(items) {
-            items.mapNotNull { (it as? LibraryMediaItem.MusicItem)?.track }
+        remember(entries) {
+            entries.mapNotNull { (it as? LibraryMediaItem.MusicItem)?.track }
         }
     val downloadedVideoQueue =
         remember(items) {
@@ -204,77 +205,81 @@ internal fun LibraryMediaShelf(
             items.mapNotNull { (it as? LibraryMediaItem.DownloadedMusicItem)?.download }
         }
 
-    val carouselState = if (carousel) rememberLazyListState() else null
-    LibraryShelf(title = title, icon = icon, onTitleClick = onTitleClick, carouselState = carouselState) { cardWidth ->
+    val musicOnly = remember(entries) { entries.all { it is LibraryMediaItem.MusicItem } }
+    val card: @Composable (LibraryMediaItem, Dp, CarouselItemScope?) -> Unit = { item, cardWidth, scope ->
         val artworkSize = cardWidth * 9f / 16f
-        items(
-            items = items,
-            key = LibraryMediaItem::key,
-            contentType = {
-                when (it) {
-                    is LibraryMediaItem.VideoItem,
-                    is LibraryMediaItem.DownloadedVideoItem,
-                    -> "video"
+        when (item) {
+            is LibraryMediaItem.VideoItem -> {
+                LibraryShelfVideoCard(
+                    video = item.video,
+                    carouselItemScope = scope,
+                    onClick = { onVideoClick(item.video) },
+                    width = cardWidth,
+                )
+            }
 
-                    is LibraryMediaItem.MusicItem,
-                    is LibraryMediaItem.DownloadedMusicItem,
-                    -> "music"
-                }
-            },
-        ) { item ->
-            val mask = carouselState?.let { remember(it, item.key) { LibraryHistoryMask(it, item.key) } }
-            when (item) {
-                is LibraryMediaItem.VideoItem -> {
-                    LibraryShelfVideoCard(
-                        video = item.video,
-                        mask = mask,
-                        onClick = { onVideoClick(item.video) },
-                        width = cardWidth,
-                    )
-                }
+            is LibraryMediaItem.MusicItem -> {
+                LibraryAlbumCard(
+                    title = item.track.title,
+                    carouselItemScope = scope,
+                    wideFrame = !musicOnly,
+                    videoId = item.track.videoId,
+                    subtitle = item.track.artist,
+                    thumbnailUrl = item.track.thumbnailUrl,
+                    onClick = { onMusicClick(item.track, musicQueue, sourceName) },
+                    artworkSize = artworkSize,
+                )
+            }
 
-                is LibraryMediaItem.MusicItem -> {
-                    LibraryAlbumCard(
-                        title = item.track.title,
-                        mask = mask,
-                        videoId = item.track.videoId,
-                        subtitle = item.track.artist,
-                        thumbnailUrl = item.track.thumbnailUrl,
-                        onClick = { onMusicClick(item.track, musicQueue, sourceName) },
-                        artworkSize = artworkSize,
-                    )
-                }
+            is LibraryMediaItem.DownloadedVideoItem -> {
+                LibraryShelfVideoCard(
+                    video = item.download.video,
+                    onClick = {
+                        val index =
+                            downloadedVideoQueue.indexOfFirst {
+                                it.video.id == item.download.video.id
+                            }
+                        if (index >= 0) onDownloadedVideoClick(downloadedVideoQueue, index)
+                    },
+                    width = cardWidth,
+                )
+            }
 
-                is LibraryMediaItem.DownloadedVideoItem -> {
-                    LibraryShelfVideoCard(
-                        video = item.download.video,
-                        onClick = {
-                            val index =
-                                downloadedVideoQueue.indexOfFirst {
-                                    it.video.id == item.download.video.id
-                                }
-                            if (index >= 0) onDownloadedVideoClick(downloadedVideoQueue, index)
-                        },
-                        width = cardWidth,
-                    )
-                }
-
-                is LibraryMediaItem.DownloadedMusicItem -> {
-                    LibraryAlbumCard(
-                        title = item.download.track.title,
-                        subtitle = item.download.track.artist,
-                        thumbnailUrl = item.download.track.thumbnailUrl,
-                        isDownloaded = true,
-                        onClick = {
-                            val index =
-                                downloadedMusicQueue.indexOfFirst {
-                                    it.track.videoId == item.download.track.videoId
-                                }
-                            if (index >= 0) onDownloadedMusicClick(downloadedMusicQueue, index)
-                        },
-                        artworkSize = artworkSize,
-                    )
-                }
+            is LibraryMediaItem.DownloadedMusicItem -> {
+                LibraryAlbumCard(
+                    title = item.download.track.title,
+                    subtitle = item.download.track.artist,
+                    thumbnailUrl = item.download.track.thumbnailUrl,
+                    isDownloaded = true,
+                    onClick = {
+                        val index =
+                            downloadedMusicQueue.indexOfFirst {
+                                it.track.videoId == item.download.track.videoId
+                            }
+                        if (index >= 0) onDownloadedMusicClick(downloadedMusicQueue, index)
+                    },
+                    artworkSize = artworkSize,
+                )
+            }
+        }
+    }
+    if (carousel) {
+        LibraryShelfFrame(
+            title,
+            icon,
+            onTitleClick,
+            Dimensions.ContentPaddingHorizontal,
+            headerModifier = Modifier.heightIn(min = 48.dp),
+        ) { row ->
+            val width = if (musicOnly) currentGridThumbnailHeight() else LibraryShelfCardWidth
+            MediaCarousel(items = entries, preferredItemWidth = width, modifier = row) { item ->
+                card(item, width, this)
+            }
+        }
+    } else {
+        LibraryShelf(title = title, icon = icon, onTitleClick = onTitleClick) { width ->
+            items(entries, key = LibraryMediaItem::key, contentType = { it::class }) { item ->
+                card(item, width, null)
             }
         }
     }

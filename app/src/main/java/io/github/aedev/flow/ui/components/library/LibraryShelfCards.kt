@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+
 package io.github.aedev.flow.ui.components.library
 
 import androidx.compose.foundation.LocalIndication
@@ -9,20 +11,24 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.OfflinePin
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.carousel.CarouselItemScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -38,6 +44,7 @@ import io.github.aedev.flow.ui.components.shared.ThumbnailWatchProgress
 import io.github.aedev.flow.ui.components.shared.VideoThumbnailImage
 import io.github.aedev.flow.ui.components.shared.card.LocalVideoCardPreferences
 import io.github.aedev.flow.ui.components.shared.card.rememberCardTitle
+import io.github.aedev.flow.ui.components.shared.carouselCaption
 import io.github.aedev.flow.ui.components.shared.feedStripCardWidth
 import io.github.aedev.flow.ui.components.shared.focusLift
 import io.github.aedev.flow.ui.components.shared.onMenuKey
@@ -49,17 +56,24 @@ internal val LibraryShelfArtworkHeight = LibraryShelfCardWidth * 9f / 16f
 internal fun libraryShelfCardWidth(availableWidth: Dp): Dp = feedStripCardWidth(availableWidth, LibraryShelfCardWidth)
 
 @Composable
+private fun Modifier.libraryArtwork(scope: CarouselItemScope?): Modifier {
+    if (scope == null) return clip(MaterialTheme.shapes.medium)
+    val shape = MaterialTheme.shapes.large
+    return with(scope) { this@libraryArtwork.maskClip(shape) }
+}
+
+@Composable
 internal fun LibraryShelfVideoCard(
     video: Video,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     width: Dp = LibraryShelfCardWidth,
-    mask: LibraryHistoryMask? = null,
+    carouselItemScope: CarouselItemScope? = null,
 ) {
     Column(
         modifier =
             modifier
-                .width(width)
+                .then(if (carouselItemScope == null) Modifier.width(width) else Modifier.fillMaxWidth())
                 .clickable(onClick = onClick)
                 .padding(vertical = 4.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -69,7 +83,7 @@ internal fun LibraryShelfVideoCard(
                 Modifier
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f)
-                    .libraryArtwork(mask)
+                    .libraryArtwork(carouselItemScope)
                     .background(MaterialTheme.colorScheme.surfaceVariant),
         ) {
             VideoThumbnailImage(
@@ -80,7 +94,7 @@ internal fun LibraryShelfVideoCard(
                 contentScale = ContentScale.Crop,
             )
 
-            if (mask != null && LocalVideoCardPreferences.current.showWatchProgress) {
+            if (carouselItemScope != null && LocalVideoCardPreferences.current.showWatchProgress) {
                 ThumbnailWatchProgress(video.id, Modifier.align(Alignment.BottomCenter))
             }
             if (video.duration > 0) {
@@ -94,7 +108,10 @@ internal fun LibraryShelfVideoCard(
             }
         }
 
-        Column(modifier = Modifier.fillMaxWidth().libraryCaption(mask), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(
+            modifier = Modifier.fillMaxWidth().carouselCaption(carouselItemScope?.carouselItemDrawInfo),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
             Text(
                 text = rememberCardTitle(video),
                 style = MaterialTheme.typography.bodyMedium,
@@ -123,7 +140,8 @@ internal fun LibraryAlbumCard(
     isDownloaded: Boolean = false,
     modifier: Modifier = Modifier,
     artworkSize: Dp = LibraryShelfArtworkHeight,
-    mask: LibraryHistoryMask? = null,
+    carouselItemScope: CarouselItemScope? = null,
+    wideFrame: Boolean = false,
     videoId: String? = null,
     onLongClick: (() -> Unit)? = null,
 ) {
@@ -131,7 +149,7 @@ internal fun LibraryAlbumCard(
     Column(
         modifier =
             modifier
-                .width(artworkSize)
+                .then(if (carouselItemScope == null) Modifier.width(artworkSize) else Modifier.fillMaxWidth())
                 .focusLift(interactionSource)
                 .then(if (onLongClick != null) Modifier.onMenuKey(onLongClick) else Modifier)
                 .combinedClickable(
@@ -142,9 +160,10 @@ internal fun LibraryAlbumCard(
                 ).padding(vertical = 4.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        val wide = carouselItemScope != null && wideFrame
         Surface(
-            modifier = Modifier.size(artworkSize).libraryArtwork(mask),
-            shape = if (mask == null) MaterialTheme.shapes.medium else MaterialTheme.shapes.large,
+            modifier = Modifier.fillMaxWidth().aspectRatio(if (wide) 16f / 9f else 1f).libraryArtwork(carouselItemScope),
+            shape = if (carouselItemScope == null) MaterialTheme.shapes.medium else MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surfaceVariant,
             tonalElevation = 2.dp,
         ) {
@@ -152,11 +171,11 @@ internal fun LibraryAlbumCard(
                 AsyncImage(
                     model = thumbnailUrl,
                     contentDescription = null,
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = if (wide) Modifier.align(Alignment.Center).fillMaxHeight().aspectRatio(1f) else Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop,
                 )
 
-                if (mask != null && videoId != null && LocalVideoCardPreferences.current.showWatchProgress) {
+                if (carouselItemScope != null && videoId != null && LocalVideoCardPreferences.current.showWatchProgress) {
                     ThumbnailWatchProgress(videoId, Modifier.align(Alignment.BottomCenter))
                 }
                 if (isDownloaded) {
@@ -172,7 +191,10 @@ internal fun LibraryAlbumCard(
             }
         }
 
-        Column(modifier = Modifier.fillMaxWidth().libraryCaption(mask), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(
+            modifier = Modifier.fillMaxWidth().carouselCaption(carouselItemScope?.carouselItemDrawInfo),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium,

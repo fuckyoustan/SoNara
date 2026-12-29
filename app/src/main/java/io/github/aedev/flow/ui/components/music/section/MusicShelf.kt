@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.carousel.CarouselDefaults
 import androidx.compose.material3.carousel.CarouselItemScope
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
@@ -33,9 +32,9 @@ import io.github.aedev.flow.ui.components.music.card.MusicHeroCaptionHeight
 import io.github.aedev.flow.ui.components.music.header.MusicSectionAction
 import io.github.aedev.flow.ui.components.music.header.MusicSectionHeader
 import io.github.aedev.flow.ui.components.shared.FlowSegmentedGap
+import io.github.aedev.flow.ui.components.shared.MediaCarousel
 import io.github.aedev.flow.ui.components.shared.flowLaneItemWidth
 import io.github.aedev.flow.ui.components.shared.flowSegmentShape
-import io.github.aedev.flow.ui.components.shared.rememberGalleryFlingBehavior
 import io.github.aedev.flow.ui.theme.Dimensions
 
 private val HeroLaneMaxWidth = 400.dp
@@ -64,8 +63,6 @@ fun <T> MusicShelf(
 ) {
     val uniqueItems = remember(items) { items.distinctBy(key) }
     if (uniqueItems.isEmpty()) return
-    val carouselState = rememberCarouselState { uniqueItems.size }
-    val fling = rememberGalleryFlingBehavior(CarouselDefaults.multiBrowseFlingBehavior(carouselState))
 
     Column(modifier = modifier.fillMaxWidth()) {
         if (title != null) {
@@ -76,19 +73,7 @@ fun <T> MusicShelf(
                 action = action,
             )
         }
-        HorizontalMultiBrowseCarousel(
-            state = carouselState,
-            preferredItemWidth = preferredItemWidth,
-            itemSpacing = Dimensions.ItemSpacing,
-            flingBehavior = fling,
-            contentPadding = PaddingValues(horizontal = Dimensions.ContentPaddingHorizontal),
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = Dimensions.ContentPaddingVertical),
-        ) { index ->
-            itemContent(uniqueItems[index])
-        }
+        MediaCarousel(items = uniqueItems, preferredItemWidth = preferredItemWidth, itemContent = itemContent)
     }
 }
 
