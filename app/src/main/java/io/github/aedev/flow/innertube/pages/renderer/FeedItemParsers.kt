@@ -426,7 +426,11 @@ private fun JsonObject.toPostThreadItem(owner: FeedItemOwner): FeedItem? =
         .objectOrNull()
         ?.toPostItem(owner)
 
-internal fun parseDurationText(text: String?): Int? {
+private val DOTTED_DURATION = Regex("""\d{1,2}(\.\d{2}){1,2}""")
+
+internal fun parseDurationText(raw: String?): Int? {
+    // Some locales (Indonesian) write a length with dots: "20.43".
+    val text = raw?.trim()?.let { if (DOTTED_DURATION.matches(it)) it.replace('.', ':') else it }
     if (text.isNullOrBlank() || !text.contains(':')) return null
     val parts = text.trim().split(':').map { it.toIntOrNull() ?: return null }
     return when (parts.size) {

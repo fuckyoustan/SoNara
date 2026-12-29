@@ -76,6 +76,7 @@ fun PlaylistsScreen(
 ) {
     val videoState by viewModel.uiState.collectAsStateWithLifecycle()
     val musicState by musicViewModel.uiState.collectAsStateWithLifecycle()
+    val pinnedMusicIds by musicViewModel.pinnedPlaylistIds.collectAsStateWithLifecycle()
     val listOrder by viewModel.listOrder.collectAsStateWithLifecycle()
     val compact by viewModel.compactLayout.collectAsStateWithLifecycle()
     val rememberedShowMusic by viewModel.showMusic.collectAsStateWithLifecycle()
@@ -240,6 +241,7 @@ fun PlaylistsScreen(
                                 kind = contentKind,
                                 playlists = visiblePlaylists,
                                 ownedMusicIds = ownedMusicPlaylistIds,
+                                pinnedMusicIds = pinnedMusicIds,
                                 compact = compact,
                                 actions =
                                     remember(onVideoPlaylistClick, onMusicPlaylistClick) {
@@ -250,6 +252,7 @@ fun PlaylistsScreen(
                                             onMusicDownload = musicViewModel::downloadPlaylist,
                                             onMusicRename = { musicToRename = it },
                                             onMusicDelete = { musicToDelete = it },
+                                            onMusicTogglePin = musicViewModel::togglePin,
                                         )
                                     },
                             )

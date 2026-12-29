@@ -88,6 +88,7 @@ private fun SettingsListScope.artistGroup(
                     picked = artist.id in pickedIds,
                     shape = shape,
                     onToggle = { onToggle(artist, it) },
+                    artistSeed = artist.id,
                 )
             }
         }

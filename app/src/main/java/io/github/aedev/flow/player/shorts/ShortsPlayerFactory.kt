@@ -128,6 +128,7 @@ internal object ShortsPlayerFactory {
                 playWhenReady = false
                 videoScalingMode = C.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
                 addAnalyticsListener(PlaybackAnalyticsLogger(TAG) { slotVideoId() })
+                addAnalyticsListener(ShortsStallDiagnostics { slotVideoId() })
                 if (BuildConfig.DEBUG) {
                     val player = this
                     addAnalyticsListener(

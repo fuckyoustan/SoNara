@@ -17,8 +17,8 @@ class PaletteColorsTest {
     @Test
     fun `every palette in the picker has a seed and every seed is in the picker`() {
         val catalogued = ThemeCatalog.palettes.map { it.mode }.filterNot { it == ThemeMode.MATERIAL_YOU }
-        assertThat(catalogued).hasSize(26)
-        assertThat(catalogued.map { FlowPalettes.forMode(it).id }.toSet()).hasSize(26)
+        assertThat(catalogued).hasSize(27)
+        assertThat(catalogued.map { FlowPalettes.forMode(it).id }.toSet()).hasSize(27)
     }
 
     @Test
@@ -46,6 +46,14 @@ class PaletteColorsTest {
     }
 
     @Test
+    fun `sonara amoled keeps the dark accents`() {
+        val dark = FlowPalettes.forMode(ThemeMode.SONARA).colorsFor(ThemeVariant.DARK)
+        val amoled = FlowPalettes.forMode(ThemeMode.SONARA).colorsFor(ThemeVariant.AMOLED)
+        assertThat(amoled.primary).isEqualTo(dark.primary)
+        assertThat(contrast(amoled.primary, amoled.background)).isAtLeast(3f)
+    }
+
+    @Test
     fun `monochrome dark and amoled are told apart`() {
         val dark = FlowPalettes.forMode(ThemeMode.MONOCHROME).colorsFor(ThemeVariant.DARK)
         val amoled = FlowPalettes.forMode(ThemeMode.MONOCHROME).colorsFor(ThemeVariant.AMOLED)
@@ -67,6 +75,7 @@ class PaletteColorsTest {
     @Test
     fun `the palettes Android keeps meet contrast minimums in both styles`() {
         listOf(
+            ThemeMode.SONARA,
             ThemeMode.OCEAN_BLUE,
             ThemeMode.GUNMETAL,
             ThemeMode.COSMIC_VOID,

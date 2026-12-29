@@ -149,7 +149,7 @@ class SabrOrchestrator(
                     if (metadata.isAudio) {
                         audioBuffer.appendSegment(initData)
                         audioInitReceived = true
-                        Log.d(TAG, "Audio init received: ${metadata.mimeType} ${metadata.codecs}, ${initData.size}B")
+                        Log.w(TAG, "Audio init received: ${metadata.mimeType} ${metadata.codecs}, ${initData.size}B")
                     } else if (metadata.isVideo) {
                         videoBuffer.appendSegment(initData)
                         videoInitReceived = true
@@ -176,7 +176,7 @@ class SabrOrchestrator(
             }
 
             is SabrEvent.EndOfTrack -> {
-                Log.d(TAG, "End of track")
+                Log.w(TAG, "End of track")
                 audioBuffer.signalEndOfStream()
                 videoBuffer.signalEndOfStream()
                 onEndOfTrack?.invoke()

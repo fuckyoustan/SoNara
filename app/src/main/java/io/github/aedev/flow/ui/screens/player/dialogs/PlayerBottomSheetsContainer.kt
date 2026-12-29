@@ -102,6 +102,10 @@ internal fun PlayerBottomSheetsContainer(
             listState = screenState.commentsListState,
             threadState = screenState.commentThreads,
             isDisabled = commentsUiState.isDisabled,
+            isPosting = commentsUiState.isPosting,
+            postError = commentsUiState.postError,
+            onPostComment = { viewModel.postComment(video.id, it) },
+            onClearCommentError = viewModel::clearCommentError,
         )
     }
 

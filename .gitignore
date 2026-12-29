@@ -52,3 +52,6 @@ Flow-desktop/
 
 # macOS Finder metadata
 .DS_Store
+
+# Superpowers execution ledgers and temporary review artifacts
+.superpowers/

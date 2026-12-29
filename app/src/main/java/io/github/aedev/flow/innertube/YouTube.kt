@@ -34,7 +34,6 @@ import io.github.aedev.flow.innertube.models.getContinuation
 import io.github.aedev.flow.innertube.models.getItems
 import io.github.aedev.flow.innertube.models.oddElements
 import io.github.aedev.flow.innertube.models.response.AccountMenuResponse
-import io.github.aedev.flow.innertube.models.response.AccountsListResponse
 import io.github.aedev.flow.innertube.models.response.BrowseResponse
 import io.github.aedev.flow.innertube.models.response.ChannelVideosResponse
 import io.github.aedev.flow.innertube.models.response.CreatePlaylistResponse
@@ -80,6 +79,7 @@ import io.github.aedev.flow.innertube.pages.VideoCommentsPanelHeader
 import io.github.aedev.flow.innertube.pages.VideoCommentsSection
 import io.github.aedev.flow.innertube.pages.VideoDescriptionPage
 import io.github.aedev.flow.innertube.pages.VideoPlaylistPage
+import io.github.aedev.flow.innertube.pages.arrayOrNull
 import io.github.aedev.flow.innertube.pages.channel.CHANNEL_SEARCH_FALLBACK_LANGUAGE
 import io.github.aedev.flow.innertube.pages.channel.ChannelAbout
 import io.github.aedev.flow.innertube.pages.channel.ChannelHeader
@@ -176,6 +176,7 @@ import kotlin.random.Random
 object YouTube {
     private val innerTube = InnerTube()
     private val bodyGate = InnerTubeBodyGate()
+    private const val SLOW_COMMENTS_MS = 1_500L
     private const val CHANNEL_VIDEOS_PARAMS = "EgZ2aWRlb3PyBgQKAjoA"
     private const val CHANNEL_LIVE_PARAMS = "EgdzdHJlYW1z8gYECgJ6AA%3D%3D"
     private const val CHANNEL_POSTS_PARAMS = "EgVwb3N0c_IGBAoCSgA="
@@ -209,27 +210,6 @@ object YouTube {
         get() = innerTube.cookie
         set(value) {
             innerTube.cookie = value
-        }
-
-    /** The signed-in account's index (YouTube's SESSION_INDEX). Metrolist method: sent as X-Goog-AuthUser. */
-    var authUser: String
-        get() = innerTube.authUser
-        set(value) {
-            innerTube.authUser = value
-        }
-
-    /** Brand channel page id, sent as X-Goog-PageId; null for the personal account. */
-    var delegatedSessionId: String?
-        get() = innerTube.delegatedSessionId
-        set(value) {
-            innerTube.delegatedSessionId = value
-        }
-
-    /** Fired once when an authenticated request is refused with 401: the stored session has expired. */
-    var onSessionExpired: (() -> Unit)?
-        get() = innerTube.onSessionExpired
-        set(value) {
-            innerTube.onSessionExpired = value
         }
     var proxy: Proxy?
         get() = innerTube.proxy
@@ -915,16 +895,33 @@ object YouTube {
                 ).parsedJson()
                 .let { json ->
                     json.toAccountFeedPage().also { page ->
-                        // YouTube marks a request it recognised as signed in; without it the feed is the generic one.
-                        val signedIn = Regex("\"key\":\"logged_in\",\"value\":\"(\\d)\"").find(json.toString())?.groupValues?.get(1)
+                        // Read from the tree: turning a whole answer into a string runs small heaps out of memory.
+                        val signedIn = json.loggedInMarker()
                         Log.w("AccountFeed", "$browseId logged_in=$signedIn videos=${page.videos.size} channels=${page.channels.size}")
-                        if (page.videos.isEmpty() && page.channels.isEmpty()) {
-                            // The shape of an empty answer is what tells a changed layout from a signed-out one.
-                            Log.w("AccountFeed", "$browseId came back empty: ${json.toString().take(400)}")
+                        if (page.videos.isEmpty() && page.channels.isEmpty() && page.playlists.isEmpty()) {
+                            Log.w("AccountFeed", "$browseId came back empty: ${json.objectOrNull()?.keys}")
                         }
                     }
                 }
         }
+
+    /** YouTube marks a request it recognised as signed in with "1"; without it the feed is the generic one. */
+    private fun JsonElement.loggedInMarker(): String? =
+        objectOrNull()
+            ?.get("responseContext")
+            .objectOrNull()
+            ?.get("serviceTrackingParams")
+            .arrayOrNull()
+            ?.flatMap {
+                it
+                    .objectOrNull()
+                    ?.get("params")
+                    .arrayOrNull()
+                    .orEmpty()
+            }?.firstNotNullOfOrNull { param ->
+                val entry = param.objectOrNull()
+                entry?.get("value").stringOrNull().takeIf { entry?.get("key").stringOrNull() == "logged_in" }
+            }
 
     /** A mix's queue, which is the only list of it: the playlist browse refuses mixes. */
     suspend fun mixPlaylistPage(playlistId: String): Result<VideoPlaylistPage> =
@@ -2228,6 +2225,13 @@ object YouTube {
         innerTube.addToPlaylist(currentMusicClient(), playlistId, videoId)
     }
 
+    suspend fun removeVideoFromPlaylist(
+        playlistId: String,
+        videoId: String,
+    ) = runCatching {
+        innerTube.removeVideoFromPlaylist(currentMusicClient(), playlistId, videoId)
+    }
+
     suspend fun addPlaylistToPlaylist(
         playlistId: String,
         addPlaylistId: String,
@@ -2443,6 +2447,33 @@ object YouTube {
     /** The comment section of an already-fetched watch response: its continuation, or that comments are off. */
     fun commentsSection(watchNext: JsonElement): VideoCommentsSection? = watchNext.videoCommentsSection()
 
+    suspend fun postComment(
+        videoId: String,
+        text: String,
+    ): Result<Unit> =
+        runCatching {
+            check(useLoginForBrowse) { "A Google account is required to post a comment" }
+            require(text.isNotBlank()) { "Comment text cannot be blank" }
+            val section =
+                innerTube
+                    .nextWatch(videoId = videoId, authenticated = true)
+                    .parsedJson()
+                    .videoCommentsSection()
+            val firstPage =
+                (section as? VideoCommentsSection.Open)?.let { open ->
+                    innerTube
+                        .nextWatch(continuation = open.token, authenticated = true)
+                        .parsedJson()
+                        .toVideoCommentsPage(videoId)
+                }
+            val params =
+                (firstPage?.createCommentParams ?: (section as? VideoCommentsSection.Open)?.createCommentParams)
+                    ?.takeIf(String::isNotBlank)
+                    ?: error("YouTube did not provide a comment composer for this video")
+            innerTube.createComment(currentMusicClient(), params, text.trim())
+            Unit
+        }
+
     /** The sort menu and count in [watchNext]'s comments panel, from an already-fetched watch response. */
     fun commentsPanelHeader(watchNext: JsonElement): VideoCommentsPanelHeader? = watchNext.videoCommentsPanelHeader()
 
@@ -2451,10 +2482,20 @@ object YouTube {
         ownVideoId: String?,
     ): Result<VideoCommentsPage> =
         runCatching {
-            innerTube
-                .nextWatch(continuation = continuation, authenticated = ownVideoId != null && ownVideoId in signedInWatchVideos)
-                .parsedJson()
-                .toVideoCommentsPage(ownVideoId)
+            val startedAt = System.currentTimeMillis()
+            val response =
+                innerTube.nextWatch(continuation = continuation, authenticated = ownVideoId != null && ownVideoId in signedInWatchVideos)
+            val fetched = System.currentTimeMillis()
+            val page = response.parsedJson().toVideoCommentsPage(ownVideoId)
+            val done = System.currentTimeMillis()
+            if (done - startedAt >= SLOW_COMMENTS_MS) {
+                Log.w(
+                    "Comments",
+                    "page of ${page.comments.size} took ${done - startedAt}ms: " +
+                        "request ${fetched - startedAt}ms, parse ${done - fetched}ms",
+                )
+            }
+            page
         }
 
     /** YouTube's Timed comments for the section [continuation] opens, in playback order. */
@@ -2491,21 +2532,39 @@ object YouTube {
                 .body<io.github.aedev.flow.innertube.models.response.GetLiveChatResponse>()
         }
 
+    /** The 16-character client playback nonce that ties a playback ping to its watch-time pings. */
+    fun newClientPlaybackNonce(): String =
+        (1..16)
+            .map {
+                "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"[
+                    Random.Default.nextInt(
+                        0,
+                        64,
+                    ),
+                ]
+            }.joinToString("")
+
+    /** Reports how far a played video got, so the account's history keeps its resume point. */
+    suspend fun registerWatchtime(
+        watchtimeTracking: String,
+        cpn: String,
+        positionSeconds: Double,
+        durationSeconds: Double,
+    ) = runCatching {
+        innerTube.registerWatchtime(
+            url = watchtimeTracking.replace("https://s.youtube.com", "https://music.youtube.com"),
+            cpn = cpn,
+            positionSeconds = positionSeconds,
+            durationSeconds = durationSeconds,
+            client = currentMusicClient(),
+        )
+    }
+
     suspend fun registerPlayback(
         playlistId: String? = null,
         playbackTracking: String,
+        cpn: String = newClientPlaybackNonce(),
     ) = runCatching {
-        val cpn =
-            (1..16)
-                .map {
-                    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"[
-                        Random.Default.nextInt(
-                            0,
-                            64,
-                        ),
-                    ]
-                }.joinToString("")
-
         val playbackUrl =
             playbackTracking.replace(
                 "https://s.youtube.com",
@@ -2743,55 +2802,6 @@ object YouTube {
                 .header
                 ?.activeAccountHeaderRenderer
                 ?.toAccountInfo()!!
-        }
-
-    /**
-     * The account header of a session that is not saved yet, checked on a throwaway client so the
-     * live one is untouched. Metrolist method: credentials are validated before they are stored.
-     */
-    suspend fun accountInfo(
-        cookie: String,
-        visitorData: String?,
-        dataSyncId: String?,
-        authUser: String,
-    ): Result<AccountInfo> =
-        runCatching {
-            loginTube(cookie, visitorData, dataSyncId, authUser)
-                .accountMenu(WEB_REMIX)
-                .body<AccountMenuResponse>()
-                .actions[0]
-                .openPopupAction.popup.multiPageMenuRenderer
-                .header
-                ?.activeAccountHeaderRenderer
-                ?.toAccountInfo()!!
-        }
-
-    /** The account's channels, personal and brand alike. Metrolist method: the channel switcher list. */
-    suspend fun accountsList(
-        cookie: String,
-        visitorData: String?,
-        authUser: String,
-    ): Result<List<AccountsListResponse.Account>> =
-        runCatching {
-            loginTube(cookie, visitorData, null, authUser)
-                .accountsList(WEB_REMIX)
-                .body<AccountsListResponse>()
-                .extractAccounts()
-        }
-
-    /** A one-off InnerTube carrying the candidate sign-in; the live session is never touched. */
-    private fun loginTube(
-        cookie: String,
-        visitorData: String?,
-        dataSyncId: String?,
-        authUser: String,
-    ): InnerTube =
-        InnerTube().apply {
-            this.cookie = cookie
-            this.visitorData = visitorData
-            this.dataSyncId = dataSyncId
-            this.authUser = authUser
-            useLoginForBrowse = true
         }
 
     suspend fun getMediaInfo(videoId: String): Result<MediaInfo> =

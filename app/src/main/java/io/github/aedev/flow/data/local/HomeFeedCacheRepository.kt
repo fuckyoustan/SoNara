@@ -4,7 +4,12 @@ import android.content.Context
 import io.github.aedev.flow.data.local.entity.HomeFeedCacheEntity
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.recommendation.FeedExclusions
-import org.json.JSONArray
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 
 data class CachedHomeVideo(
     val video: Video,
@@ -34,6 +39,46 @@ internal fun selectReservePageFromCache(
     val discovery = items.filter { it.source == HomeFeedCacheRepository.SOURCE_DISCOVERY }.take(maxDiscovery)
     return related + discovery
 }
+
+internal class CachedTags(
+    val tags: List<String>,
+    val membersOnlyText: String?,
+)
+
+/**
+ * The Room schema stays as it is, so the members-only label rides in the tags column: a plain array
+ * for an ordinary video, an object only when the label has to survive a cold start.
+ */
+internal fun encodeCachedTags(
+    tags: List<String>,
+    membersOnlyText: String?,
+): String {
+    val tagArray = JsonArray(tags.map { JsonPrimitive(it) })
+    return if (membersOnlyText == null) {
+        tagArray.toString()
+    } else {
+        JsonObject(mapOf("tags" to tagArray, "membersOnly" to JsonPrimitive(membersOnlyText))).toString()
+    }
+}
+
+internal fun decodeCachedTags(raw: String): CachedTags =
+    runCatching {
+        when (val json = Json.parseToJsonElement(raw)) {
+            is JsonObject -> {
+                CachedTags(
+                    tags = json["tags"].tagList(),
+                    membersOnlyText = (json["membersOnly"] as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() },
+                )
+            }
+
+            else -> {
+                CachedTags(json.tagList(), null)
+            }
+        }
+    }.getOrElse { CachedTags(emptyList(), null) }
+
+private fun JsonElement?.tagList(): List<String> =
+    (this as? JsonArray).orEmpty().mapNotNull { (it as? JsonPrimitive)?.contentOrNull?.takeIf(String::isNotBlank) }
 
 class HomeFeedCacheRepository(
     context: Context,
@@ -268,7 +313,7 @@ class HomeFeedCacheRepository(
             timestamp = timestamp,
             description = description,
             channelThumbnailUrl = channelThumbnailUrl,
-            tagsJson = JSONArray(tags).toString(),
+            tagsJson = encodeCachedTags(tags, membersOnlyText),
             isMusic = isMusic,
             isLive = isLive,
             isShort = isShort,
@@ -282,8 +327,9 @@ class HomeFeedCacheRepository(
         )
     }
 
-    private fun HomeFeedCacheEntity.toCachedHomeVideo(): CachedHomeVideo =
-        CachedHomeVideo(
+    private fun HomeFeedCacheEntity.toCachedHomeVideo(): CachedHomeVideo {
+        val cachedTags = decodeCachedTags(tagsJson)
+        return CachedHomeVideo(
             video =
                 Video(
                     id = videoId,
@@ -298,23 +344,18 @@ class HomeFeedCacheRepository(
                     timestamp = timestamp,
                     description = description,
                     channelThumbnailUrl = channelThumbnailUrl,
-                    tags = parseTags(tagsJson),
+                    tags = cachedTags.tags,
                     isMusic = isMusic,
                     isLive = isLive,
                     isShort = isShort,
                     isUpcoming = isUpcoming,
+                    membersOnlyText = cachedTags.membersOnlyText,
                     commentCountText = commentCountText,
                 ),
             source = source,
             relatedSeedId = relatedSeedId,
         )
-
-    private fun parseTags(raw: String): List<String> =
-        runCatching {
-            val json = JSONArray(raw)
-            List(json.length()) { index -> json.optString(index) }
-                .filter { it.isNotBlank() }
-        }.getOrElse { emptyList() }
+    }
 
     companion object {
         const val SOURCE_SUBS = "SUBS"

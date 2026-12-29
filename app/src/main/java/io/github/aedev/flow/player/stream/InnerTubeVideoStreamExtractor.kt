@@ -10,6 +10,7 @@ import io.github.aedev.flow.innertube.models.AttestationPlatform
 import io.github.aedev.flow.innertube.models.YouTubeClient
 import io.github.aedev.flow.innertube.models.YouTubeLocale
 import io.github.aedev.flow.innertube.models.response.PlayerResponse
+import io.github.aedev.flow.network.SharedConnectionPool
 import io.github.aedev.flow.player.error.PlayerDiagnostics
 import io.github.aedev.flow.player.sabr.SabrRoutingPolicy
 import io.github.aedev.flow.player.sabr.core.SabrCpn
@@ -100,6 +101,8 @@ object InnerTubeVideoStreamExtractor {
         val isLive: Boolean = false,
         val liveHlsUrl: String? = null,
         val liveDashUrl: String? = null,
+        /** The GVS token of a web-client answer, which its manifest URLs need in their path. */
+        val streamingPot: String? = null,
     ) {
         /** An attested SABR session with no direct formats, which plays through its session alone. */
         val isSabrSessionOnly: Boolean
@@ -393,9 +396,40 @@ object InnerTubeVideoStreamExtractor {
                 return live
             }
         }
-        Log.w(TAG, "Extraction OK for $videoId via ${sabr.usedClient.clientName} (mode=SABR)")
-        PlayerDiagnostics.logWarning(TAG, "extract OK $videoId mode=SABR (durable) via ${sabr.usedClient.clientName}")
-        return if (liveDetected[0] && !sabr.isLive) sabr.copy(isLive = true) else sabr
+        val result = if (liveDetected[0] && !sabr.isLive) sabr.asLiveSession().withServableManifests(videoId) else sabr
+        val mode =
+            when {
+                result.liveHlsUrl != null || result.liveDashUrl != null -> "LIVE/own-manifest"
+                result.isLive -> "LIVE/no-manifest"
+                else -> "SABR (durable)"
+            }
+        Log.w(TAG, "Extraction OK for $videoId via ${sabr.usedClient.clientName} (mode=$mode)")
+        PlayerDiagnostics.logWarning(TAG, "extract OK $videoId mode=$mode via ${sabr.usedClient.clientName}")
+        return result
+    }
+
+    private suspend fun VideoExtractionResult.withServableManifests(videoId: String): VideoExtractionResult =
+        copy(
+            liveHlsUrl = liveHlsUrl?.let { servableManifestUrl(videoId, it, streamingPot) },
+            liveDashUrl = liveDashUrl?.let { servableManifestUrl(videoId, it, streamingPot) },
+        )
+
+    private suspend fun servableManifestUrl(
+        videoId: String,
+        url: String,
+        pot: String?,
+    ): String {
+        val solvedN =
+            manifestNChallenge(url)?.let { challenge ->
+                // The n solvers read a query parameter, so the path's challenge is handed to them as one.
+                val probe = "https://manifest.googlevideo.com/videoplayback?n=$challenge"
+                transformNParamInUrlOrNull(videoId, probe, "live-manifest")?.let(NParameter::extract)
+            }
+        PlayerDiagnostics.logWarning(
+            TAG,
+            "live manifest $videoId: n=${if (manifestNChallenge(url) == null) "none" else (solvedN != null).toString()} pot=${pot != null}",
+        )
+        return protectedManifestUrl(url, solvedN, pot)
     }
 
     /** Videos YouTube reported as removed or unplayable on every client; a queue skips them. */
@@ -529,6 +563,29 @@ object InnerTubeVideoStreamExtractor {
             }
         }
 
+    /**
+     * Audio for a song only the signed-in account may hear (age-restricted). The web clients answer
+     * such a request with a SABR session and no direct formats, which the music player cannot play,
+     * so the login-capable TV and music clients are asked with the account's cookies instead.
+     */
+    suspend fun extractSignedInAudio(videoId: String): VideoExtractionResult? {
+        if (!YouTube.useLoginForBrowse) return null
+        val reasons = mutableListOf<String>()
+        val result =
+            tryDirectClients(
+                videoId,
+                listOf(YouTubeClient.WEB_REMIX, YouTubeClient.TVHTML5, YouTubeClient.TVHTML5_SIMPLY_EMBEDDED_PLAYER),
+                reasons,
+                allowUntransformedN = true,
+                poTokenIdentity = YouTube.dataSyncId?.takeIf { it.isNotBlank() },
+            )?.takeIf { r -> r.audioFormats.any { !it.url.isNullOrEmpty() } }
+        PlayerDiagnostics.logWarning(
+            TAG,
+            "signed-in audio $videoId: ${result?.usedClient?.clientName ?: "none"} ${reasons.joinToString(" | ")}",
+        )
+        return result
+    }
+
     @OptIn(UnstableApi::class)
     private suspend fun tryDirectClients(
         videoId: String,
@@ -537,6 +594,7 @@ object InnerTubeVideoStreamExtractor {
         allowUntransformedN: Boolean = false,
         liveDetected: BooleanArray? = null,
         retryTimeoutOnce: Boolean = false,
+        poTokenIdentity: String? = null,
     ): VideoExtractionResult? =
         coroutineScope {
             val sts: Int? =
@@ -551,7 +609,15 @@ object InnerTubeVideoStreamExtractor {
             // Skipped when no client here can carry the token: minting only to cancel it left the
             // shared BotGuard session needing a fresh attestation on the next open.
             val mintable = clients.any { it.attestation == AttestationPlatform.WEB }
-            val mint = if (mintable) async { WebPoTokenSession.mintBounded(videoId) } else null
+            val mint =
+                when {
+                    !mintable -> null
+
+                    // A signed-in session's token is graded against the account, not the anonymous visitor.
+                    poTokenIdentity != null -> async { WebPoTokenSession.mintForVisitorData(videoId, poTokenIdentity) }
+
+                    else -> async { WebPoTokenSession.mintBounded(videoId) }
+                }
             var mintLogged = false
 
             suspend fun awaitMint(): PoTokenResult? {
@@ -608,6 +674,8 @@ object InnerTubeVideoStreamExtractor {
                         currentCoroutineContext().ensureActive()
                         Log.w(TAG, "${client.clientName} timed out for $videoId, retrying once")
                         PlayerDiagnostics.logWarning(TAG, "${client.clientName} timed out for $videoId, retrying once")
+                        // A pooled connection that died with a network change hangs every request on it.
+                        SharedConnectionPool.pool.evictAll()
                         attempt = requestPlayer()
                     }
                     val playerResponse = attempt?.getOrNull()
@@ -993,6 +1061,7 @@ object InnerTubeVideoStreamExtractor {
                     playerResponse = playerResponse,
                     usedClient = liveClient,
                     sabrInfo = sabrInfo.copy(videoFormats = rawFormats.filter { !it.isAudio && !it.isText }),
+                    streamingPot = streamingPot,
                 )
             }
             if (videoFormats.isEmpty() || audioFormats.isEmpty()) {
@@ -1010,6 +1079,7 @@ object InnerTubeVideoStreamExtractor {
                 playerResponse = playerResponse,
                 usedClient = liveClient,
                 sabrInfo = sabrInfo,
+                streamingPot = streamingPot,
             )
         } catch (e: CancellationException) {
             throw e
@@ -1063,6 +1133,7 @@ object InnerTubeVideoStreamExtractor {
                 failureReasons.add("${client.clientName}(live): exception=${e.javaClass.simpleName}: ${e.message}")
             }
         }
+        PlayerDiagnostics.logWarning(TAG, "no live manifest for $videoId: ${failureReasons.filter { "(live)" in it }}")
         return null
     }
 
@@ -1077,22 +1148,6 @@ object InnerTubeVideoStreamExtractor {
             hasHlsManifest = !streamingData?.hlsManifestUrl.isNullOrBlank(),
             hasAdaptiveFormats = !streamingData?.adaptiveFormats.isNullOrEmpty(),
         )
-
-    private fun PlayerResponse.toLiveResultOrNull(client: YouTubeClient): VideoExtractionResult? {
-        val hls = streamingData?.hlsManifestUrl?.takeIf { it.isNotBlank() }
-        val dash = streamingData?.dashManifestUrl?.takeIf { it.isNotBlank() }
-        if (hls == null && dash == null) return null
-        return VideoExtractionResult(
-            videoFormats = emptyList(),
-            audioFormats = emptyList(),
-            playerResponse = this,
-            usedClient = client,
-            sabrInfo = null,
-            isLive = true,
-            liveHlsUrl = hls,
-            liveDashUrl = dash,
-        )
-    }
 
     /**
      * Whether YouTube asked this client to attest for this video, and under what shape.

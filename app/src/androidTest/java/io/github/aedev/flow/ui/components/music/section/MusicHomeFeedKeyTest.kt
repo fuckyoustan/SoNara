@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import io.github.aedev.flow.data.music.model.MusicTrack
 import io.github.aedev.flow.data.recommendation.MusicSection
@@ -54,7 +55,6 @@ class MusicHomeFeedKeyTest {
             LazyColumn {
                 musicHomeFeed(
                     uiState = uiState,
-                    sectionOrder = HomeSectionType.values().toList(),
                     quickPickTracks = emptyList(),
                     speedDialTracks = emptyList(),
                     popularArtists = emptyList(),
@@ -90,6 +90,23 @@ class MusicHomeFeedKeyTest {
         composeRule.setContent { Feed(uiState) }
 
         composeRule.onNodeWithText("Today's hits").assertExists()
+    }
+
+    @Test
+    fun threeDynamicSectionsSharingATitleDoNotCollideAcrossHeadAndTail() {
+        val uiState =
+            MusicUiState(
+                dynamicSections =
+                    listOf(
+                        section("Same", listOf(track("a"))),
+                        section("Same", listOf(track("b"))),
+                        section("Same", listOf(track("c"))),
+                    ),
+            )
+
+        composeRule.setContent { Feed(uiState) }
+
+        composeRule.onAllNodesWithText("Same")[0].assertExists()
     }
 
     @Test

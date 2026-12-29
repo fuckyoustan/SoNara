@@ -9,6 +9,7 @@ import io.github.aedev.flow.data.local.LikedVideoInfo
 import io.github.aedev.flow.data.local.LikedVideosRepository
 import io.github.aedev.flow.data.local.PlaylistRepository
 import io.github.aedev.flow.data.local.SavedPlaylistSyncStore
+import io.github.aedev.flow.data.local.SpeedDialPinsRepository
 import io.github.aedev.flow.data.local.entity.DownloadCollectionKind
 import io.github.aedev.flow.data.local.entity.PlaylistEntity
 import io.github.aedev.flow.data.local.entity.PlaylistVideoCrossRef
@@ -53,6 +54,11 @@ class MusicCollectionViewModelTest {
     private val musicLibrary = mockk<MusicLibrary>(relaxed = true)
     private val likedMedia = mockk<LikedMediaUseCase>(relaxed = true)
     private val syncState = mockk<SavedPlaylistSyncStore>(relaxed = true).also { coEvery { it.syncedAt(any()) } returns null }
+    private val pins =
+        mockk<SpeedDialPinsRepository>(relaxed = true).also {
+            every { it.pinned } returns flowOf(emptyList())
+            coEvery { it.isPinned(any()) } returns false
+        }
     private val collections =
         mockk<DownloadedCollections>(relaxed = true).also {
             every { it.observe(any()) } returns flowOf(null)
@@ -100,6 +106,7 @@ class MusicCollectionViewModelTest {
         downloads,
         collections,
         syncState,
+        pins,
     ).also { viewModels.put("collection_${viewModels.keys().size}", it) }
 
     private fun entity(

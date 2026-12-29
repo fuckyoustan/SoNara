@@ -31,6 +31,7 @@ import io.github.aedev.flow.R
 import io.github.aedev.flow.data.local.AppFontSelection
 import io.github.aedev.flow.data.local.HomeFeedColumns
 import io.github.aedev.flow.data.local.HomeViewMode
+import io.github.aedev.flow.data.local.LibraryPreviews
 import io.github.aedev.flow.data.local.LoadingAnimation
 import io.github.aedev.flow.data.local.VideoCardStyle
 import io.github.aedev.flow.platform.AppUiMode
@@ -111,6 +112,12 @@ internal fun AppearanceScreen(
                 stringResource(R.string.content_settings_layout_list),
                 Icons.AutoMirrored.Outlined.ViewList,
             ),
+        )
+    val previewOptions =
+        listOf(
+            FlowToggleOption(LibraryPreviews.HISTORY, stringResource(R.string.library_history_label)),
+            FlowToggleOption(LibraryPreviews.ALL, stringResource(R.string.view_all_button_label)),
+            FlowToggleOption(LibraryPreviews.NONE, stringResource(R.string.off)),
         )
     val columnOptions =
         HomeFeedColumns.entries.map { columns ->
@@ -212,7 +219,7 @@ internal fun AppearanceScreen(
                 toggleGroup(AppearanceIndex.homeColumns, columnOptions, homeColumns, viewModel::setHomeColumns)
             }
             toggleGroup(AppearanceIndex.musicArtworkSize, artworkOptions, gridItemSize, viewModel::setGridItemSize)
-            switch(AppearanceIndex.libraryPreviews, libraryPreviews, viewModel::setLibraryPreviews)
+            toggleGroup(AppearanceIndex.libraryPreviews, previewOptions, libraryPreviews, viewModel::setLibraryPreviews)
             switch(AppearanceIndex.separatePlaylists, separatePlaylists, viewModel::setSeparatePlaylists)
             switch(AppearanceIndex.appLogo, appLogo, viewModel::setAppLogo)
             switch(AppearanceIndex.topBarProfile, topBarProfile, viewModel::setTopBarProfile)

@@ -185,6 +185,7 @@ internal fun LazyListScope.chartArtists(
             key = { "chart_artists:${it.channelId}" },
             name = { it.name },
             thumbnailUrl = { it.thumbnailUrl },
+            seed = { it.channelId },
             onArtistClick = { onArtistClick(it.channelId) },
         )
     }
@@ -293,7 +294,7 @@ internal fun LazyListScope.similarTo(
                 subtitle = section.label ?: section.subtitle,
                 leading =
                     section.thumbnailUrl?.let { url ->
-                        { MusicSeedThumbnail(url = url, isArtist = section.isArtistSeed) }
+                        { MusicSeedThumbnail(url = url, isArtist = section.isArtistSeed, seed = section.seedId) }
                     },
                 action =
                     section.seedId?.takeIf { it.isNotBlank() }?.let { seedId ->
@@ -339,21 +340,20 @@ internal fun LazyListScope.similarTo(
 }
 
 internal fun LazyListScope.dynamicHome(
-    uiState: MusicUiState,
+    shelves: List<ServerShelf>,
     downloaded: Set<String>,
     onSongClick: (MusicTrack, List<MusicTrack>, String?) -> Unit,
     onAlbumClick: (String) -> Unit,
     onTrackMenu: (MusicTrack) -> Unit,
     onCollectionMenu: (MusicTrack) -> Unit,
 ) {
-    val sections = uiState.dynamicSections.filterNot { it.title.isDuplicateOfADedicatedShelf() }
-    val keys = uniqueItemKeys(sections.map { "dynamic:${it.title}" })
-    sections.forEachIndexed { index, section ->
-        item(key = keys[index], contentType = MusicShelfContentType.TrackCards) {
+    shelves.forEach { shelf ->
+        val section = shelf.section
+        item(key = shelf.key, contentType = MusicShelfContentType.TrackCards) {
             MusicTrackCardShelf(
                 title = section.title,
                 tracks = section.tracks,
-                keyNamespace = "dynamic_${index}_${section.title}",
+                keyNamespace = "dynamic_${shelf.key}",
                 downloadedTrackIds = downloaded,
                 onTrackClick = { onSongClick(it, section.tracks, section.title) },
                 onTrackMenu = onTrackMenu,

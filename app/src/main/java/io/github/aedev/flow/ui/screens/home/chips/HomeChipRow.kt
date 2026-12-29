@@ -77,6 +77,7 @@ private fun HomeChip.label(): String =
         is HomeChip.Interest -> interest.category?.let(::themeLabel)?.let { stringResource(it) } ?: interest.label
         HomeChip.NewToYou -> stringResource(R.string.home_chip_new_to_you)
         HomeChip.RecentlyUploaded -> stringResource(R.string.home_chip_recently_uploaded)
+        HomeChip.AppMix -> stringResource(R.string.home_chip_app_mix)
         HomeChip.Mixes -> stringResource(R.string.home_chip_mixes)
         HomeChip.Live -> stringResource(R.string.home_chip_live)
         HomeChip.Watched -> stringResource(R.string.home_chip_watched)

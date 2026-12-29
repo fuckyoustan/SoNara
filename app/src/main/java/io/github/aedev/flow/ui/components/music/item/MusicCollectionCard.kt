@@ -21,11 +21,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.carousel.CarouselItemScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -47,6 +49,7 @@ import io.github.aedev.flow.ui.components.music.common.isTrackPlaying
 import io.github.aedev.flow.ui.components.shared.DownloadedBadge
 import io.github.aedev.flow.ui.components.shared.LocalSharedArtworkImages
 import io.github.aedev.flow.ui.components.shared.SharedArtworkImage
+import io.github.aedev.flow.ui.components.shared.carouselCaption
 import io.github.aedev.flow.ui.components.shared.focusLift
 import io.github.aedev.flow.ui.components.shared.onMenuKey
 import io.github.aedev.flow.ui.components.shared.sharedArtwork
@@ -57,12 +60,13 @@ import io.github.aedev.flow.ui.components.shared.titleMarqueeOverflow
  * The single grid card for anything that is not a single track — albums, playlists, artists,
  * music videos and mixes.
  *
- * Shape carries the artist variant (pass CircleShape), [aspectRatio] carries the 16:9 video
- * variant, and [trailingContent] carries an overflow affordance drawn over the artwork. The card's
- * width is [thumbnailHeight] × [aspectRatio], so a lane of cards lines up on the artwork edge
- * whatever its shape.
+ * [shape] carries the artist variant from [io.github.aedev.flow.ui.components.shared.flowArtistShape],
+ * [aspectRatio] carries the 16:9 video variant, and [trailingContent] carries an overflow
+ * affordance drawn over the artwork. The card's width is [thumbnailHeight] × [aspectRatio], so a
+ * lane of cards lines up on the artwork edge whatever its shape. In a carousel the card fills its
+ * item width and masks the artwork with [shape] so the shape travels with the sliding mask.
  */
-@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun MusicCollectionCard(
     title: String,
@@ -81,8 +85,17 @@ fun MusicCollectionCard(
     trailingContent: (@Composable BoxScope.() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     artworkKey: String? = null,
+    carouselItemScope: CarouselItemScope? = null,
 ) {
     val textAlign = if (horizontalAlignment == Alignment.CenterHorizontally) TextAlign.Center else TextAlign.Start
+    val carouselItemDrawInfo = carouselItemScope?.carouselItemDrawInfo
+    val fillsWidth = fillMaxWidth || carouselItemScope != null
+    val artworkClip =
+        if (carouselItemScope != null) {
+            with(carouselItemScope) { Modifier.maskClip(shape) }
+        } else {
+            Modifier.clip(shape)
+        }
 
     val interactionSource = remember { MutableInteractionSource() }
     val artworkImages = LocalSharedArtworkImages.current
@@ -95,7 +108,7 @@ fun MusicCollectionCard(
         horizontalAlignment = horizontalAlignment,
         modifier =
             modifier
-                .then(if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier.width(thumbnailHeight * aspectRatio))
+                .then(if (fillsWidth) Modifier.fillMaxWidth() else Modifier.width(thumbnailHeight * aspectRatio))
                 .focusLift(interactionSource)
                 .then(if (onLongClick != null) Modifier.onMenuKey(onLongClick) else Modifier)
                 .combinedClickable(
@@ -118,10 +131,10 @@ fun MusicCollectionCard(
                     },
                 modifier =
                     Modifier
-                        .then(if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier.height(thumbnailHeight))
+                        .then(if (fillsWidth) Modifier.fillMaxWidth() else Modifier.height(thumbnailHeight))
                         .aspectRatio(aspectRatio)
                         .sharedArtwork(artworkKey, shape)
-                        .clip(shape),
+                        .then(artworkClip),
             )
             if (isPlaying) {
                 MusicNowPlayingOverlay()
@@ -146,7 +159,7 @@ fun MusicCollectionCard(
             textAlign = textAlign,
             maxLines = 1,
             overflow = titleMarqueeOverflow(),
-            modifier = Modifier.titleMarquee(),
+            modifier = Modifier.carouselCaption(carouselItemDrawInfo).titleMarquee(),
         )
 
         if (!subtitle.isNullOrBlank()) {
@@ -157,6 +170,7 @@ fun MusicCollectionCard(
                 textAlign = textAlign,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.carouselCaption(carouselItemDrawInfo),
             )
         }
     }

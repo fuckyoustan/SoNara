@@ -280,6 +280,11 @@ object CipherDeobfuscator {
         return webView
     }
 
+    /** Destroys the fallback WebView; the next caller that needs it builds it again from the cached player script. */
+    suspend fun releaseWebView() {
+        webViewMutex.withLock { if (cipherWebView != null) closeWebView() }
+    }
+
     private suspend fun closeWebView() {
         withContext(Dispatchers.Main) {
             cipherWebView?.close()

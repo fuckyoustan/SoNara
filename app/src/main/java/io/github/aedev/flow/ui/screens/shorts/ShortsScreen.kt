@@ -40,6 +40,7 @@ import io.github.aedev.flow.data.model.toVideo
 import io.github.aedev.flow.data.shorts.queue.ShortsQueueSource
 import io.github.aedev.flow.player.GlobalPlayerState
 import io.github.aedev.flow.player.shorts.ShortsPlayerPool
+import io.github.aedev.flow.ui.components.layout.BottomBarOverride
 import io.github.aedev.flow.ui.components.shared.CommentSortFilter
 import io.github.aedev.flow.ui.components.shared.FlowCommentsBottomSheet
 import io.github.aedev.flow.ui.components.shared.FlowDescriptionBottomSheet
@@ -84,6 +85,8 @@ fun ShortsScreen(
     val playerPreferences = remember(context) { PlayerPreferences(context) }
     val reelSettings = rememberShortsReelSettings(playerPreferences)
     val uiState by viewModel.uiState.collectAsState()
+    val isPostingComment by viewModel.isPostingComment.collectAsState()
+    val commentError by viewModel.commentError.collectAsState()
     val scope = rememberCoroutineScope()
     val shareVideo = rememberVideoShareAction()
 
@@ -168,6 +171,10 @@ fun ShortsScreen(
             sheetInsets.shrinkEnabled = canShrinkReel
         }
         val screenSheetOpen = showCommentsSheet || showDescriptionSheet || settingsSheet.isOpen || settingsSheet.downloadVideo != null
+        DisposableEffect(screenSheetOpen) {
+            BottomBarOverride.hidden = screenSheetOpen
+            onDispose { BottomBarOverride.hidden = false }
+        }
 
         when {
             uiState.isLoading && uiState.shorts.isEmpty() -> {
@@ -305,6 +312,15 @@ fun ShortsScreen(
                 dismissOnOutsideTap = true,
                 onDismiss = { showCommentsSheet = false },
                 isDisabled = commentsDisabled,
+                isPosting = isPostingComment,
+                postError = commentError,
+                onPostComment = { text ->
+                    uiState.shorts
+                        .getOrNull(uiState.currentIndex)
+                        ?.id
+                        ?.let { viewModel.postComment(it, text) }
+                },
+                onClearCommentError = viewModel::clearCommentError,
             )
         }
 

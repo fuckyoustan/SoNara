@@ -31,6 +31,7 @@ object SabrMediaSourceFactory {
         startPositionMs: Long = 0L,
         mediaId: String = videoId,
         mediaMetadata: MediaMetadata = MediaMetadata.EMPTY,
+        audioOnly: Boolean = false,
     ): SabrMediaSourceResult {
         val sessionState =
             SabrSessionState().apply {
@@ -126,7 +127,13 @@ object SabrMediaSourceFactory {
         val audioSource = progressiveSource(audioDataSourceFactory, extractors, audioItemBuilder.build())
         val videoSource = progressiveSource(videoDataSourceFactory, extractors, videoItemBuilder.build())
 
-        val mergedSource = MergingMediaSource(true, true, videoSource, audioSource)
+        val mergedSource =
+            if (audioOnly) {
+                orchestrator.setAudioOnly(true)
+                audioSource
+            } else {
+                MergingMediaSource(true, true, videoSource, audioSource)
+            }
 
         Log.d(
             TAG,

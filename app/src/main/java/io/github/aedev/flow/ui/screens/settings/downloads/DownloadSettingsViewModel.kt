@@ -149,7 +149,7 @@ class DownloadSettingsViewModel
             runCatching {
                 File(
                     Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-                    APP_FOLDER,
+                    VideoDownloadManager.VIDEO_DIR,
                 ).absolutePath
             }.getOrNull()
 
@@ -235,7 +235,6 @@ class DownloadSettingsViewModel
 
         companion object {
             const val DEFAULT_THREADS = 3
-            private const val APP_FOLDER = "Flow"
             private const val INTERNAL_FOLDER = "downloads"
         }
     }

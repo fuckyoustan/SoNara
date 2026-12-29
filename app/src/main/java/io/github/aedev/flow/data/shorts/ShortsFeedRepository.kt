@@ -28,6 +28,7 @@ import io.github.aedev.flow.data.shorts.feed.ShortsFeedLane
 import io.github.aedev.flow.data.shorts.feed.ShortsFeedPager
 import io.github.aedev.flow.data.shorts.feed.ShortsFeedProfile
 import io.github.aedev.flow.data.shorts.feed.ShortsLaneItem
+import io.github.aedev.flow.innertube.YouTube
 import io.github.aedev.flow.utils.PerformanceDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -207,6 +208,7 @@ class ShortsFeedRepository
                     return ShortsFeedProfile(
                         subscribedChannelIds = subscriptionRepository.getAllSubscriptionIds(),
                         isColdStart = interactions < COLD_START_INTERACTIONS,
+                        signedIn = YouTube.useLoginForBrowse,
                     )
                 }
 

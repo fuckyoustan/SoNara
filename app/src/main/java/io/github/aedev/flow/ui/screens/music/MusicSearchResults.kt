@@ -10,6 +10,8 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.carousel.CarouselItemScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -27,6 +29,7 @@ import io.github.aedev.flow.ui.components.music.header.MusicSectionAction
 import io.github.aedev.flow.ui.components.music.header.MusicSectionHeader
 import io.github.aedev.flow.ui.components.music.item.MusicCollectionRow
 import io.github.aedev.flow.ui.components.music.item.MusicVideoCard
+import io.github.aedev.flow.ui.components.music.item.MusicVideoCardWidth
 import io.github.aedev.flow.ui.components.music.search.searchSummaryTitle
 import io.github.aedev.flow.ui.components.music.section.MusicShelf
 import io.github.aedev.flow.ui.components.shared.FlowFeedProgress
@@ -157,6 +160,7 @@ internal fun MusicSearchVideoGrid(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SearchVideoShelf(
     summary: SearchSummary,
@@ -167,17 +171,20 @@ private fun SearchVideoShelf(
         title = searchSummaryTitle(summary),
         items = videos,
         key = { it.stableLazyKey("summary_videos") },
+        preferredItemWidth = MusicVideoCardWidth,
         action = MusicSectionAction.SeeAll(actions.onShowAllVideos),
     ) { video ->
-        SearchVideoCard(video, actions, fillMaxWidth = false)
+        SearchVideoCard(video, actions, fillMaxWidth = false, carouselItemScope = this)
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SearchVideoCard(
     video: SongItem,
     actions: MusicSearchResultActions,
     fillMaxWidth: Boolean,
+    carouselItemScope: CarouselItemScope? = null,
 ) {
     val artists = video.artists.joinToString { it.name }
     MusicVideoCard(
@@ -191,6 +198,7 @@ private fun SearchVideoCard(
         isDownloaded = actions.isDownloaded(video),
         onClick = { actions.open(video) },
         onLongClick = actions.menuFor(video),
+        carouselItemScope = carouselItemScope,
     )
 }
 

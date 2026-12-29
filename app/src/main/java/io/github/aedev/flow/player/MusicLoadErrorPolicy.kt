@@ -7,6 +7,7 @@ import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import io.github.aedev.flow.player.stream.PlaybackBlock
 import io.github.aedev.flow.player.stream.PlaybackBlockedException
 import io.github.aedev.flow.player.stream.VideoUnavailableException
+import io.github.aedev.flow.utils.MusicPlayerUtils
 import io.github.aedev.flow.utils.MusicResolveTimeoutException
 import java.io.IOException
 import java.net.ConnectException
@@ -64,7 +65,9 @@ internal class MusicLoadErrorPolicy(
 
         fun isUnretryableResolve(error: Throwable): Boolean =
             viewerBlockOf(error) != null ||
-                causes(error).any { it is VideoUnavailableException || it is MusicResolveTimeoutException }
+                causes(error).any {
+                    it is VideoUnavailableException || it is MusicResolveTimeoutException || it is MusicPlayerUtils.SabrOnlyException
+                }
 
         /** Why YouTube refused this viewer the song, when no retry can change the answer. */
         fun viewerBlockOf(error: Throwable): PlaybackBlock? =

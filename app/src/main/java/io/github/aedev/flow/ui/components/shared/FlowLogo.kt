@@ -1,8 +1,6 @@
 package io.github.aedev.flow.ui.components.shared
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -13,25 +11,16 @@ import io.github.aedev.flow.R
 
 private const val LOGO_ASPECT = 1f
 
-/** The SoNara mark (sun and sound wave), drawn in theme colours so it follows every palette. Size it by width. */
+/** The SoNara mark, tinted with a theme colour so it follows every palette. Size it by width. */
 @Composable
 fun FlowLogo(
     modifier: Modifier = Modifier,
-    shapeColor: Color = MaterialTheme.colorScheme.primary,
-    glyphColor: Color = MaterialTheme.colorScheme.onPrimary,
+    color: Color = MaterialTheme.colorScheme.primary,
 ) {
-    Box(modifier.aspectRatio(LOGO_ASPECT)) {
-        Icon(
-            painter = painterResource(R.drawable.ic_flow_badge_shape),
-            contentDescription = null,
-            tint = shapeColor,
-            modifier = Modifier.fillMaxSize(),
-        )
-        Icon(
-            painter = painterResource(R.drawable.ic_flow_badge_glyph),
-            contentDescription = null,
-            tint = glyphColor,
-            modifier = Modifier.fillMaxSize(),
-        )
-    }
+    Icon(
+        painter = painterResource(R.drawable.ic_sonara_mark_glyph),
+        contentDescription = null,
+        tint = color,
+        modifier = modifier.aspectRatio(LOGO_ASPECT),
+    )
 }

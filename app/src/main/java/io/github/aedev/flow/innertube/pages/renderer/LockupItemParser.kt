@@ -20,6 +20,7 @@ private const val DEFAULT_METADATA_DELIMITER = " • "
 private const val PLAYLIST_PAGE_BROWSE_PREFIX = "VL"
 
 private const val LOCKUP_CONTENT_TYPE_COURSE = "LOCKUP_CONTENT_TYPE_COURSE"
+private const val VIDEO_ID_LENGTH = 11
 
 internal fun JsonObject.toLockupItem(owner: FeedItemOwner): FeedItem? {
     val contentId = this["contentId"].stringOrNull()?.takeIf(String::isNotBlank) ?: return null
@@ -73,6 +74,8 @@ internal fun JsonObject.toLockupItem(owner: FeedItemOwner): FeedItem? {
         }
 
         else -> {
+            // Offers such as a channel membership arrive as lockups with a numeric id and a price; none of them plays.
+            if (contentId.length > VIDEO_ID_LENGTH && contentId.all(Char::isDigit)) return null
             FeedItem.VideoItem(
                 lockupVideo(contentId, title, parts, badges, signals, itemOwner, collaborators).copy(
                     membersOnlyText = signals.membersOnlyLabel,

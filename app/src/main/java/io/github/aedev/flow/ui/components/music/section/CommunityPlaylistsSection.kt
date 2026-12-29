@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.BookmarkBorder
@@ -23,6 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -30,6 +29,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.carousel.CarouselDefaults
+import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
+import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -46,12 +48,14 @@ import io.github.aedev.flow.ui.components.music.item.MusicItemDensity
 import io.github.aedev.flow.ui.components.music.item.MusicTrackItem
 import io.github.aedev.flow.ui.components.shared.flowLaneItemWidth
 import io.github.aedev.flow.ui.components.shared.onMenuKey
+import io.github.aedev.flow.ui.components.shared.rememberGalleryFlingBehavior
 import io.github.aedev.flow.ui.theme.Dimensions
 
 private const val PREVIEW_TRACKS = 3
 private val CommunityCardMaxWidth = 360.dp
 private val CommunityCardPeek = 48.dp
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CommunityPlaylistsSection(
     playlists: List<CommunityMusicPlaylist>,
@@ -65,25 +69,35 @@ fun CommunityPlaylistsSection(
     val uniquePlaylists = remember(playlists) { playlists.distinctBy { it.playlist.id } }
     if (uniquePlaylists.isEmpty()) return
     val cardWidth = flowLaneItemWidth(maxWidth = CommunityCardMaxWidth, peek = CommunityCardPeek)
+    val carouselState = rememberCarouselState { uniquePlaylists.size }
+    val fling = rememberGalleryFlingBehavior(CarouselDefaults.multiBrowseFlingBehavior(carouselState))
 
     Column(modifier = modifier.fillMaxWidth()) {
         MusicSectionHeader(title = stringResource(R.string.section_from_the_community))
-        LazyRow(
+        HorizontalMultiBrowseCarousel(
+            state = carouselState,
+            preferredItemWidth = cardWidth,
+            itemSpacing = Dimensions.ItemSpacing,
+            flingBehavior = fling,
             contentPadding = PaddingValues(horizontal = Dimensions.ContentPaddingHorizontal),
-            horizontalArrangement = Arrangement.spacedBy(Dimensions.ItemSpacing),
-            modifier = Modifier.padding(bottom = 12.dp),
-        ) {
-            items(uniquePlaylists, key = { it.playlist.id }) { item ->
-                CommunityPlaylistCard(
-                    item = item,
-                    onPlaylistClick = { onPlaylistClick(item) },
-                    onTrackClick = { track -> onTrackClick(track, item.tracks) },
-                    onPlaylistAction = { onPlaylistAction(item) },
-                    onTrackMenu = onTrackMenu,
-                    downloadedTrackIds = downloadedTrackIds,
-                    modifier = Modifier.width(cardWidth),
-                )
-            }
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 12.dp),
+        ) { index ->
+            val item = uniquePlaylists[index]
+            CommunityPlaylistCard(
+                item = item,
+                onPlaylistClick = { onPlaylistClick(item) },
+                onTrackClick = { track -> onTrackClick(track, item.tracks) },
+                onPlaylistAction = { onPlaylistAction(item) },
+                onTrackMenu = onTrackMenu,
+                downloadedTrackIds = downloadedTrackIds,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .maskClip(MaterialTheme.shapes.extraLarge),
+            )
         }
     }
 }
@@ -101,10 +115,12 @@ fun CommunityPlaylistCard(
 ) {
     Card(
         modifier =
-            modifier.onMenuKey(onPlaylistAction).combinedClickable(
-                onClick = onPlaylistClick,
-                onLongClick = onPlaylistAction,
-            ),
+            modifier
+                .onMenuKey(onPlaylistAction)
+                .combinedClickable(
+                    onClick = onPlaylistClick,
+                    onLongClick = onPlaylistAction,
+                ),
         shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {

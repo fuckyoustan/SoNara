@@ -127,6 +127,7 @@ private fun CollectionContent(
     val downloadedCollection by viewModel.downloads.downloaded.collectAsStateWithLifecycle()
     val sortOrder by viewModel.sortOrder.collectAsStateWithLifecycle()
     val suggestionState by viewModel.suggestions.state.collectAsStateWithLifecycle()
+    val isPinned by viewModel.isPinned.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val quickActions = sharedQuickActionsViewModel()
     val scope = rememberCoroutineScope()
@@ -243,6 +244,8 @@ private fun CollectionContent(
             menu =
                 collectionMenu(
                     state,
+                    isPinned = isPinned,
+                    onTogglePin = viewModel::togglePinned,
                     onAddSongs = { sheet = CollectionSheet.AddSongs },
                     onAddAll = { sheet = CollectionSheet.AddTo(null) },
                     onEdit = { sheet = CollectionSheet.Edit },

@@ -47,19 +47,19 @@ internal fun CommentEngagementRow(
             imageVector = Icons.Outlined.ThumbUp,
             contentDescription = stringResource(R.string.like),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(14.dp),
+            modifier = Modifier.size(16.dp),
         )
         val likeText = comment.likeCountText.takeIf { it.isNotBlank() } ?: comment.likeCount.takeIf { it > 0 }?.let(::formatLikeCount)
         if (likeText != null) {
             Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = likeText,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         if (comment.isHearted) {
-            Spacer(modifier = Modifier.width(14.dp))
+            Spacer(modifier = Modifier.width(16.dp))
             CreatorHeart(
                 avatarUrl = comment.creatorHeartThumbnail ?: creatorAvatar,
                 description = comment.heartedByText ?: stringResource(R.string.comment_hearted_by_creator),

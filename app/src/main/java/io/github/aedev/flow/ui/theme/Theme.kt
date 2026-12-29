@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontFamily
 enum class ThemeMode {
     SYSTEM,
     DARK,
+    SONARA,
     MONOCHROME,
     CATPPUCCIN,
     GREEN_APPLE,
@@ -111,8 +112,8 @@ fun ThemeMode.canonicalFamily(): ThemeMode =
 
 fun ThemeMode.resolveSystemDefault(
     isSystemDark: Boolean,
-    systemLightThemeMode: ThemeMode = ThemeMode.DARK,
-    systemDarkThemeMode: ThemeMode = ThemeMode.DARK,
+    systemLightThemeMode: ThemeMode = ThemeMode.SONARA,
+    systemDarkThemeMode: ThemeMode = ThemeMode.SONARA,
 ): ThemeMode {
     if (this != ThemeMode.SYSTEM) return canonicalFamily()
 
@@ -122,8 +123,8 @@ fun ThemeMode.resolveSystemDefault(
 
 fun ThemeMode.isEffectivelyDark(
     isSystemDark: Boolean,
-    systemLightThemeMode: ThemeMode = ThemeMode.DARK,
-    systemDarkThemeMode: ThemeMode = ThemeMode.DARK,
+    systemLightThemeMode: ThemeMode = ThemeMode.SONARA,
+    systemDarkThemeMode: ThemeMode = ThemeMode.SONARA,
     themeVariant: ThemeVariant? = null,
 ): Boolean {
     if (this == ThemeMode.SYSTEM) return isSystemDark
@@ -138,7 +139,7 @@ fun ThemeMode.isEffectivelyDark(
 data class ExtendedColors(
     val textSecondary: Color,
     val border: Color,
-    val success: Color,
+    val membersOnly: Color,
     val shortsAccent: Color,
     val creatorHeart: Color,
 )
@@ -148,7 +149,7 @@ val LocalExtendedColors =
         ExtendedColors(
             textSecondary = Color.Unspecified,
             border = Color.Unspecified,
-            success = Color.Unspecified,
+            membersOnly = Color.Unspecified,
             shortsAccent = Color.Unspecified,
             creatorHeart = Color.Unspecified,
         )
@@ -160,8 +161,8 @@ fun FlowTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     themeVariant: ThemeVariant = ThemeVariant.DARK,
     customTheme: CustomTheme? = null,
-    systemLightThemeMode: ThemeMode = ThemeMode.DARK,
-    systemDarkThemeMode: ThemeMode = ThemeMode.DARK,
+    systemLightThemeMode: ThemeMode = ThemeMode.SONARA,
+    systemDarkThemeMode: ThemeMode = ThemeMode.SONARA,
     systemDarkThemeVariant: ThemeVariant = ThemeVariant.DARK,
     fontFamily: FontFamily = FlowFontFamily,
     content: @Composable () -> Unit,
@@ -182,7 +183,7 @@ fun FlowTheme(
         ExtendedColors(
             textSecondary = colorScheme.onSurfaceVariant,
             border = colorScheme.outlineVariant,
-            success = colorScheme.tertiary,
+            membersOnly = YouTubeMembersGreen,
             // Brand mark, not a scheme role: the Shorts glyph is red in every theme.
             shortsAccent = YouTubeRed,
             // The creator's like reads as YouTube's own mark, so it keeps the full red in every theme.
@@ -192,6 +193,7 @@ fun FlowTheme(
     CompositionLocalProvider(LocalExtendedColors provides extendedColors) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
+            shapes = sonaraShapes,
             motionScheme = MotionScheme.expressive(),
             typography = remember(fontFamily) { flowTypography(fontFamily) },
             content = content,

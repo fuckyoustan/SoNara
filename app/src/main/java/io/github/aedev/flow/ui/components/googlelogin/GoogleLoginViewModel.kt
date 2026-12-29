@@ -5,18 +5,16 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.aedev.flow.data.account.GoogleAccountManager
 import io.github.aedev.flow.data.account.GoogleAccountState
-import io.github.aedev.flow.data.account.GoogleChannel
 import io.github.aedev.flow.data.account.GoogleLibrarySync
-import io.github.aedev.flow.data.account.GoogleLoginCandidate
+import io.github.aedev.flow.data.account.GoogleSession
 import io.github.aedev.flow.data.account.GoogleSyncReport
-import io.github.aedev.flow.data.account.GoogleTokenCodec
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** Google account state and actions shared by the first-launch prompt, the profile settings and the sign-in dialog. */
+/** Google account state and actions shared by the first-launch prompt and the profile settings. */
 @HiltViewModel
 class GoogleLoginViewModel
     @Inject
@@ -50,32 +48,21 @@ class GoogleLoginViewModel
             viewModelScope.launch { manager.markPromptAnswered() }
         }
 
-        /** The account's channels with the page-captured credentials; throws when the list cannot be read. */
-        suspend fun discoverChannels(candidate: GoogleLoginCandidate): List<GoogleChannel> =
-            manager.discoverChannels(candidate).getOrThrow()
-
-        /** Validates and stores the sign-in, Metrolist method; throws when YouTube refuses it. */
-        suspend fun completeSignIn(
-            candidate: GoogleLoginCandidate,
-            channel: GoogleChannel? = null,
-        ) {
-            manager.signInValidated(candidate, channel).getOrThrow()
+        fun signIn(session: GoogleSession) {
             _promptVisible.value = false
-            manager.markPromptAnswered()
-            runSync()
+            // Set before signing in, or the prompt's own first sync starts a second one beside this.
+            synced = true
+            viewModelScope.launch {
+                manager.signIn(session)
+                manager.markPromptAnswered()
+                runSync()
+            }
         }
 
-        /** Reads a pasted token, validates it the same way and stores it; throws when it is refused. */
-        suspend fun signInWithToken(tokenText: String) {
-            val token = GoogleTokenCodec.parse(tokenText)
-            manager.signInWithToken(token).getOrThrow()
-            _promptVisible.value = false
-            manager.markPromptAnswered()
-            runSync()
+        /** Pulls the account's playlists, liked songs and Watch later into the app. */
+        fun syncNow() {
+            viewModelScope.launch { runSync() }
         }
-
-        /** The stored session as the token text another device can paste. */
-        suspend fun tokenText(): String? = manager.tokenText()
 
         fun consumeReport() {
             _report.value = null
@@ -83,15 +70,7 @@ class GoogleLoginViewModel
 
         /** Syncs once per launch for an account that was already signed in. */
         fun ensureSynced() {
-            if (synced) return
-            synced = true
-            viewModelScope.launch { librarySync.syncOncePerLaunch()?.let { _report.value = it } }
-        }
-
-        /** Syncs the signed-in account's library right now, from the sync row in the profiles settings. */
-        fun syncNow() {
-            if (syncing.value) return
-            viewModelScope.launch { runSync() }
+            if (!synced) viewModelScope.launch { runSync() }
         }
 
         private var synced = false
@@ -99,6 +78,27 @@ class GoogleLoginViewModel
         private suspend fun runSync() {
             synced = true
             _report.value = librarySync.sync()
+        }
+
+        /** A quick pull of the account's latest watch history; the screens read it from the local history. */
+        suspend fun refreshHistory() {
+            librarySync.refreshHistory()
+        }
+
+        /** Moves to another saved account, then pulls that account's library. */
+        fun switchTo(id: String) {
+            viewModelScope.launch {
+                manager.switchTo(id)
+                runSync()
+            }
+        }
+
+        /** Empties the WebView's sign-in so the login page offers a fresh account; [onReady] opens it. */
+        fun prepareAddAccount(onReady: () -> Unit) {
+            viewModelScope.launch {
+                manager.prepareAddAccount()
+                onReady()
+            }
         }
 
         fun signOut() {

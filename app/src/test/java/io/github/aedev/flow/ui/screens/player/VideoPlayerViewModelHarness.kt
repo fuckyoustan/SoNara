@@ -137,6 +137,7 @@ internal class VideoPlayerViewModelHarness(
         coEvery { InnerTubeVideoStreamExtractor.extract(any(), any()) } returns null
 
         mockkObject(YouTube)
+        every { YouTube.useLoginForBrowse } returns false
         coEvery {
             YouTube.player(any(), any(), any(), any(), any(), any(), any())
         } returns Result.failure(IllegalStateException("premiere probe stubbed"))

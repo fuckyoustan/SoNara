@@ -5,6 +5,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.aedev.flow.data.comments.CommentPostError
 import io.github.aedev.flow.data.model.Comment
 import io.github.aedev.flow.innertube.pages.VideoCommentSort
 import io.github.aedev.flow.ui.components.shared.CommentSortFilter
@@ -32,6 +33,8 @@ data class PlayerCommentsUiState(
     val sortOptions: List<VideoCommentSort> = emptyList(),
     val isDisabled: Boolean = false,
     val oldestCapped: Boolean = false,
+    val isPosting: Boolean = false,
+    val postError: CommentPostError? = null,
 )
 
 @Composable
@@ -44,7 +47,9 @@ fun rememberPlayerCommentsUiState(viewModel: VideoPlayerViewModel): PlayerCommen
     val sortOptions by viewModel.commentSortOptions.collectAsStateWithLifecycle()
     val isDisabled by viewModel.commentsDisabled.collectAsStateWithLifecycle()
     val oldestCapped by viewModel.oldestCommentsCapped.collectAsStateWithLifecycle()
-    return remember(comments, isLoading, isLoadingMore, hasMore, totalText, sortOptions, isDisabled, oldestCapped) {
+    val isPosting by viewModel.isPostingComment.collectAsStateWithLifecycle()
+    val postError by viewModel.commentError.collectAsStateWithLifecycle()
+    return remember(comments, isLoading, isLoadingMore, hasMore, totalText, sortOptions, isDisabled, oldestCapped, isPosting, postError) {
         PlayerCommentsUiState(
             comments = comments,
             isLoading = isLoading,
@@ -54,6 +59,8 @@ fun rememberPlayerCommentsUiState(viewModel: VideoPlayerViewModel): PlayerCommen
             sortOptions = sortOptions,
             isDisabled = isDisabled,
             oldestCapped = oldestCapped,
+            isPosting = isPosting,
+            postError = postError,
         )
     }
 }

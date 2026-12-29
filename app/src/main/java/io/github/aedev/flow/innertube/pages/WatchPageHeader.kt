@@ -63,7 +63,11 @@ internal fun JsonElement.toWatchPageHeader(ownVideoId: String?): WatchPageHeader
                 val videoId = endpoint["videoId"].stringOrNull()?.takeIf { it.isNotBlank() } ?: return@let null
                 UpdatedMetadataEndpoint(videoId, endpoint["initialDelayMs"].stringOrNull()?.toLongOrNull())
             }
-    return WatchPageHeader(superTitle = superTitle, ownerBadge = ownerBadge, updatedMetadata = updatedMetadata)
+    return WatchPageHeader(
+        superTitle = superTitle,
+        ownerBadge = ownerBadge,
+        updatedMetadata = updatedMetadata,
+    )
 }
 
 private const val VERIFIED_BADGE = "BADGE_STYLE_TYPE_VERIFIED"

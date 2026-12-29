@@ -69,6 +69,7 @@ class BackupRulesTest {
             "sync_music_brain_crdt",
             "scrobbling",
             "google_account",
+            "google_pending_engagement",
             "youtube_identity",
             "flow_prefs",
             "flow_crash_prefs",

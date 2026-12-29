@@ -73,6 +73,8 @@ class SubscriptionFeedRepository
 
         private val collaborationsLock = Mutex()
 
+        private val retryCooldown = SubscriptionRetryCooldown()
+
         /** The refresh holding [refreshLock], for a caller that arrives while it runs. */
         private val running = MutableStateFlow<SubscriptionFeedRefreshProgress?>(null)
 
@@ -108,11 +110,13 @@ class SubscriptionFeedRepository
         ): SubscriptionRefreshPlan {
             val subscriptions = subscriptionRepository.getAllSubscriptions().first()
             val now = System.currentTimeMillis()
-            return if (scope == null) {
-                SubscriptionRefreshPlanner.plan(subscriptions = subscriptions, now = now, force = force)
-            } else {
-                SubscriptionRefreshPlanner.planForGroup(subscriptions, scope, now, force)
-            }
+            val plan =
+                if (scope == null) {
+                    SubscriptionRefreshPlanner.plan(subscriptions = subscriptions, now = now, force = force)
+                } else {
+                    SubscriptionRefreshPlanner.planForGroup(subscriptions, scope, now, force)
+                }
+            return if (force) plan else retryCooldown.apply(plan, subscriptions, now)
         }
 
         /** [planRefresh] for the All chip: the channels of hidden groups and of groups kept out of All are skipped (#1387). */
@@ -125,7 +129,9 @@ class SubscriptionFeedRepository
                     hiddenGroups = playerPreferences.subscriptionHiddenGroups.first(),
                     groupsOutOfAll = playerPreferences.subscriptionGroupsOutOfAll.first(),
                 )
-            return SubscriptionRefreshPlanner.planForAll(subscriptions, shown, System.currentTimeMillis(), force)
+            val now = System.currentTimeMillis()
+            val plan = SubscriptionRefreshPlanner.planForAll(subscriptions, shown, now, force)
+            return if (force) plan else retryCooldown.apply(plan, subscriptions, now)
         }
 
         /**
@@ -247,6 +253,7 @@ class SubscriptionFeedRepository
                     reelIds = reelIds,
                 )
             }
+            retryCooldown.record(plan.channelIds, failedChannelIds + incompleteChannelIds, System.currentTimeMillis())
             val done =
                 SubscriptionFeedRefreshProgress(
                     videos = withContext(PerformanceDispatcher.diskIO) { loadCachedFeed(plan.scope) },

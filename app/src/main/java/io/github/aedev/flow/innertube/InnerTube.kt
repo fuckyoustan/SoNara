@@ -83,29 +83,8 @@ class InnerTube {
         set(value) {
             field = value
             cookieMap = if (value == null) emptyMap() else parseCookieString(value)
-            sessionExpiryNotified = false
         }
     private var cookieMap = emptyMap<String, String>()
-
-    /**
-     * The signed-in account's index in the browser session (YouTube's SESSION_INDEX), sent as
-     * X-Goog-AuthUser. Metrolist method: the sign-in page hands it over together with the cookies.
-     */
-    var authUser: String = "0"
-        set(value) {
-            field = value.filter { it.isDigit() }.ifBlank { "0" }
-        }
-
-    /** Page id of a brand channel the session acts as, sent as X-Goog-PageId; null for the personal account. */
-    var delegatedSessionId: String? = null
-
-    /**
-     * Fired once per session when an authenticated request comes back 401 while an account is
-     * signed in: the stored session has expired. Metrolist method: the session is invalidated and
-     * the user is told to sign in again, instead of every request failing silently.
-     */
-    var onSessionExpired: (() -> Unit)? = null
-    private var sessionExpiryNotified = false
 
     var proxy: Proxy? = null
         set(value) {
@@ -187,6 +166,8 @@ class InnerTube {
 
                     // Retry on connection failure
                     retryOnConnectionFailure(true)
+                    // Closes an HTTP/2 connection that stopped answering instead of queueing requests on it.
+                    pingInterval(10, java.util.concurrent.TimeUnit.SECONDS)
 
                     // High concurrency dispatcher
                     dispatcher(
@@ -230,21 +211,7 @@ class InnerTube {
 
     private val retry = InnerTubeRetry(hasActiveNetwork = ::hasActiveNetwork)
 
-    private suspend fun <T : Any> withRetry(block: suspend () -> T): T =
-        try {
-            retry.run(block)
-        } catch (e: ClientRequestException) {
-            notifySessionExpired(e)
-            throw e
-        }
-
-    /** Metrolist method: a 401 while signed in is an expired session, reported once until the cookie changes. */
-    private fun notifySessionExpired(e: ClientRequestException) {
-        if (e.response.status != HttpStatusCode.Unauthorized) return
-        if (cookie.isNullOrBlank() || !useLoginForBrowse || sessionExpiryNotified) return
-        sessionExpiryNotified = true
-        onSessionExpired?.invoke()
-    }
+    private suspend fun <T : Any> withRetry(block: suspend () -> T): T = retry.run(block)
 
     private fun hasActiveNetwork(): Boolean =
         runCatching {
@@ -270,8 +237,6 @@ class InnerTube {
             if (setLogin && client.loginSupported) {
                 cookie?.let { cookie ->
                     append("cookie", cookie)
-                    append("X-Goog-AuthUser", authUser)
-                    delegatedSessionId?.let { append("X-Goog-PageId", it) }
                     if ("SAPISID" !in cookieMap) return@let
                     val currentTime = System.currentTimeMillis() / 1000
                     val sapisidHash = sha1("$currentTime ${cookieMap["SAPISID"]} $origin")
@@ -392,12 +357,11 @@ class InnerTube {
                     if (authenticated && useLoginForBrowse) {
                         cookie?.let { cookie ->
                             append("cookie", cookie)
-                            append("X-Goog-AuthUser", authUser)
-                            delegatedSessionId?.let { append("X-Goog-PageId", it) }
                             cookieMap["SAPISID"]?.let { sapisid ->
                                 val currentTime = System.currentTimeMillis() / 1000
                                 val hash = sha1("$currentTime $sapisid ${YouTubeClient.ORIGIN_YOUTUBE}")
                                 append("Authorization", "SAPISIDHASH ${currentTime}_$hash")
+                                append("X-Goog-AuthUser", "0")
                             }
                         }
                     }
@@ -595,22 +559,14 @@ class InnerTube {
         val account = cookie ?: return
         headers {
             append("cookie", account)
-            append("X-Goog-AuthUser", authUser)
-            delegatedSessionId?.let { append("X-Goog-PageId", it) }
             cookieMap["SAPISID"]?.let { sapisid ->
                 val now = System.currentTimeMillis() / 1000
                 append("Authorization", "SAPISIDHASH ${now}_${sha1("$now $sapisid $origin")}")
             }
+            append("X-Goog-AuthUser", "0")
         }
     }
 
-    /**
-     * The attested main-site player request behind the SABR path.
-     *
-     * [client] must be a web-like client served from `www.youtube.com/youtubei/v1` — WEB or MWEB.
-     * The Android/iOS clients live on the gapis host with a different header set and do not belong
-     * here.
-     */
     suspend fun playerWeb(
         videoId: String,
         signatureTimestamp: Int?,
@@ -683,6 +639,25 @@ class InnerTube {
         }
     }
 
+    suspend fun registerWatchtime(
+        url: String,
+        cpn: String,
+        positionSeconds: Double,
+        durationSeconds: Double,
+        client: YouTubeClient = YouTubeClient.WEB_REMIX,
+    ) = httpClient.get(url) {
+        ytClient(client, true)
+        parameter("ver", "2")
+        parameter("c", client.clientName)
+        parameter("cpn", cpn)
+        parameter("cmt", positionSeconds)
+        parameter("st", 0)
+        parameter("et", positionSeconds)
+        parameter("len", durationSeconds)
+        parameter("state", "paused")
+        parameter("final", 1)
+    }
+
     suspend fun registerPlayback(
         url: String,
         cpn: String,
@@ -701,7 +676,9 @@ class InnerTube {
     }
 
     private fun isAccountBrowseId(browseId: String): Boolean =
-        browseId.startsWith("FEmusic_liked") ||
+        // The music home is the account's own mix when signed in; its continuations already carry the cookies.
+        browseId == "FEmusic_home" ||
+            browseId.startsWith("FEmusic_liked") ||
             browseId.startsWith("FEmusic_library") ||
             browseId.startsWith("FEmusic_history") ||
             browseId.startsWith("FEmusic_recently_played") ||
@@ -740,9 +717,10 @@ class InnerTube {
     suspend fun reel(
         client: YouTubeClient,
         sequenceParams: String,
-    ) = mainSitePost(client, "reel/reel_watch_sequence") { requestVisitorData ->
+    ) = mainSitePost(client, "reel/reel_watch_sequence", authenticated = true) { requestVisitorData ->
+        // Signed in, the reel chain answers for the account's own Shorts taste instead of an anonymous visitor's.
         ReelBody(
-            context = client.toContext(locale, requestVisitorData, null),
+            context = client.toContext(locale, requestVisitorData, if (useLoginForBrowse) dataSyncId else null),
             sequenceParams = sequenceParams,
         )
     }
@@ -1029,19 +1007,6 @@ class InnerTube {
             setBody(AccountMenuBody(client.toContext(locale, visitorData, dataSyncId)))
         }
 
-    /** Lists the account's channels (personal and brand). Method ported from Metrolist (innertubex). */
-    suspend fun accountsList(client: YouTubeClient) =
-        httpClient.post("account/accounts_list") {
-            ytClient(client, setLogin = true)
-            setBody(
-                AccountsListBody(
-                    context = client.toContext(locale, visitorData, null),
-                    requestType = "ACCOUNTS_LIST_REQUEST_TYPE_CHANNEL_SWITCHER",
-                    callCircumstance = "SWITCHING_USERS_FULL",
-                ),
-            )
-        }
-
     suspend fun likeVideo(
         client: YouTubeClient,
         videoId: String,
@@ -1094,6 +1059,21 @@ class InnerTube {
         )
     }
 
+    suspend fun createComment(
+        client: YouTubeClient,
+        createCommentParams: String,
+        commentText: String,
+    ) = httpClient.post("comment/create_comment") {
+        ytClient(client, setLogin = true)
+        setBody(
+            CreateCommentBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                createCommentParams = createCommentParams,
+                commentText = commentText,
+            ),
+        )
+    }
+
     suspend fun likePlaylist(
         client: YouTubeClient,
         playlistId: String,
@@ -1134,6 +1114,21 @@ class InnerTube {
                     listOf(
                         Action.AddVideoAction(addedVideoId = videoId),
                     ),
+            ),
+        )
+    }
+
+    suspend fun removeVideoFromPlaylist(
+        client: YouTubeClient,
+        playlistId: String,
+        videoId: String,
+    ) = httpClient.post("browse/edit_playlist") {
+        ytClient(client, setLogin = true)
+        setBody(
+            EditPlaylistBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                playlistId = playlistId.removePrefix("VL"),
+                actions = listOf(Action.RemoveVideoByIdAction(removedVideoId = videoId)),
             ),
         )
     }

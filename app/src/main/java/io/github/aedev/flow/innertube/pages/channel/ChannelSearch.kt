@@ -277,7 +277,8 @@ private fun io.github.aedev.flow.innertube.models.response.ChannelSearchResponse
 
 internal fun parseLengthText(text: String?): Int {
     if (text.isNullOrBlank()) return 0
-    val parts = text.split(":").map { it.trim().toIntOrNull() ?: 0 }
+    val clock = if (Regex("""\d{1,2}(\.\d{2}){1,2}""").matches(text.trim())) text.trim().replace('.', ':') else text
+    val parts = clock.split(":").map { it.trim().toIntOrNull() ?: 0 }
     return when (parts.size) {
         3 -> parts[0] * 3600 + parts[1] * 60 + parts[2]
         2 -> parts[0] * 60 + parts[1]

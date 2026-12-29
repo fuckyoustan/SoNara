@@ -86,7 +86,7 @@ internal fun SubscriptionManagerItem(
                 modifier =
                     Modifier
                         .size(AvatarSize)
-                        .clip(subscriptionAvatarShape(channel.isMusic))
+                        .clip(subscriptionAvatarShape(channel.isMusic, channel.id))
                         .background(MaterialTheme.colorScheme.surfaceVariant),
             )
             ChannelGroupBadge(channelId = channel.id)

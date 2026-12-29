@@ -52,6 +52,7 @@ class ActiveMiniPlayerTest {
     @Test
     fun `the Shorts player hides the video bar`() {
         assertThat(resolve(hasVideo = true, videoInBackground = true, onShortsPlayer = true)).isEqualTo(ActiveMiniPlayer.None)
+        assertThat(resolve(hasMusic = true, onShortsPlayer = true)).isEqualTo(ActiveMiniPlayer.None)
     }
 
     private fun shows(

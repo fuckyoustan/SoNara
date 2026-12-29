@@ -102,7 +102,7 @@ internal fun RecognitionResultCard(
         ) {
             FlowPopIn(index = 0) {
                 Surface(
-                    shape = flowArtistShape(),
+                    shape = flowArtistShape(result.artist),
                     color = colors.tonalContainer,
                     modifier = Modifier.size(flowHeroArtworkSize()),
                 ) {

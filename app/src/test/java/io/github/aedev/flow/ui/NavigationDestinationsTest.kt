@@ -27,6 +27,19 @@ class NavigationDestinationsTest {
     }
 
     @Test
+    fun theShortsFeedOpenedFromTheHomeShelfIsAnInnerPage() {
+        val tabs = listOf(FlowTab.Home, FlowTab.Shorts)
+        val stack = listOf(FlowTab.Home, flowTabForDestination(SHORTS_OVER_TAB_ROUTE, shortsSourceArg = null))
+
+        assertNull(flowTabForDestination(SHORTS_OVER_TAB_ROUTE, shortsSourceArg = "feed"))
+        assertEquals(FlowTab.Home, ownerTab(stack, tabs))
+        assertEquals(
+            TabTap.POP_TO_ROOT,
+            tabTapAction(FlowTab.Home, currentTab = null, ownerTab = FlowTab.Home, searchIsTab = false, startTab = FlowTab.Home),
+        )
+    }
+
+    @Test
     fun aVideoOpenedFromShortsPlaysOverTheFirstOtherTab() {
         assertEquals(FlowTab.Music, exitTab(listOf(FlowTab.Shorts, FlowTab.Music, FlowTab.Library), FlowTab.Shorts))
         assertEquals(FlowTab.Home, exitTab(listOf(FlowTab.Home, FlowTab.Shorts), FlowTab.Shorts))

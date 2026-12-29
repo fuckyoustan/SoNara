@@ -12,6 +12,11 @@ import kotlinx.coroutines.withContext
 
 internal class InFlightRequestCoalescer<K, V>(
     private val scope: CoroutineScope,
+    /**
+     * Whether the work is cancelled once its last waiter leaves. Work that is bounded by its own
+     * timeout and worth caching can be left to finish, so a waiter that gave up does not throw it away.
+     */
+    private val cancelWhenUnobserved: Boolean = true,
 ) {
     private data class Request<V>(
         val deferred: Deferred<V>,
@@ -21,19 +26,24 @@ internal class InFlightRequestCoalescer<K, V>(
     private val mutex = Mutex()
     private val requests = mutableMapOf<K, Request<V>>()
 
-    suspend fun run(key: K, request: suspend () -> V): V {
+    suspend fun run(
+        key: K,
+        request: suspend () -> V,
+    ): V {
         var created = false
-        val activeRequest = mutex.withLock {
-            val existing = requests[key]?.takeIf { it.deferred.isActive }
-            val selected = existing ?: Request(
-                deferred = scope.async(start = CoroutineStart.LAZY) { request() }
-            ).also {
-                requests[key] = it
-                created = true
+        val activeRequest =
+            mutex.withLock {
+                val existing = requests[key]?.takeIf { it.deferred.isActive }
+                val selected =
+                    existing ?: Request(
+                        deferred = scope.async(start = CoroutineStart.LAZY) { request() },
+                    ).also {
+                        requests[key] = it
+                        created = true
+                    }
+                selected.waiterCount++
+                selected
             }
-            selected.waiterCount++
-            selected
-        }
 
         if (created) {
             activeRequest.deferred.invokeOnCompletion {
@@ -51,18 +61,19 @@ internal class InFlightRequestCoalescer<K, V>(
         return try {
             activeRequest.deferred.await()
         } finally {
-            val cancelUnobservedRequest = withContext(NonCancellable) {
-                mutex.withLock {
-                    if (requests[key] !== activeRequest) return@withLock false
-                    activeRequest.waiterCount--
-                    if (activeRequest.waiterCount == 0 && activeRequest.deferred.isActive) {
-                        requests.remove(key)
-                        true
-                    } else {
-                        false
+            val cancelUnobservedRequest =
+                withContext(NonCancellable) {
+                    mutex.withLock {
+                        if (requests[key] !== activeRequest) return@withLock false
+                        activeRequest.waiterCount--
+                        if (cancelWhenUnobserved && activeRequest.waiterCount == 0 && activeRequest.deferred.isActive) {
+                            requests.remove(key)
+                            true
+                        } else {
+                            false
+                        }
                     }
                 }
-            }
             if (cancelUnobservedRequest) {
                 activeRequest.deferred.cancel()
             }

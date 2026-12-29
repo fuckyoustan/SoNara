@@ -23,6 +23,7 @@ class RouteKeysTest {
     @Test
     fun patternsWithArgumentsUseTheirShortKey() {
         assertEquals(SHORTS_ROUTE_KEY, routeKeyFor(SHORTS_ROUTE_PATTERN))
+        assertEquals(SHORTS_ROUTE_KEY, routeKeyFor(SHORTS_OVER_TAB_ROUTE))
         assertEquals("search", routeKeyFor(SEARCH_ROUTE_PATTERN))
         assertEquals("settings", routeKeyFor("settings?target={target}"))
         assertEquals("channel", routeKeyFor("channel?url={channelUrl}"))

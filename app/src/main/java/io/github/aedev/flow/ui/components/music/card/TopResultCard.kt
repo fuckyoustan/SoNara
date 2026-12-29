@@ -113,7 +113,7 @@ fun TopResultCard(
                     modifier =
                         Modifier
                             .size(TopResultArtworkSize)
-                            .clip(if (item is ArtistItem) flowArtistShape() else MaterialTheme.shapes.large),
+                            .clip(if (item is ArtistItem) flowArtistShape(item.id) else MaterialTheme.shapes.large),
                     contentScale = ContentScale.Crop,
                 )
                 Spacer(modifier = Modifier.width(20.dp))

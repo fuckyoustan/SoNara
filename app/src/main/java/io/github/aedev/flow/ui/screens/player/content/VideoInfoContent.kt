@@ -97,6 +97,8 @@ internal fun VideoInfoContent(
     val isVideoSaved by remember(video.id) { viewModel.isVideoSavedToAnyPlaylist(video.id) }
         .collectAsStateWithLifecycle(initialValue = false)
     val isWatched = isWatchedProgress(rememberWatchProgress(video.id))
+    // The button reads the subscription under the cached video's channel id, so it must write under the same one.
+    val subscriptionChannelId = uiState.cachedVideo?.channelId?.takeIf { it.isNotEmpty() } ?: video.channelId
 
     if (showAddToPlaylistDialog) {
         SaveVideoSheet(
@@ -156,7 +158,7 @@ internal fun VideoInfoContent(
                     ?: video.channelThumbnailUrl?.takeIf { it.isNotEmpty() }
                     ?: ""
 
-            viewModel.toggleSubscription(video.channelId, video.channelName, channelThumbSafe)
+            viewModel.toggleSubscription(subscriptionChannelId, video.channelName, channelThumbSafe)
 
             scope.launch {
                 val message =
@@ -173,7 +175,7 @@ internal fun VideoInfoContent(
                     )
 
                 if (result == SnackbarResult.ActionPerformed && uiState.isSubscribed) {
-                    viewModel.toggleSubscription(video.channelId, video.channelName, channelThumbSafe)
+                    viewModel.toggleSubscription(subscriptionChannelId, video.channelName, channelThumbSafe)
                 }
             }
         },
@@ -182,14 +184,14 @@ internal fun VideoInfoContent(
                 uiState.channelAvatarUrl?.takeIf { it.isNotEmpty() }
                     ?: video.channelThumbnailUrl?.takeIf { it.isNotEmpty() }
                     ?: ""
-            viewModel.toggleSubscription(video.channelId, video.channelName, channelThumbSafe)
+            viewModel.toggleSubscription(subscriptionChannelId, video.channelName, channelThumbSafe)
             scope.launch {
                 snackbarHostState.showSnackbar(
                     context.getString(R.string.unsubscribed_from, video.channelName),
                 )
             }
         },
-        onNotificationChange = { enabled -> viewModel.setNotificationEnabled(video.channelId, enabled) },
+        onNotificationChange = { enabled -> viewModel.setNotificationEnabled(subscriptionChannelId, enabled) },
         onChannelClick = { onChannelClick(video.channelId) },
         onSaveClick = { showAddToPlaylistDialog = true },
         onShareClick = {

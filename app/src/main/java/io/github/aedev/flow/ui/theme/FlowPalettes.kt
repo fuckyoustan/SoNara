@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.Color
  * desktop does not have yet (notes/theme-desktop-additions.md carries them over).
  *
  * Several palettes keep their original enum name so a stored choice survives the update:
- * DARK is Flow Default, LAVENDER_MIST is Lavender, NORDIC_HORIZON is Nord, OCEAN_BLUE is Deep Ocean
+ * SONARA is SoNara's own default palette. DARK is Flow Default, LAVENDER_MIST is Lavender, NORDIC_HORIZON is Nord, OCEAN_BLUE is Deep Ocean
  * and CREAM_LIGHT is Cream Paper.
  */
 object FlowPalettes {
@@ -40,6 +40,34 @@ object FlowPalettes {
                             onSurfaceVariant = Color(0xFFB8B8B8),
                             outline = Color(0xFF343434),
                             error = Color(0xFFEF5350),
+                        ),
+                ),
+            ThemeMode.SONARA to
+                PalettePair(
+                    id = "sonara",
+                    light =
+                        PaletteSeed(
+                            primary = Color(0xFFC8323C),
+                            onPrimary = Color(0xFFFFFFFF),
+                            secondary = Color(0xFF6B5A5C),
+                            background = Color(0xFFFFFBFA),
+                            surface = Color(0xFFF7EFEE),
+                            onSurface = Color(0xFF1F1A1A),
+                            onSurfaceVariant = Color(0xFF554B4B),
+                            outline = Color(0xFFE2D4D3),
+                            error = Color(0xFFB3261E),
+                        ),
+                    dark =
+                        PaletteSeed(
+                            primary = Color(0xFFFF8A80),
+                            onPrimary = Color(0xFF4A0A0F),
+                            secondary = Color(0xFFD0B4B1),
+                            background = Color(0xFF141011),
+                            surface = Color(0xFF1E1819),
+                            onSurface = Color(0xFFF3E9E8),
+                            onSurfaceVariant = Color(0xFFC9BAB9),
+                            outline = Color(0xFF3D3334),
+                            error = Color(0xFFFFB4AB),
                         ),
                 ),
             ThemeMode.MONOCHROME to

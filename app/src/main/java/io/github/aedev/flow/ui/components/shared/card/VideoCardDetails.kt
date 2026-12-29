@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -77,13 +78,14 @@ internal fun MembersOnlyLabel(video: Video) {
         Icon(
             imageVector = Icons.Filled.Star,
             contentDescription = null,
-            modifier = Modifier.size(12.dp),
-            tint = MaterialTheme.extendedColors.success,
+            modifier = Modifier.size(14.dp),
+            tint = MaterialTheme.extendedColors.membersOnly,
         )
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.extendedColors.success,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.extendedColors.membersOnly,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

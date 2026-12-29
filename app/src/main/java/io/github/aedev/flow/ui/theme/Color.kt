@@ -12,6 +12,9 @@ val DescriptionLinkBlue = Color(0xFF3EA6FF)
 /** YouTube's brand red, for marks that stay red in every theme. */
 val YouTubeRed = Color(0xFFFF0000)
 
+/** YouTube's own green for its members-only badge; it is a brand mark, so no theme recolours it. */
+val YouTubeMembersGreen = Color(0xFF2BA640)
+
 private val NewBadgeOnDark = Color(0xFF3DDC84)
 private val NewBadgeOnLight = Color(0xFF12782F)
 private const val NEW_BADGE_DARK_SURFACE_LUMINANCE = 0.5f

@@ -34,6 +34,7 @@ import io.github.aedev.flow.utils.DateContextMode
 import io.github.aedev.flow.utils.DateDisplayMode
 import io.github.aedev.flow.utils.DateFormatStyle
 import io.github.aedev.flow.utils.NetworkState
+import io.github.aedev.flow.utils.deviceContentCountry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -395,6 +396,7 @@ class PlayerPreferences(
         val RECAP_SOURCE = stringPreferencesKey("recap_source")
         val HIDDEN_MUSIC_HOME_SHELVES = stringSetPreferencesKey("hidden_music_home_shelves")
         val HIDDEN_LIBRARY_SECTIONS = stringSetPreferencesKey("hidden_library_sections")
+        val SPEED_DIAL_PINS = stringPreferencesKey("speed_dial_pins")
         val SPEED_PER_CHANNEL = booleanPreferencesKey("speed_per_channel")
         val CHANNEL_PLAYBACK_SPEEDS = stringSetPreferencesKey("channel_playback_speeds")
 
@@ -1612,19 +1614,17 @@ class PlayerPreferences(
         }
     }
 
-    /**
-     * When OFF the Library screen drops the horizontal preview shelves and lists each section as a
-     * single navigation row with its item count.
-     */
-    val libraryShelfPreviewsEnabled: Flow<Boolean> =
+    private val libraryShelfPreviewsEnabled: Flow<Boolean?> =
         context.playerPreferencesDataStore.data
-            .map { preferences ->
-                preferences[Keys.LIBRARY_SHELF_PREVIEWS_ENABLED] ?: true
-            }
+            .map { it[Keys.LIBRARY_SHELF_PREVIEWS_ENABLED] }
 
-    suspend fun setLibraryShelfPreviewsEnabled(enabled: Boolean) {
+    val libraryPreviews: Flow<LibraryPreviews> = libraryShelfPreviewsEnabled.map { LibraryPreviews.fromStored(it) }
+
+    suspend fun setLibraryPreviews(mode: LibraryPreviews) {
         context.playerPreferencesDataStore.edit { preferences ->
-            preferences[Keys.LIBRARY_SHELF_PREVIEWS_ENABLED] = enabled
+            val key = Keys.LIBRARY_SHELF_PREVIEWS_ENABLED
+            val value = mode.stored
+            if (value == null) preferences.remove(key) else preferences[key] = value
         }
     }
 
@@ -2297,7 +2297,7 @@ class PlayerPreferences(
     val trendingRegion: Flow<String> =
         context.devicePreferencesDataStore.data
             .map { preferences ->
-                preferences[DeviceKeys.TRENDING_REGION] ?: "US"
+                preferences[DeviceKeys.TRENDING_REGION] ?: deviceContentCountry(context)
             }
 
     suspend fun setTrendingRegion(region: String) {
@@ -3529,6 +3529,14 @@ class PlayerPreferences(
             val current = preferences[Keys.HIDDEN_MUSIC_HOME_SHELVES].orEmpty()
             preferences[Keys.HIDDEN_MUSIC_HOME_SHELVES] = if (hidden) current + shelf else current - shelf
         }
+    }
+
+    /** The speed dial pins as stored; [io.github.aedev.flow.data.local.SpeedDialPinsRepository] reads them. */
+    val speedDialPinsJson: Flow<String?> =
+        context.playerPreferencesDataStore.data.map { it[Keys.SPEED_DIAL_PINS] }
+
+    suspend fun editSpeedDialPins(transform: (String?) -> String) {
+        context.playerPreferencesDataStore.edit { it[Keys.SPEED_DIAL_PINS] = transform(it[Keys.SPEED_DIAL_PINS]) }
     }
 
     val hiddenLibrarySections: Flow<Set<String>> =
@@ -5121,7 +5129,7 @@ class PlayerPreferences(
 
     val settingsInProfileMenu: Flow<Boolean> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.SETTINGS_IN_PROFILE_MENU] ?: false }
+            .map { preferences -> preferences[Keys.SETTINGS_IN_PROFILE_MENU] ?: true }
 
     suspend fun setSettingsInProfileMenu(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
@@ -5989,7 +5997,7 @@ class PlayerPreferences(
     val miniPlayerShowNextPrevControls: Flow<Boolean> =
         context.playerPreferencesDataStore.data
             .map { preferences ->
-                preferences[Keys.MINI_PLAYER_SHOW_NEXT_PREV_CONTROLS] ?: false
+                preferences[Keys.MINI_PLAYER_SHOW_NEXT_PREV_CONTROLS] ?: true
             }
 
     suspend fun setMiniPlayerShowNextPrevControls(show: Boolean) {

@@ -1,0 +1,46 @@
+## Improved
+- The Library tab now shows watch history as a carousel with shortcuts to your other collections.
+- Membership offers no longer appear on Home as videos that cannot play.
+- Fixed a crash from running out of memory while syncing the account on low-memory phones.
+- Subscribing from a channel page now reaches your YouTube account, speed dial pins carry over from older backups, and signing out clears the account's Home recommendations.
+- Likes, Watch later and playlist saves made in SoNara now reach your YouTube account, liked videos and saved video playlists are pulled in, and the Save button on Home cards animates once a video is saved.
+- Video lengths show again on watch page thumbnails for languages that write them with dots, such as Indonesian.
+- A request stuck on a dead connection is retried on a new one, so videos are less likely to hang while loading.
+- On Home cards, like and save are now icon buttons and the view count and age sit under the channel name.
+- Home cards have a comment button that opens the comments over the feed, without playing the video.
+- In Indonesian the Library tab is now labelled "Koleksi", so the navigation bar no longer stretches to fit "Perpustakaan".
+- Home has a new Material 3 Expressive card: a rounded card coloured like the settings cards, with a compact channel line, joined like and save buttons and a more button. Other screens keep the previous card.
+- The Subscriptions tab no longer keeps re-checking channels that just failed: automatic refreshes leave them for 30 minutes, and pull to refresh still checks all of them.
+- The content region is now detected from your SIM, mobile network or system language instead of starting as United States. A region you picked in Settings is kept.
+- The logo in the Home header, welcome screen, update screen and lyrics cards is now the SoNara "S" mark instead of the old sun and sound wave.
+- Fixed live streams failing to start when YouTube bot-walls the live clients: the fallback answer's own live manifest is now played, with the token and throttling value its video segments require.
+- APK files are now named SoNara instead of flow. Builds installed before this change do not see the update by themselves, so install the new APK by hand once.
+- The nightly release page and its changelog now say SoNara instead of Flow, including the older notes that named the app.
+- Kotlin files are formatted to the project style again so the format check passes: two leftover doc comments were removed, three constants were renamed in upper case, and one test fixture was rewritten without changing what it checks.
+- Fixed the unit tests that still expected the old Flow repository links, Home keeping a video that arrives without a length, and the player screen tests that did not stub the comment-posting flows; the subscribe button keeps reading the stored state when a video is reopened without collecting it twice.
+- The app icon, splash screen, notification icon, TV banner and README logo now use the SoNara brush-stroke "S" mark, with every launcher icon variant (including the nightly ones) redrawn around it; the README is now in English.
+- The "Members only" mark on videos is now YouTube's own green, a little larger and bolder, and keeps that colour in every theme, including Material You.
+- A members-only video on Home now keeps its "Members only" label when the Home feed is shown again from the saved copy, so paid-members videos can be told apart from free ones.
+- Signing out of Google, or switching to another account, now discards subscription changes that had not been sent yet, so they can never reach a different account.
+- Watch history from YouTube now reaches the app within seconds: the top of the account history is pulled when the app opens and every 20 seconds while it is open, and the resume point from YouTube moves a partly watched video forward in Continue watching.
+- Comments are simpler and tidier: the name stands out with the age quiet beside it, a smaller avatar and tighter spacing, a clearer like count, a blue Read more, and a comment box with a send button.
+- Videos played while signed in reach the YouTube watch history again: a playback ping when a video or song starts and a watch-time ping with the resume point when it ends, sent with the account instead of an anonymous player response.
+- The subscribe button in the video player now follows the signed-in account: it takes the subscribed state from the watch page, and subscribing in the app is kept after the video is closed and opened again.
+- Ambient mode no longer switches itself off for the rest of a video when the first frame read fails; it retries with a growing pause and logs when reads keep failing.
+- Posting a comment works again: the composer token is now found wherever YouTube puts it in the response. The comment box rises above the keyboard, and the navigation bar steps aside while a Short has a sheet open so it no longer covers the box.
+- Library sync loads playlists, liked songs, Watch later, history and subscriptions at the same time, and fills up to four playlists in parallel, so a sync takes roughly as long as its slowest list instead of the sum of all.
+- The profile menu in the header now offers Google sign-in, lists every saved Google account and adds another one, so switching accounts no longer needs a sign-out.
+- The music tab now keeps a fixed order like YouTube Music: speed dial, quick picks, listen again, then your shelves.
+- SoNara frees its hidden web engines two minutes after you leave the app with nothing playing, which lowers background memory use. The next video rebuilds them on demand.
+- The About screen describes Telegram as "Channel SoNara" and Website as "Kode sumber SoNara".
+- The music speed dial now shows your own playlists when there is no listening history and nothing is pinned, instead of disappearing.
+- Music playlists in Library > Playlists can be pinned to or unpinned from the speed dial from their long-press and more menus.
+- SoNara has its own default palette in warm coral instead of YouTube red; choosing Flow Default or any other theme still works as before
+- Corners are rounder across cards, sheets and thumbnails, and titles use a slightly bolder type scale
+- The selected filter chip fills with the accent colour, and the comments preview on the watch page follows the theme corner radius
+- The music player cover has larger rounded corners
+- The engine section in settings is named SoNara Engine
+- Support & Donations now links to PayPal and SociaBuzz and shows a QRIS code in place of the crypto wallets
+- Visible names in settings, backups, notifications, recaps and icon choices say SoNara instead of Flow, and unused texts were removed
+- New downloads and saved video frames go to a SoNara folder (earlier Flow folders are still found), and the AI channel list source is named Nara
+- The donation page shows only the QRIS code with the owner name and a button to save it, Settings in the profile menu is on by default, and the website link opens appsonara.vercel.app

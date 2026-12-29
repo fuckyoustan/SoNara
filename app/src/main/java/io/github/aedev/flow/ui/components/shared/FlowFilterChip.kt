@@ -13,6 +13,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -42,6 +43,7 @@ fun FlowFilterChip(
             )
         },
         shapes = FilterChipDefaults.shapes(),
+        colors = flowFilterChipColors(),
         modifier = modifier,
     )
 }
@@ -69,6 +71,7 @@ fun FlowDropdownFilterChip(
             )
         },
         shapes = FilterChipDefaults.shapes(),
+        colors = flowFilterChipColors(),
         modifier = modifier,
         trailingIcon = {
             Icon(
@@ -79,3 +82,13 @@ fun FlowDropdownFilterChip(
         },
     )
 }
+
+/** A selected chip fills with the theme's accent container, so the active filter reads in SoNara's own colour. */
+@Composable
+private fun flowFilterChipColors() =
+    FilterChipDefaults.filterChipColors(
+        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        selectedTrailingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+    )

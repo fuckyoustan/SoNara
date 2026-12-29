@@ -9,6 +9,7 @@ import io.github.aedev.flow.data.local.DEFAULT_NEW_SETTINGS_HIGHLIGHT
 import io.github.aedev.flow.data.local.DEFAULT_NEW_SETTINGS_HIGHLIGHT_HOURS
 import io.github.aedev.flow.data.local.HomeFeedColumns
 import io.github.aedev.flow.data.local.HomeViewMode
+import io.github.aedev.flow.data.local.LibraryPreviews
 import io.github.aedev.flow.data.local.LoadingAnimation
 import io.github.aedev.flow.data.local.LocalDataManager
 import io.github.aedev.flow.data.local.NavBarLabels
@@ -54,13 +55,13 @@ class AppearanceViewModel
             preferences.gridItemSize
                 .map { raw -> GridItemSize.entries.firstOrNull { it.name == raw } ?: GridItemSize.BIG }
                 .asState(GridItemSize.BIG)
-        val libraryPreviews = preferences.libraryShelfPreviewsEnabled.asState(true)
+        val libraryPreviews = preferences.libraryPreviews.asState(LibraryPreviews.HISTORY)
         val separatePlaylists = preferences.separatePlaylistKinds.asState(false)
         val appLogo = preferences.showAppLogoIcon.asState(true)
         val topBarProfile = preferences.showProfileInTopBar.asState(true)
         val topBarHideOnScroll = preferences.topBarHideOnScroll.asState(true)
         val videoCardStyle = preferences.videoCardStyle.asState(VideoCardStyle.ROUNDED)
-        val settingsInProfileMenu = preferences.settingsInProfileMenu.asState(false)
+        val settingsInProfileMenu = preferences.settingsInProfileMenu.asState(true)
         val groupBadges = preferences.showChannelGroupBadges.asState(false)
         val cardLikeButtons = preferences.videoCardActionsEnabled.asState(false)
         val cardMarkWatched = preferences.videoCardMarkWatchedEnabled.asState(false)
@@ -138,7 +139,7 @@ class AppearanceViewModel
 
         fun setGridItemSize(size: GridItemSize) = write { preferences.setGridItemSize(size.name) }
 
-        fun setLibraryPreviews(enabled: Boolean) = write { preferences.setLibraryShelfPreviewsEnabled(enabled) }
+        fun setLibraryPreviews(mode: LibraryPreviews) = write { preferences.setLibraryPreviews(mode) }
 
         fun setSeparatePlaylists(enabled: Boolean) = write { preferences.setSeparatePlaylistKinds(enabled) }
 

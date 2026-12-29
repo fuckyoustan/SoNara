@@ -321,7 +321,7 @@ internal class HomeFeedLoader(
                         )
                     val accountVideos =
                         accountCandidates
-                            .map { it.video }
+                            .map { it.video.copy(fromAccount = true) }
                             .filterValid()
                             .filterWatched(watched)
                             .filterNot(exclusions::hidesFromRecommendations)

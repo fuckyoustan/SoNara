@@ -79,15 +79,15 @@ class HomeFeedAssemblyTest {
     )
 
     @Test
-    fun `shorts and zero-duration items never reach the video lanes`() =
+    fun `shorts never reach the video lanes but a video that arrives without a length stays`() =
         runTest {
             val result =
                 lanes(
                     subs = listOf(video("keep"), video("short", isShort = true), video("empty", duration = 0)),
                 )
 
-            assertThat(result.subsPoolSize).isEqualTo(1)
-            assertThat(result.bestSubs.map { it.id }).containsExactly("keep")
+            assertThat(result.subsPoolSize).isEqualTo(2)
+            assertThat(result.bestSubs.map { it.id }).containsExactly("keep", "empty")
         }
 
     @Test

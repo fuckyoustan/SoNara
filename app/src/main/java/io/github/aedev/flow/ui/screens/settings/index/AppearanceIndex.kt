@@ -55,7 +55,6 @@ internal object AppearanceIndex {
         SettingEntry(
             key = "appearance.library_previews",
             title = R.string.content_settings_library_previews_title,
-            summary = R.string.content_settings_library_previews_subtitle,
             section = R.string.settings_section_layout,
             destination = page,
         )
