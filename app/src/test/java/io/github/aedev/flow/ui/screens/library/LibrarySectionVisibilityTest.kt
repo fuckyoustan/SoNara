@@ -6,6 +6,27 @@ import org.junit.Test
 
 class LibrarySectionVisibilityTest {
     @Test
+    fun `history is separate from ordered shortcuts and favorites`() {
+        val groups = libraryGroups(visibleContentSections(emptySet(), separatePlaylistKinds = false, shortsEnabled = true))
+        assertThat(groups.showHistory).isTrue()
+        assertThat(groups.shortcuts)
+            .containsExactly(LibrarySection.PLAYLISTS, LibrarySection.WATCH_LATER, LibrarySection.DOWNLOADS, LibrarySection.SAVED_SHORTS)
+            .inOrder()
+        assertThat(groups.favorites).containsExactly(LibrarySection.LIKED_VIDEOS, LibrarySection.LIKED_MUSIC).inOrder()
+    }
+
+    @Test
+    fun `hidden history and disabled shorts stay out of split playlist groups`() {
+        val hidden = setOf(LibrarySection.HISTORY, LibrarySection.LIKED_MUSIC, LibrarySection.WATCH_LATER)
+        val groups = libraryGroups(visibleContentSections(hidden, separatePlaylistKinds = true, shortsEnabled = false))
+        assertThat(groups.showHistory).isFalse()
+        assertThat(groups.shortcuts)
+            .containsExactly(LibrarySection.VIDEO_PLAYLISTS, LibrarySection.MUSIC_PLAYLISTS, LibrarySection.DOWNLOADS)
+            .inOrder()
+        assertThat(groups.favorites).containsExactly(LibrarySection.LIKED_VIDEOS)
+    }
+
+    @Test
     fun `nothing hidden shows every content section in order`() {
         assertThat(visibleContentSections(emptySet(), separatePlaylistKinds = false, shortsEnabled = true))
             .containsExactly(
