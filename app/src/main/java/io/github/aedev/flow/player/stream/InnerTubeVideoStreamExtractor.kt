@@ -4,6 +4,7 @@ import android.net.Uri
 import android.os.SystemClock
 import android.util.Log
 import androidx.media3.common.util.UnstableApi
+import io.github.aedev.flow.data.account.AccountWatchHistoryPush
 import io.github.aedev.flow.data.local.StreamClient
 import io.github.aedev.flow.innertube.YouTube
 import io.github.aedev.flow.innertube.models.AttestationPlatform
@@ -706,6 +707,7 @@ object InnerTubeVideoStreamExtractor {
                         // A genuine live manifest wins outright. Live playback never consumes the
                         // mint, so cancel it rather than letting coroutineScope wait it out.
                         playerResponse.toLiveResultOrNull(client)?.let {
+                            AccountWatchHistoryPush.supply(videoId, playerResponse.playbackTracking, client)
                             mint?.cancel()
                             return@coroutineScope it
                         }
@@ -772,6 +774,10 @@ object InnerTubeVideoStreamExtractor {
                         TAG,
                         "Success with ${client.clientName}: ${videoFormats.size} video (${heights.joinToString()}p), ${audioFormats.size} audio (direct URLs)",
                     )
+
+                    // The account's watch-history pings go to this response's own tracking URLs, so
+                    // the start ping reuses them instead of fetching the same response again.
+                    AccountWatchHistoryPush.supply(videoId, playerResponse.playbackTracking, client)
 
                     val urlPot =
                         if (webAttested) {

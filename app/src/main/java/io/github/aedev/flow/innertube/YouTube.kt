@@ -2544,19 +2544,25 @@ object YouTube {
                 ]
             }.joinToString("")
 
-    /** Reports how far a played video got, so the account's history keeps its resume point. */
+    /**
+     * Reports how far a played video got, so the account's history keeps its resume point. The URL
+     * goes out as the caller prepared it — the music client reports on the music host, every other
+     * client on the host its own tracking URLs already name — and [client] names the client the ping
+     * is for, so the stats name the client that really played the video.
+     */
     suspend fun registerWatchtime(
         watchtimeTracking: String,
         cpn: String,
         positionSeconds: Double,
         durationSeconds: Double,
+        client: YouTubeClient? = null,
     ) = runCatching {
         innerTube.registerWatchtime(
-            url = watchtimeTracking.replace("https://s.youtube.com", "https://music.youtube.com"),
+            url = watchtimeTracking,
             cpn = cpn,
             positionSeconds = positionSeconds,
             durationSeconds = durationSeconds,
-            client = currentMusicClient(),
+            client = client ?: currentMusicClient(),
         )
     }
 
@@ -2564,18 +2570,13 @@ object YouTube {
         playlistId: String? = null,
         playbackTracking: String,
         cpn: String = newClientPlaybackNonce(),
+        client: YouTubeClient? = null,
     ) = runCatching {
-        val playbackUrl =
-            playbackTracking.replace(
-                "https://s.youtube.com",
-                "https://music.youtube.com",
-            )
-
         innerTube.registerPlayback(
-            url = playbackUrl,
+            url = playbackTracking,
             playlistId = playlistId,
             cpn = cpn,
-            client = currentMusicClient(),
+            client = client ?: currentMusicClient(),
         )
     }
 

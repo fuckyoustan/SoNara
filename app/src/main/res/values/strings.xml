@@ -1534,7 +1534,7 @@
     <string name="player_settings_remember_speed">Remember Playback Speed</string>
     <string name="player_settings_remember_speed_subtitle">Apply the last used playback speed to videos</string>
     <string name="player_settings_rytd_title">Return YouTube Dislike</string>
-    <string name="player_settings_rytd_subtitle">Show dislike counts from Return YouTube Dislike</string>
+    <string name="player_settings_rytd_subtitle">Show dislike counts from Return YouTube Dislike. Off by default; when on, videos you watch are shared with that third-party service</string>
     <string name="player_settings_custom_speeds_title">Custom Playback Speeds</string>
     <string name="player_settings_custom_speeds_subtitle">Set your own speed presets for the player</string>
     <string name="player_settings_custom_speeds_header">Speed Presets</string>

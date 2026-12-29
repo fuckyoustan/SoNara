@@ -53,7 +53,7 @@ class IntegrationsViewModel
         val deArrowBadge = preferences.deArrowBadgeEnabled.asState(false)
         val deArrowRandomFrame = preferences.deArrowRandomFrame.asState(true)
         val deArrowThumbnailsOnly = preferences.deArrowThumbnailsOnly.asState(false)
-        val dislikes = preferences.rytdEnabled.asState(true)
+        val dislikes = preferences.rytdEnabled.asState(false)
         val aiListBlock = aiList.blockEnabled.asState(false)
         val aiListWarn = aiList.warnEnabled.asState(false)
         val aiMusic = aiList.musicEnabled.asState(false)

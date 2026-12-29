@@ -5624,11 +5624,12 @@ class PlayerPreferences(
         }
     }
 
-    // Return YouTube Dislikes
+    // Return YouTube Dislikes. Off until the user opts in: the feature sends every watched
+    // video's id to a third-party service, so it must not start on its own.
     val rytdEnabled: Flow<Boolean> =
         context.playerPreferencesDataStore.data
             .map { preferences ->
-                preferences[Keys.RYTD_ENABLED] ?: true
+                preferences[Keys.RYTD_ENABLED] ?: false
             }
 
     suspend fun setRytdEnabled(enabled: Boolean) {
