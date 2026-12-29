@@ -1614,9 +1614,11 @@ class PlayerPreferences(
         }
     }
 
-    val libraryPreviews: Flow<LibraryPreviews> =
+    private val libraryShelfPreviewsEnabled: Flow<Boolean?> =
         context.playerPreferencesDataStore.data
-            .map { LibraryPreviews.fromStored(it[Keys.LIBRARY_SHELF_PREVIEWS_ENABLED]) }
+            .map { it[Keys.LIBRARY_SHELF_PREVIEWS_ENABLED] }
+
+    val libraryPreviews: Flow<LibraryPreviews> = libraryShelfPreviewsEnabled.map { LibraryPreviews.fromStored(it) }
 
     suspend fun setLibraryPreviews(mode: LibraryPreviews) {
         context.playerPreferencesDataStore.edit { preferences ->
