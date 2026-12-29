@@ -143,23 +143,26 @@ class HomePreviewControlsTest {
     @Test
     fun compactLtrSeekUsesOnlyTheTrackOutsideTheMenuStrip() {
         show(132.dp, 82.5.dp)
-        seekAtTrackCenter(LayoutDirection.Ltr)
+        seekAtTrackFraction(LayoutDirection.Ltr, 0.25f)
     }
 
     @Test
     fun compactRtlSeekUsesPhysicalProgressOutsideTheMenuStrip() {
         show(132.dp, 82.5.dp, LayoutDirection.Rtl)
-        seekAtTrackCenter(LayoutDirection.Rtl)
+        seekAtTrackFraction(LayoutDirection.Rtl, 0.75f)
     }
 
-    private fun seekAtTrackCenter(direction: LayoutDirection) {
+    private fun seekAtTrackFraction(
+        direction: LayoutDirection,
+        fraction: Float,
+    ) {
         rule.onNodeWithTag("preview").performTouchInput {
             val strip = 48.dp.toPx()
-            val trackCenter = (width - strip) / 2f
-            click(Offset(if (direction == LayoutDirection.Rtl) strip + trackCenter else trackCenter, height - strip / 2f))
+            val trackX = (width - strip) * fraction
+            click(Offset(if (direction == LayoutDirection.Rtl) strip + trackX else trackX, height - strip / 2f))
         }
         assertThat(seeks).isEqualTo(1)
-        assertThat(lastSeekMs).isWithin(1_000L).of(30_000L)
+        assertThat(lastSeekMs).isWithin(1_000L).of((60_000L * fraction).toLong())
         assertThat(muteToggles).isEqualTo(0)
         assertThat(captionToggles).isEqualTo(0)
         assertThat(opens).isEqualTo(0)
