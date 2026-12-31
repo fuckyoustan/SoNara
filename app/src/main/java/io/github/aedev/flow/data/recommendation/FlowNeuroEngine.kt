@@ -285,6 +285,11 @@ class FlowNeuroEngine internal constructor(
             percentWatched: Float = 0f,
         ) = getInstance(context).onVideoInteractionAsync(video, interactionType, percentWatched)
 
+        fun onEarlySkipAsync(
+            context: Context,
+            videoId: String,
+        ) = getInstance(context).onEarlySkipAsync(videoId)
+
         suspend fun onChannelSubscriptionChanged(
             context: Context,
             channelId: String,
@@ -3014,6 +3019,11 @@ class FlowNeuroEngine internal constructor(
                 impressionCache.remove(video.id)
             }
 
+            val seenThrough = interactionType == InteractionType.WATCHED && percentWatched >= NeuroScoring.WATCHED_THRESHOLD_HALF
+            if (seenThrough || interactionType == InteractionType.LIKED) {
+                currentUserBrain = currentUserBrain.copy(skippedVideoIds = currentUserBrain.skippedVideoIds - video.id)
+            }
+
             if (interactionType == InteractionType.WATCHED &&
                 percentWatched > NeuroScoring.WATCHED_THRESHOLD_SAMPLED
             ) {
@@ -3127,6 +3137,18 @@ class FlowNeuroEngine internal constructor(
     }
 
     /** Fire-and-forget interaction on the engine's own scope (survives ViewModel teardown). */
+    fun onEarlySkipAsync(videoId: String) {
+        saveScope.launch {
+            if (isLearningPaused()) return@launch
+            withBrainLock {
+                val skipped = currentUserBrain.skippedVideoIds
+                val updated = suppressVideo(skipped, videoId, System.currentTimeMillis(), NeuroScoring.SKIPPED_MAX)
+                currentUserBrain = currentUserBrain.copy(skippedVideoIds = updated)
+                scheduleDebouncedSave()
+            }
+        }
+    }
+
     fun onVideoInteractionAsync(
         video: Video,
         interactionType: InteractionType,

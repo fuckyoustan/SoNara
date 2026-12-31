@@ -1,4 +1,5 @@
 ## Improved
+- Pressing Next early on a video now ranks that video lower for a week.
 - Skipping a song early with Next now teaches music recommendations to show it and its artist a bit less.
 - The Library tab now shows watch history as a carousel with shortcuts to your other collections.
 - Membership offers no longer appear on Home as videos that cannot play.

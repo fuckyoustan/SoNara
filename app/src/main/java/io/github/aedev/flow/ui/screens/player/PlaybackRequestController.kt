@@ -232,9 +232,13 @@ internal class PlaybackRequestController(
     }
 
     fun playNext() {
+        val leaving = playerManager.earlySkipCandidate()
         val handledByPlayer = playerManager.playNext(loadStreamsInPlayer = false)
-        if (!handledByPlayer) {
+        if (handledByPlayer) {
+            playerManager.reportEarlySkip(leaving)
+        } else {
             uiState.value.relatedVideos.firstOrNull()?.let { nextVideo ->
+                playerManager.reportEarlySkip(leaving)
                 playVideo(nextVideo, userOpened = false, startPositionMs = null)
                 GlobalPlayerState.setCurrentVideo(nextVideo)
             }

@@ -83,6 +83,9 @@ internal object NeuroScoring {
     const val IMPRESSION_THRESHOLD_LIGHT = 1
     const val MUSIC_REWATCH_MAX_DURATION = 480
     private const val MUSIC_CATEGORY = "Music"
+    const val SKIPPED_PENALTY = 0.50
+    const val SKIPPED_COOLDOWN_MS = 7L * 24 * 60 * 60 * 1000
+    const val SKIPPED_MAX = 300
     const val WATCHED_PENALTY_FULL = 0.02
     const val WATCHED_PENALTY_HALF = 0.30
     const val WATCHED_PENALTY_SAMPLED = 0.70
@@ -563,6 +566,11 @@ internal object NeuroScoring {
             else -> 1.0
         }
     }
+
+    fun calculateSkippedPenalty(
+        skippedAt: Long?,
+        now: Long,
+    ): Double = if (skippedAt != null && now - skippedAt < SKIPPED_COOLDOWN_MS) SKIPPED_PENALTY else 1.0
 
     /**
      * Anti-recommendation penalty for videos matching negatively-rated channel profiles.
@@ -1357,6 +1365,8 @@ internal object NeuroScoring {
         }
 
         totalScore *= calculateWatchedPenalty(video, p.watchHistory[video.id])
+
+        totalScore *= calculateSkippedPenalty(brain.skippedVideoIds[video.id], p.now)
 
         totalScore *= calculateAntiRecommendationPenalty(videoVector, video, brain)
 

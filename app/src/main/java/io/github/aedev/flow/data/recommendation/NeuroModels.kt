@@ -107,6 +107,8 @@ data class UserBrain(
      * only the oldest are dropped past FlowNeuroEngine.MAX_SUPPRESSED_VIDEOS.
      */
     val suppressedVideoIds: Map<String, Long> = emptyMap(),
+    /** Device-local: videoId → when Next last left it early. A real watch or a like forgives it. */
+    val skippedVideoIds: Map<String, Long> = emptyMap(),
     /**
      * Hard channel suppression: channels the user explicitly marked not-interested on.
      * Maps channelId → timestamp. Escalates to blockedChannels on second signal.

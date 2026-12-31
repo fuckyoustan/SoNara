@@ -128,6 +128,7 @@ internal class NeuroStorage(
         val shortsVector: SerializableVector = SerializableVector(),
         val recentVector: SerializableVector = SerializableVector(),
         val suppressedVideoIds: Map<String, Long> = emptyMap(),
+        val skippedVideoIds: Map<String, Long> = emptyMap(),
         val suppressedChannels: Map<String, Long> = emptyMap(),
         val rejectionPatterns: Map<String, SerializableRejectionSignal> = emptyMap(),
         val feedHistory: Map<String, SerializableFeedEntry> = emptyMap(),
@@ -277,6 +278,7 @@ internal class NeuroStorage(
             shortsVector = shortsVector.toSerializable(),
             recentVector = recentVector.toSerializable(),
             suppressedVideoIds = suppressedVideoIds,
+            skippedVideoIds = skippedVideoIds,
             suppressedChannels = suppressedChannels,
             rejectionPatterns =
                 rejectionPatterns.mapValues { (_, v) ->
@@ -374,6 +376,7 @@ internal class NeuroStorage(
             channelTopicProfiles.isNotEmpty() ||
             shortsVector.topics.isNotEmpty() ||
             suppressedVideoIds.isNotEmpty() ||
+            skippedVideoIds.isNotEmpty() ||
             suppressedChannels.isNotEmpty() ||
             rejectionPatterns.isNotEmpty() ||
             feedHistory.isNotEmpty() ||
@@ -766,6 +769,7 @@ internal fun NeuroStorage.SerializableBrain.toUserBrain(): UserBrain {
         shortsVector = shortsVector.toContentVector(),
         recentVector = recentVector.toContentVector(),
         suppressedVideoIds = suppressedVideoIds,
+        skippedVideoIds = skippedVideoIds,
         suppressedChannels = suppressedChannels,
         rejectionPatterns =
             rejectionPatterns.mapValues { (_, v) ->

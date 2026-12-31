@@ -34,6 +34,7 @@ import io.github.aedev.flow.data.localmedia.LocalMediaIds
 import io.github.aedev.flow.data.model.SponsorBlockCategories
 import io.github.aedev.flow.data.model.SponsorBlockSegment
 import io.github.aedev.flow.data.model.Video
+import io.github.aedev.flow.data.recommendation.FlowNeuroEngine
 import io.github.aedev.flow.data.repository.WatchRelatedPages
 import io.github.aedev.flow.data.repository.YouTubeRepository
 import io.github.aedev.flow.innertube.YouTube
@@ -2140,7 +2141,24 @@ class EnhancedPlayerManager private constructor() {
 
     private fun hasNextForSession(): Boolean = hasNext() || (autoplayEnabled && autoplayCandidates.isNotEmpty())
 
+    /** The video a Next pressed now would leave early; read it before moving on. */
+    internal fun earlySkipCandidate(): String? {
+        val p = player ?: return null
+        val counts = VideoEarlySkip.counts(p.currentPosition, p.duration, p.isCurrentMediaItemLive, p.playerError != null)
+        return currentVideoId.takeIf { counts }
+    }
+
+    internal fun reportEarlySkip(videoId: String?) {
+        val context = appContext ?: return
+        if (videoId != null) FlowNeuroEngine.onEarlySkipAsync(context, videoId)
+    }
+
     internal fun skipToNextFromSession(): Boolean {
+        val leaving = earlySkipCandidate()
+        return moveToNextForSession().also { moved -> if (moved) reportEarlySkip(leaving) }
+    }
+
+    private fun moveToNextForSession(): Boolean {
         val expectedVideoId = nextSessionVideo()?.id
         autoNextLog("skipToNextFromSession expected=$expectedVideoId")
         if (expectedVideoId != null && advanceToPreloadedItem(expectedVideoId)) {
