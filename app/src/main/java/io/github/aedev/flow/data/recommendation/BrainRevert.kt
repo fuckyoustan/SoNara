@@ -90,7 +90,7 @@ internal fun undo(
 }
 
 /** The [UserBrain] fields [undo] carries over; a new field must be added there and counted here. */
-internal const val UNDONE_BRAIN_FIELDS = 41
+internal const val UNDONE_BRAIN_FIELDS = 42
 
 private fun undoVector(
     was: ContentVector,
