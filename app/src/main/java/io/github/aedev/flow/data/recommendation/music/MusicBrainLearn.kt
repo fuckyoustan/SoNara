@@ -96,6 +96,7 @@ internal object MusicBrainLearn {
                 brain.artistCooc[key] = (brain.artistCooc[key] ?: 0.0) + 1.0
             }
 
+            brain.skippedTracks.remove(sig.trackId)
             // A real listen forgives a dislike; a block does not forgive.
             brain.dislikedArtists.remove(artist)
         }
@@ -156,6 +157,20 @@ internal object MusicBrainLearn {
         brain.discoveryAppetite =
             (brain.discoveryAppetite - MusicBrainParams.APPETITE_DISLIKE_NUDGE)
                 .coerceIn(MusicBrainParams.APPETITE_MIN, MusicBrainParams.APPETITE_MAX)
+        prune(brain)
+    }
+
+    fun applyEarlySkip(
+        brain: MusicBrain,
+        sig: MusicSignal,
+        nowMs: Long,
+    ) {
+        if (sig.artistKey.isEmpty() || sig.percentPlayed >= MusicBrainParams.milestones.first()) return
+        decayRotationIfDue(brain, nowMs)
+        reconcileNameKey(brain, sig)
+        brain.skippedTracks[sig.trackId] = nowMs
+        brain.artistAffinity[sig.artistKey]?.let { it.score *= MusicBrainParams.SKIP_SCORE_FACTOR }
+        brain.recentRotation[sig.artistKey]?.let { brain.recentRotation[sig.artistKey] = it * MusicBrainParams.SKIP_ROTATION_FACTOR }
         prune(brain)
     }
 
@@ -367,6 +382,9 @@ internal object MusicBrainLearn {
         }
         keepTopBy(brain.dislikedArtists, MusicBrainParams.DISLIKED_MAX, MusicBrainParams.DISLIKED_MAX) {
             brain.dislikedArtists[it]?.toDouble() ?: 0.0
+        }
+        keepTopBy(brain.skippedTracks, MusicBrainParams.SKIPPED_MAX, MusicBrainParams.SKIPPED_MAX) {
+            brain.skippedTracks[it]?.toDouble() ?: 0.0
         }
         if (brain.blockedArtists.size > MusicBrainParams.BLOCKED_MAX) {
             val excess = brain.blockedArtists.size - MusicBrainParams.BLOCKED_MAX

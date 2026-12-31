@@ -138,7 +138,9 @@ internal object MusicBrainRanker {
 
         val base = w.fam * fam + w.act * act + w.rot * rot + w.prox * prox + w.cooc * cooc + w.ctx * ctx + discovery
         val cooldown = if (isInDislikeCooldown(brain, artist, nowMs)) MusicBrainParams.DISLIKE_COOLDOWN_MULTIPLIER else 1.0
-        return base * cooldown
+        val skippedAt = brain.skippedTracks[input.trackId]
+        val skipped = skippedAt != null && nowMs - skippedAt < MusicBrainParams.SKIP_COOLDOWN_MS
+        return base * cooldown * if (skipped) MusicBrainParams.SKIP_TRACK_MULTIPLIER else 1.0
     }
 
     fun surfaceTargetNovelty(

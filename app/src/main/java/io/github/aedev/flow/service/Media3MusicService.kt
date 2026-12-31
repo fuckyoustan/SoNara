@@ -704,7 +704,7 @@ class Media3MusicService : MediaLibraryService() {
                             recoveringListenId = recoveringListenId,
                         )
                     if (!versionSwap && !recovered) {
-                        finalizeListenSession()
+                        finalizeListenSession(userSkipped = isUserSkip(reason))
                         startListenSession(mediaItem?.mediaId)
                         if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED) failureStreak.reset()
                     }
@@ -1001,7 +1001,18 @@ class Media3MusicService : MediaLibraryService() {
         }
     }
 
-    private fun finalizeListenSession() {
+    private fun isUserSkip(reason: Int): Boolean {
+        val count = player.mediaItemCount
+        val before = if (count > 1) player.getMediaItemAt((player.currentMediaItemIndex - 1 + count) % count).mediaId else null
+        return ListenRecovery.isUserSkip(
+            reason = reason,
+            queueIdBeforeCurrent = before?.let(videoSwitch::listenId),
+            leftListenId = learnMediaId,
+            leftSongFailed = learnMediaId in lastPlaybackErrorAtMap,
+        )
+    }
+
+    private fun finalizeListenSession(userSkipped: Boolean = false) {
         closePlayingSegment()
         val mediaId = learnMediaId
         val pinnedTrack = learnTrack
@@ -1041,7 +1052,7 @@ class Media3MusicService : MediaLibraryService() {
         Log.d(TAG, "listen finalize: $mediaId playedMs=$playedMs pct=${playedMs.toDouble() / durationMs}")
         // Engine-scoped, NOT lifecycleScope: the finalize from onDestroy runs after
         // this service's scope is already cancelled, and the session must still land.
-        musicBrain.onListenSessionAsync(track, playedMs.toDouble() / durationMs, pinnedGenre, playedMs)
+        musicBrain.onListenSessionAsync(track, playedMs.toDouble() / durationMs, pinnedGenre, playedMs, userSkipped)
         if (!alreadyScrobbled) scrobbler.onListened(track, durationMs, playedMs, startedAtMs)
         widgetContentSync.get().run {
             request(io.github.aedev.flow.widget.core.refresh.WidgetContentKey.ON_REPEAT)

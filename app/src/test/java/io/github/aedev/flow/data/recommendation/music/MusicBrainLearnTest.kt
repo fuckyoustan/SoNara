@@ -36,6 +36,25 @@ class MusicBrainLearnTest {
     ): Boolean = MusicBrainLearn.applyMusicSignal(brain, sig, MusicBrainLearn.newlyCrossed(0.0, sig.percentPlayed), at, coArtist)
 
     @Test
+    fun `early skip lowers the artist and marks the song until it is heard`() {
+        val brain = MusicBrain()
+        listen(brain, signal())
+        val before = brain.artistAffinity["UCartist1"]!!.score
+        MusicBrainLearn.applyEarlySkip(brain, signal(trackId = "t2", pct = 0.05), now)
+        assertThat(brain.artistAffinity["UCartist1"]!!.score).isLessThan(before)
+        assertThat(brain.skippedTracks).containsKey("t2")
+        listen(brain, signal(trackId = "t2"))
+        assertThat(brain.skippedTracks).doesNotContainKey("t2")
+    }
+
+    @Test
+    fun `a song left after the first milestone is not a skip`() {
+        val brain = MusicBrain()
+        MusicBrainLearn.applyEarlySkip(brain, signal(pct = 0.2), now)
+        assertThat(brain.skippedTracks).isEmpty()
+    }
+
+    @Test
     fun `full listen counts one play and pushes one timestamp`() {
         val brain = MusicBrain()
         val counted = listen(brain, signal())

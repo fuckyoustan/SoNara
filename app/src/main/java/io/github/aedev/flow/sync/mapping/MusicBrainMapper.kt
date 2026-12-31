@@ -11,7 +11,7 @@ import kotlinx.serialization.json.Json
 
 /**
  * Maps the music brain's persisted document to/from the `music_brain` wire model.
- * Device-local fields (`backfilled`, `lastRotationDecay`, `artistRelated`, per-artist
+ * Device-local fields (`backfilled`, `lastRotationDecay`, `artistRelated`, `skippedTracks`, per-artist
  * `display`) never go on the wire and are preserved from the local brain on write-back.
  */
 internal object MusicBrainMapper {
@@ -101,6 +101,7 @@ internal object MusicBrainMapper {
             recentRotation = merged.recentRotation,
             artistCooc = merged.artistCooc,
             artistRelated = local.artistRelated,
+            skippedTracks = local.skippedTracks,
             timeBuckets = merged.timeBuckets,
             seenArtists = merged.seenArtists.members().toList(),
             dislikedArtists = merged.dislikedArtists.mapValues { it.value.value },

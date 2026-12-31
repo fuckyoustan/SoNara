@@ -69,6 +69,7 @@ internal class MusicBrainStorage(
         val timeBuckets: Map<String, Map<String, Double>> = emptyMap(),
         val seenArtists: List<String> = emptyList(),
         val dislikedArtists: Map<String, Long> = emptyMap(),
+        val skippedTracks: Map<String, Long> = emptyMap(),
         val blockedArtists: List<String> = emptyList(),
         val discoveryAppetite: Double = MusicBrainParams.DISCOVERY_NEUTRAL,
         val totalPlays: Int = 0,
@@ -149,6 +150,7 @@ private fun MusicBrainStorage.SerializableMusicBrain.hasAnyState(): Boolean =
         trackPlays.isNotEmpty() ||
         seenArtists.isNotEmpty() ||
         blockedArtists.isNotEmpty() ||
+        skippedTracks.isNotEmpty() ||
         backfilled
 
 internal fun MusicBrain.toSerializable(): MusicBrainStorage.SerializableMusicBrain =
@@ -170,6 +172,7 @@ internal fun MusicBrain.toSerializable(): MusicBrainStorage.SerializableMusicBra
         timeBuckets = timeBuckets.entries.associate { (bucket, genres) -> bucket.wireName to genres.toMap() },
         seenArtists = seenArtists.toList(),
         dislikedArtists = dislikedArtists.toMap(),
+        skippedTracks = skippedTracks.toMap(),
         blockedArtists = blockedArtists.toList(),
         discoveryAppetite = discoveryAppetite,
         totalPlays = totalPlays,
@@ -196,6 +199,7 @@ internal fun MusicBrainStorage.SerializableMusicBrain.toMusicBrain(): MusicBrain
     }
     brain.seenArtists.addAll(seenArtists)
     brain.dislikedArtists.putAll(dislikedArtists)
+    brain.skippedTracks.putAll(skippedTracks)
     brain.blockedArtists.addAll(blockedArtists)
     brain.discoveryAppetite = discoveryAppetite
     brain.totalPlays = totalPlays

@@ -115,6 +115,7 @@ class MusicBrainEngine
             playedFraction: Double,
             genre: String? = null,
             playedMs: Long = 0L,
+            userSkipped: Boolean = false,
         ) {
             if (track.videoId.isBlank() || LocalMediaIds.isLocal(track.videoId)) return
             val pct = playedFraction.coerceIn(0.0, 1.0)
@@ -145,7 +146,8 @@ class MusicBrainEngine
                     if (counted) lastCounted = signal.artistKey to now
                     Log.i(TAG, "listen ${track.videoId} pct=${"%.2f".format(pct)} counted=$counted artist=${signal.artistKey}")
                 } else {
-                    Log.d(TAG, "listen ${track.videoId} pct=$pct below first milestone")
+                    if (userSkipped) MusicBrainLearn.applyEarlySkip(brain, signal.copy(percentPlayed = pct), now)
+                    Log.d(TAG, "listen ${track.videoId} pct=$pct below first milestone, skipped=$userSkipped")
                 }
                 MusicStatsLedgerOps.record(
                     ledger,
@@ -175,10 +177,11 @@ class MusicBrainEngine
             playedFraction: Double,
             genre: String? = null,
             playedMs: Long = 0L,
+            userSkipped: Boolean = false,
         ) {
             saveScope.launch {
                 try {
-                    onListenSession(track, playedFraction, genre, playedMs)
+                    onListenSession(track, playedFraction, genre, playedMs, userSkipped)
                 } catch (e: Exception) {
                     Log.w(TAG, "Listen session failed: ${e.message}")
                 }

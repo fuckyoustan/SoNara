@@ -22,4 +22,19 @@ internal object ListenRecovery {
             nextListenId != null &&
             nextListenId == currentListenId &&
             nextListenId == recoveringListenId
+
+    /**
+     * Whether the listener moved on from a song with Next. The player also seeks past a song that
+     * fails, so one with a playback error on record says nothing about taste.
+     */
+    fun isUserSkip(
+        reason: Int,
+        queueIdBeforeCurrent: String?,
+        leftListenId: String?,
+        leftSongFailed: Boolean,
+    ): Boolean =
+        reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK &&
+            leftListenId != null &&
+            queueIdBeforeCurrent == leftListenId &&
+            !leftSongFailed
 }

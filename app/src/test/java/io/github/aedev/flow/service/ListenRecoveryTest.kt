@@ -45,4 +45,18 @@ class ListenRecoveryTest {
     fun `no item ends the listen`() {
         assertThat(continues(next = null, current = null, recovering = null)).isFalse()
     }
+
+    @Test
+    fun `only a next past a healthy song counts as the listener skipping it`() {
+        fun skip(
+            reason: Int = Player.MEDIA_ITEM_TRANSITION_REASON_SEEK,
+            before: String? = "song",
+            failed: Boolean = false,
+        ) = ListenRecovery.isUserSkip(reason, before, leftListenId = "song", leftSongFailed = failed)
+
+        assertThat(skip()).isTrue()
+        assertThat(skip(reason = Player.MEDIA_ITEM_TRANSITION_REASON_AUTO)).isFalse()
+        assertThat(skip(before = "other")).isFalse()
+        assertThat(skip(failed = true)).isFalse()
+    }
 }

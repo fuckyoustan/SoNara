@@ -121,6 +121,9 @@ class MusicBrain {
     /** Reversible cooldown: artistKey → dislike timestamp (ms). A counted listen forgives it. */
     val dislikedArtists: MutableMap<String, Long> = HashMap()
 
+    /** Device-local: trackId → when the listener last skipped it early. A counted listen forgives it. */
+    val skippedTracks: MutableMap<String, Long> = HashMap()
+
     /** Permanent denylist. Affinity/history is preserved so an unblock warms back up naturally. */
     val blockedArtists: MutableSet<String> = HashSet()
 
@@ -218,6 +221,13 @@ object MusicBrainParams {
     const val DISLIKE_COOLDOWN_MS = 14L * 24 * 60 * 60 * 1000
     const val DISLIKE_COOLDOWN_MULTIPLIER = 0.1
     const val MAX_CONSECUTIVE_ARTIST = 2
+
+    // Early skip: far gentler than a dislike, since one Next says little about the artist
+    const val SKIP_SCORE_FACTOR = 0.9
+    const val SKIP_ROTATION_FACTOR = 0.8
+    const val SKIP_TRACK_MULTIPLIER = 0.5
+    const val SKIP_COOLDOWN_MS = 7L * 24 * 60 * 60 * 1000
+    const val SKIPPED_MAX = 300
 
     /** Radio is a station, not an album: back-to-back same-artist reads as a bug there. */
     const val RADIO_MAX_CONSECUTIVE_ARTIST = 1
