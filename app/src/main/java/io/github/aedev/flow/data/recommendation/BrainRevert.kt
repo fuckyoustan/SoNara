@@ -65,6 +65,7 @@ internal fun undo(
         shortsVector = vector { shortsVector },
         recentVector = vector { recentVector },
         suppressedVideoIds = map { suppressedVideoIds },
+        skippedVideoIds = map { skippedVideoIds },
         suppressedChannels = map { suppressedChannels },
         rejectionPatterns = map { rejectionPatterns },
         feedHistory = map { feedHistory },
