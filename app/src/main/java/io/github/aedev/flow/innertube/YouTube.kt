@@ -138,6 +138,7 @@ import io.github.aedev.flow.innertube.pages.toMixPlaylistPage
 import io.github.aedev.flow.innertube.pages.toTimedComments
 import io.github.aedev.flow.innertube.pages.toVideoCommentsPage
 import io.github.aedev.flow.innertube.pages.toVideoDescriptionPage
+import io.github.aedev.flow.innertube.pages.rendererNames
 import io.github.aedev.flow.innertube.pages.toVideoPlaylistPage
 import io.github.aedev.flow.innertube.pages.toWatchPlaylistContinuation
 import io.github.aedev.flow.innertube.pages.videoCommentsPanelHeader
@@ -873,7 +874,10 @@ object YouTube {
                     continuation = continuation,
                     authenticated = true,
                 )
-            response.parsedJson().toVideoPlaylistPage()
+            val json = response.parsedJson()
+            json.toVideoPlaylistPage().also { page ->
+                if (page.videos.isEmpty()) Log.w("VideoPlaylist", "$playlistId has no readable videos: ${json.rendererNames()}")
+            }
         }
 
     /**

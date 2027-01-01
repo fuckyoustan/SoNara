@@ -28,7 +28,8 @@ data class VideoPlaylistPage(
 
 /**
  * Reads the first page (header plus items) or a continuation (items only). Items arrive as video
- * lockups carrying their own channel; unavailable entries are simply absent from the response.
+ * lockups carrying their own channel, or as `playlistVideoRenderer` in the older list that an
+ * account's own playlist can still be answered with.
  * Throws [YouTubeAlertException] for a playlist YouTube says does not exist.
  */
 internal fun JsonElement.toVideoPlaylistPage(): VideoPlaylistPage {
@@ -102,6 +103,15 @@ internal fun JsonElement.toVideoPlaylistPage(): VideoPlaylistPage {
     )
 }
 
+/** Names of the renderers in an answer, no content, to show which shape an unread playlist came in. */
+internal fun JsonElement.rendererNames(): Set<String> {
+    val names = sortedSetOf<String>()
+    forEachObject { node ->
+        node.keys.filterTo(names) { it.endsWith("Renderer") || it.endsWith("ViewModel") }
+    }
+    return names
+}
+
 /**
  * Items of the first page's list, or of a continuation's append action, and whether they came as
  * the Shorts grid instead of a list.
@@ -128,6 +138,18 @@ private fun JsonElement.playlistItems(): Pair<List<JsonElement>, Boolean> {
             list = contents
             return@forEachObject
         }
+        contents
+            .firstNotNullOfOrNull {
+                it
+                    .objectOrNull()
+                    ?.get("playlistVideoListRenderer")
+                    .objectOrNull()
+                    ?.get("contents")
+                    .arrayOrNull()
+            }?.let {
+                list = it
+                return@forEachObject
+            }
         contents
             .firstNotNullOfOrNull {
                 it

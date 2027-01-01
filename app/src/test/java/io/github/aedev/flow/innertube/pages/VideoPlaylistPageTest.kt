@@ -33,6 +33,43 @@ class VideoPlaylistPageTest {
         """{"continuationItemRenderer": {"continuationEndpoint": {"continuationCommand": {"token": "NEXT"}}}}"""
 
     @Test
+    fun `reads an own playlist answered in the older list and leaves out unplayable entries`() {
+        fun entry(
+            id: String,
+            playable: Boolean,
+        ) = """
+            {"playlistVideoRenderer": {
+              "videoId": "$id",
+              "isPlayable": $playable,
+              "title": {"runs": [{"text": "Clip $id"}]},
+              "lengthText": {"simpleText": "4:57"},
+              "shortBylineText": {"runs": [{"text": "Bench Notes",
+                "navigationEndpoint": {"browseEndpoint": {"browseId": "UCbench"}}}]}
+            }}
+            """
+        val page =
+            Json
+                .parseToJsonElement(
+                    """
+                    {"contents": {"twoColumnBrowseResultsRenderer": {"tabs": [{"tabRenderer": {"content": {
+                      "sectionListRenderer": {"contents": [{"itemSectionRenderer": {"contents": [
+                        {"playlistVideoListRenderer": {"contents": [
+                          ${entry("vid1", true)},
+                          ${entry("gone", false)},
+                          $continuationItem
+                        ]}}
+                      ]}}]}
+                    }}}]}}}
+                    """,
+                ).toVideoPlaylistPage()
+
+        assertThat(page.videos.map { it.id }).containsExactly("vid1")
+        assertThat(page.videos[0].channelName).isEqualTo("Bench Notes")
+        assertThat(page.videos[0].duration).isEqualTo(297)
+        assertThat(page.continuation).isEqualTo("NEXT")
+    }
+
+    @Test
     fun `reads the header, each video's own channel and the next token`() {
         val page =
             Json
