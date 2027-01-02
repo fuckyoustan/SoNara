@@ -74,7 +74,7 @@ class LiveChatControllerTest {
             val composer = LiveChatComposer("PARAMS", "CID", 200, restriction = null, heartToken = null)
             coEvery { repository.poll(any()) } returns page(listOf(message("m1"))).copy(composer = composer)
             coEvery { repository.send(composer, "halo") } returns message("sent")
-            controller.start(VIDEO_ID)
+            controller.start("v1")
             controller.setPanelVisible(true)
             advanceTimeBy(500)
             runCurrent()
