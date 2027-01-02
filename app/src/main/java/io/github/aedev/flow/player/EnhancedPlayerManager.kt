@@ -245,6 +245,7 @@ class EnhancedPlayerManager private constructor() {
     private var currentSabrInfo: SabrStreamInfo? = null
     private var sabrPreferred = false
 
+    private val queuedMedia = QueuedMediaGate()
     private val audioOnlyMode = AudioOnlyMode()
     private var currentLocalFilePath: String? = null
     private val clearedMediaRecoveryState = ClearedMediaRecoveryState()
@@ -485,6 +486,11 @@ class EnhancedPlayerManager private constructor() {
                     override fun getMediaMetadata(): MediaMetadata {
                         val v = GlobalPlayerState.currentVideo.value ?: return super.getMediaMetadata()
                         return v.toVideoSessionMetadata().toMedia3Metadata()
+                    }
+
+                    // The notification's play button prepares an idle player before playing it.
+                    override fun prepare() {
+                        if (queuedMedia.mayPrepare) super.prepare()
                     }
 
                     override fun getAvailableCommands(): Player.Commands =
@@ -1062,6 +1068,7 @@ class EnhancedPlayerManager private constructor() {
                 }
 
                 override fun onPlaybackStateChanged(playbackState: Int) {
+                    if (playbackState == Player.STATE_READY) queuedMedia.onReady()
                     val exoLive = player?.isCurrentMediaItemLive == true
                     _playerState.value =
                         _playerState.value.copy(
@@ -1159,6 +1166,7 @@ class EnhancedPlayerManager private constructor() {
                     reason: Int,
                 ) {
                     autoNextLog("onMediaItemTransition reason=$reason mediaId=${mediaItem?.mediaId}")
+                    queuedMedia.onItemSet()
                     audioFeaturesManager?.onMediaItemChanged()
                     if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO ||
                         reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK
@@ -1541,6 +1549,7 @@ class EnhancedPlayerManager private constructor() {
         pendingLiveDisplaySeekAtMs = 0L
         pendingInitialLiveEdgeSeek = false
 
+        queuedMedia.onVideoReplaced()
         player?.stop()
 
         _playerState.value =
@@ -2800,7 +2809,7 @@ class EnhancedPlayerManager private constructor() {
         }
         val p = player ?: return
         if (reloadClearedMediaIfNeeded(playWhenReadyOverride = true)) return
-        if (p.playbackState == Player.STATE_IDLE) {
+        if (p.playbackState == Player.STATE_IDLE && queuedMedia.mayPrepare) {
             if (p.mediaItemCount > 0) {
                 Log.d(TAG, "play(): player IDLE with media — calling prepare()")
                 p.prepare()
@@ -3095,6 +3104,11 @@ class EnhancedPlayerManager private constructor() {
     fun getDuration(): Long = player?.duration ?: 0L
 
     fun isPlaying(): Boolean = player?.isPlaying ?: false
+
+    /** False while the player still holds the previous video's item; see [QueuedMediaGate]. */
+    val mayPrepareQueuedMedia: Boolean get() = queuedMedia.mayPrepare
+
+    val mayReportProgress: Boolean get() = queuedMedia.mayReportProgress
 
     fun isPreparedForPlayback(videoId: String): Boolean {
         val p = player ?: return false
@@ -4056,7 +4070,7 @@ class EnhancedPlayerManager private constructor() {
      */
     fun handleRefocusStuck(videoId: String?) {
         val p = player ?: return
-        if (isRecoveringStreams(videoId) || hasAbandonedPlayback()) return
+        if (!queuedMedia.mayPrepare || isRecoveringStreams(videoId) || hasAbandonedPlayback()) return
         if (reloadClearedMediaIfNeeded(automatic = true)) {
             return
         }

@@ -319,6 +319,7 @@ fun VideoPlayerSurface(
 
                     if (newPlayer != null &&
                         newPlayer.playbackState == Player.STATE_IDLE &&
+                        manager.mayPrepareQueuedMedia &&
                         newPlayer.currentMediaItem != null
                     ) {
                         Log.d("VideoPlayerSurface", "PlayerView attached; player IDLE with media - calling prepare()")

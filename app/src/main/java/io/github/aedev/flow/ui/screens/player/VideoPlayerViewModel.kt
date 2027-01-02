@@ -367,6 +367,7 @@ class VideoPlayerViewModel
             channelId: String = "",
             isShort: Boolean = false,
         ) {
+            if (!playerManager.mayReportProgress) return
             if (!positionBelongsTo(videoId, playerManager.playerState.value.currentVideoId)) return
             watchSessions.savePlaybackPosition(
                 videoId = videoId,

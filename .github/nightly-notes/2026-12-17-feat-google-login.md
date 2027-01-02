@@ -1,4 +1,5 @@
 ## Improved
+- Fixed: switching videos could briefly keep playing the previous one and save its position as the new video's progress.
 - Fixed your own YouTube playlists showing up empty when they arrive in the older list format.
 - Pressing Next early on a video now ranks that video lower for a week.
 - Skipping a song early with Next now teaches music recommendations to show it and its artist a bit less.
