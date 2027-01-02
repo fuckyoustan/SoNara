@@ -125,6 +125,7 @@ internal fun PlayerDetailSideColumn(
                         onClose = closeLiveChat,
                         modifier = paneModifier,
                         isReplay = !uiState.isLive,
+                        footer = { if (uiState.isLive) LiveChatComposerBar(viewModel) },
                     )
                 }
             }
@@ -250,6 +251,7 @@ internal fun PlayerDetailSideColumn(
                                         onClose = { screenState.showLiveChatPanel = false },
                                         modifier = paneModifier,
                                         isReplay = !uiState.isLive,
+                                        footer = { if (uiState.isLive) LiveChatComposerBar(viewModel) },
                                     )
                                 }
                             }

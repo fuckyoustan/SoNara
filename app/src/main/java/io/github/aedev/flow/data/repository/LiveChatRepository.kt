@@ -7,6 +7,8 @@ import io.github.aedev.flow.data.model.LiveChatSegment
 import io.github.aedev.flow.innertube.YouTube
 import io.github.aedev.flow.innertube.models.response.ChatReplaySeed
 import io.github.aedev.flow.innertube.models.response.GetLiveChatResponse
+import io.github.aedev.flow.innertube.pages.LiveChatComposer
+import io.github.aedev.flow.innertube.pages.toLiveChatComposer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -27,7 +29,37 @@ class LiveChatRepository
             val messages: List<LiveChatMessage>,
             val nextContinuation: String?,
             val timeoutMs: Long,
+            val composer: LiveChatComposer? = null,
         )
+
+        /** Posts [text]; the accepted message, or null when YouTube did not take it. */
+        suspend fun send(
+            composer: LiveChatComposer,
+            text: String,
+        ): LiveChatMessage? =
+            withContext(Dispatchers.IO) {
+                val params = composer.sendParams ?: return@withContext null
+                val id = composer.clientIdPrefix + System.currentTimeMillis()
+                YouTube
+                    .sendLiveChatMessage(params, id, text)
+                    .onFailure {
+                        if (it is CancellationException) throw it
+                        Log.w(TAG, "Live chat message not sent: ${it.message}")
+                    }.getOrNull()
+                    ?.actions
+                    ?.firstNotNullOfOrNull { it.addChatItemAction?.item?.toMessage() }
+            }
+
+        suspend fun react(token: String): Boolean =
+            withContext(Dispatchers.IO) {
+                YouTube
+                    .sendFeedback(token)
+                    .onFailure {
+                        if (it is CancellationException) throw it
+                        Log.w(TAG, "Live chat reaction not sent: ${it.message}")
+                    }.map { response -> response.feedbackResponses.all { it.isProcessed } }
+                    .getOrDefault(false)
+            }
 
         suspend fun initialContinuation(videoId: String): String? =
             withContext(Dispatchers.IO) {
@@ -58,7 +90,12 @@ class LiveChatRepository
                 val next = continuationObj?.token()
                 val timeout = pollDelayMs(continuationObj?.timeoutMs())
                 val messages = cont.actions.mapNotNull { it.addChatItemAction?.item?.toMessage() }
-                LiveChatPage(messages = messages, nextContinuation = next, timeoutMs = timeout)
+                LiveChatPage(
+                    messages = messages,
+                    nextContinuation = next,
+                    timeoutMs = timeout,
+                    composer = cont.actionPanel?.toLiveChatComposer(),
+                )
             }
 
         /** A message of a finished stream's chat, and when in the video it was sent. */

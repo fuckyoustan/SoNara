@@ -31,6 +31,7 @@ import androidx.media3.common.util.UnstableApi
 import io.github.aedev.flow.data.local.FullscreenSidePanelWidth
 import io.github.aedev.flow.data.model.Comment
 import io.github.aedev.flow.ui.components.videoplayer.motion.PlayerGestureThresholds
+import io.github.aedev.flow.ui.screens.player.content.LiveChatComposerBar
 import io.github.aedev.flow.ui.screens.player.dialogs.PlayerChaptersSheetHost
 import io.github.aedev.flow.ui.screens.player.dialogs.PlayerCommentsPanelHost
 import io.github.aedev.flow.ui.screens.player.dialogs.PlayerDescriptionSheetHost
@@ -353,6 +354,7 @@ internal fun BoxScope.FullscreenSidePanel(
                 onClose = closeFullscreenSidePanel,
                 modifier = Modifier.fillMaxSize(),
                 isReplay = !playerUiState.isLive,
+                footer = { if (playerUiState.isLive) LiveChatComposerBar(playerViewModel) },
             )
         } else if (panelState.showComments) {
             PlayerCommentsPanelHost(

@@ -489,6 +489,11 @@
     <string name="live_chat_connecting">Connecting to live chat…</string>
     <string name="live_chat_empty">Waiting for messages…</string>
     <string name="live_chat_jump_to_latest">Jump to latest chat message</string>
+    <string name="live_chat_say_something">Say something…</string>
+    <string name="live_chat_send">Send chat message</string>
+    <string name="live_chat_send_failed">Your message was not sent. Try again.</string>
+    <string name="live_chat_sign_in">Sign in with Google to join the chat</string>
+    <string name="live_chat_send_heart">Send a heart</string>
     <!-- Comments -->
     <string name="comments">Comments</string>
     <string name="comments_write_hint">Write a comment</string>

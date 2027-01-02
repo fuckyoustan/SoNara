@@ -10,6 +10,8 @@ import io.github.aedev.flow.innertube.models.ReturnYouTubeDislikeResponse
 import io.github.aedev.flow.innertube.models.YouTubeClient
 import io.github.aedev.flow.innertube.models.YouTubeLocale
 import io.github.aedev.flow.innertube.models.body.*
+import io.github.aedev.flow.innertube.models.body.FeedbackBody
+import io.github.aedev.flow.innertube.models.body.SendLiveChatMessageBody
 import io.github.aedev.flow.innertube.models.normalizeYouTubeHostLanguage
 import io.github.aedev.flow.innertube.models.response.NextResponse
 import io.github.aedev.flow.innertube.models.response.PlayerResponse
@@ -914,14 +916,15 @@ class InnerTube {
         continuation: String,
         offsetMs: Long? = null,
         replay: Boolean = false,
+        authenticated: Boolean = false,
     ) = withRetry {
         val client = webClients.live(YouTubeClient.WEB)
         val endpoint = if (replay) "get_live_chat_replay" else "get_live_chat"
         httpClient.post("https://www.youtube.com/youtubei/v1/live_chat/$endpoint") {
-            webYouTubeHeaders(client)
+            if (authenticated) accountWebHeaders(client) else webYouTubeHeaders(client)
             setBody(
                 GetLiveChatBody(
-                    context = client.toContext(locale, visitorData, null),
+                    context = client.toContext(locale, visitorData, dataSyncId.takeIf { authenticated }),
                     continuation = continuation,
                     currentPlayerState =
                         offsetMs?.let {
@@ -931,6 +934,38 @@ class InnerTube {
             )
         }
     }
+
+    /** The main site's headers as the signed-in account; no anonymous visitor id, or the site answers for the visitor. */
+    private fun HttpRequestBuilder.accountWebHeaders(client: YouTubeClient) {
+        webYouTubeHeaders(client, visitor = null)
+        accountHeaders(YouTubeClient.ORIGIN_YOUTUBE)
+    }
+
+    suspend fun sendLiveChatMessage(
+        params: String,
+        clientMessageId: String,
+        text: String,
+    ) = webClients.live(YouTubeClient.WEB).let { client ->
+        httpClient.post("https://www.youtube.com/youtubei/v1/live_chat/send_message") {
+            accountWebHeaders(client)
+            setBody(
+                SendLiveChatMessageBody(
+                    context = client.toContext(locale, visitorData, dataSyncId),
+                    params = params,
+                    clientMessageId = clientMessageId,
+                    richMessage = SendLiveChatMessageBody.RichMessage(listOf(SendLiveChatMessageBody.TextSegment(text))),
+                ),
+            )
+        }
+    }
+
+    suspend fun sendFeedback(token: String) =
+        webClients.live(YouTubeClient.WEB).let { client ->
+            httpClient.post("https://www.youtube.com/youtubei/v1/feedback") {
+                accountWebHeaders(client)
+                setBody(FeedbackBody(client.toContext(locale, visitorData, dataSyncId), listOf(token)))
+            }
+        }
 
     suspend fun getSearchSuggestions(
         client: YouTubeClient,

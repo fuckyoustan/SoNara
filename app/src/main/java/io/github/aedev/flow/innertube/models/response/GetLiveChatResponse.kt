@@ -1,6 +1,7 @@
 package io.github.aedev.flow.innertube.models.response
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
 
 /**
  * Response for the InnerTube `live_chat/get_live_chat` endpoint. Models text, super-chat (paid)
@@ -20,6 +21,7 @@ data class GetLiveChatResponse(
     data class LiveChatContinuation(
         val continuations: List<Continuation> = emptyList(),
         val actions: List<Action> = emptyList(),
+        val actionPanel: JsonObject? = null,
     )
 
     @Serializable

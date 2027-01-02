@@ -356,6 +356,7 @@ internal fun PlayerLiveChatColumn(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     isReplay: Boolean = false,
+    footer: @Composable () -> Unit = {},
 ) {
     Column(modifier.fillMaxHeight()) {
         FlowSheetHeader(
@@ -370,5 +371,6 @@ internal fun PlayerLiveChatColumn(
             isLoading = isLoading,
             modifier = Modifier.fillMaxWidth().weight(1f),
         )
+        footer()
     }
 }

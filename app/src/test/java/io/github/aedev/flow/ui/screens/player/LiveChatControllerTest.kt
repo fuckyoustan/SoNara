@@ -3,6 +3,7 @@ package io.github.aedev.flow.ui.screens.player
 import com.google.common.truth.Truth.assertThat
 import io.github.aedev.flow.data.model.LiveChatMessage
 import io.github.aedev.flow.data.repository.LiveChatRepository
+import io.github.aedev.flow.innertube.pages.LiveChatComposer
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -65,6 +66,23 @@ class LiveChatControllerTest {
             } finally {
                 controllerScope.cancel()
             }
+        }
+
+    @Test
+    fun `a sent message joins the transcript once and the composer comes from the poll`() =
+        liveChatTest { controller ->
+            val composer = LiveChatComposer("PARAMS", "CID", 200, restriction = null, heartToken = null)
+            coEvery { repository.poll(any()) } returns page(listOf(message("m1"))).copy(composer = composer)
+            coEvery { repository.send(composer, "halo") } returns message("sent")
+            controller.start(VIDEO_ID)
+            controller.setPanelVisible(true)
+            advanceTimeBy(500)
+            runCurrent()
+
+            assertThat(controller.composer.value).isEqualTo(composer)
+            assertThat(controller.send("  halo ")).isTrue()
+            assertThat(controller.send("halo")).isTrue()
+            assertThat(controller.messages.value.map { it.id }).containsExactly("m1", "sent").inOrder()
         }
 
     @Test

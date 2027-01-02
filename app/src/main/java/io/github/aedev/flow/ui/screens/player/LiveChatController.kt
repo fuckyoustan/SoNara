@@ -2,6 +2,7 @@ package io.github.aedev.flow.ui.screens.player
 
 import io.github.aedev.flow.data.model.LiveChatMessage
 import io.github.aedev.flow.data.repository.LiveChatRepository
+import io.github.aedev.flow.innertube.pages.LiveChatComposer
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -39,6 +40,9 @@ internal class LiveChatController(
 
     private val _isAvailable = MutableStateFlow(false)
     val isAvailable: StateFlow<Boolean> = _isAvailable.asStateFlow()
+
+    private val _composer = MutableStateFlow<LiveChatComposer?>(null)
+    val composer: StateFlow<LiveChatComposer?> = _composer.asStateFlow()
 
     private var videoId: String? = null
     private var enabled = true
@@ -91,6 +95,7 @@ internal class LiveChatController(
             dripJob?.cancel()
             pendingContinuation = null
             replayTimeline = null
+            _composer.value = null
             seen.clear()
             _messages.value = emptyList()
             _isAvailable.value = false
@@ -136,6 +141,7 @@ internal class LiveChatController(
         pendingContinuation = null
         isReplay = false
         replayTimeline = null
+        _composer.value = null
     }
 
     fun setPanelVisible(visible: Boolean) {
@@ -182,6 +188,8 @@ internal class LiveChatController(
                         continue
                     }
                     consecutiveFailures = 0
+                    // Later polls leave the panel out, so the last one seen stands.
+                    page.composer?.let { _composer.value = it }
 
                     val fresh = page.messages.filter { seen.add(it.id) }
                     val visibleFresh =
@@ -220,6 +228,17 @@ internal class LiveChatController(
                 }
             }
     }
+
+    /** True when YouTube took the message, which then joins the transcript without waiting for a poll. */
+    suspend fun send(text: String): Boolean {
+        val composer = _composer.value ?: return false
+        val sentFor = videoId
+        val message = repository.send(composer, text.trim()) ?: return false
+        if (videoId == sentFor && seen.add(message.id)) append(message)
+        return true
+    }
+
+    suspend fun sendHeart(): Boolean = _composer.value?.heartToken?.let { repository.react(it) } ?: false
 
     private fun append(message: LiveChatMessage) {
         _messages.update { current ->

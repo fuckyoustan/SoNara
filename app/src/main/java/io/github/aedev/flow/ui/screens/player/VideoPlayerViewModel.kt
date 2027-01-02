@@ -25,6 +25,8 @@ import io.github.aedev.flow.data.video.VideoDownloadManager
 import io.github.aedev.flow.data.video.VideoQueueStore
 import io.github.aedev.flow.di.IoDispatcher
 import io.github.aedev.flow.di.NetworkIoDispatcher
+import io.github.aedev.flow.innertube.YouTube
+import io.github.aedev.flow.innertube.pages.LiveChatComposer
 import io.github.aedev.flow.innertube.pages.VideoCommentSort
 import io.github.aedev.flow.innertube.pages.VideoDescriptionPage
 import io.github.aedev.flow.player.EnhancedPlayerManager
@@ -196,6 +198,13 @@ class VideoPlayerViewModel
         fun stopLiveChat() = liveChat.stop()
 
         fun setLiveChatPanelVisible(visible: Boolean) = liveChat.setPanelVisible(visible)
+
+        val liveChatComposer: StateFlow<LiveChatComposer?> = liveChat.composer
+        val isSignedInToYouTube: Boolean get() = YouTube.useLoginForBrowse
+
+        suspend fun sendLiveChatMessage(text: String): Boolean = liveChat.send(text)
+
+        suspend fun sendLiveChatHeart(): Boolean = liveChat.sendHeart()
 
         fun setAutoplayHold(hold: Boolean) = playerManager.setAutoplayHold(hold)
 

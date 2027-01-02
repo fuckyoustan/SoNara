@@ -1,4 +1,5 @@
 ## Improved
+- You can now write in live chat and send a heart, when signed in with Google.
 - Fixed: switching videos could briefly keep playing the previous one and save its position as the new video's progress.
 - Fixed your own YouTube playlists showing up empty when they arrive in the older list format.
 - Pressing Next early on a video now ranks that video lower for a week.

@@ -38,6 +38,7 @@ import io.github.aedev.flow.innertube.models.response.BrowseResponse
 import io.github.aedev.flow.innertube.models.response.ChannelVideosResponse
 import io.github.aedev.flow.innertube.models.response.CreatePlaylistResponse
 import io.github.aedev.flow.innertube.models.response.EditPlaylistResponse
+import io.github.aedev.flow.innertube.models.response.FeedbackResponse
 import io.github.aedev.flow.innertube.models.response.GetQueueResponse
 import io.github.aedev.flow.innertube.models.response.GetSearchSuggestionsResponse
 import io.github.aedev.flow.innertube.models.response.GetTranscriptResponse
@@ -48,6 +49,7 @@ import io.github.aedev.flow.innertube.models.response.PaidPromotionResponse
 import io.github.aedev.flow.innertube.models.response.PlayerResponse
 import io.github.aedev.flow.innertube.models.response.ResolveUrlResponse
 import io.github.aedev.flow.innertube.models.response.SearchResponse
+import io.github.aedev.flow.innertube.models.response.SendLiveChatMessageResponse
 import io.github.aedev.flow.innertube.models.response.channelVideoCountText
 import io.github.aedev.flow.innertube.pages.AccountFeedPage
 import io.github.aedev.flow.innertube.pages.AlbumPage
@@ -2531,9 +2533,35 @@ object YouTube {
         replay: Boolean = false,
     ): Result<io.github.aedev.flow.innertube.models.response.GetLiveChatResponse> =
         runCatching {
+            // Only the account's own request is answered with a composer; a replay has none.
+            if (!replay && useLoginForBrowse) {
+                val signedIn =
+                    runCatching {
+                        innerTube
+                            .getLiveChat(continuation, authenticated = true)
+                            .body<io.github.aedev.flow.innertube.models.response.GetLiveChatResponse>()
+                    }.getOrNull()
+                if (signedIn?.continuationContents?.liveChatContinuation != null) return@runCatching signedIn
+            }
             innerTube
                 .getLiveChat(continuation, offsetMs, replay)
                 .body<io.github.aedev.flow.innertube.models.response.GetLiveChatResponse>()
+        }
+
+    suspend fun sendLiveChatMessage(
+        params: String,
+        clientMessageId: String,
+        text: String,
+    ): Result<SendLiveChatMessageResponse> =
+        runCatching {
+            check(useLoginForBrowse) { "A Google account is required to chat" }
+            innerTube.sendLiveChatMessage(params, clientMessageId, text).body<SendLiveChatMessageResponse>()
+        }
+
+    suspend fun sendFeedback(token: String): Result<FeedbackResponse> =
+        runCatching {
+            check(useLoginForBrowse) { "A Google account is required to react" }
+            innerTube.sendFeedback(token).body<FeedbackResponse>()
         }
 
     /** The 16-character client playback nonce that ties a playback ping to its watch-time pings. */
